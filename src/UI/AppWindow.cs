@@ -121,9 +121,7 @@ public class AppWindow : Window {
         img.Source=Icon;
         if(LibraryGame==null)return;
         img.ToolTip=LibraryGame.Name;
-        using(var icon=GameIcons.Find(LibraryGame)){
-            if(icon!=null)img.Source=System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle,Int32Rect.Empty,System.Windows.Media.Imaging.BitmapSizeOptions.FromEmptyOptions());
-        }
+        img.Source=GameIcons.Find(LibraryGame)??Icon;
     }
     int infoRequest;
     static bool VisibleField(Game game,ProgressInfo.Detail row){
