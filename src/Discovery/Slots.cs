@@ -16,6 +16,7 @@ public static class Slots {
     }
     static bool IsNoitaSlot(string path){return Regex.IsMatch(Path.GetFileName(path),@"^save\d\d$",RegexOptions.IgnoreCase);}
     public static List<Game> Read(Game g){
+        if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
         var result=new List<Game>();
         if(g.Preset=="silksong"){
             var accounts=Entries(g.Source).Where(p=>Directory.Exists(p)&&Regex.IsMatch(Path.GetFileName(p),@"^(\d+|default)$",RegexOptions.IgnoreCase)).ToList();
@@ -51,7 +52,7 @@ public static class Slots {
                     Entries(path).Any(p=>!String.Equals(Path.GetFileName(p),"steam_autocloud.vdf",StringComparison.OrdinalIgnoreCase))));
             }
         }else{
-            result.Add(Slot(g,"当前存档",null,g.Source,0,g.Folder?Directory.Exists(g.Source):File.Exists(g.Source)));
+            result.Add(Slot(g,"当前存档","slot"+Math.Max(1,g.SingleSlotId).ToString("00"),g.Source,0,g.Folder?Directory.Exists(g.Source):File.Exists(g.Source)));
         }
         return result;
     }

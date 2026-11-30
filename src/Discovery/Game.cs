@@ -7,6 +7,10 @@ public class FieldAlias {
 }
 public class Game {
     public string Name, Source, Preset, GameFolder;
+    public bool MultipleSlots, MatchFolders;
+    public int SingleSlotId;
+    public string MatchPattern;
+    public SlotMapping[] Mappings;
     public bool FieldsConfigured;
     public string[] VisibleFields;
     public FieldAlias[] FieldNames;

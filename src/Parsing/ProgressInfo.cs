@@ -137,6 +137,13 @@ public static class ProgressInfo {
         var rows=new List<Detail>();
         rows.Add(new Detail("游戏与槽位",g.Name));
         rows.Add(new Detail("读取位置",root));
+        if(g.Preset==null && (File.Exists(root)||Directory.Exists(root))){
+            var file=new FileInfo(root);
+            bool directory=Directory.Exists(root);
+            rows.Add(new Detail("存档类型",directory?"文件夹":"文件"){DefaultVisible=true});
+            rows.Add(new Detail("修改时间",File.GetLastWriteTime(root).ToString("yyyy-MM-dd HH:mm:ss")){DefaultVisible=true});
+            if(!directory)rows.Add(new Detail("文件大小",file.Length.ToString("N0")+" 字节"){DefaultVisible=true});
+        }
         foreach(var field in Read(g,root).Split(new[]{"  ·  "},StringSplitOptions.RemoveEmptyEntries)){
             int cut=field.IndexOf(' ');
             rows.Add(new Detail(cut<0?"状态":field.Substring(0,cut),cut<0?field:field.Substring(cut+1)){DefaultVisible=true});

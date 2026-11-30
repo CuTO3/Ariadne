@@ -291,17 +291,19 @@ public class AppWindow : Window {
         System.Windows.Automation.AutomationProperties.SetName(path,"存档位置");
         var row=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,7,0,0)};
         p.Children.Add(row);
-        if(g==null || g.Folder)row.Children.Add(Button("选择文件夹",false,()=>{
+        if(g==null || g.Preset==null || g.Folder)row.Children.Add(Button("选择文件夹",false,()=>{
             using(var d=new Forms.FolderBrowserDialog()){
                 if(Directory.Exists(path.Text))d.SelectedPath=path.Text;
                 if(d.ShowDialog()==Forms.DialogResult.OK)path.Text=d.SelectedPath;
             }
         }));
-        if(g==null || !g.Folder)row.Children.Add(Button("选择文件",false,()=>{
+        if(g==null || g.Preset==null || !g.Folder)row.Children.Add(Button("选择文件",false,()=>{
             var d=new Microsoft.Win32.OpenFileDialog();
             if(File.Exists(path.Text))d.FileName=path.Text;
             if(d.ShowDialog(w)==true)path.Text=d.FileName;
         }));
+        SlotSetup setup=null;
+        if(g==null||g.Preset==null){setup=new SlotSetup(g,path);p.Children.Add(setup);}
         var options=new Grid();options.ColumnDefinitions.Add(new ColumnDefinition());options.ColumnDefinitions.Add(new ColumnDefinition());p.Children.Add(options);
         var left=new StackPanel{Margin=new Thickness(0,0,8,0)};var right=new StackPanel{Margin=new Thickness(8,0,0,0)};
         options.Children.Add(left);Grid.SetColumn(right,1);options.Children.Add(right);
@@ -322,15 +324,21 @@ public class AppWindow : Window {
                 if(src==Path.GetPathRoot(src).TrimEnd('\\'))throw new ArgumentException();
             }catch(Exception){MessageBox.Show(w,"请输入完整的存档文件或文件夹路径。");return;}
             if(g==null || !String.Equals(src,g.Source,StringComparison.OrdinalIgnoreCase)){
-                bool valid=g==null?(Directory.Exists(src)||File.Exists(src)):g.Folder?Directory.Exists(src):File.Exists(src);
+                bool valid=g==null||g.Preset==null?(Directory.Exists(src)||File.Exists(src)):g.Folder?Directory.Exists(src):File.Exists(src);
                 if(!valid){MessageBox.Show(w,g==null?"找不到所选文件或文件夹。":g.Folder?"请选择存在的存档文件夹。":"请选择存在的存档文件。");return;}
             }
             string folder=g==null?name.Text.Trim():g.GameFolder;
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
             }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=g==null?Directory.Exists(src):g.Folder,Vault=Path.Combine(home,folder),Keep=k,Minutes=m};
+            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Keep=k,Minutes=m};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
+            if(setup!=null){
+                try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}
+                if(g!=null && !n.MultipleSlots && n.Folder!=g.Folder && !g.MultipleSlots && Slots.Read(g).Any(x=>Saves.History(x).Length>0)){
+                    MessageBox.Show(w,"此槽位已有备份。文件和文件夹需要分别建立配置，以便正确恢复。");return;
+                }
+            }
             var updated=new List<Game>(games);if(g==null)updated.Add(n);else updated[updated.IndexOf(g)]=n;
             try{SaveConfig(updated);}catch(Exception ex){MessageBox.Show(w,ex.Message);return;}
             games=updated;Schedule(n);Bind(n);w.Close();
