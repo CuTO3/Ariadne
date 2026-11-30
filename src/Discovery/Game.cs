@@ -1,0 +1,25 @@
+﻿using System.Linq;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+public class FieldAlias {
+    public string Id, Name;
+}
+public class Game {
+    public string Name, Source, Preset, GameFolder;
+    public bool FieldsConfigured;
+    public string[] VisibleFields;
+    public FieldAlias[] FieldNames;
+    public Dictionary<string,string> Aliases(){
+        return (FieldNames??new FieldAlias[0]).ToDictionary(x=>x.Id,x=>x.Name);
+    }
+    [XmlIgnore] public string Vault;
+    [XmlIgnore] public int Number;
+    [XmlIgnore] public bool Live;
+    [XmlIgnore] public string SlotName {get;set;}
+
+    public string SlotState {get{return Live?"已有存档":"空槽位";}}
+    public bool Folder;
+    public int Keep = 20, Minutes;
+    public override string ToString(){ return Name; }
+}

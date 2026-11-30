@@ -1,0 +1,40 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+
+public static class Presets {
+    public static void Load(List<Game> games,string home){
+        string low=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),@"AppData\LocalLow");
+        Add(games,home,"noita","Noita",Path.Combine(low,@"Nolla_Games_Noita\save00"));
+        Add(games,home,"silksong","Hollow Knight: Silksong",Path.Combine(low,@"Team Cherry\Hollow Knight Silksong"));
+        var installs=SteamLibraries().Select(x=>Path.Combine(x,@"steamapps\common\SlayTheSpire"));
+        Add(games,home,"spire","Slay the Spire",installs.FirstOrDefault(Directory.Exists)??installs.First());
+    }
+    public static IEnumerable<string> SteamLibraries(){
+        string steam=(string)Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null)
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Steam");
+        var roots=new List<string>{steam};
+        string libraries=Path.Combine(steam,@"steamapps\libraryfolders.vdf");
+        try{
+            if(File.Exists(libraries))foreach(string line in File.ReadLines(libraries)){
+                var values=line.Split('"');
+                if(values.Length>=4 && values[1]=="path")roots.Add(values[3].Replace(@"\\",@"\"));
+            }
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+        return roots.Distinct(StringComparer.OrdinalIgnoreCase);
+    }
+    static string GameFolderName(string id){
+        if(id=="noita")return "Noita";
+        return id=="silksong"?"Hollow Knight Silksong":"Slay the Spire";
+    }
+    static void Add(List<Game> games,string home,string id,string name,string source){
+        var existing=games.FirstOrDefault(x=>x.Preset==id);
+        if(existing!=null){
+            if((id=="silksong" && existing.Name=="空洞骑士：丝之歌") ||
+               (id=="spire" && existing.Name=="杀戮尖塔")) existing.Name=name;
+            return;
+        }
+        games.Add(new Game{Name=name,Preset=id,Source=source,Folder=true,Vault=Path.Combine(home,GameFolderName(id)),GameFolder=GameFolderName(id)});
+    }
+}
