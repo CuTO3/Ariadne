@@ -58,6 +58,16 @@ public static class Saves {
         }finally{if(Directory.Exists(tmp))Directory.Delete(tmp,true);}
         return dst;
     }
+    public static void DeleteSnapshot(Game slot,string snapshot){
+        string path=Path.GetFullPath(snapshot);
+        if(!History(slot).Contains(path,StringComparer.OrdinalIgnoreCase))
+            throw new IOException("所选备份已不存在或不属于当前槽位。");
+        SavePaths.Guard(path);
+        Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(path,
+            Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
+            Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin,
+            Microsoft.VisualBasic.FileIO.UICancelOption.ThrowException);
+    }
     public static void SetNote(string snapshot,string note){
         SavePaths.Guard(snapshot);
         string file=Path.Combine(snapshot,"note.txt");

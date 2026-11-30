@@ -11,6 +11,7 @@ public class Game {
     public int SingleSlotId;
     public string MatchPattern;
     public SlotMapping[] Mappings;
+    public bool Removed;
     public bool FieldsConfigured;
     public string[] VisibleFields;
     public FieldAlias[] FieldNames;
