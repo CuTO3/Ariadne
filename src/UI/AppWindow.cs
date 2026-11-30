@@ -52,6 +52,7 @@ public class AppWindow : Window {
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream("LibraryLayout"))
             body=(Grid)XamlReader.Load(stream);
         Content=body;
+        ((Button)body.FindName("HelpButton")).Click+=(s,e)=>ShowGuide();
         ((Image)body.FindName("Brand")).Source=Icon;
         library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
         source=(TextBlock)body.FindName("Source");status=(TextBlock)body.FindName("Status");
@@ -270,6 +271,22 @@ public class AppWindow : Window {
         if(g==null||busy)return;busy=true;body.IsEnabled=false;status.Text=g.Name+" · 正在处理…";
         try{await Task.Run(()=>Saves.Run(g,snapshot,automatic,note));status.Text=g.Name+(snapshot==null?" · 备份完成":" · 已恢复");}
         catch(Exception ex){status.Text="操作失败 · "+ex.Message;}finally{if(automatic)Schedule(g);busy=false;body.IsEnabled=true;Scan(true);}
+    }
+    void ShowGuide(){
+        var window=new Window{Title="使用教程",Owner=this,Icon=Icon,Width=540,Height=530,MinWidth=380,MinHeight=320,
+            WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};
+        var panel=new StackPanel{Margin=new Thickness(24,10,24,20)};
+        window.Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+        Action<string,string> section=(title,text)=>{
+            panel.Children.Add(Heading(title,17));
+            panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
+        };
+        section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
+        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔与保留份数。");
+        section("自定义信息","点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
+        section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
+        section("找不到存档时","先在游戏中保存一次。点击「设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
+        window.ShowDialog();
     }
     void Edit(Game g){
         var w=new Window{Owner=this,Icon=Icon,Title=g==null?"添加游戏":"游戏设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.CanResizeWithGrip,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};

@@ -1,6 +1,6 @@
-# SavingController
+﻿# SavingController
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Noita、Hollow Knight: Silksong 和 Slay the Spire 的 Windows 本地存档适配。
+Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
 
 ## 构建与运行
 

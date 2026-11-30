@@ -14,6 +14,9 @@ internal static class GameIcons {
             case "noita": relative=@"Noita\noita.exe";break;
             case "silksong": relative=@"Hollow Knight Silksong\Hollow Knight Silksong.exe";break;
             case "spire": relative=@"SlayTheSpire\SlayTheSpire.exe";break;
+            case "spire2":
+            case "spire2mod": relative=@"Slay the Spire 2\SlayTheSpire2.exe";break;
+            case "cultist": relative=@"Cultist Simulator\cultistsimulator.exe";break;
             default:return null;
         }
         try{

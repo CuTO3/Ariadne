@@ -18,6 +18,28 @@ public static class Slots {
     public static List<Game> Read(Game g){
         if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
         var result=new List<Game>();
+        if(g.Preset=="spire2"||g.Preset=="spire2mod"){
+            var accounts=Entries(g.Source).Where(p=>Directory.Exists(p)&&Regex.IsMatch(Path.GetFileName(p),@"^\d+$"))
+                .Select(Path.GetFileName).ToList();
+            string vaultParent=Path.GetDirectoryName(g.Vault);
+            string prefix=Path.GetFileName(g.Vault)+" @";
+            accounts.AddRange(Entries(vaultParent).Select(Path.GetFileName).Where(n=>n.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))
+                .Select(n=>n.Substring(prefix.Length)).Where(n=>Regex.IsMatch(n,@"^\d+$")));
+            var ids=accounts.Distinct().OrderBy(n=>n).ToList();
+            foreach(string account in ids){
+                string profileRoot=Path.Combine(g.Source,account);
+                if(g.Preset=="spire2mod")profileRoot=Path.Combine(profileRoot,"modded");
+                for(int i=1;i<=3;i++){
+                    string profile=Path.Combine(profileRoot,"profile"+i);
+                    bool live=Entries(Path.Combine(profile,"saves")).Any(p=>File.Exists(p)&&
+                        (Path.GetFileName(p)=="progress.save"||Path.GetFileName(p).StartsWith("current_run")&&p.EndsWith(".save")));
+                    var slot=Slot(g,"档案 "+i+(ids.Count>1?" · "+account:""),"slot"+i.ToString("00"),profile,0,live);
+                    slot.Vault=Path.Combine(g.Vault+" @"+account,"slot"+i.ToString("00"));
+                    result.Add(slot);
+                }
+            }
+            return result;
+        }
         if(g.Preset=="silksong"){
             var accounts=Entries(g.Source).Where(p=>Directory.Exists(p)&&Regex.IsMatch(Path.GetFileName(p),@"^(\d+|default)$",RegexOptions.IgnoreCase)).ToList();
             if( Entries(g.Source).Any(p=>Regex.IsMatch(Path.GetFileName(p),@"^user[1-4]\.dat$")))accounts.Add(g.Source);

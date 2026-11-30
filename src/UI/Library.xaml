@@ -20,6 +20,9 @@
   </Grid.Resources>
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Margin="0,0,0,18">
+    <Button x:Name="HelpButton" DockPanel.Dock="Right" Content="?" Width="32" Height="32" FontSize="17" Foreground="#38506A" ToolTip="使用教程" AutomationProperties.Name="使用教程" Cursor="Hand">
+      <Button.Template><ControlTemplate TargetType="Button"><Border Background="White" CornerRadius="16" BorderBrush="#CAD3DE" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
+    </Button>
     <Image x:Name="Brand" Width="40" Height="40" Margin="0,0,12,0"/>
     <TextBlock Text="存档库" FontSize="29" VerticalAlignment="Center" FontWeight="SemiBold"/>
   </DockPanel>
