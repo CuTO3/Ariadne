@@ -14,6 +14,7 @@ public static class Slots {
             Preset=game.Preset,Number=number,Live=live,Keep=game.Keep,Minutes=game.Minutes,
             Vault=Path.Combine(game.Vault,id??"slot01")};
     }
+    static bool IsNoitaSlot(string path){return Regex.IsMatch(Path.GetFileName(path),@"^save\d\d$",RegexOptions.IgnoreCase);}
     public static List<Game> Read(Game g){
         var result=new List<Game>();
         if(g.Preset=="silksong"){
@@ -39,8 +40,8 @@ public static class Slots {
                 var slot=Slot(g,"档案 "+i,"slot"+i.ToString("00"),g.Source,i,false);
                 slot.Live=Parts(slot,g.Source).Any();result.Add(slot);
             }
-        }else if(g.Preset=="noita" && Regex.IsMatch(Path.GetFileName(g.Source),@"^save\d\d$",RegexOptions.IgnoreCase)){
-            string parent=Path.GetDirectoryName(g.Source);
+        }else if(g.Preset=="noita" && (IsNoitaSlot(g.Source)||Entries(g.Source).Any(p=>Directory.Exists(p)&&IsNoitaSlot(p)))){
+            string parent=IsNoitaSlot(g.Source)?Path.GetDirectoryName(g.Source):g.Source;
             var names=Entries(parent).Where(Directory.Exists).Select(Path.GetFileName)
                 .Concat(Entries(g.Vault).Select(Path.GetFileName).Where(n=>Regex.IsMatch(n,@"^slot\d{2,3}$") && int.Parse(n.Substring(4))>0).Select(n=>"save"+(int.Parse(n.Substring(4))-1).ToString("00"))).Concat(new[]{Path.GetFileName(g.Source)})
                 .Where(n=>Regex.IsMatch(n,@"^save\d\d$",RegexOptions.IgnoreCase)).Select(n=>n.ToLowerInvariant()).Distinct().OrderBy(n=>n);

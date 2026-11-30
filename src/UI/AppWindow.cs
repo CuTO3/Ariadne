@@ -287,12 +287,21 @@ public class AppWindow : Window {
             return t;
         };
         var name=field(p,"游戏或槽位名称",g==null?"":g.Name);
-        var path=field(p,"存档位置",g==null?"":g.Source);path.IsReadOnly=true;
-        if(g==null || (g.Preset!=null && !Saves.History(g).Any())){
-            var row=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,7,0,0)};p.Children.Add(row);
-            row.Children.Add(Button("选择文件夹",false,()=>{using(var d=new Forms.FolderBrowserDialog())if(d.ShowDialog()==Forms.DialogResult.OK)path.Text=d.SelectedPath;}));
-            if(g==null)row.Children.Add(Button("选择文件",false,()=>{var d=new Microsoft.Win32.OpenFileDialog();if(d.ShowDialog(w)==true)path.Text=d.FileName;}));
-        }
+        var path=field(p,"存档位置",g==null?"":g.Source);
+        System.Windows.Automation.AutomationProperties.SetName(path,"存档位置");
+        var row=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,7,0,0)};
+        p.Children.Add(row);
+        if(g==null || g.Folder)row.Children.Add(Button("选择文件夹",false,()=>{
+            using(var d=new Forms.FolderBrowserDialog()){
+                if(Directory.Exists(path.Text))d.SelectedPath=path.Text;
+                if(d.ShowDialog()==Forms.DialogResult.OK)path.Text=d.SelectedPath;
+            }
+        }));
+        if(g==null || !g.Folder)row.Children.Add(Button("选择文件",false,()=>{
+            var d=new Microsoft.Win32.OpenFileDialog();
+            if(File.Exists(path.Text))d.FileName=path.Text;
+            if(d.ShowDialog(w)==true)path.Text=d.FileName;
+        }));
         var options=new Grid();options.ColumnDefinitions.Add(new ColumnDefinition());options.ColumnDefinitions.Add(new ColumnDefinition());p.Children.Add(options);
         var left=new StackPanel{Margin=new Thickness(0,0,8,0)};var right=new StackPanel{Margin=new Thickness(8,0,0,0)};
         options.Children.Add(left);Grid.SetColumn(right,1);options.Children.Add(right);
@@ -301,7 +310,21 @@ public class AppWindow : Window {
         right.Children.Add(new TextBlock{Text="设为 0 可关闭自动备份",FontSize=12,Foreground=Brush("#646A73"),Margin=new Thickness(2,5,0,0)});
         var cancel=Button("取消",false,()=>w.Close());cancel.IsCancel=true;footer.Children.Add(cancel);
         footer.Children.Add(Button("保存",true,()=>{
-            int k,m;string src=path.Text.TrimEnd('\\');if(name.Text.Trim()==""||src==""||src.EndsWith(":")||!int.TryParse(keep.Text,out k)||k<1||!int.TryParse(mins.Text,out m)||m<0||m>525600){MessageBox.Show(w,"请填写名称、有效的存档路径、正数保留份数和有效间隔。");return;}
+            int k,m;
+            if(name.Text.Trim()==""||!int.TryParse(keep.Text,out k)||k<1||!int.TryParse(mins.Text,out m)||m<0||m>525600){
+                MessageBox.Show(w,"请填写名称、正数保留份数和有效间隔。");return;
+            }
+            string src=Environment.ExpandEnvironmentVariables(path.Text.Trim().Trim('"'));
+            try{
+                if(!Path.IsPathRooted(src)||Path.GetPathRoot(src).TrimEnd('\\').Length<2)throw new ArgumentException();
+                if(src.Length>=2 && src[1]==':' && (src.Length<3 || (src[2]!='\\' && src[2]!='/')))throw new ArgumentException();
+                src=Path.GetFullPath(src).TrimEnd('\\');
+                if(src==Path.GetPathRoot(src).TrimEnd('\\'))throw new ArgumentException();
+            }catch(Exception){MessageBox.Show(w,"请输入完整的存档文件或文件夹路径。");return;}
+            if(g==null || !String.Equals(src,g.Source,StringComparison.OrdinalIgnoreCase)){
+                bool valid=g==null?(Directory.Exists(src)||File.Exists(src)):g.Folder?Directory.Exists(src):File.Exists(src);
+                if(!valid){MessageBox.Show(w,g==null?"找不到所选文件或文件夹。":g.Folder?"请选择存在的存档文件夹。":"请选择存在的存档文件。");return;}
+            }
             string folder=g==null?name.Text.Trim():g.GameFolder;
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
