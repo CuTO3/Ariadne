@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -9,9 +9,16 @@ public static class SilkChecklist {
         public string Name {get;set;}
         public string Key {get;set;}
         public bool Done {get;set;}
+        public string Mark {get{return Done?"✓":"○";}}
+        public string Tint {get{return Done?"#13765C":"#65748A";}}
         public string State {get{return Done?"已达成":"未达成";}}
     }
     static readonly Dictionary<string,string> labels=new Dictionary<string,string>{
+        {"PinCocoon","茧标记"},{"PinSpa","温泉标记"},{"PinFleaPeaklands","山峰地区跳蚤标记"},
+        {"PinFleaBlastedlands","荒芜地区跳蚤标记"},{"FleaFestival","跳蚤节"},{"Mr Mushroom","蘑菇先生"},
+        {"Cloakless","无披风形态"},{"Cursed","诅咒形态"},{"WardKey","病区钥匙"},
+        {"CoralBridgeGuard1","珊瑚桥守卫 1"},{"CoralBridgeGuard2","珊瑚桥守卫 2"},
+        {"GreyWarrior","灰色战士"},{"MementoSprintmaster","冲刺大师纪念品"},
         {"hasDash","冲刺"},{"hasWalljump","蹬墙跳"},{"hasDoubleJump","二段跳"},{"hasSuperJump","超级跳"},
         {"hasBrolly","滑翔"},{"hasNeedolin","针琴"},{"hasChargeSlash","蓄力斩"},{"hasHarpoonDash","钩爪"},
         {"hasQuill","羽毛笔"},{"hasJournal","猎人日志"},{"hasParry","格挡"},{"hasNeedleThrow","投针"},
@@ -45,6 +52,7 @@ public static class SilkChecklist {
             }else if(key.StartsWith("hasPin")||key.StartsWith("hasMarker")){group="地图标记";name=key.Substring(3);}
             else if(key.StartsWith("Collected",StringComparison.OrdinalIgnoreCase)){group="收集记录";name=key.Substring(9);}
             else if(labels.ContainsKey(key))group="能力与装备";
+            if(key=="CollectedDockDemoKey"||key.StartsWith("hasMarker_")||key=="Cloakless")group="其他标记";
             if(group!=null)items.Add(new Item{Group=group,Name=Label(name),Key=key,Done=(bool)pair.Value});
         }
         AddRecords(items,data,"Tools","工具","IsUnlocked");

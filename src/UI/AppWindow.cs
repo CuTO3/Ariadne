@@ -21,8 +21,8 @@ public partial class AppWindow : Window {
     bool busy;
     Dictionary<Game,DateTime> due=new Dictionary<Game,DateTime>();
     System.Windows.Threading.DispatcherTimer timer=new System.Windows.Threading.DispatcherTimer();
-    static System.Windows.Media.Brush Brush(string s){return (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFromString(s);}
-    static Button Button(string title,bool primary,Action click){
+    internal static System.Windows.Media.Brush Brush(string s){return (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFromString(s);}
+    internal static Button Button(string title,bool primary,Action click){
         var b=new Button{Content=title,Foreground=Brush(primary?"White":"#263344"),Background=Brush(primary?"#007AFF":"#E8EBF0"),Padding=new Thickness(15,8,15,8),Margin=new Thickness(0,0,8,0),Cursor=System.Windows.Input.Cursors.Hand};
         b.Template=(ControlTemplate)XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border x:Name='box' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' CornerRadius='9' Background='{TemplateBinding Background}' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsEnabled' Value='False'><Setter TargetName='box' Property='Opacity' Value='0.45'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='box' Property='Opacity' Value='0.8'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
         b.Click+=(s,e)=>click();return b;
