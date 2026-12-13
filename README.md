@@ -1,38 +1,16 @@
-﻿# SavingController
+# Silksong Lite · 丝之歌存档助手
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
+在 Windows 10 或 11 上双击 SilksongLite.exe。只需分享这一个文件，使用系统的 .NET Framework 和 WPF，无需 Python。
 
-## 构建与运行
+1. 自动查找当前用户的存档。找不到时先在游戏中保存一次再刷新，也可在设置中选择目录。
+2. 确认账号和槽位，点击「新建备份」。双击记录或按 F2 编辑备注。支持拖入存档、文件夹或 ZIP。
+3. 回档前退出游戏，选中记录后点击「恢复选中备份」并确认。点击列表左上角的槽位标题切换普通备份与恢复备份。普通备份不限数量，回档前的恢复备份默认保留 5 份。
+4. 「探索清单」可查看当前槽位和历史版本。可选的「下载贴图」从 GitHub 和 Hollow Knight Wiki 获取图片。离线时仍可使用文字清单和示意地图。
 
-在装有 64 位 .NET Framework 4.8 的 Windows 上，从项目根目录打开 PowerShell 并运行：
+配置、图片和备份位于 %LOCALAPPDATA%\SilksongLite。点击「打开备份目录」查找备份。与完整版数据分开存放。更换电脑前另行复制需要的备份。
 
-```powershell
-.\opt\build.ps1
-.\SavingController.exe
-```
+## 构建和来源
 
-构建会把应用图标和界面资源嵌入根目录的 EXE。游戏图标从本机游戏安装目录读取。运行目录需要可写。发布时可将构建出的 EXE 作为 GitHub Release 附件。
+在 Windows PowerShell 运行 .\opt\build.ps1，根目录生成 SilksongLite.exe。
 
-## 源码
-
-| 目录 | 职责 |
-| --- | --- |
-| src/UI | WPF 布局、用户操作、详情与字段选择、界面状态 |
-| src/Discovery | 游戏预设、Steam 库、存档位置、槽位及其文件归属、游戏图标 |
-| src/Parsing | 从指定槽位或备份副本读取并解析游戏数据，提供字段与值 |
-| src/Backups | 创建与列举备份、备注、恢复前备份的数量管理与单槽恢复 |
-
-新增游戏时，在 Discovery 中注册预设和槽位规则，在 Parsing 中实现字段解析。备份层使用槽位规则确定读写范围。
-
-## 本机数据
-
-- `var/games.xml` 保存路径、备份策略、字段选择和自定义名称。
-- `data/<游戏>/slot01/backup_<时间>/` 保存快照和备注。不同丝之歌账户分别存放。
-- 恢复前请退出游戏。自动备份在管理器运行期间生效。
-- Git 忽略运行数据与构建产物。
-
-## 自定义游戏
-
-在「添加游戏」里选择存档位置。单槽位模式保存选中的文件或整个文件夹。多槽位模式把所选目录的直接子文件或子目录分别作为槽位。输入名称规则（如 `*.sav` 或 `slot*`），点击预览，再勾选要管理的项目。可以多次预览不同规则，最后一起保存。后续新增的存档可以在「设置」里再次预览并勾选。
-
-每个已选项目独立保留历史和备注。已配置的文件被移走后，仍可从其备份恢复。自定义槽位显示路径、类型和修改时间，单文件还显示字节数。
+地图坐标来自 [SilksongCompletionMap](https://github.com/mrtinotano/SilksongCompletionMap/tree/1bc0157ba007f84daa1178f9ec0a2d8475e57cc1)，许可见 src/UI/Pharloom.LICENSE。计分参考 [Hollow Knight Wiki](https://hollowknight.wiki/w/Completion_(Silksong))。游戏美术归 Team Cherry 所有，未打包进 EXE。非官方工具。

@@ -10,14 +10,14 @@ using System.Windows.Markup;
 using Forms = System.Windows.Forms;
 
 public partial class AppWindow : Window {
-    static string root=Path.GetDirectoryName(typeof(AppWindow).Assembly.Location);
+    internal static readonly string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SilksongLite");
     static string home=Path.Combine(root,"data");
     static string config=Path.Combine(root,"var","games.xml");
     List<Game> games=new List<Game>();
-    ComboBox library=new ComboBox();ListBox history=new ListBox();TextBlock source=new TextBlock(),status=new TextBlock();
+    ListBox history=new ListBox();TextBlock source=new TextBlock(),status=new TextBlock();
     Grid body;
     TextBlock policy,count,empty;
-    Button restore,backup,editNote,liveDetails,backupDetails,deleteBackup;
+    Button restore,backup,liveDetails,backupDetails,deleteBackup;
     bool busy;
     Dictionary<Game,DateTime> due=new Dictionary<Game,DateTime>();
     System.Windows.Threading.DispatcherTimer timer=new System.Windows.Threading.DispatcherTimer();
@@ -29,7 +29,7 @@ public partial class AppWindow : Window {
     }
     static TextBlock Heading(string s,int size){return new TextBlock{Text=s,FontSize=size,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,12,0,9)};}
     ListBox slotList;
-    Game LibraryGame {get{return library.SelectedItem as Game;}}
+    Game LibraryGame {get{return games.FirstOrDefault();}}
     Game Current {get{return slotList.SelectedItem as Game;}}
     void Scan(bool preserve){
         var previous=preserve?Current:null;
@@ -38,7 +38,7 @@ public partial class AppWindow : Window {
             var slots=LibraryGame==null?new List<Game>():Slots.Read(LibraryGame);
 
             slotList.ItemsSource=slots;
-            slotList.SelectedItem=previous==null?null:slots.FirstOrDefault(x=>x.Vault==previous.Vault);
+            slotList.SelectedItem=(previous==null?null:slots.FirstOrDefault(x=>x.Vault==previous.Vault))??slots.FirstOrDefault(x=>x.Live)??slots.FirstOrDefault();
             recoveryMode=keepRecovery&&Current!=null;
             ((TextBlock)body.FindName("SlotCount")).Text=slots.Count(x=>x.Live)+" / "+slots.Count;
         }catch(Exception ex){slotList.ItemsSource=null;status.Text=ex.Message;}
@@ -49,28 +49,31 @@ public partial class AppWindow : Window {
             var decoder=new System.Windows.Media.Imaging.IconBitmapDecoder(stream,System.Windows.Media.Imaging.BitmapCreateOptions.None,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
             Icon=decoder.Frames[decoder.Frames.Count-1];
         }
-        Title="SavingController · 存档库";Width=Math.Min(1040,SystemParameters.WorkArea.Width);Height=670;MinWidth=790;MinHeight=530;WindowStartupLocation=WindowStartupLocation.CenterScreen;
+        Title="丝之歌 · 存档助手";Width=Math.Min(1040,SystemParameters.WorkArea.Width);Height=670;MinWidth=790;MinHeight=530;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         Background=Brush("#F5F5F7");Foreground=Brush("#1D1D1F");FontFamily=new System.Windows.Media.FontFamily("Microsoft YaHei UI");FontSize=14;
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream("LibraryLayout"))
             body=(Grid)XamlReader.Load(stream);
         Content=body;
         ((Button)body.FindName("HelpButton")).Click+=(s,e)=>ShowGuide();
         ((Image)body.FindName("Brand")).Source=Icon;
-        library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
+        history=(ListBox)body.FindName("History");
         source=(TextBlock)body.FindName("Source");status=(TextBlock)body.FindName("Status");
         policy=(TextBlock)body.FindName("Policy");count=(TextBlock)body.FindName("Count");empty=(TextBlock)body.FindName("Empty");
         slotList=(ListBox)body.FindName("Slots");
         slotList.SelectionChanged+=(s,e)=>{recoveryMode=false;Refresh();};
         var gameActions=(StackPanel)body.FindName("GameActions");
-        gameActions.Children.Add(Button("添加游戏",false,()=>Edit(null)));
+        gameActions.Children.Add(Button("打开备份目录",false,()=>{
+            try{Directory.CreateDirectory(home);System.Diagnostics.Process.Start(home);}
+            catch(Exception ex){MessageBox.Show(this,ex.Message);}
+        }));
         gameActions.Children.Add(Button("设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
         gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
+        ArtDownload.AddButton(this,gameActions);
         var actions=(StackPanel)body.FindName("Actions");
         restore=Button("恢复选中备份",false,ConfirmRestore);
-        editNote=Button("编辑备注",false,()=>NoteDialog(history.SelectedItem as BackupEntry));
         backup=Button("新建备份",true,()=>NoteDialog(null));
         backup.Margin=new Thickness(0);
-        actions.Children.Add(editNote);actions.Children.Add(restore);actions.Children.Add(backup);
+        actions.Children.Add(restore);actions.Children.Add(backup);
         liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
         backupDetails=Button("备份详情",false,()=>ShowDetails(true));
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
@@ -85,25 +88,22 @@ public partial class AppWindow : Window {
         backupChecklist=Button("备份清单",false,()=>ShowSilkChecklist(true));
         backupActions.Children.Add(backupChecklist);
         backupActions.Children.Add(deleteBackup);
-        SetupLibraryActions(gameActions,backupActions);
-        history.SelectionChanged+=(sender,args)=>backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        SetupLibraryActions();
+        history.SelectionChanged+=(sender,args)=>backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
         if(File.Exists(config))using(var f=File.OpenRead(config))games=(List<Game>)new XmlSerializer(typeof(List<Game>)).Deserialize(f);
+        games=games.Where(x=>x.Preset=="silksong").Take(1).ToList();
         foreach(var game in games){
-            if(!ValidFolder(game.GameFolder))throw new InvalidDataException("配置中的游戏目录名称无效。");
+            game.GameFolder="silksong";game.Folder=true;
             game.Vault=Path.Combine(home,game.GameFolder);
         }
         Presets.Load(games,home);
         if(!File.Exists(config))SaveConfig(games);
-        library.SelectionChanged+=(s,e)=>{UpdateGameIcon();Scan(false);};Bind(games.FirstOrDefault());
+        Bind(games[0]);
         foreach(var g in games)Schedule(g);
-        timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>!x.Removed && x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
+        timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
         Closing+=(s,e)=>{if(busy)e.Cancel=true;};
     }
     bool IsActiveDialogClosed(){return OwnedWindows.Count==0;}
-    static bool ValidFolder(string name){
-        return !String.IsNullOrWhiteSpace(name)&&name.IndexOfAny(Path.GetInvalidFileNameChars())<0
-            &&!name.EndsWith(".")&&!name.EndsWith(" ")&&!System.Text.RegularExpressions.Regex.IsMatch(name,@"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-    }
     static void SaveConfig(List<Game> updated){
         Directory.CreateDirectory(Path.GetDirectoryName(config));
         string temp=config+".tmp";
@@ -112,30 +112,27 @@ public partial class AppWindow : Window {
     }
     void Schedule(Game g){due[g]=DateTime.Now.AddMinutes(g.Minutes);}
     void Bind(Game g){
-        var visible=games.Where(x=>!x.Removed).ToList();
-        library.ItemsSource=null;library.ItemsSource=visible;
-        library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();Refresh();
+        UpdateGameIcon();Scan(false);
     }
     void Refresh(){
         var g=LibraryGame;
-        deleteCustom.Visibility=g!=null&&String.IsNullOrEmpty(g.Preset)?Visibility.Visible:Visibility.Collapsed;
-        source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在设置中选择位置":"");
+        source.Text=Directory.Exists(g.Source)?g.Source:"尚未找到存档。请在游戏中保存一次后点「刷新」，或在设置中选择存档文件夹。";
         source.ToolTip=source.Text;
         policy.Text=g==null?"":(g.Minutes>0?"每 "+g.Minutes+" 分钟自动备份":"手动备份");
         g=Current;
-        ((TextBlock)body.FindName("TimelineTitle")).Text=g==null?"槽位备份":g.SlotName+(recoveryMode?" · 恢复备份":" · 备份");
+        switchList.Content=g==null?"槽位备份":g.SlotName+(recoveryMode?" · 恢复备份":" · 备份");
+        empty.TextWrapping=TextWrapping.Wrap;
         empty.Text=g==null?"先选择左侧槽位":g.Live?"暂无备份，点击「新建备份」保存进度。":"此槽位暂无备份";
 
         switchList.IsEnabled=g!=null;
-        switchList.Content=recoveryMode?"普通备份":"恢复备份";
-        if(g!=null)empty.Text=recoveryMode?"回档前自动保存的进度会显示在这里":"拖入存档文件、文件夹或 ZIP 导入备份";
-        empty.TextWrapping=TextWrapping.Wrap;
+        switchList.ToolTip=recoveryMode?"点击查看普通备份":"点击查看回档前自动保存的恢复备份";
+        if(g!=null)empty.Text=recoveryMode?"回档前自动保存的进度会显示在这里":g.Live?"点击「新建备份」保存当前进度":"请先在游戏中保存，再点「刷新」。也可以拖入存档或 ZIP。";
         try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
         catch(Exception ex){history.ItemsSource=null;status.Text=ex.Message;}
         history.SelectedIndex=0;
         count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
-        backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
         backupChecklist.Visibility=silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
         silkButton.IsEnabled=g!=null&&g.Live;
         liveDetails.IsEnabled=g!=null&&g.Live;
@@ -299,14 +296,6 @@ public partial class AppWindow : Window {
         catch(Exception ex){status.Text="删除失败 · "+ex.Message;}
         finally{busy=false;}
     }
-    void SetRemoved(Game game,bool removed,Window dialog){
-        game.Removed=removed;
-        try{SaveConfig(games);}catch(Exception ex){game.Removed=!removed;MessageBox.Show(dialog,ex.Message);return;}
-        if(removed)due.Remove(game);else Schedule(game);
-        Bind(removed?null:game);
-        dialog.Close();
-        status.Text=game.Name+(removed?" · 已从列表移除":" · 已重新加入");
-    }
     void ConfirmRestore(){
         var entry=history.SelectedItem as BackupEntry;var g=Current;
         if(entry==null||g==null)return;
@@ -330,16 +319,17 @@ public partial class AppWindow : Window {
             panel.Children.Add(Heading(title,17));
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
         };
-        section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
+        section("第一次使用","自动识别本机存档并选中首个有进度的槽位。左侧切换槽位，点击「探索清单」查看完成度和地图。");
         section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔和恢复备份上限。");
-        section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击「恢复备份」查看回档前的进度，超出上限后自动清理最早记录。");
+        section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。双击备份编辑备注。点击备份列表左上角的槽位标题，可切换普通备份与回档前的恢复备份，超出上限后自动清理最早记录。");
         section("自定义信息","点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
-        section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
-        section("找不到存档时","先在游戏中保存一次。点击「设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
+        section("地图与图标","点「下载贴图」可联网获取游戏美术资源（© Team Cherry）。下载期间可继续备份，离线时仍能查看文字清单和示意地图。");
+        section("分享与迁移","只发 SilksongLite.exe 即可。备份单独保存在本机，换电脑前请点击「打开备份目录」复制需要的记录。");
+        section("找不到存档时","先在游戏中保存一次，再点「刷新」。如果移动过存档，请在设置里选择包含账号目录或 user1.dat 的文件夹。");
         window.ShowDialog();
     }
     void Edit(Game g){
-        var w=new Window{Owner=this,Icon=Icon,Title=g==null?"添加游戏":"游戏设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.CanResizeWithGrip,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};
+        var w=new Window{Owner=this,Icon=Icon,Title="存档设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};
         var shell=new DockPanel();w.Content=shell;
         var footer=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(24,14,16,16)};
         var bar=new Border{Child=footer,Background=Brush("White"),BorderBrush=Brush("#DFE2E7"),BorderThickness=new Thickness(0,1,0,0)};
@@ -353,15 +343,6 @@ public partial class AppWindow : Window {
             group.Children.Add(new Border{Child=t,Background=Brush("White"),Padding=new Thickness(3),CornerRadius=new CornerRadius(8),BorderBrush=Brush("#CFD4DC"),BorderThickness=new Thickness(1)});
             return t;
         };
-        if(g==null&&games.Any(x=>x.Removed)){
-            p.Children.Add(Heading("重新加入已移除的游戏",14));
-            var rowRemoved=new StackPanel{Orientation=Orientation.Horizontal};
-            var removed=new ComboBox{Width=240,ItemsSource=games.Where(x=>x.Removed).ToList(),SelectedIndex=0};
-            rowRemoved.Children.Add(removed);
-            rowRemoved.Children.Add(Button("重新加入",false,()=>{var selected=removed.SelectedItem as Game;if(selected!=null)SetRemoved(selected,false,w);}));
-            p.Children.Add(rowRemoved);
-        }
-        var name=field(p,"游戏或槽位名称",g==null?"":g.Name);
         var path=field(p,"存档位置",g==null?"":g.Source);
         System.Windows.Automation.AutomationProperties.SetName(path,"存档位置");
         var row=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,7,0,0)};
@@ -372,32 +353,18 @@ public partial class AppWindow : Window {
                 if(d.ShowDialog()==Forms.DialogResult.OK)path.Text=d.SelectedPath;
             }
         }));
-        if(g==null || g.Preset==null || !g.Folder)row.Children.Add(Button("选择文件",false,()=>{
-            var d=new Microsoft.Win32.OpenFileDialog();
-            if(File.Exists(path.Text))d.FileName=path.Text;
-            if(d.ShowDialog(w)==true)path.Text=d.FileName;
-        }));
-        SlotSetup setup=null;
-        if(g==null||g.Preset==null){setup=new SlotSetup(g,path);p.Children.Add(setup);}
         var options=new Grid();options.ColumnDefinitions.Add(new ColumnDefinition());options.ColumnDefinitions.Add(new ColumnDefinition());p.Children.Add(options);
         var left=new StackPanel{Margin=new Thickness(0,0,8,0)};var right=new StackPanel{Margin=new Thickness(8,0,0,0)};
         options.Children.Add(left);Grid.SetColumn(right,1);options.Children.Add(right);
         var recoveryLimit=field(left,"恢复备份上限",(g==null?5:g.RecoveryKeep).ToString());
         var mins=field(right,"自动备份间隔（分钟）",(g==null?0:g.Minutes).ToString());
         right.Children.Add(new TextBlock{Text="设为 0 可关闭自动备份",FontSize=12,Foreground=Brush("#646A73"),Margin=new Thickness(2,5,0,0)});
-        if(g!=null){
-            var remove=Button("移除游戏",false,()=>{
-                if(MessageBox.Show(w,"从列表移除 "+g.Name+" 并停止其自动备份？已有备份和游戏进度会保留。","移除游戏",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
-                    SetRemoved(g,true,w);
-            });
-            remove.Foreground=Brush("#A33531");footer.Children.Add(remove);
-        }
         var cancel=Button("取消",false,()=>w.Close());cancel.IsCancel=true;footer.Children.Add(cancel);
         footer.Children.Add(Button("保存",true,()=>{
             int m,r;
             if(!int.TryParse(recoveryLimit.Text,out r)||r<1){MessageBox.Show(w,"恢复备份至少保留一份。");return;}
-            if(name.Text.Trim()==""||!int.TryParse(mins.Text,out m)||m<0||m>525600){
-                MessageBox.Show(w,"请填写名称和有效间隔。");return;
+            if(!int.TryParse(mins.Text,out m)||m<0||m>525600){
+                MessageBox.Show(w,"请填写有效的备份间隔。");return;
             }
             string src=Environment.ExpandEnvironmentVariables(path.Text.Trim().Trim('"'));
             try{
@@ -406,26 +373,19 @@ public partial class AppWindow : Window {
                 src=Path.GetFullPath(src).TrimEnd('\\');
                 if(src==Path.GetPathRoot(src).TrimEnd('\\'))throw new ArgumentException();
             }catch(Exception){MessageBox.Show(w,"请输入完整的存档文件或文件夹路径。");return;}
-            if(g==null || !String.Equals(src,g.Source,StringComparison.OrdinalIgnoreCase)){
-                bool valid=g==null||g.Preset==null?(Directory.Exists(src)||File.Exists(src)):g.Folder?Directory.Exists(src):File.Exists(src);
-                if(!valid){MessageBox.Show(w,g==null?"找不到所选文件或文件夹。":g.Folder?"请选择存在的存档文件夹。":"请选择存在的存档文件。");return;}
-            }
-            string folder=g==null?name.Text.Trim():g.GameFolder;
-            if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
-                MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
-            }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),RecoveryKeep=r,Minutes=m};
+            if(!Directory.Exists(src)&&src!=g.Source){MessageBox.Show(w,"请选择存在的存档文件夹。");return;}
+            var n=new Game{FieldNames=g.FieldNames,FieldsConfigured=g.FieldsConfigured,VisibleFields=g.VisibleFields,GameFolder=g.GameFolder,Preset=g.Preset,Name=g.Name,Source=src,Folder=true,Vault=g.Vault,RecoveryKeep=r,Minutes=m};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
-            if(setup!=null){
-                try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}
-                if(g!=null && !n.MultipleSlots && n.Folder!=g.Folder && !g.MultipleSlots && Slots.Read(g).Any(x=>Saves.History(x).Length>0)){
-                    MessageBox.Show(w,"此槽位已有备份。文件和文件夹需要分别建立配置，以便正确恢复。");return;
-                }
-            }
-            var updated=new List<Game>(games);if(g==null)updated.Add(n);else updated[updated.IndexOf(g)]=n;
+            var updated=new List<Game>{n};
             try{SaveConfig(updated);}catch(Exception ex){MessageBox.Show(w,ex.Message);return;}
             games=updated;Schedule(n);Bind(n);w.Close();
         }));w.ShowDialog();
     }
-    [STAThread] public static void Main(){bool first;using(var mutex=new System.Threading.Mutex(true,"Local\\SavingControllerPortable",out first)){if(!first)return;try{new Application().Run(new AppWindow());}catch(Exception ex){MessageBox.Show(ex.Message,"SavingController");}}}
+    [STAThread] public static void Main(){
+        bool first;
+        using(var mutex=new System.Threading.Mutex(true,"Local\\SilksongLite",out first)){
+            if(!first){MessageBox.Show("存档助手已打开，请从任务栏切换到已有窗口。");return;}
+            try{new Application().Run(new AppWindow());}catch(Exception ex){MessageBox.Show(ex.Message,"丝之歌 · 存档助手");}
+        }
+    }
 }

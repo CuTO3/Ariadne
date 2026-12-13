@@ -34,25 +34,14 @@
       <Button.Template><ControlTemplate TargetType="Button"><Border Background="White" CornerRadius="16" BorderBrush="#CAD3DE" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
     </Button>
     <Image x:Name="Brand" Width="40" Height="40" Margin="0,0,12,0"/>
-    <TextBlock Text="存档库" FontSize="29" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    <TextBlock Text="丝之歌 · 存档助手" FontSize="29" VerticalAlignment="Center" FontWeight="SemiBold"/>
   </DockPanel>
   <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20,16">
     <StackPanel>
-      <DockPanel><TextBlock x:Name="Policy" DockPanel.Dock="Right" Foreground="#58677A" FontSize="12" VerticalAlignment="Center"/><TextBlock Text="游戏与槽位" FontSize="16" FontWeight="SemiBold"/></DockPanel>
+      <DockPanel><TextBlock x:Name="Policy" DockPanel.Dock="Right" Foreground="#58677A" FontSize="12" VerticalAlignment="Center"/><TextBlock Text="存档位置" FontSize="16" FontWeight="SemiBold"/></DockPanel>
       <StackPanel x:Name="GameActions" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
         <Image x:Name="GameIcon" Width="34" Height="34" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-        <ComboBox x:Name="Library" AutomationProperties.Name="游戏与槽位" Width="235" Height="36" Margin="0,0,10,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-          <ComboBox.Template><ControlTemplate TargetType="ComboBox"><Grid>
-            <ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
-              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="#F5F7FA" CornerRadius="8" BorderThickness="1" BorderBrush="#CCD4DE"/></ControlTemplate></ToggleButton.Template>
-            </ToggleButton>
-            <ContentPresenter x:Name="contentPresenter" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"/>
-            <Path Data="M0,0 L4,4 L8,0" Stroke="#58677A" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
-            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
-              <Border Background="White" CornerRadius="8" Padding="4" BorderBrush="#CCD4DE" BorderThickness="1" MinWidth="{Binding ActualWidth,ElementName=Toggle}"><ScrollViewer MaxHeight="300"><ItemsPresenter/></ScrollViewer></Border>
-            </Popup>
-          </Grid></ControlTemplate></ComboBox.Template>
-        </ComboBox>
+        <TextBlock Text="Hollow Knight: Silksong" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Margin="0,0,20,0"/>
       </StackPanel>
       <TextBlock x:Name="Source" Foreground="#576579" Margin="0,12,0,0" TextTrimming="CharacterEllipsis" FontSize="13"/>
     </StackPanel>
@@ -68,10 +57,22 @@
   </Border>
   <Border Grid.Column="4" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,16">
     <DockPanel>
-      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#58677A" FontSize="13"/><TextBlock x:Name="TimelineTitle" Text="槽位备份" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#58677A" FontSize="13"/><Button x:Name="TimelineTitle" HorizontalAlignment="Left" FontWeight="SemiBold" FontSize="17" Foreground="#162D47" Cursor="Hand">
+        <Button.Template><ControlTemplate TargetType="Button">
+          <Border x:Name="Hit" Background="Transparent" CornerRadius="7" Padding="0,3,6,3">
+            <DockPanel>
+              <Path DockPanel.Dock="Right" Data="M0,4 L4,0 8,4 M0,8 L4,12 8,8" Stroke="#3974B4" StrokeThickness="1.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+              <TextBlock Text="{TemplateBinding Content}" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="#EAF2FE"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Button.Template>
+      </Button></DockPanel>
 
       <WrapPanel x:Name="BackupDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
-      <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path">
+      <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path" ToolTip="双击备份或按 F2 编辑备注">
         <ListBox.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <StackPanel Margin="0,0,12,0">
             <TextBlock Text="{Binding Caption}" ToolTip="{Binding Caption}" TextTrimming="CharacterEllipsis" FontSize="15" FontWeight="SemiBold"/>

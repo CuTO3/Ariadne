@@ -11,7 +11,7 @@ internal static class SlotRestore {
     public static void Restore(Game g,string snapshot){
         var data=Path.Combine(snapshot,"data");
         var wanted=Slots.Parts(g,data).ToList();
-        if(wanted.Count==0)throw new IOException("备份中没有此槽位的数据。");
+        if(!wanted.Contains("user"+g.Number+".dat",StringComparer.OrdinalIgnoreCase))throw new IOException("备份中没有此槽位的数据。");
         var current=Slots.Parts(g,g.Source).ToList();
         if(current.Count>0)Saves.Backup(g,"恢复前备份");
         if(File.Exists(Path.Combine(snapshot,"partial")))

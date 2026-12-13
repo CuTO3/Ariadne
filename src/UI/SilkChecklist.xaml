@@ -80,6 +80,7 @@
     </DockPanel>
   </Border>
   <DockPanel Grid.Column="1" Margin="24,22,24,18">
+    <StackPanel x:Name="Scopes" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14"/>
     <TextBlock x:Name="VersionTitle" DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Foreground="#526276" Margin="0,0,0,10"/>
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
       <Border DockPanel.Dock="Right" Background="White" CornerRadius="9" Padding="10,8" Width="230" BorderBrush="#DCE1E9" BorderThickness="1">
@@ -91,7 +92,7 @@
       <TextBlock x:Name="Result" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#617189"/>
       <StackPanel Orientation="Horizontal" x:Name="Tabs"/>
     </DockPanel>
-    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="#56677E" FontSize="12" TextWrapping="Wrap" Text="游戏完成度取自所选版本。下方分类统计存档标记，部分剧情与形态会随进度变化。"/>
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="#56677E" FontSize="12" TextWrapping="Wrap" x:Name="Hint"/>
     <Border DockPanel.Dock="Bottom" Background="#E6EDF7" Padding="10,8" CornerRadius="8" Margin="0,10,0,0" x:Name="Inspector" Visibility="Collapsed">
       <TextBox x:Name="Raw" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" Foreground="#344F70"/>
     </Border>
@@ -104,6 +105,10 @@
           <ListBox.ItemTemplate><DataTemplate><DockPanel>
             <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Foreground="{Binding Tint}" FontSize="13" VerticalAlignment="Center"/>
             <TextBlock Text="{Binding Mark}" FontSize="17" Width="28" Foreground="{Binding Tint}" VerticalAlignment="Center"/>
+            <Border Width="38" Height="38" Margin="0,2,12,2" Padding="1">
+              <Border.Style><Style TargetType="Border"><Style.Triggers><DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+              <Image Source="{Binding Icon}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Border>
             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </DockPanel></DataTemplate></ListBox.ItemTemplate>
         </ListBox>

@@ -26,6 +26,7 @@ public static class Saves {
     }
     public static string Backup(Game g){return Backup(g,"手动备份");}
     public static string Backup(Game g,string kind,string note=""){
+        if(g.Number<1||g.Number>4||!File.Exists(Path.Combine(g.Source,"user"+g.Number+".dat")))throw new IOException("未找到此槽位的主存档，请刷新后重试。");
         SavePaths.Guard(g.Vault);SavePaths.Guard(g.Source);
         if(Full(g.Vault).StartsWith(Full(g.Source),StringComparison.OrdinalIgnoreCase)||Full(g.Source).StartsWith(Full(g.Vault),StringComparison.OrdinalIgnoreCase))throw new IOException("存档和备份目录必须分开。");
         if(!(g.Folder?Directory.Exists(g.Source):File.Exists(g.Source)))throw new IOException("找不到存档，请检查路径。");
@@ -42,11 +43,6 @@ public static class Saves {
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
                     Copy(Path.Combine(g.Source,rel),target);
                 }
-            }else if(g.Preset=="spire"){
-                var parts=SpireParts.Where(x=>Directory.Exists(Path.Combine(g.Source,x))).ToList();
-                if(parts.Count==0)throw new IOException("请选择含 preferences 或 saves 等存档目录的杀戮尖塔安装目录。");
-                Directory.CreateDirectory(data);
-                foreach(string part in parts)Copy(Path.Combine(g.Source,part),Path.Combine(data,part));
             }else Copy(g.Source,data);
 
 
@@ -88,48 +84,9 @@ public static class Saves {
             Directory.Delete(path,true);
         }
     }
-    static readonly string[] SpireParts={"preferences","saves","runs","betaPreferences","betaSaves","betaRuns"};
-    static void RestoreSpire(Game g,string snapshot){
-        string data=Path.Combine(snapshot,"data");
-        if(!SpireParts.Any(x=>Directory.Exists(Path.Combine(data,x))))throw new IOException("备份缺少游戏数据。");
-        if(SpireParts.Any(x=>Directory.Exists(Path.Combine(g.Source,x))))Backup(g,"恢复前备份");
-        string stage=Path.Combine(g.Source,".restore-"+Guid.NewGuid().ToString("N"));
-        string previous=Path.Combine(stage,"previous");
-        Directory.CreateDirectory(previous);
-        var moved=new List<string>();var installed=new List<string>();
-        foreach(string part in SpireParts)
-            if(Directory.Exists(Path.Combine(data,part)))Copy(Path.Combine(data,part),Path.Combine(stage,part));
-        try{
-            foreach(string part in SpireParts){
-                string live=Path.Combine(g.Source,part);
-                if(Directory.Exists(live)){Directory.Move(live,Path.Combine(previous,part));moved.Add(part);}
-                if(Directory.Exists(Path.Combine(stage,part))){Directory.Move(Path.Combine(stage,part),live);installed.Add(part);}
-            }
-        }catch{
-            foreach(string part in installed)Directory.Move(Path.Combine(g.Source,part),Path.Combine(stage,part));
-            foreach(string part in moved)Directory.Move(Path.Combine(previous,part),Path.Combine(g.Source,part));
-            throw;
-        }
-        Directory.Delete(stage,true);TrimRecovery(g);
-    }
-    static void Move(string a,string b,bool folder){if(folder)Directory.Move(a,b);else File.Move(a,b);}
     public static void Restore(Game g,string snapshot){
         SavePaths.Guard(g.Source);SavePaths.Guard(g.Vault);
         if(g.Number>0){SlotRestore.Restore(g,snapshot);return;}
-        if(g.Preset=="spire"){RestoreSpire(g,snapshot);return;}
-        string tmp=g.Source+".restore-"+Guid.NewGuid().ToString("N"),old=tmp+".previous";
-        bool exists=File.Exists(g.Source)||Directory.Exists(g.Source);
-        if(exists)Backup(g,"恢复前备份");
-        Directory.CreateDirectory(Path.GetDirectoryName(g.Source));
-        try{
-            if(exists && g.Folder && File.Exists(Path.Combine(snapshot,"partial"))){
-                Copy(g.Source,tmp);
-                SaveImport.Merge(Path.Combine(snapshot,"data"),tmp);
-            }else Copy(Path.Combine(snapshot,"data"),tmp);
-            if(exists)Move(g.Source,old,g.Folder);
-            try{Move(tmp,g.Source,g.Folder);}catch{if(exists)Move(old,g.Source,g.Folder);throw;}
-            if(exists){if(g.Folder)Directory.Delete(old,true);else File.Delete(old);}
-        }finally{if(Directory.Exists(tmp))Directory.Delete(tmp,true);else if(File.Exists(tmp))File.Delete(tmp);}
-        TrimRecovery(g);
+        throw new InvalidOperationException("请先选择丝之歌槽位。");
     }
 }

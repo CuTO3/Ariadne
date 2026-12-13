@@ -6,14 +6,7 @@ using System.Collections.Generic;
 public static class Presets {
     public static void Load(List<Game> games,string home){
         string low=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),@"AppData\LocalLow");
-        Add(games,home,"noita","Noita",Path.Combine(low,@"Nolla_Games_Noita\save00"));
         Add(games,home,"silksong","Hollow Knight: Silksong",Path.Combine(low,@"Team Cherry\Hollow Knight Silksong"));
-        var installs=SteamLibraries().Select(x=>Path.Combine(x,@"steamapps\common\SlayTheSpire"));
-        Add(games,home,"spire","Slay the Spire",installs.FirstOrDefault(Directory.Exists)??installs.First());
-        string spire2=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"SlayTheSpire2","steam");
-        Add(games,home,"spire2","Slay the Spire 2",spire2);
-        Add(games,home,"spire2mod","Slay the Spire 2 with Mod",spire2);
-        Add(games,home,"cultist","Cultist Simulator",Path.Combine(low,@"Weather Factory\Cultist Simulator\save.json"));
     }
     public static IEnumerable<string> SteamLibraries(){
         string steam=(string)Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null)
@@ -30,11 +23,7 @@ public static class Presets {
     }
     static void Add(List<Game> games,string home,string id,string name,string source){
         var existing=games.FirstOrDefault(x=>x.Preset==id);
-        if(existing!=null){
-            if((id=="silksong" && existing.Name=="空洞骑士：丝之歌") ||
-               (id=="spire" && existing.Name=="杀戮尖塔")) existing.Name=name;
-            return;
-        }
-        games.Add(new Game{Name=name,Preset=id,Source=source,Folder=id!="cultist",Vault=Path.Combine(home,name.Replace(":","")),GameFolder=name.Replace(":","")});
+        if(existing!=null)return;
+        games.Add(new Game{Name=name,Preset=id,Source=source,Folder=true,Vault=Path.Combine(home,id),GameFolder=id});
     }
 }

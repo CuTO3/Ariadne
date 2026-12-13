@@ -61,46 +61,6 @@ public static class ProgressInfo {
         Add(fields,"面具上限",Field(data,"maxHealth"));
         Add(fields,"重生点",Field(data,"respawnScene"));
     }
-    static void Spire(Game g,string root,List<string> fields){
-        string prefix=g.Number<=1?"":(g.Number-1)+"_";
-        string prefs=Path.Combine(root,"preferences",prefix+"STSPlayer");
-        if(File.Exists(prefs))Add(fields,"档案",Field(Json(Encoding.UTF8.GetString(Bytes(prefs))),"name"));
-        string dir=Path.Combine(root,"saves");
-        string path=Directory.Exists(dir)?Directory.GetFiles(dir,"*.autosave")
-            .Where(p=>g.Number==1?!System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(p),@"^\d+_"):Path.GetFileName(p).StartsWith(prefix,StringComparison.Ordinal))
-            .OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault():null;
-        if(path==null){fields.Add("无进行中的对局");return;}
-        string name=Path.GetFileNameWithoutExtension(path).Substring(prefix.Length);
-        Add(fields,"最近对局",name);
-        var data=SpireData(path);
-        Add(fields,"层数",Field(data,"floor_num"));Add(fields,"进阶",Field(data,"ascension_level"));
-        string hp=Field(data,"current_health"),max=Field(data,"max_health");
-        if(hp!=""&&max!="")Add(fields,"生命",hp+"/"+max);
-        Add(fields,"金币",Field(data,"gold"));
-    }
-    static Dictionary<string,object> SpireData(string path){
-        var text=Encoding.UTF8.GetString(Bytes(path)).TrimStart('\uFEFF',' ','\t','\n','\r');
-        if(!text.StartsWith("{")){
-            var bytes=Convert.FromBase64String(text);
-            for(int i=0;i<bytes.Length;i++)bytes[i]^=(byte)"key"[i%3];
-            text=Encoding.UTF8.GetString(bytes);
-        }
-        return Json(text);
-    }
-    static void Noita(string root,List<string> fields){
-        bool active=File.Exists(Path.Combine(root,"player.xml"));
-        fields.Add(active?"有进行中的探索":"无进行中的探索");
-        string sessions=Path.Combine(root,"stats","sessions");
-        string path=Directory.Exists(sessions)?Directory.GetFiles(sessions,"*_stats.xml").OrderByDescending(p=>p,StringComparer.OrdinalIgnoreCase).FirstOrDefault():null;
-        if(path==null)return;
-        using(var xml=XmlReader.Create(path,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=Limit})){
-            if(!xml.ReadToFollowing("stats"))return;
-            Add(fields,"最近记录种子",xml.GetAttribute("world_seed"));
-            Add(fields,"击杀",xml.GetAttribute("enemies_killed"));
-            Add(fields,"金币",xml.GetAttribute("gold"));
-            Add(fields,"用时",Hours(xml.GetAttribute("playtime")));
-        }
-    }
     public class Detail {
         public string Key {get;set;}
         public string Value {get;set;}
@@ -124,35 +84,10 @@ public static class ProgressInfo {
         }
         rows.Add(new Detail(key,map!=null?"{}":array!=null?"[]":value==null?"null":Convert.ToString(value,CultureInfo.InvariantCulture)));
     }
-    static void XmlFields(List<Detail> rows,string file){
-        using(var xml=XmlReader.Create(file,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=Limit})){
-            var nodes=new List<string>();
-            while(xml.Read()){
-                if(xml.NodeType!=XmlNodeType.Element)continue;
-                while(nodes.Count>xml.Depth)nodes.RemoveAt(nodes.Count-1);
-                nodes.Add(xml.Name);
-                string path=Path.GetFileName(file)+"/"+String.Join("/",nodes);
-                if(xml.MoveToFirstAttribute()){
-                    do{rows.Add(new Detail(path+"/@"+xml.Name,xml.Value));}while(xml.MoveToNextAttribute());
-                    xml.MoveToElement();
-                }
-            }
-        }
-    }
-    static void Summary(List<Detail> rows,string key,string value){
-        if(!String.IsNullOrWhiteSpace(value))rows.Add(new Detail(key,value){DefaultVisible=true});
-    }
     public static List<Detail> All(Game g,string root){
         var rows=new List<Detail>();
         rows.Add(new Detail("游戏与槽位",g.Name));
         rows.Add(new Detail("读取位置",root));
-        if(g.Preset==null && (File.Exists(root)||Directory.Exists(root))){
-            var file=new FileInfo(root);
-            bool directory=Directory.Exists(root);
-            rows.Add(new Detail("存档类型",directory?"文件夹":"文件"){DefaultVisible=true});
-            rows.Add(new Detail("修改时间",File.GetLastWriteTime(root).ToString("yyyy-MM-dd HH:mm:ss")){DefaultVisible=true});
-            if(!directory)rows.Add(new Detail("文件大小",file.Length.ToString("N0")+" 字节"){DefaultVisible=true});
-        }
         foreach(var field in Read(g,root).Split(new[]{"  ·  "},StringSplitOptions.RemoveEmptyEntries)){
             int cut=field.IndexOf(' ');
             rows.Add(new Detail(cut<0?"状态":field.Substring(0,cut),cut<0?field:field.Substring(cut+1)){DefaultVisible=true});
@@ -160,68 +95,19 @@ public static class ProgressInfo {
         Action<string,Action> read=(label,action)=>{
             try{action();}catch(Exception ex){rows.Add(new Detail(label+" · 读取失败",ex.Message));}
         };
-        if(g.Preset=="spire2"||g.Preset=="spire2mod"){
-            foreach(string name in new[]{"progress","current_run","current_run_mp","prefs"}){
-                string file=Path.Combine(root,"saves",name+".save");
-                if(!File.Exists(file))continue;
-                read(name,()=>{
-                    var data=Json(Encoding.UTF8.GetString(Bytes(file)));
-                    if(name=="progress"){
-                        Summary(rows,"累计攀登层数",Field(data,"floors_climbed"));
-                        Summary(rows,"累计解锁",Field(data,"total_unlocks"));
-                    }else if(name.StartsWith("current_run")){
-                        string mode=name=="current_run"?"单人":"联机";
-                        Summary(rows,mode+"进阶",Field(data,"ascension"));
-                    }
-                    Flatten(rows,name,data);
-                });
-            }
-        }else if(g.Preset=="cultist"){
-            read("save.json",()=>{
-                var data=Json(Encoding.UTF8.GetString(Bytes(root)));
-                object commands;data.TryGetValue("CharacterCreationCommands",out commands);
-                foreach(var hero in (commands as System.Collections.IList??new object[0]).OfType<Dictionary<string,object>>()){
-                    Summary(rows,"人物",Field(hero,"Name"));
-                    Summary(rows,"职业",Field(hero,"Profession"));
-                    Summary(rows,"传承",Field(hero,"ActiveLegacyId"));
-                }
-                Flatten(rows,"",data);
-            });
-        }else if(g.Preset=="silksong"){
             read("槽位文件",()=>Flatten(rows,"",SilkData(g,root)));
-        }else if(g.Preset=="spire"){
-            foreach(string rel in Slots.Parts(g,root).Where(r=>File.Exists(Path.Combine(root,r)))){
-                string path=Path.Combine(root,rel);
-                if(rel.EndsWith(".autosave",StringComparison.OrdinalIgnoreCase))
-                    read(rel,()=>Flatten(rows,rel,SpireData(path)));
-                else if(rel.StartsWith("preferences"+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&!rel.EndsWith(".backUp",StringComparison.OrdinalIgnoreCase))
-                    read(rel,()=>Flatten(rows,rel,Json(Encoding.UTF8.GetString(Bytes(path)))));
-            }
-        }else if(g.Preset=="noita"){
-            var files=new List<string>{Path.Combine(root,"player.xml"),Path.Combine(root,"world_state.xml")};
-            string sessions=Path.Combine(root,"stats","sessions");
-            if(Directory.Exists(sessions)){
-                var latest=Directory.GetFiles(sessions,"*_stats.xml").OrderByDescending(x=>x,StringComparer.OrdinalIgnoreCase).FirstOrDefault();
-                if(latest!=null){files.Add(latest);files.Add(latest.Substring(0,latest.Length-10)+"_kills.xml");}
-            }
-            foreach(var file in files.Where(File.Exists))read(file,()=>XmlFields(rows,file));
-        }
         var seen=new Dictionary<string,int>();
         foreach(var row in rows){
-            string key=System.Text.RegularExpressions.Regex.Replace(row.Key,@"^\d{8}-\d{6}_(stats|kills)\.xml/","$1.xml/");
-            if(g.Preset=="spire")key=System.Text.RegularExpressions.Regex.Replace(key,@"^(preferences|saves)\\[12]_","$1\\");
+            string key=row.Key;
             int number;seen.TryGetValue(key,out number);seen[key]=number+1;
             row.FieldId=number==0?key:key+" #"+(number+1);
         }
-        if(g.Preset==null)rows[1].DefaultVisible=true;
         return rows;
     }
     public static string Read(Game g,string root){
         var fields=new List<string>();
         try{
-            if(g.Preset=="noita")Noita(root,fields);
             if(g.Preset=="silksong"&&g.Number>0)Silksong(g,root,fields);
-            if(g.Preset=="spire"&&g.Number>0)Spire(g,root,fields);
         }catch(Exception){/* An incomplete or newer save must still be available for backup. */}
         return String.Join("  ·  ",fields);
     }

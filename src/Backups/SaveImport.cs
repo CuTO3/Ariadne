@@ -53,31 +53,6 @@ public static class SaveImport {
                 if(Regex.IsMatch(n,@"^user"+slot.Number+@"(?:_[0-9.]+)?\.dat(?:\.bak\d*)?$",RegexOptions.IgnoreCase))return n;
                 if(parent=="Restore_Points"+slot.Number && n.EndsWith(".dat"))return Path.Combine(parent,n);
                 break;
-            case "cultist":
-                if(n.Equals("save.json",StringComparison.OrdinalIgnoreCase))return "data";
-                break;
-            case "spire":
-                var match=Regex.Match(n,@"^([12])_");
-                int index=match.Success?int.Parse(match.Groups[1].Value)+1:1;
-                if(n.EndsWith(".run"))index=parent.StartsWith("1_")?2:parent.StartsWith("2_")?3:1;
-                if(index!=slot.Number)return null;
-                if(Regex.IsMatch(n,@"\.autosave(\.backUp)?$"))return Path.Combine("saves",n);
-                if(Regex.IsMatch(n,@"^([12]_)?STS(?!SaveSlots|GameplaySettings|Sound|InputSettings|Graphics)[\w.]+$"))return Path.Combine("preferences",n);
-                if(n.EndsWith(".run")&&Regex.IsMatch(parent,@"^([12]_)?\w+$")&&Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(path)))=="runs")
-                    return Path.Combine("runs",parent,n);
-                break;
-            case "spire2":case "spire2mod":
-                if(Regex.IsMatch(n,@"^(current_run(_mp)?|progress|prefs)\.save(\.backup)?$"))return Path.Combine("saves",n);
-                if(parent=="history"&&n.EndsWith(".run"))return Path.Combine("saves","history",n);
-                break;
-            case "noita":
-                if(n=="player.xml"||n=="world_state.xml"||n=="mod_config.xml"||n=="mod_settings.bin"||n=="session_numbers.salakieli")return n;
-                var sub=Regex.Match(path,@"\\(world|stats|persistent)\\(.+)$",RegexOptions.IgnoreCase);
-                if(sub.Success)return sub.Value.TrimStart('\\');
-                break;
-            default:
-                if(!slot.Folder)return String.Equals(Path.GetExtension(slot.Source),Path.GetExtension(path),StringComparison.OrdinalIgnoreCase)?"data":null;
-                return Directory.Exists(root)?path.Substring(Saves.Full(root).Length):n;
         }
         return null;
     }
