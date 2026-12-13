@@ -1,19 +1,36 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Controls;
 using System.Threading.Tasks;
 
 public partial class AppWindow {
     bool recoveryMode;
     Button switchList,deleteCustom;
-    void SetupLibraryActions(StackPanel gameActions,WrapPanel backupActions){
-        switchList=Button("恢复备份",false,()=>{
+    void SetupLibraryActions(StackPanel gameActions){
+        switchList=(Button)body.FindName("TimelineTitle");
+        switchList.Click+=(s,e)=>{
             recoveryMode=!recoveryMode;
             Refresh();
-        });
-        switchList.ToolTip="切换普通备份与回档前自动保存的记录";
-        backupActions.Children.Add(switchList);
+        };
+        history.MouseDoubleClick+=(s,e)=>{
+            if(e.ChangedButton!=MouseButton.Left)return;
+            var source=e.OriginalSource as DependencyObject;
+            if(source==null)return;
+            var row=ItemsControl.ContainerFromElement(history,source) as ListBoxItem;
+            var entry=row==null?null:row.Content as BackupEntry;
+            if(entry==null)return;
+            history.SelectedItem=entry;
+            e.Handled=true;
+            NoteDialog(entry);
+        };
+        history.PreviewKeyDown+=(s,e)=>{
+            var entry=history.SelectedItem as BackupEntry;
+            if(e.Key!=Key.F2||entry==null)return;
+            e.Handled=true;
+            NoteDialog(entry);
+        };
         deleteCustom=Button("删除自定义游戏",false,DeleteCustom);
         deleteCustom.Foreground=Brush("#A33531");
         gameActions.Children.Add(deleteCustom);

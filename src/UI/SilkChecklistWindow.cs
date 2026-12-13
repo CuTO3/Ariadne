@@ -8,11 +8,11 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public partial class AppWindow {
-    Button silkButton,backupChecklist;
-    void ShowSilkChecklist(bool snapshot){
+    Button silkButton;
+    void ShowSilkChecklist(bool snapshot,Window parent=null){
         var entry=history.SelectedItem as BackupEntry;
         if(Current==null||Current.Preset!="silksong"||(snapshot?entry==null:!Current.Live))return;
-        new SilkWindow(this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null).ShowDialog();
+        new SilkWindow(parent??this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null).ShowDialog();
     }
 }
 
