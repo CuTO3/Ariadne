@@ -35,7 +35,11 @@ public static class SilkChecklist {
         string translated;
         return labels.TryGetValue(name,out translated)?translated:Regex.Replace(name,@"(?<=[a-z])(?=[A-Z])"," ");
     }
-    public static List<Item> Read(Game slot,string root){
+    public class Report {
+        public string Completion;
+        public List<Item> Items;
+    }
+    public static Report Read(Game slot,string root){
         var data=ProgressInfo.SilkData(slot,root)["playerData"] as Dictionary<string,object>;
         if(data==null)throw new FormatException("缺少 playerData");
         var items=new List<Item>();
@@ -58,7 +62,10 @@ public static class SilkChecklist {
         AddRecords(items,data,"Tools","工具","IsUnlocked");
         AddRecords(items,data,"ToolEquips","纹章与形态","IsUnlocked");
         AddRecords(items,data,"QuestCompletionData","任务记录","IsCompleted");
-        return items.OrderBy(i=>i.Group).ThenBy(i=>i.Name).ToList();
+        return new Report{
+            Completion=ProgressInfo.SilkCompletion(data),
+            Items=items.OrderBy(i=>i.Group).ThenBy(i=>i.Name).ToList()
+        };
     }
     static void AddRecords(List<Item> items,Dictionary<string,object> data,string field,string group,string flag){
         object value;

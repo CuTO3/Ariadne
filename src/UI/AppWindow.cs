@@ -74,7 +74,7 @@ public partial class AppWindow : Window {
         liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
         backupDetails=Button("备份详情",false,()=>ShowDetails(true));
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
-        silkButton=Button("探索清单",true,ShowSilkChecklist);
+        silkButton=Button("探索清单",true,()=>ShowSilkChecklist(false));
         infoActions.Children.Add(silkButton);
         infoActions.Children.Add(liveDetails);
         ((WrapPanel)body.FindName("BackupDetailsAction")).Children.Add(backupDetails);
@@ -82,9 +82,11 @@ public partial class AppWindow : Window {
         deleteBackup.Foreground=Brush("#A33531");
         var backupActions=(WrapPanel)body.FindName("BackupDetailsAction");
         backupActions.Orientation=Orientation.Horizontal;
+        backupChecklist=Button("备份清单",false,()=>ShowSilkChecklist(true));
+        backupActions.Children.Add(backupChecklist);
         backupActions.Children.Add(deleteBackup);
         SetupLibraryActions(gameActions,backupActions);
-        history.SelectionChanged+=(sender,args)=>deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        history.SelectionChanged+=(sender,args)=>backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
         if(File.Exists(config))using(var f=File.OpenRead(config))games=(List<Game>)new XmlSerializer(typeof(List<Game>)).Deserialize(f);
         foreach(var game in games){
             if(!ValidFolder(game.GameFolder))throw new InvalidDataException("配置中的游戏目录名称无效。");
@@ -133,8 +135,8 @@ public partial class AppWindow : Window {
         history.SelectedIndex=0;
         count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
-        deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
-        silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        backupChecklist.Visibility=silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
         silkButton.IsEnabled=g!=null&&g.Live;
         liveDetails.IsEnabled=g!=null&&g.Live;
         LoadInfo(g);

@@ -19,7 +19,7 @@ public class Game {
         return (FieldNames??new FieldAlias[0]).ToDictionary(x=>x.Id,x=>x.Name);
     }
     [XmlIgnore] public string Vault;
-    [XmlIgnore] public int Number;
+    [XmlIgnore] public int Number {get;set;}
     [XmlIgnore] public bool Live;
     [XmlIgnore] public string SlotName {get;set;}
 

@@ -48,10 +48,16 @@ public static class ProgressInfo {
         }else json=Encoding.UTF8.GetString(bytes);
         return Json(json);
     }
+    internal static string SilkCompletion(Dictionary<string,object> data){
+        decimal value;
+        string raw=Field(data,"completionPercentage");
+        if(!decimal.TryParse(raw,NumberStyles.Float,CultureInfo.InvariantCulture,out value)||value<0)return "未记录";
+        return value.ToString("0.############################",CultureInfo.InvariantCulture)+"%";
+    }
     static void Silksong(Game g,string root,List<string> fields){
         var data=SilkData(g,root)["playerData"] as Dictionary<string,object>;
         Add(fields,"游玩",Hours(Field(data,"playTime")));
-        var pct=Field(data,"completionPercentage");if(pct!="")Add(fields,"完成度",pct+"%");
+        Add(fields,"完成度",SilkCompletion(data));
         Add(fields,"面具上限",Field(data,"maxHealth"));
         Add(fields,"重生点",Field(data,"respawnScene"));
     }

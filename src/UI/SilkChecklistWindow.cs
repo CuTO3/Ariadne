@@ -8,10 +8,11 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public partial class AppWindow {
-    Button silkButton;
-    void ShowSilkChecklist(){
-        if(Current==null||Current.Preset!="silksong"||!Current.Live)return;
-        new SilkWindow(this,slotList.Items.Cast<Game>().Where(x=>x.Live).ToList(),Current).ShowDialog();
+    Button silkButton,backupChecklist;
+    void ShowSilkChecklist(bool snapshot){
+        var entry=history.SelectedItem as BackupEntry;
+        if(Current==null||Current.Preset!="silksong"||(snapshot?entry==null:!Current.Live))return;
+        new SilkWindow(this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null).ShowDialog();
     }
 }
 
@@ -26,20 +27,26 @@ internal class SilkWindow : Window {
     }
     readonly Grid layout;
     readonly ListBox categories,items;
-    readonly ComboBox profiles;
+    class VersionChoice {
+        public string Label {get;set;}
+        public string Root,Path;
+        public string Description {get;set;}
+    }
+    readonly ListBox profiles;
+    readonly ComboBox versions;
     readonly TextBox search;
     readonly List<Button> tabs=new List<Button>();
     List<SilkChecklist.Item> rows=new List<SilkChecklist.Item>();
     int mode=1,request;
     T Part<T>(string name) where T:FrameworkElement{return (T)layout.FindName(name);}
-    public SilkWindow(Window owner,List<Game> slots,Game selected){
+    public SilkWindow(Window owner,List<Game> slots,Game selected,string initialPath){
         Owner=owner;Icon=owner.Icon;FontFamily=owner.FontFamily;FontSize=14;Foreground=owner.Foreground;
         Title="丝之歌 · 探索清单";Width=976;Height=Math.Min(766,SystemParameters.WorkArea.Height);
         MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))layout=(Grid)XamlReader.Load(stream);
         Content=layout;
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
-        profiles=Part<ComboBox>("Profiles");search=Part<TextBox>("Search");
+        profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
         foreach(string text in new[]{"全部","未达成","已达成"}){
             var tab=AppWindow.Button(text,false,()=>{});
             int index=tabs.Count;
@@ -54,25 +61,47 @@ internal class SilkWindow : Window {
             Part<TextBox>("Raw").Text=item==null?"":item.Name+"   ·   "+item.Key;
         };
         profiles.ItemsSource=slots;
-        profiles.SelectionChanged+=(s,e)=>LoadSlot();
+        versions=Part<ComboBox>("Versions");
+        versions.SelectionChanged+=(s,e)=>LoadSlot();
+        profiles.SelectionChanged+=(s,e)=>{
+            var slot=profiles.SelectedItem as Game;
+            if(slot==null)return;
+            var choices=new List<VersionChoice>();
+            if(slot.Live)choices.Add(new VersionChoice{Label="当前存档",Description="当前存档",Root=slot.Source});
+            try{
+                foreach(string path in Saves.History(slot)){
+                    var entry=BackupEntry.Read(path);
+                    choices.Add(new VersionChoice{Label=entry.Details,Path=path,Root=System.IO.Path.Combine(path,"data"),
+                        Description=entry.Details+"  ·  "+entry.Caption});
+                }
+            }catch(Exception ex){MessageBox.Show(this,ex.Message);}
+            versions.ItemsSource=choices;
+            versions.SelectedItem=choices.FirstOrDefault(x=>x.Path==initialPath)??choices.FirstOrDefault();
+            initialPath=null;
+            if(choices.Count==0)LoadSlot();
+        };
         Loaded+=(s,e)=>{profiles.SelectedItem=selected;search.Focus();};
     }
     async void LoadSlot(){
         var slot=profiles.SelectedItem as Game;
-        if(slot==null)return;
+        var choice=versions.SelectedItem as VersionChoice;
         int version=++request;
         var old=categories.SelectedItem as Category;
         string previous=old==null?null:old.Name;
         categories.ItemsSource=null;items.ItemsSource=null;
-        Part<TextBlock>("Total").Text="正在读取…";
+        Part<TextBlock>("Total").Text="—";
+        Part<TextBlock>("VersionTitle").Text=choice==null?"":slot.SlotName+"  ·  "+choice.Description;
+        Part<TextBlock>("Result").Text="";
+        Part<TextBlock>("Title").Text="探索记录";
+        foreach(var tab in tabs)tab.IsEnabled=choice!=null;
         var empty=Part<TextBlock>("Empty");empty.Visibility=Visibility.Visible;empty.Text="正在读取…";
+        if(choice==null){empty.Text="此槽位没有可读取的存档或备份";return;}
         try{
-            var data=await Task.Run(()=>SilkChecklist.Read(slot,slot.Source));
+            var data=await Task.Run(()=>SilkChecklist.Read(slot,choice.Root));
             if(version!=request||!IsVisible)return;
-            rows=data.OrderBy(x=>x.Group=="其他标记").ToList();
+            rows=data.Items.OrderBy(x=>x.Group=="其他标记").ToList();
             var all=new Category("全部项目",rows);
-            Part<TextBlock>("Total").Text="已达成  "+all.CountLabel;
-            Part<ProgressBar>("Progress").Value=100.0*all.Done/Math.Max(1,all.Total);
+            Part<TextBlock>("Total").Text=data.Completion;
             var groups=new List<Category>{all};
             groups.AddRange(rows.GroupBy(x=>x.Group).Select(x=>new Category(x.Key,x)));
             categories.ItemsSource=groups;

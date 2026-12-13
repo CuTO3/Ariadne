@@ -28,9 +28,48 @@
       <StackPanel DockPanel.Dock="Top" Margin="9,0,12,14">
         <TextBlock Text="丝之歌" Foreground="#596B83" FontSize="14"/>
         <TextBlock Text="探索清单" FontSize="26" FontWeight="SemiBold" Margin="0,3,0,14"/>
-        <ComboBox x:Name="Profiles" AutomationProperties.Name="切换存档" Height="32" DisplayMemberPath="SlotName" VerticalContentAlignment="Center"/>
-        <TextBlock x:Name="Total" Foreground="#526276" Margin="0,16,0,7"/>
-        <ProgressBar x:Name="Progress" Height="5" BorderThickness="0" Foreground="#2375D8" Background="#E8EDF6"/>
+        <TextBlock Text="存档槽位" Foreground="#526276" FontSize="12" Margin="0,0,0,6"/>
+        <Border CornerRadius="10" Background="#EDF0F5" Padding="3">
+          <ListBox x:Name="Profiles" AutomationProperties.Name="切换存档" MaxHeight="102" ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+            <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+              <Setter Property="ToolTip" Value="{Binding SlotName}"/>
+              <Setter Property="AutomationProperties.Name" Value="{Binding SlotName}"/>
+              <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                <Border x:Name="segment" Background="Transparent" CornerRadius="7" Height="30" Margin="1" Cursor="Hand">
+                  <TextBlock Text="{Binding Number}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="segment" Property="Background" Value="#DFE6F0"/></Trigger>
+                  <Trigger Property="IsSelected" Value="True"><Setter TargetName="segment" Property="Background" Value="White"/><Setter Property="Foreground" Value="#1265CF"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate></Setter.Value></Setter>
+            </Style></ListBox.ItemContainerStyle>
+          </ListBox>
+        </Border>
+        <ComboBox x:Name="Versions" AutomationProperties.Name="当前存档与历史备份" Margin="0,10,0,0" Height="38" DisplayMemberPath="Label" FocusVisualStyle="{x:Null}">
+          <ComboBox.Template><ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="Picker" Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+                <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+                  <Border x:Name="surface" Background="#F6F8FC" BorderBrush="#DCE3EE" BorderThickness="1" CornerRadius="10"/>
+                  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#83A9DC"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate></ToggleButton.Template>
+              </ToggleButton>
+              <TextBlock Text="{Binding SelectedItem.Label,RelativeSource={RelativeSource TemplatedParent}}" Margin="12,0,27,0" TextTrimming="CharacterEllipsis" FontSize="13" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <Path Data="M0,4 L4,0 L8,4 M0,8 L4,12 L8,8" Stroke="#516783" StrokeThickness="1.4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
+              <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+                <Border Background="White" CornerRadius="10" BorderBrush="#D6E0ED" BorderThickness="1" Padding="5" Margin="0,4" MinWidth="202">
+                  <ScrollViewer MaxHeight="285"><ItemsPresenter/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate></ComboBox.Template>
+          <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="10,8"/><Setter Property="ToolTip" Value="{Binding Description}"/></Style></ComboBox.ItemContainerStyle>
+        </ComboBox>
+        <TextBlock Text="游戏完成度" Foreground="#526276" Margin="0,12,0,0"/>
+        <TextBlock x:Name="Total" FontSize="27" FontWeight="SemiBold" Foreground="#1767CF" Margin="0,0,0,8"/>
+
       </StackPanel>
       <ListBox x:Name="Categories" AutomationProperties.Name="探索分类">
         <ListBox.ItemTemplate><DataTemplate><DockPanel>
@@ -41,6 +80,7 @@
     </DockPanel>
   </Border>
   <DockPanel Grid.Column="1" Margin="24,22,24,18">
+    <TextBlock x:Name="VersionTitle" DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Foreground="#526276" Margin="0,0,0,10"/>
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
       <Border DockPanel.Dock="Right" Background="White" CornerRadius="9" Padding="10,8" Width="230" BorderBrush="#DCE1E9" BorderThickness="1">
         <DockPanel><TextBlock Text="搜索" Foreground="#607087" Margin="0,0,10,0"/><TextBox x:Name="Search" AutomationProperties.Name="搜索项目或房间" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"/></DockPanel>
@@ -51,7 +91,7 @@
       <TextBlock x:Name="Result" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#617189"/>
       <StackPanel Orientation="Horizontal" x:Name="Tabs"/>
     </DockPanel>
-    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="#56677E" FontSize="12" TextWrapping="Wrap" Text="统计仅涵盖此存档中的记录。点击项目查看原始标记，部分剧情与形态会随进度变化。"/>
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="#56677E" FontSize="12" TextWrapping="Wrap" Text="游戏完成度取自所选版本。下方分类统计存档标记，部分剧情与形态会随进度变化。"/>
     <Border DockPanel.Dock="Bottom" Background="#E6EDF7" Padding="10,8" CornerRadius="8" Margin="0,10,0,0" x:Name="Inspector" Visibility="Collapsed">
       <TextBox x:Name="Raw" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" Foreground="#344F70"/>
     </Border>
