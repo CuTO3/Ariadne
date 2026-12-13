@@ -11,7 +11,7 @@ public static class Slots {
     }
     static Game Slot(Game game,string title,string id,string source,int number,bool live){
         return new Game{Name=game.Name+" · "+title,SlotName=title,Source=source,Folder=game.Folder,
-            Preset=game.Preset,Number=number,Live=live,Keep=game.Keep,Minutes=game.Minutes,
+            Preset=game.Preset,Number=number,Live=live,RecoveryKeep=game.RecoveryKeep,Keep=game.Keep,Minutes=game.Minutes,
             Vault=Path.Combine(game.Vault,id??"slot01")};
     }
     static bool IsNoitaSlot(string path){return Regex.IsMatch(Path.GetFileName(path),@"^save\d\d$",RegexOptions.IgnoreCase);}

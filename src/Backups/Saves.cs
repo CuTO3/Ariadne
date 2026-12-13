@@ -52,6 +52,7 @@ public static class Saves {
             }else Copy(g.Source,data);
 
 
+            if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
             File.WriteAllText(Path.Combine(tmp,"kind.txt"),kind);
             Directory.Move(tmp,dst);
@@ -79,7 +80,18 @@ public static class Saves {
             if(File.Exists(file))File.Replace(temp,file,null);else File.Move(temp,file);
         }finally{if(File.Exists(temp))File.Delete(temp);}
     }
-    public static void Trim(Game g){foreach(var p in History(g).Skip(g.Keep)){SavePaths.Guard(p);Directory.Delete(p,true);}}
+    public static bool IsRecovery(string path){
+        string file=Path.Combine(path,"kind.txt");
+        return File.Exists(file)&&File.ReadAllText(file).Trim()=="恢复前备份";
+    }
+    public static void Trim(Game g){
+        foreach(var group in History(g).GroupBy(IsRecovery)){
+            foreach(var path in group.Skip(Math.Max(1,group.Key?g.RecoveryKeep:g.Keep))){
+                SavePaths.Guard(path);
+                Directory.Delete(path,true);
+            }
+        }
+    }
     static readonly string[] SpireParts={"preferences","saves","runs","betaPreferences","betaSaves","betaRuns"};
     static void RestoreSpire(Game g,string snapshot){
         string data=Path.Combine(snapshot,"data");
@@ -114,7 +126,10 @@ public static class Saves {
         if(exists)Backup(g,"恢复前备份");
         Directory.CreateDirectory(Path.GetDirectoryName(g.Source));
         try{
-            Copy(Path.Combine(snapshot,"data"),tmp);
+            if(exists && g.Folder && File.Exists(Path.Combine(snapshot,"partial"))){
+                Copy(g.Source,tmp);
+                SaveImport.Merge(Path.Combine(snapshot,"data"),tmp);
+            }else Copy(Path.Combine(snapshot,"data"),tmp);
             if(exists)Move(g.Source,old,g.Folder);
             try{Move(tmp,g.Source,g.Folder);}catch{if(exists)Move(old,g.Source,g.Folder);throw;}
             if(exists){if(g.Folder)Directory.Delete(old,true);else File.Delete(old);}

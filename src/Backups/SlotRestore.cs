@@ -14,6 +14,8 @@ internal static class SlotRestore {
         if(wanted.Count==0)throw new IOException("备份中没有此槽位的数据。");
         var current=Slots.Parts(g,g.Source).ToList();
         if(current.Count>0)Saves.Backup(g,"恢复前备份");
+        if(File.Exists(Path.Combine(snapshot,"partial")))
+            current=current.Intersect(wanted,StringComparer.OrdinalIgnoreCase).ToList();
         Directory.CreateDirectory(g.Source);
         var stage=Path.Combine(g.Source,".restore-"+Guid.NewGuid().ToString("N"));
         var fresh=Path.Combine(stage,"new");var old=Path.Combine(stage,"old");

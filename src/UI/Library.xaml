@@ -7,8 +7,18 @@
     <Style TargetType="ComboBoxItem">
       <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Padding" Value="10,7"/>
     </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="9"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+          <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#C4CBD6" CornerRadius="4" Margin="1,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+        </Track>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
     <Style TargetType="ListBoxItem">
-      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Margin" Value="0,1"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Margin" Value="0,2,8,2"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
         <Border x:Name="Row" CornerRadius="8" Padding="12,10" Background="Transparent"><ContentPresenter/></Border>
         <ControlTemplate.Triggers>
@@ -47,7 +57,7 @@
       <TextBlock x:Name="Source" Foreground="#576579" Margin="0,12,0,0" TextTrimming="CharacterEllipsis" FontSize="13"/>
     </StackPanel>
   </Border>
-  <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="155"/><ColumnDefinition Width="12"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="155"/><ColumnDefinition Width="12"/><ColumnDefinition Width="0.82*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
   <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="12,16">
     <DockPanel><StackPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="当前存档" FontSize="17" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="SlotCount"/><TextBlock Text=" 已使用"/></StackPanel></StackPanel>
 
@@ -60,7 +70,7 @@
     <DockPanel>
       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#58677A" FontSize="13"/><TextBlock x:Name="TimelineTitle" Text="槽位备份" FontSize="17" FontWeight="SemiBold"/></DockPanel>
 
-      <StackPanel x:Name="BackupDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
+      <WrapPanel x:Name="BackupDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
       <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path">
         <ListBox.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <StackPanel Margin="0,0,12,0">
