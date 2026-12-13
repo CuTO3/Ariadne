@@ -35,6 +35,6 @@ internal static class SlotRestore {
                 cleanup=true;throw;
             }
         }finally{if(cleanup&&Directory.Exists(stage))Directory.Delete(stage,true);}
-        Saves.Trim(g);
+        Saves.TrimRecovery(g);
     }
 }

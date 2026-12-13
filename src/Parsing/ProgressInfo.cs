@@ -33,7 +33,7 @@ public static class ProgressInfo {
         long minutes=(long)(seconds/60);
         return minutes>=60?minutes/60+" 小时 "+minutes%60+" 分":minutes+" 分";
     }
-    static Dictionary<string,object> SilkData(Game g,string root){
+    internal static Dictionary<string,object> SilkData(Game g,string root){
         var bytes=Bytes(Path.Combine(root,"user"+g.Number+".dat"));
         string json;
         if(bytes.Length>22&&bytes[0]==0&&bytes[17]==6){

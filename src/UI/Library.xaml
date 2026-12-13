@@ -88,7 +88,7 @@
     <DockPanel>
       <TextBlock DockPanel.Dock="Top" Text="存档信息" FontSize="17" FontWeight="SemiBold"/>
       <TextBlock DockPanel.Dock="Top" x:Name="InfoSlot" Margin="0,4,0,12" Foreground="#58677A"/>
-      <StackPanel x:Name="LiveDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
+      <WrapPanel x:Name="LiveDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
       <ListBox x:Name="InfoRows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
         <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding DisplayName}" ToolTip="{Binding Key}" FontSize="12" Foreground="#58677A" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>

@@ -122,7 +122,6 @@ public static class SaveImport {
             var source=new Game{Source=target.Folder?stage:Path.Combine(stage,"data"),Folder=target.Folder,
                 Vault=target.Vault,Number=target.Number,Preset=target.Preset};
             Saves.Backup(source,"导入备份",Path.GetFileName(input));
-            Saves.Trim(target);
             return target;
         }finally{if(Directory.Exists(temp))Directory.Delete(temp,true);}
     }

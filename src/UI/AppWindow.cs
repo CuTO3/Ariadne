@@ -73,7 +73,10 @@ public partial class AppWindow : Window {
         actions.Children.Add(editNote);actions.Children.Add(restore);actions.Children.Add(backup);
         liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
         backupDetails=Button("备份详情",false,()=>ShowDetails(true));
-        ((StackPanel)body.FindName("LiveDetailsAction")).Children.Add(liveDetails);
+        var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
+        silkButton=Button("探索清单",true,ShowSilkChecklist);
+        infoActions.Children.Add(silkButton);
+        infoActions.Children.Add(liveDetails);
         ((WrapPanel)body.FindName("BackupDetailsAction")).Children.Add(backupDetails);
         deleteBackup=Button("删除备份",false,ConfirmDelete);
         deleteBackup.Foreground=Brush("#A33531");
@@ -116,7 +119,7 @@ public partial class AppWindow : Window {
         deleteCustom.Visibility=g!=null&&String.IsNullOrEmpty(g.Preset)?Visibility.Visible:Visibility.Collapsed;
         source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在设置中选择位置":"");
         source.ToolTip=source.Text;
-        policy.Text=g==null?"":(g.Minutes>0?"每 "+g.Minutes+" 分钟自动备份":"手动备份")+"  ·  保留 "+g.Keep+" 份";
+        policy.Text=g==null?"":(g.Minutes>0?"每 "+g.Minutes+" 分钟自动备份":"手动备份");
         g=Current;
         ((TextBlock)body.FindName("TimelineTitle")).Text=g==null?"槽位备份":g.SlotName+(recoveryMode?" · 恢复备份":" · 备份");
         empty.Text=g==null?"先选择左侧槽位":g.Live?"暂无备份，点击「新建备份」保存进度。":"此槽位暂无备份";
@@ -128,9 +131,11 @@ public partial class AppWindow : Window {
         try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
         catch(Exception ex){history.ItemsSource=null;status.Text=ex.Message;}
         history.SelectedIndex=0;
-        count.Text=history.Items.Count+(g==null?" 份":" / "+(recoveryMode?g.RecoveryKeep:g.Keep));
+        count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
         deleteBackup.IsEnabled=backupDetails.IsEnabled=editNote.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        silkButton.IsEnabled=g!=null&&g.Live;
         liveDetails.IsEnabled=g!=null&&g.Live;
         LoadInfo(g);
         backup.IsEnabled=g!=null&&g.Live;
@@ -324,7 +329,7 @@ public partial class AppWindow : Window {
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
         };
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
-        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔与保留份数。");
+        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔和恢复备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击「恢复备份」查看回档前的进度，超出上限后自动清理最早记录。");
         section("自定义信息","点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
@@ -375,7 +380,6 @@ public partial class AppWindow : Window {
         var options=new Grid();options.ColumnDefinitions.Add(new ColumnDefinition());options.ColumnDefinitions.Add(new ColumnDefinition());p.Children.Add(options);
         var left=new StackPanel{Margin=new Thickness(0,0,8,0)};var right=new StackPanel{Margin=new Thickness(8,0,0,0)};
         options.Children.Add(left);Grid.SetColumn(right,1);options.Children.Add(right);
-        var keep=field(left,"保留份数",(g==null?20:g.Keep).ToString());
         var recoveryLimit=field(left,"恢复备份上限",(g==null?5:g.RecoveryKeep).ToString());
         var mins=field(right,"自动备份间隔（分钟）",(g==null?0:g.Minutes).ToString());
         right.Children.Add(new TextBlock{Text="设为 0 可关闭自动备份",FontSize=12,Foreground=Brush("#646A73"),Margin=new Thickness(2,5,0,0)});
@@ -388,10 +392,10 @@ public partial class AppWindow : Window {
         }
         var cancel=Button("取消",false,()=>w.Close());cancel.IsCancel=true;footer.Children.Add(cancel);
         footer.Children.Add(Button("保存",true,()=>{
-            int k,m,r;
+            int m,r;
             if(!int.TryParse(recoveryLimit.Text,out r)||r<1){MessageBox.Show(w,"恢复备份至少保留一份。");return;}
-            if(name.Text.Trim()==""||!int.TryParse(keep.Text,out k)||k<1||!int.TryParse(mins.Text,out m)||m<0||m>525600){
-                MessageBox.Show(w,"请填写名称、正数保留份数和有效间隔。");return;
+            if(name.Text.Trim()==""||!int.TryParse(mins.Text,out m)||m<0||m>525600){
+                MessageBox.Show(w,"请填写名称和有效间隔。");return;
             }
             string src=Environment.ExpandEnvironmentVariables(path.Text.Trim().Trim('"'));
             try{
@@ -408,7 +412,7 @@ public partial class AppWindow : Window {
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
             }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Keep=k,RecoveryKeep=r,Minutes=m};
+            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),RecoveryKeep=r,Minutes=m};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
             if(setup!=null){
                 try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}

@@ -8,11 +8,9 @@ public static class Saves {
         if(automatic){
             foreach(var slot in Slots.Read(game).Where(x=>x.Live)){
                 Backup(slot,"自动备份");
-                Trim(slot);
             }
         }else if(snapshot==null){
             Backup(game,"手动备份",note);
-            Trim(game);
         }else Restore(game,snapshot);
     }
     public static string Full(string p){return Path.GetFullPath(p).TrimEnd('\\')+"\\";}
@@ -84,12 +82,10 @@ public static class Saves {
         string file=Path.Combine(path,"kind.txt");
         return File.Exists(file)&&File.ReadAllText(file).Trim()=="恢复前备份";
     }
-    public static void Trim(Game g){
-        foreach(var group in History(g).GroupBy(IsRecovery)){
-            foreach(var path in group.Skip(Math.Max(1,group.Key?g.RecoveryKeep:g.Keep))){
-                SavePaths.Guard(path);
-                Directory.Delete(path,true);
-            }
+    public static void TrimRecovery(Game g){
+        foreach(var path in History(g).Where(IsRecovery).Skip(Math.Max(1,g.RecoveryKeep))){
+            SavePaths.Guard(path);
+            Directory.Delete(path,true);
         }
     }
     static readonly string[] SpireParts={"preferences","saves","runs","betaPreferences","betaSaves","betaRuns"};
@@ -114,7 +110,7 @@ public static class Saves {
             foreach(string part in moved)Directory.Move(Path.Combine(previous,part),Path.Combine(g.Source,part));
             throw;
         }
-        Directory.Delete(stage,true);Trim(g);
+        Directory.Delete(stage,true);TrimRecovery(g);
     }
     static void Move(string a,string b,bool folder){if(folder)Directory.Move(a,b);else File.Move(a,b);}
     public static void Restore(Game g,string snapshot){
@@ -134,6 +130,6 @@ public static class Saves {
             try{Move(tmp,g.Source,g.Folder);}catch{if(exists)Move(old,g.Source,g.Folder);throw;}
             if(exists){if(g.Folder)Directory.Delete(old,true);else File.Delete(old);}
         }finally{if(Directory.Exists(tmp))Directory.Delete(tmp,true);else if(File.Exists(tmp))File.Delete(tmp);}
-        Trim(g);
+        TrimRecovery(g);
     }
 }
