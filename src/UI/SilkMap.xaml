@@ -1,0 +1,65 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="278" Background="#142237" BorderBrush="#293B52" BorderThickness="0,0,1,0" TextElement.Foreground="#EDF5FF">
+ <Border.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#BCD1EA"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,10"><ContentPresenter HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".75"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="Foreground" Value="#9AAFC8"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,20,0,9"/></Style>
+ </Border.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+ <StackPanel Margin="20,24,20,14">
+  <DockPanel>
+   <Grid Width="40" Height="40" Margin="0,0,12,0">
+    <Ellipse Fill="#203E57" Stroke="#406681"/>
+    <Path Data="M 29,10 L 23,23 10,29 16,16 Z" Fill="#75E1D0"/>
+    <Path Data="M 29,10 L 23,23 16,16 Z" Fill="#ECFFFF"/>
+   </Grid>
+   <StackPanel><TextBlock Text="纺络地图" FontSize="22" FontWeight="SemiBold"/>
+   <TextBlock x:Name="Version" FontSize="12" Foreground="#A3B9D3" TextTrimming="CharacterEllipsis"/></StackPanel>
+  </DockPanel>
+  <Border CornerRadius="10" Background="#1D3049" Padding="13,0" Margin="0,22,0,10" Height="40">
+   <DockPanel><Path Data="M 12,12 L 17,17 M 7,1 A 6,6 0 1 1 6.99,1" Stroke="#A2B9D1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <Grid><TextBox x:Name="Search" AutomationProperties.Name="搜索区域、工具或房间" Background="Transparent" BorderThickness="0" Foreground="White" CaretBrush="White" VerticalContentAlignment="Center"/>
+   <TextBlock Text="搜索区域、工具或房间" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="#A3B7CF">
+    <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Search}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+   </TextBlock></Grid></DockPanel>
+  </Border>
+  <ComboBox x:Name="Filter" AutomationProperties.Name="点位类型" MaxDropDownHeight="320">
+   <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="10,6"/><Setter Property="Foreground" Value="#172F48"/></Style></ComboBox.ItemContainerStyle>
+   <ComboBox.Template><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="#1D3049" Height="40" CornerRadius="10" Padding="14,0">
+       <DockPanel><Path DockPanel.Dock="Right" Data="M 0,0 L 5,5 10,0" Stroke="#B5CAE1" StrokeThickness="1.7" VerticalAlignment="Center"/>
+       <TextBlock Foreground="#EDF5FF" VerticalAlignment="Center" Text="{Binding SelectedItem,RelativeSource={RelativeSource AncestorType=ComboBox}}"/></DockPanel>
+      </Border></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True">
+      <Border Background="White" CornerRadius="10" Padding="6" Width="{TemplateBinding ActualWidth}" MaxHeight="320"><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+     </Popup>
+    </Grid>
+   </ControlTemplate></ComboBox.Template>
+  </ComboBox>
+  <TextBlock Style="{StaticResource Caption}" Text="收集状态"/>
+  <ListBox x:Name="Status" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+   <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+     <Border x:Name="Row" Background="Transparent" CornerRadius="9" Padding="12,9" Margin="0,1"><ContentPresenter/></Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#20334C"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#284966"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+   </Style></ListBox.ItemContainerStyle>
+  </ListBox>
+  <Border Background="#293D56" Height="1" Margin="0,15,0,0"/>
+  <TextBlock Style="{StaticResource Caption}" Text="点位详情"/>
+  <TextBlock x:Name="Info" TextWrapping="Wrap" LineHeight="23" MinHeight="70" Foreground="#CFDEEF"/>
+  <Button x:Name="Fit" Background="#A0E5DC" Foreground="#102D39" FontWeight="SemiBold" Content="显示全图" Margin="0,12,0,4"/>
+  <Button x:Name="Online" Content="MapGenie 在线地图  ↗"/>
+  <TextBlock Text="滚轮缩放   ·   拖动平移" FontSize="12" Foreground="#92A9C3" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+ </StackPanel></ScrollViewer>
+</Border>

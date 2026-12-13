@@ -5,6 +5,8 @@ using System.Text.RegularExpressions;
 
 public static class SilkChecklist {
     public class Item {
+        public System.Windows.Media.ImageSource Icon {get{return SilkArt.Icon(this);}}
+        public bool Counts {get;set;}
         public string Group {get;set;}
         public string Name {get;set;}
         public string Key {get;set;}
@@ -48,6 +50,7 @@ public static class SilkChecklist {
             string key=pair.Key,group=null,name=key;
             if(key.StartsWith("visited")){group="区域探索";name=key.Substring(7);}
             else if(key.StartsWith("Has")&&key.EndsWith("Map")){group="区域地图";name=key.Substring(3,key.Length-6);}
+            else if(key=="uncagedGiantFlea"){group="跳蚤救援";name="巨型跳蚤";}
             else if(key.StartsWith("SavedFlea_")){group="跳蚤救援";name=key.Substring(10);}
             else if(key.StartsWith("defeated",StringComparison.OrdinalIgnoreCase)){group="战斗记录";if(!labels.ContainsKey(key))name=key.Substring(8);}
             else if(key.StartsWith("Unlocked")&&(key.EndsWith("Station")||key.EndsWith("Tube"))){
@@ -62,6 +65,7 @@ public static class SilkChecklist {
         AddRecords(items,data,"Tools","工具","IsUnlocked");
         AddRecords(items,data,"ToolEquips","纹章与形态","IsUnlocked");
         AddRecords(items,data,"QuestCompletionData","任务记录","IsCompleted");
+        SilkPoints.Add(items,data);
         return new Report{
             Completion=ProgressInfo.SilkCompletion(data),
             Items=items.OrderBy(i=>i.Group).ThenBy(i=>i.Name).ToList()
