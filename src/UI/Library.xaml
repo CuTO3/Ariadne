@@ -71,8 +71,7 @@
         </ControlTemplate></Button.Template>
       </Button></DockPanel>
 
-      <WrapPanel x:Name="BackupDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
-      <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path" ToolTip="双击备份或按 F2 编辑备注">
+      <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path" ToolTip="双击备份或按 F2 打开备份设置">
         <ListBox.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <StackPanel Margin="0,0,12,0">
             <TextBlock Text="{Binding Caption}" ToolTip="{Binding Caption}" TextTrimming="CharacterEllipsis" FontSize="15" FontWeight="SemiBold"/>

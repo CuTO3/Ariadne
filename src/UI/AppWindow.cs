@@ -17,7 +17,7 @@ public partial class AppWindow : Window {
     ListBox history=new ListBox();TextBlock source=new TextBlock(),status=new TextBlock();
     Grid body;
     TextBlock policy,count,empty;
-    Button restore,backup,liveDetails,backupDetails,deleteBackup;
+    Button restore,backup,liveDetails;
     bool busy;
     Dictionary<Game,DateTime> due=new Dictionary<Game,DateTime>();
     System.Windows.Threading.DispatcherTimer timer=new System.Windows.Threading.DispatcherTimer();
@@ -75,21 +75,12 @@ public partial class AppWindow : Window {
         backup.Margin=new Thickness(0);
         actions.Children.Add(restore);actions.Children.Add(backup);
         liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
-        backupDetails=Button("备份详情",false,()=>ShowDetails(true));
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
         silkButton=Button("探索清单",true,()=>ShowSilkChecklist(false));
         infoActions.Children.Add(silkButton);
         infoActions.Children.Add(liveDetails);
-        ((WrapPanel)body.FindName("BackupDetailsAction")).Children.Add(backupDetails);
-        deleteBackup=Button("删除备份",false,ConfirmDelete);
-        deleteBackup.Foreground=Brush("#A33531");
-        var backupActions=(WrapPanel)body.FindName("BackupDetailsAction");
-        backupActions.Orientation=Orientation.Horizontal;
-        backupChecklist=Button("备份清单",false,()=>ShowSilkChecklist(true));
-        backupActions.Children.Add(backupChecklist);
-        backupActions.Children.Add(deleteBackup);
         SetupLibraryActions();
-        history.SelectionChanged+=(sender,args)=>backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
+        history.SelectionChanged+=(sender,args)=>restore.IsEnabled=history.SelectedItem!=null;
         if(File.Exists(config))using(var f=File.OpenRead(config))games=(List<Game>)new XmlSerializer(typeof(List<Game>)).Deserialize(f);
         games=games.Where(x=>x.Preset=="silksong").Take(1).ToList();
         foreach(var game in games){
@@ -132,8 +123,8 @@ public partial class AppWindow : Window {
         history.SelectedIndex=0;
         count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
-        backupChecklist.IsEnabled=deleteBackup.IsEnabled=backupDetails.IsEnabled=restore.IsEnabled=history.SelectedItem!=null;
-        backupChecklist.Visibility=silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        restore.IsEnabled=history.SelectedItem!=null;
+        silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
         silkButton.IsEnabled=g!=null&&g.Live;
         liveDetails.IsEnabled=g!=null&&g.Live;
         LoadInfo(g);
@@ -174,12 +165,12 @@ public partial class AppWindow : Window {
             if(selected.Count==0)label.Text=slot.SlotName+" · 尚无可显示的字段";
         }catch(Exception ex){if(request==infoRequest)label.Text="读取失败 · "+ex.Message;}
     }
-    void ShowDetails(bool snapshot){
+    void ShowDetails(bool snapshot,Window parent=null){
         Game game=Current;
         var entry=history.SelectedItem as BackupEntry;
         if(game==null || (snapshot && entry==null))return;
         string root=snapshot?Path.Combine(entry.Path,"data"):game.Source;
-        var window=new Window{Owner=this,Icon=Icon,Title=snapshot?"备份详情":"存档详情",Width=820,Height=600,MinWidth=460,MinHeight=350,
+        var window=new Window{Owner=parent??this,Icon=Icon,Title=snapshot?"备份详情":"存档详情",Width=820,Height=600,MinWidth=460,MinHeight=350,
             WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily,FontSize=14,Background=Background};
         var screen=new DockPanel{Margin=new Thickness(20)};
         window.Content=screen;
@@ -253,20 +244,40 @@ public partial class AppWindow : Window {
         var game=Current;
         if(game==null||busy)return;
         bool creating=entry==null;
-        var dialog=new Window{Owner=this,Icon=Icon,Title=creating?"新建备份":"编辑备注",Width=440,
+        var dialog=new Window{Owner=this,Icon=Icon,Title=creating?"新建备份":"备份设置",Width=creating?440:500,
             SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,
             Background=Background,FontFamily=FontFamily,FontSize=FontSize};
         var panel=new StackPanel{Margin=new Thickness(24,10,24,20)};
         dialog.Content=panel;
-        panel.Children.Add(Heading(game.Name,22));
-        if(!creating)panel.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A")});
+        panel.Children.Add(Heading(creating?game.Name:"备份设置",22));
+        if(!creating){
+            var details=new StackPanel();
+            details.Children.Add(new TextBlock{Text=game.Name,FontSize=16,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
+            details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,12)});
+            var tools=new WrapPanel();
+            tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
+            if(game.Preset=="silksong")tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
+            tools.Children.Add(Button("打开文件夹",false,()=>{
+                try{System.Diagnostics.Process.Start(entry.Path);}
+                catch(Exception ex){MessageBox.Show(dialog,ex.Message);}
+            }));
+            details.Children.Add(tools);
+            panel.Children.Add(new Border{Background=Brush("White"),CornerRadius=new CornerRadius(12),Padding=new Thickness(16),Child=details});
+        }
         panel.Children.Add(Heading("进度备注（可选）",14));
         var input=new TextBox{Text=creating?"":entry.Note,MaxLength=240,TextWrapping=TextWrapping.Wrap,
             MinHeight=62,Padding=new Thickness(9),BorderBrush=Brush("#CCD4DE")};
         panel.Children.Add(input);
-        panel.Children.Add(new TextBlock{Text="例如：雪原入口，准备挑战首领",Margin=new Thickness(0,6,0,16),Foreground=Brush("#58677A")});
+        input.Margin=new Thickness(0,0,0,18);
+        var footer=new DockPanel();
+        panel.Children.Add(footer);
+        if(!creating){
+            var remove=Button("删除备份",false,()=>ConfirmDelete(dialog,game,entry));
+            remove.Foreground=Brush("#AA2C35");remove.Background=Brush("#FCE7E9");
+            footer.Children.Add(remove);
+        }
         var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
-        panel.Children.Add(buttons);
+        footer.Children.Add(buttons);
         var cancel=Button("取消",false,()=>dialog.DialogResult=false);
         cancel.IsCancel=true;buttons.Children.Add(cancel);
         var save=Button(creating?"创建备份":"保存备注",true,()=>dialog.DialogResult=true);
@@ -283,17 +294,16 @@ public partial class AppWindow : Window {
         }catch(Exception ex){status.Text="操作失败 · "+ex.Message;}
         finally{timer.Start();}
     }
-    void ConfirmDelete(){
-        var slot=Current;var entry=history.SelectedItem as BackupEntry;
+    void ConfirmDelete(Window dialog,Game slot,BackupEntry entry){
         if(slot==null||entry==null||busy)return;
         busy=true;
         try{
             string message=slot.Name+"\n"+entry.Details+" · "+entry.Caption+"\n\n删除这份备份？";
-            if(MessageBox.Show(this,message,"删除备份",MessageBoxButton.OKCancel,MessageBoxImage.Warning,MessageBoxResult.Cancel)!=MessageBoxResult.OK)return;
+            if(MessageBox.Show(dialog,message,"删除备份",MessageBoxButton.OKCancel,MessageBoxImage.Warning,MessageBoxResult.Cancel)!=MessageBoxResult.OK)return;
             Saves.DeleteSnapshot(slot,entry.Path);
-            status.Text="备份已删除";Refresh();
+            dialog.DialogResult=false;status.Text="备份已删除";Refresh();
         }catch(OperationCanceledException){status.Text="已取消删除";}
-        catch(Exception ex){status.Text="删除失败 · "+ex.Message;}
+        catch(Exception ex){MessageBox.Show(dialog,ex.Message,"删除失败");}
         finally{busy=false;}
     }
     void ConfirmRestore(){
@@ -321,7 +331,8 @@ public partial class AppWindow : Window {
         };
         section("第一次使用","自动识别本机存档并选中首个有进度的槽位。左侧切换槽位，点击「探索清单」查看完成度和地图。");
         section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔和恢复备份上限。");
-        section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。双击备份编辑备注。点击备份列表左上角的槽位标题，可切换普通备份与回档前的恢复备份，超出上限后自动清理最早记录。");
+        section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击备份列表左上角的槽位标题，可切换普通备份与回档前的恢复备份，超出上限后自动清理最早记录。");
+        section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
         section("自定义信息","点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("地图与图标","点「下载贴图」可联网获取游戏美术资源（© Team Cherry）。下载期间可继续备份，离线时仍能查看文字清单和示意地图。");
         section("分享与迁移","只发 SilksongLite.exe 即可。备份单独保存在本机，换电脑前请点击「打开备份目录」复制需要的记录。");
