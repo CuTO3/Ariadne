@@ -109,7 +109,7 @@ internal class SilkMap : Window {
         string hash;
         using(var sha=System.Security.Cryptography.SHA256.Create())
             hash=BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(identity))).Replace("-","");
-        string file=System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SavingControllerMaps",hash+".json");
+        string file=AppPaths.MapMarks(hash);
         var marks=File.Exists(file)?json.Deserialize<Dictionary<string,Mark>>(File.ReadAllText(file)):new Dictionary<string,Mark>();
         double scale=12;
         var stack=(StackPanel)info.Parent;
