@@ -24,9 +24,9 @@ public partial class AppWindow : Window {
     System.Windows.Threading.DispatcherTimer timer=new System.Windows.Threading.DispatcherTimer();
     internal static System.Windows.Media.Brush Brush(string s){return Appearance.Ink(s);}
     internal static Button Button(string title,bool primary,Action click){
-        var b=new Button{Content=title,Foreground=Brush(primary?"White":"#263344"),Background=Brush(primary?"#007AFF":"#E8EBF0"),Padding=new Thickness(15,8,15,8),Margin=new Thickness(0,0,8,0),Cursor=System.Windows.Input.Cursors.Hand};
-        if(!Application.Current.Resources.Contains("DayButton"))Application.Current.Resources["DayButton"]=(ControlTemplate)XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border x:Name='box' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' CornerRadius='9' Background='{TemplateBinding Background}' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsEnabled' Value='False'><Setter TargetName='box' Property='Opacity' Value='0.45'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='box' Property='Opacity' Value='0.8'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
-        if(!Appearance.Night)Application.Current.Resources["ActionTemplate"]=Application.Current.Resources["DayButton"];
+        var b=new Button{Content=title,Padding=new Thickness(15,8,15,8),Margin=new Thickness(0,0,8,0),Cursor=System.Windows.Input.Cursors.Hand};
+        b.SetResourceReference(Control.ForegroundProperty,primary?"PrimaryInk":"Theme263344");
+        b.SetResourceReference(Control.BackgroundProperty,primary?"PrimaryFill":"SecondaryFill");
         b.SetResourceReference(Control.TemplateProperty,"ActionTemplate");
         b.Click+=(s,e)=>click();return b;
     }

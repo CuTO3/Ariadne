@@ -53,6 +53,19 @@ internal static partial class Appearance {
                 img.Freeze();res[id]=img;
             }
         }
+        res["DayButton"]=System.Windows.Markup.XamlReader.Parse(@"<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Button'>
+          <Grid>
+            <Border x:Name='box' CornerRadius='9' Background='{TemplateBinding Background}' BorderThickness='1' BorderBrush='#263E688D'/>
+            <Border x:Name='wash' CornerRadius='9' IsHitTestVisible='False'/>
+            <Border Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='wash' Property='Background' Value='#123786C7'/><Setter TargetName='box' Property='BorderBrush' Value='#78A8CF'/></Trigger>
+            <Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='box' Property='BorderBrush' Value='#205D9C'/></Trigger>
+            <Trigger Property='IsPressed' Value='True'><Setter TargetName='wash' Property='Background' Value='#24325C87'/></Trigger>
+            <Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.55'/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>");
         res["NightButton"]=System.Windows.Markup.XamlReader.Parse(@"<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Button'>
           <Grid Background='Transparent'>
             <Border x:Name='Halo' Background='{DynamicResource Selection}' Opacity='0'/>
@@ -142,8 +155,11 @@ internal static partial class Appearance {
             res["SettingsEdge"]=new Thickness(0);
         }
         UpdateBackground();
+        res["PrimaryInk"]=Brushes.White;
+        res["PrimaryFill"]=night?res["Theme007AFF"]:new SolidColorBrush(Parse("#245D89"));
+        res["SecondaryFill"]=night?res["ThemeE8EBF0"]:new SolidColorBrush(Parse("#EDFFFFFF"));
         if(Special)res["ActionTemplate"]=GameThemes.Buttons(spire);
-        else if(night||res.Contains("DayButton"))res["ActionTemplate"]=res[night?"NightButton":"DayButton"];
+        else res["ActionTemplate"]=res[night?"NightButton":"DayButton"];
         res[SystemColors.WindowBrushKey]=res["ThemeFFFFFF"];
         res[SystemColors.WindowTextBrushKey]=res["Theme1D1D1F"];
         res[SystemColors.ControlTextBrushKey]=res["Theme1D1D1F"];
@@ -168,11 +184,14 @@ internal static partial class Appearance {
             var processed=Process(illustration);
             res["HomeScene"]=processed;
             if(!Night){
-                if(Scene=="素夜"){res["Page"]=res["ThemeF5F5F7"];return;}
+                var daylight=new LinearGradientBrush(new GradientStopCollection{
+                    new GradientStop(Parse("#FFF9EF"),0),new GradientStop(Parse("#F4F8FC"),.46),new GradientStop(Parse("#D3E5F2"),1)},70);
+                if(Scene=="素夜"){res["Page"]=daylight;return;}
                 var light=new DrawingGroup();
                 using(var dc=light.Open()){
                     dc.DrawRectangle(processed,null,new Rect(0,0,1200,750));
-                    dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(215,250,251,254)),null,new Rect(0,0,1200,750));
+                    daylight.Opacity=.89;
+                    dc.DrawRectangle(daylight,null,new Rect(0,0,1200,750));
                 }
                 res["Page"]=new DrawingBrush(light);return;
             }
