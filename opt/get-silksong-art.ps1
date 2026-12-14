@@ -1,4 +1,4 @@
-param([string]$Archive)
+﻿param([string]$Archive)
 $ErrorActionPreference='Stop'
 # Local use only. Artwork (c) Team Cherry, excluded from the upstream MIT license.
 $rev='1bc0157ba007f84daa1178f9ec0a2d8475e57cc1'
@@ -32,4 +32,9 @@ foreach($name in $wiki.Keys){
         }
     }catch{Write-Warning "Unable to fetch $name"}
     finally{Remove-Item -LiteralPath $tmp}
+}
+$atlas=Join-Path $dir 'pieces-hd.webp'
+curl.exe -fsSL 'https://raw.githubusercontent.com/betorzdev/pharloom-calculator/aad18023b2032249d4b61d228c71371fcb1f3eb3/assets/map/pieces-hd.webp' -o "$atlas.tmp"
+if($LASTEXITCODE -eq 0 -and (Get-FileHash "$atlas.tmp").Hash -eq '73AF6F21A6A658B7E6898B942571F905403C61201503ECD7903DE37E4C46C7E4'){
+    Move-Item -LiteralPath "$atlas.tmp" -Destination $atlas -Force
 }

@@ -26,7 +26,7 @@ static class SilkPoints {
         levels("nailUpgrades","骨针",0,4);
         levels("ToolPouchUpgrades","工具袋",0,4);
         levels("ToolKitUpgrades","制作套件",0,4);
-        const string extra="扩展 · 7%";
+        const string extra="悲恸之海 · 7%";
         var tools=new HashSet<string>(rows.Where(i=>i.Done&&i.Key.StartsWith("Tools · ")).Select(i=>i.Key.Split('·')[1].Trim()));
         foreach(var tool in (Tools+"|Treasure Tracker|Dustpilo|Salt Satchel|Linecaster|Deep Pearl").Split('|')){
             bool done=(tool=="Dead Mans Purse"&&tools.Contains("Shell Satchel"))||tools.Contains(tool)||tools.Contains(tool+" Upgraded")||
