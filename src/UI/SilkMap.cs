@@ -16,28 +16,6 @@ internal class SilkMap : Window {
     static double N(object value){return Convert.ToDouble(value);}
     static readonly string[] types="all flea mask spool tool ability crest bench map bellway memento relic misc rosary mapper locket key craftmetal shards melody silkheart paleoil gate lock".Split();
     static readonly string[] labels="全部点位 跳蚤 面具碎片 丝轴碎片 工具 能力与丝技 纹章 长椅 区域地图 钟道站 纪念品 遗物 其他 念珠 制图师 记忆吊坠 钥匙 制作金属 碎片 旋律 丝心 苍白矿油 大门 门锁".Split();
-    // Full (w) sprite cells from betorzdev/pharloom-calculator js/map.js
-    // aad18023b2032249d4b61d228c71371fcb1f3eb3. Never use rough (r) cells.
-    static System.Windows.Media.ImageSource fullMap;
-    static System.Windows.Media.ImageSource FullMap(object[] cells){
-        if(fullMap!=null)return fullMap;
-        var atlas=SilkArt.Load("pieces-hd.webp");
-        if(atlas==null||atlas.PixelWidth!=4096||atlas.PixelHeight!=4112)return null;
-        var group=new System.Windows.Media.DrawingGroup();
-        using(var dc=group.Open()){
-            dc.DrawRectangle(System.Windows.Media.Brushes.Transparent,null,new Rect(0,0,3840,2544));
-            foreach(object[] b in cells){
-                var crop=new Int32Rect((int)b[4]*2,(int)b[5]*2,(int)b[2]*2,(int)b[3]*2);
-                var tile=new System.Windows.Media.Imaging.CroppedBitmap(atlas,crop);
-                tile.Freeze();
-                dc.DrawImage(tile,new Rect(N(b[0]),N(b[1]),N(b[2]),N(b[3])));
-            }
-        }
-        group.Freeze();
-        fullMap=new System.Windows.Media.DrawingImage(group);
-        fullMap.Freeze();
-        return fullMap;
-    }
     static readonly object[] Atlas=LoadAtlas();
     static object[] LoadAtlas(){
         using(var reader=new StreamReader(typeof(SilkMap).Assembly.GetManifestResourceStream("Points")))
@@ -105,9 +83,11 @@ internal class SilkMap : Window {
         var canvas=new Canvas{Background=AppWindow.Brush(Appearance.Night?"#FFFFFF":"#263547")};view.Background=canvas.Background;view.Content=canvas;panel.Children.Add(view);
         var data=Atlas;
         var states=rows.GroupBy(i=>i.Key).ToDictionary(g=>g.Key,g=>g.First());
-        var full=FullMap((object[])data[2]);
-        // Legacy single-sheet maps stack the independent islands at the same origin.
-        var background=full;
+        var terrain=SilkTerrainImages.Load((object[])data[2]);
+        bool updated=false;
+        var background=terrain==null?null:terrain.Before;
+        Predicate<string> visibleRoom=id=>terrain==null||SilkTerrain.Visible(id,updated);
+        Func<string,double[]> roomAnchor=id=>updated?SilkTerrain.Anchor(id):null;
         var json=new JavaScriptSerializer();
         string hash;
         using(var sha=System.Security.Cryptography.SHA256.Create())
@@ -175,7 +155,7 @@ internal class SilkMap : Window {
                 canvas.Children.Add(rect);
             }
             bool hidden=pointsOn.IsChecked!=true;
-            var captions=new SilkMapLabels(scale);
+            var captions=new SilkMapLabels(scale,visibleRoom,roomAnchor);
             roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 放大后可见":
                 scale<SilkMapLabels.DetailScale?"房间名已开启 · 继续放大后显示场景编号":"隐藏房间名";
             var totals=new int[names.Length];
@@ -223,7 +203,8 @@ internal class SilkMap : Window {
                 captions.Reserve(Canvas.GetLeft(dot),Canvas.GetTop(dot),size,size);
                 canvas.Children.Add(dot);
             }
-            if(selectedRoom>=0){
+            bool inactive=selectedRoom>=0&&!visibleRoom((string)((object[])data[3])[selectedRoom]);
+            if(selectedRoom>=0&&!inactive){
                 var b=(object[])data[0];
                 var bounds=(object[])b[selectedRoom];
                 var box=new Rectangle{Width=Math.Max(6,N(bounds[2])*scale),Height=Math.Max(6,N(bounds[3])*scale),
@@ -235,9 +216,15 @@ internal class SilkMap : Window {
             jump.IsEnabled=matches.Count>0;
             jump.Content="定位下一处  ·  "+matches.Count;
             for(int i=0;i<names.Length;i++)counts[i].Text=totals[i].ToString();
-            if(hidden)info.Text="点位与标记已隐藏，筛选条件保留。";
+            if(inactive)info.Text=picker.SelectedItem+" · 当前形态不显示该房间";
+            else if(hidden)info.Text="点位与标记已隐藏，筛选条件保留。";
             else if(matches.Count==0)info.Text="没有匹配的点位";
         };
+        var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
+            updated=after; background=after?terrain.After:terrain.Before;
+            // Both drawings use identical world bounds. Retain scroll, scale, filters and notes.
+            draw();
+        });
         hide.Click+=(s,e)=>{
             if(hide.IsChecked==true&&status.SelectedIndex==2){status.SelectedIndex=0;return;}
             cursor=-1;draw();
@@ -261,12 +248,15 @@ internal class SilkMap : Window {
             if(id==null)return;
             Transitions.Before(this);selectedRoom=RoomIndex(id);
             if(selectedRoom<0){draw();info.Text=id+" · 独立场景，暂无地图边界";return;}
+            if(!visibleRoom((string)((object[])data[3])[selectedRoom])){draw();return;}
             positioned=true;
             var b=(object[])((object[])data[0])[selectedRoom];
             var actual=(string)((object[])data[3])[selectedRoom];
             scale=55;
-            focus(new Point(N(b[0])+418+N(b[2])/2,88-N(b[1])-N(b[3])/2));
-            info.Text=SilkMapLabels.Describe(actual)+(actual.Equals(id,StringComparison.OrdinalIgnoreCase)?" · 房间范围":" · 对应主图房间")+"\n黄框表示房间边界，圆圈为房间中心。";
+            var anchor=roomAnchor(actual);
+            focus(anchor==null?new Point(N(b[0])+418+N(b[2])/2,88-N(b[1])-N(b[3])/2):
+                new Point(anchor[0]/48,anchor[1]/48));
+            info.Text=SilkMapLabels.Describe(actual)+(actual.Equals(id,StringComparison.OrdinalIgnoreCase)?" · 房间范围":" · 对应主图房间")+"\n黄框表示房间边界，圆圈为定位点。";
         };
         ShowRooms=item=>{
             clearRooms();search.Clear();
@@ -293,9 +283,10 @@ internal class SilkMap : Window {
 
         CaptureView=()=>new Viewport{X=view.HorizontalOffset,Y=view.VerticalOffset,Scale=scale,Search=search.Text,
             Layers=layers.Mask,Status=status.SelectedIndex,Hide=hide.IsChecked==true,Notes=only.IsChecked==true,
-            HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
+            UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
         RestorePosition=state=>{
             positioned=true;
+            chooseTerrain(state.UpdatedTerrain);
             search.Text=state.Search??"";
             layers.Select(state.Filter,state.Layers);
             status.SelectedIndex=Math.Max(0,Math.Min(names.Length-1,state.Status));
