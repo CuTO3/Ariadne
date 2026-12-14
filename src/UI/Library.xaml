@@ -1,8 +1,8 @@
 ﻿<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="28,20" UseLayoutRounding="True">
   <Grid.Resources>
     <Style x:Key="Card" TargetType="Border">
-      <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="16"/>
-      <Setter Property="BorderBrush" Value="#DEE3EA"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Background" Value="{DynamicResource PanelFill}"/><Setter Property="CornerRadius" Value="{DynamicResource PanelRadius}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeDEE3EA}"/><Setter Property="BorderThickness" Value="{DynamicResource PanelEdge}"/>
     </Style>
     <Style TargetType="ComboBoxItem">
       <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Padding" Value="10,7"/>
@@ -12,99 +12,188 @@
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
         <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
           <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
-          <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#C4CBD6" CornerRadius="4" Margin="1,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+          <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource ThemeC4CBD6}" CornerRadius="4" Margin="1,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
           <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
         </Track>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <!-- The stock disabled ListBox template paints a system background over dark panels. -->
+    <Style TargetType="ListBox">
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBox">
+        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+          <ScrollViewer x:Name="PART_ScrollViewer" Focusable="False" CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Background="Transparent">
+            <ItemsPresenter/>
+          </ScrollViewer>
+        </Border>
       </ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style TargetType="ListBoxItem">
       <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Margin" Value="0,2,8,2"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-        <Border x:Name="Row" CornerRadius="8" Padding="12,10" Background="Transparent"><ContentPresenter/></Border>
+        <Border x:Name="Row" CornerRadius="8" Padding="12,10" Background="Transparent"><Grid><ContentPresenter/>
+          <Grid x:Name="Pointer" Visibility="Collapsed" IsHitTestVisible="False" Margin="-12,0">
+            <Path Visibility="{DynamicResource NightOnly}" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="#F7F6EF" Data="M0,6 L5,2 Q2,5 11,6 Q2,7 5,10 Z M6,0 Q4,3 11,6 Q3,4 6,0 M6,12 Q4,9 11,6 Q3,8 6,12"/>
+          </Grid></Grid></Border>
         <ControlTemplate.Triggers>
-          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#F3F6FA"/></Trigger>
-          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#E5F0FF"/><Setter Property="Foreground" Value="#104C97"/></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeF3F6FA}"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Pointer" Property="Visibility" Value="Visible"/><Setter TargetName="Row" Property="Background" Value="{DynamicResource Selection}"/><Setter Property="Foreground" Value="{DynamicResource Theme104C97}"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="CaptionAction" TargetType="Button">
+      <Setter Property="Width" Value="34"/><Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Theme38506A}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Hit" Background="Transparent" CornerRadius="8">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource ThemeE5F0FF}"/></Trigger>
+          <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="Close"/></MultiTrigger.Conditions>
+            <Setter TargetName="Hit" Property="Background" Value="#C63B43"/><Setter Property="Foreground" Value="White"/>
+          </MultiTrigger>
         </ControlTemplate.Triggers>
       </ControlTemplate></Setter.Value></Setter>
     </Style>
   </Grid.Resources>
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Margin="0,0,0,18">
-    <Button x:Name="HelpButton" DockPanel.Dock="Right" Content="?" Width="32" Height="32" FontSize="17" Foreground="#38506A" ToolTip="使用教程" AutomationProperties.Name="使用教程" Cursor="Hand">
-      <Button.Template><ControlTemplate TargetType="Button"><Border Background="White" CornerRadius="16" BorderBrush="#CAD3DE" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
+    <StackPanel x:Name="WindowActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+      <Border Width="1" Height="18" Background="{DynamicResource ThemeCAD3DE}" Margin="0,0,8,0"/>
+      <Button x:Name="MinimizeWindow" Style="{StaticResource CaptionAction}" ToolTip="最小化" AutomationProperties.Name="最小化">
+        <Path Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" Data="M0,1 H12"/>
+      </Button>
+      <Button x:Name="MaximizeWindow" Style="{StaticResource CaptionAction}" ToolTip="最大化" AutomationProperties.Name="最大化">
+        <Path x:Name="MaxGlyph" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.25" Data="M1,1 H11 V11 H1 Z"/>
+      </Button>
+      <Button x:Name="CloseWindow" Style="{StaticResource CaptionAction}" ToolTip="关闭" AutomationProperties.Name="关闭" Tag="Close">
+        <Path Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" Data="M1,1 L11,11 M11,1 L1,11"/>
+      </Button>
+    </StackPanel>
+    <Button x:Name="HelpButton" DockPanel.Dock="Right" Content="?" Width="32" Height="32" FontSize="19" Foreground="{DynamicResource Theme38506A}" ToolTip="使用教程" AutomationProperties.Name="使用教程" Cursor="Hand">
+      <Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource ThemeFFFFFF}" CornerRadius="16" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
     </Button>
-    <Image x:Name="Brand" Width="40" Height="40" Margin="0,0,12,0"/>
-    <TextBlock Text="存档库" FontSize="29" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    <Button x:Name="GlobalSettings" Height="32" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="0,0,10,0" Cursor="Hand" Foreground="{DynamicResource Theme38506A}" ToolTip="设置" AutomationProperties.Name="设置">
+      <Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Shell" Background="{DynamicResource ThemeFFFFFF}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1" CornerRadius="16" Padding="13,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="Background" Value="{DynamicResource Selection}"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Button.Template>
+      <StackPanel Orientation="Horizontal"><Path Data="M1,4 H17 M1,12 H17 M6,1 V7 M12,9 V15" Stroke="{DynamicResource Theme38506A}" StrokeThickness="1.6" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="设置" VerticalAlignment="Center" FontSize="18"/></StackPanel>
+    </Button>
+    <Button x:Name="HomeLink" Style="{StaticResource CaptionAction}" ToolTip="返回主界面" AutomationProperties.Name="返回主界面" Margin="0,0,10,0">
+      <Path Stroke="{DynamicResource Theme38506A}" StrokeThickness="1.6" Data="M10,1 L2,9 10,17 M2,9 H19"/>
+    </Button>
+    <Button x:Name="GameTitle" HorizontalAlignment="Left" VerticalAlignment="Center" Cursor="Hand" ToolTip="切换游戏">
+      <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent"><ContentPresenter/></Border></ControlTemplate></Button.Template>
+      <DockPanel>
+        <Image x:Name="Brand" Width="40" Height="40" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Path DockPanel.Dock="Right" Data="M1,2 L6,7 11,2" Stroke="{DynamicResource Theme58677A}" StrokeThickness="1.6" VerticalAlignment="Center" Margin="12,0,0,0"/>
+        <TextBlock x:Name="GameName" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Theme1D1D1F}" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Button>
   </DockPanel>
-  <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20,16">
+  <Image Grid.Row="2" Panel.ZIndex="3" Source="{DynamicResource HollowTop}" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False" VerticalAlignment="Top" Height="38" Margin="0,-12,0,0" Stretch="Uniform"/>
+  <Border x:Name="GamePreferences" Grid.Row="1" Style="{StaticResource Card}" Padding="14,12">
     <StackPanel>
-      <DockPanel><TextBlock x:Name="Policy" DockPanel.Dock="Right" Foreground="#58677A" FontSize="12" VerticalAlignment="Center"/><TextBlock Text="游戏与槽位" FontSize="16" FontWeight="SemiBold"/></DockPanel>
-      <StackPanel x:Name="GameActions" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
-        <Image x:Name="GameIcon" Width="34" Height="34" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-        <ComboBox x:Name="Library" AutomationProperties.Name="游戏与槽位" Width="235" Height="36" Margin="0,0,10,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-          <ComboBox.Template><ControlTemplate TargetType="ComboBox"><Grid>
-            <ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
-              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="#F5F7FA" CornerRadius="8" BorderThickness="1" BorderBrush="#CCD4DE"/></ControlTemplate></ToggleButton.Template>
-            </ToggleButton>
-            <ContentPresenter x:Name="contentPresenter" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"/>
-            <Path Data="M0,0 L4,4 L8,0" Stroke="#58677A" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
-            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
-              <Border Background="White" CornerRadius="8" Padding="4" BorderBrush="#CCD4DE" BorderThickness="1" MinWidth="{Binding ActualWidth,ElementName=Toggle}"><ScrollViewer MaxHeight="300"><ItemsPresenter/></ScrollViewer></Border>
-            </Popup>
-          </Grid></ControlTemplate></ComboBox.Template>
-        </ComboBox>
-      </StackPanel>
-      <TextBlock x:Name="Source" Foreground="#576579" Margin="0,12,0,0" TextTrimming="CharacterEllipsis" FontSize="13"/>
+      <ComboBox x:Name="Library" Visibility="Collapsed"/>
+      <Button x:Name="ChooseGame" Cursor="Hand" Foreground="{DynamicResource Theme1D1D1F}" ToolTip="切换游戏与管理可见性">
+        <Button.Template><ControlTemplate TargetType="Button">
+          <Border x:Name="box" Background="Transparent" CornerRadius="6" Padding="8,6"><ContentPresenter/></Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Button.Template>
+        <DockPanel Width="505">
+          <Image x:Name="GameIcon" Width="34" Height="34" Margin="0,0,10,0"/>
+          <TextBlock DockPanel.Dock="Right" Text="切换游戏  ›" FontSize="19" VerticalAlignment="Center" Margin="10,0,0,0"/>
+          <TextBlock x:Name="PrefName" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+      </Button>
+      <TextBlock x:Name="Policy" Margin="8,6,0,0" Foreground="{DynamicResource Theme58677A}" FontSize="15"/>
+      <WrapPanel x:Name="GameActions" Margin="0,8,0,0"/>
+      <TextBlock x:Name="Source" TextWrapping="Wrap" Foreground="{DynamicResource Theme576579}" Margin="0,12,0,0" TextTrimming="CharacterEllipsis" FontSize="15"/>
     </StackPanel>
   </Border>
+  <Grid Grid.Row="2" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False" Margin="-7,5,-7,-7" Panel.ZIndex="2">
+    <Grid.Resources>
+      <PathGeometry x:Key="Corner" Figures="M0,78 Q3,36 1,23 Q0,9 14,7 Q29,8 38,0 Q41,5 66,3 L126,4 L68,5 Q51,5 44,11 Q34,7 18,10 Q7,10 5,26 Z M5,11 Q11,4 7,1 Q4,6 5,11 M20,8 Q31,8 36,3 Q20,1 20,8 M3,31 Q12,26 7,16 Q7,26 3,31"/>
+      <Style TargetType="Path"><Setter Property="Data" Value="{StaticResource Corner}"/><Setter Property="Fill" Value="#ECEDF4"/><Setter Property="RenderTransformOrigin" Value=".5,.5"/></Style>
+      <Style x:Key="CaptionAction" TargetType="Button">
+      <Setter Property="Width" Value="34"/><Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Theme38506A}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Hit" Background="Transparent" CornerRadius="8">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource ThemeE5F0FF}"/></Trigger>
+          <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="Close"/></MultiTrigger.Conditions>
+            <Setter TargetName="Hit" Property="Background" Value="#C63B43"/><Setter Property="Foreground" Value="White"/>
+          </MultiTrigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Grid.Resources>
+    <Path VerticalAlignment="Top" HorizontalAlignment="Left"/>
+    <Path VerticalAlignment="Top" HorizontalAlignment="Right"><Path.RenderTransform><ScaleTransform ScaleX="-1"/></Path.RenderTransform></Path>
+    <Path VerticalAlignment="Bottom" HorizontalAlignment="Left"><Path.RenderTransform><ScaleTransform ScaleY="-1"/></Path.RenderTransform></Path>
+    <Path VerticalAlignment="Bottom" HorizontalAlignment="Right"><Path.RenderTransform><ScaleTransform ScaleX="-1" ScaleY="-1"/></Path.RenderTransform></Path>
+  </Grid>
   <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="155"/><ColumnDefinition Width="12"/><ColumnDefinition Width="0.82*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Grid.Column="1" Width="1" Margin="0,26,0,12" Visibility="{DynamicResource NightOnly}" Background="#44FFFFFF"/>
+  <Border Grid.Column="3" Width="1" Margin="0,26,0,12" Visibility="{DynamicResource NightOnly}" Background="#44FFFFFF"/>
   <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="12,16">
-    <DockPanel><StackPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="当前存档" FontSize="17" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="SlotCount"/><TextBlock Text=" 已使用"/></StackPanel></StackPanel>
+    <DockPanel><StackPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="当前存档" FontSize="19" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="SlotCount"/><TextBlock Text=" 已使用"/></StackPanel></StackPanel>
 
-      <ListBox x:Name="Slots" BorderThickness="0" AutomationProperties.Name="当前存档槽位" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding SlotName}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding SlotState}" FontSize="12" Foreground="#58677A"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+      <ListBox Background="Transparent" x:Name="Slots" BorderThickness="0" AutomationProperties.Name="当前存档槽位" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding SlotName}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding SlotState}" FontSize="14" Foreground="{DynamicResource Theme58677A}"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
   </Border>
   <Border Grid.Column="4" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,16">
     <DockPanel>
-      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#58677A" FontSize="13"/><Button x:Name="TimelineTitle" HorizontalAlignment="Left" FontWeight="SemiBold" FontSize="17" Foreground="#162D47" Cursor="Hand">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="{DynamicResource Theme58677A}" FontSize="15"/><Button x:Name="TimelineTitle" HorizontalAlignment="Left" FontWeight="SemiBold" FontSize="19" Foreground="{DynamicResource Theme162D47}" Cursor="Hand">
         <Button.Template><ControlTemplate TargetType="Button">
           <Border x:Name="Hit" Background="Transparent" CornerRadius="7" Padding="0,3,6,3">
             <DockPanel>
-              <Path DockPanel.Dock="Right" Data="M0,4 L4,0 8,4 M0,8 L4,12 8,8" Stroke="#3974B4" StrokeThickness="1.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+              <Path DockPanel.Dock="Right" Data="M0,4 L4,0 8,4 M0,8 L4,12 8,8" Stroke="{DynamicResource Theme3974B4}" StrokeThickness="1.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
               <TextBlock Text="{TemplateBinding Content}" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
           </Border>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="#EAF2FE"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource ThemeEAF2FE}"/></Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate></Button.Template>
       </Button></DockPanel>
 
-      <Grid><ListBox x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path" ToolTip="双击备份或按 F2 打开备份设置">
+      <Grid><ListBox Background="Transparent" x:Name="History" AutomationProperties.Name="备份时间线" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedValuePath="Path" ToolTip="双击备份或按 F2 打开备份设置">
         <ListBox.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <StackPanel Margin="0,0,12,0">
-            <TextBlock Text="{Binding Caption}" ToolTip="{Binding Caption}" TextTrimming="CharacterEllipsis" FontSize="15" FontWeight="SemiBold"/>
-            <TextBlock Text="{Binding Details}" Margin="0,4,0,0" Foreground="#59697D" FontSize="12"/>
+            <TextBlock Text="{Binding Caption}" ToolTip="{Binding Caption}" TextTrimming="CharacterEllipsis" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Details}" Margin="0,4,0,0" Foreground="{DynamicResource Theme59697D}" FontSize="14"/>
           </StackPanel>
-          <TextBlock Grid.Column="1" Text="{Binding Kind}" VerticalAlignment="Center" Foreground="#506078">
+          <TextBlock Grid.Column="1" Text="{Binding Kind}" VerticalAlignment="Center" Foreground="{DynamicResource Theme506078}">
             <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Note}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
           </TextBlock>
         </Grid></DataTemplate></ListBox.ItemTemplate>
-      </ListBox><TextBlock x:Name="Empty" Text="暂无备份，点击「新建备份」保存当前进度。" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#657185" IsHitTestVisible="False"/></Grid>
+      </ListBox><TextBlock x:Name="Empty" Text="暂无备份，点击「新建备份」保存当前进度。" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource Theme657185}" IsHitTestVisible="False"/></Grid>
     </DockPanel>
   </Border>
   <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16">
     <DockPanel>
-      <TextBlock DockPanel.Dock="Top" Text="存档信息" FontSize="17" FontWeight="SemiBold"/>
-      <TextBlock DockPanel.Dock="Top" x:Name="InfoSlot" Margin="0,4,0,12" Foreground="#58677A"/>
-      <WrapPanel x:Name="LiveDetailsAction" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left"/>
-      <ListBox x:Name="InfoRows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding DisplayName}" ToolTip="{Binding Key}" FontSize="12" Foreground="#58677A" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+      <TextBlock DockPanel.Dock="Top" Text="存档信息" FontSize="19" FontWeight="SemiBold"/>
+      <TextBlock DockPanel.Dock="Top" x:Name="InfoSlot" Margin="0,4,0,12" Foreground="{DynamicResource Theme58677A}"/>
+      <ListBox Background="Transparent" x:Name="InfoRows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding DisplayName}" ToolTip="{Binding Key}" FontSize="14" Foreground="{DynamicResource Theme58677A}" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
   </Border>
   </Grid>
-  <DockPanel Grid.Row="3" Margin="0,14,0,0"><StackPanel x:Name="Actions" DockPanel.Dock="Right" Orientation="Horizontal"/><TextBlock x:Name="Status" VerticalAlignment="Center" Margin="0,0,10,0" TextWrapping="Wrap" Foreground="#475569"/></DockPanel>
+  <Image Grid.Row="2" Source="{DynamicResource HollowBottom}" Height="17" VerticalAlignment="Bottom" Margin="0,0,0,-17" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False"/>
+  <Grid Grid.Row="3" Margin="0,14,0,-10">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel x:Name="Status" Height="72" Margin="0,0,8,0" Background="Transparent" VerticalAlignment="Center" AutomationProperties.Name="近期操作"/>
+    <WrapPanel Grid.Column="1" x:Name="LiveDetailsAction" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <StackPanel Grid.Column="2" x:Name="Actions" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
+  </Grid>
 </Grid>

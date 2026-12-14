@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 public partial class AppWindow {
     bool recoveryMode;
     Button switchList,deleteCustom;
-    void SetupLibraryActions(StackPanel gameActions){
+    void SetupLibraryActions(Panel gameActions){
         switchList=(Button)body.FindName("TimelineTitle");
         switchList.Click+=(s,e)=>{
-            recoveryMode=!recoveryMode;
+            Transitions.Before(this);recoveryMode=!recoveryMode;
             Refresh();
         };
         history.MouseDoubleClick+=(s,e)=>{
@@ -51,23 +51,23 @@ public partial class AppWindow {
             var updated=games.Where(g=>g!=game).ToList();
             SaveConfig(updated);
             games=updated;due.Remove(game);Bind(null);
-            status.Text="已删除自定义游戏配置";
-        }catch(Exception ex){status.Text=ex.Message;}
+            Log("已删除自定义游戏配置");
+        }catch(Exception ex){Log(ex.Message);}
         finally{timer.Start();}
     }
     async void ImportDrop(object sender,DragEventArgs e){
         e.Handled=true;
         if(busy||LibraryGame==null)return;
         var files=e.Data.GetData(DataFormats.FileDrop) as string[];
-        if(files==null||files.Length!=1){status.Text="请每次拖入一个文件、文件夹或 ZIP。";return;}
+        if(files==null||files.Length!=1){Log("请每次拖入一个文件、文件夹或 ZIP。");return;}
         var slots=slotList.Items.Cast<Game>().ToArray();
         var selected=Current;
-        busy=true;body.IsEnabled=false;status.Text="正在识别存档…";
+        busy=true;body.IsEnabled=false;Log("正在识别存档…");
         try{
             var target=await Task.Run(()=>SaveImport.Import(slots,selected,files[0]));
             recoveryMode=false;slotList.SelectedItem=target;Refresh();
-            status.Text="已导入到 "+target.SlotName;
-        }catch(Exception ex){status.Text="导入失败 · "+ex.Message;}
+            Log("已导入到 "+target.SlotName);
+        }catch(Exception ex){Log("导入失败 · "+ex.Message);}
         finally{busy=false;body.IsEnabled=true;}
     }
 }

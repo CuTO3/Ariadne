@@ -1,0 +1,120 @@
+﻿using System;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Xml;
+using System.Web.Script.Serialization;
+using System.Globalization;
+
+// Biome paths and regular map locations adapted from acidflow-noita/noitamap
+// commit 7db8c87de2c42303ce3df974ad08f8ea26557a24, GPL-3.0, see Noita.LICENSE.
+internal class NoitaMap:Window {
+    internal string Slot,Backup;
+    internal readonly Func<Viewport> CaptureView;
+    static bool Player(Stream input,out double x,out double y){
+        x=y=0;
+        try{
+            using(var r=XmlReader.Create(input,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=67108864})){
+                while(r.Read())if(r.NodeType==XmlNodeType.Element){
+                    if(r.Name=="Transform"||r.Name=="_Transform")return double.TryParse(r.GetAttribute("x")??r.GetAttribute("position.x"),NumberStyles.Float,CultureInfo.InvariantCulture,out x)
+                        &&double.TryParse(r.GetAttribute("y")??r.GetAttribute("position.y"),NumberStyles.Float,CultureInfo.InvariantCulture,out y)
+                        &&Math.Abs(x)<1e10&&Math.Abs(y)<1e10;
+                    if(r.Depth>0&&r.Name=="Entity")break;
+                }
+            }
+        }catch(IOException){}catch(XmlException){}catch(UnauthorizedAccessException){}
+        return false;
+    }
+    public NoitaMap(AppWindow owner,Game game,BackupEntry backup,Viewport resume=null){
+        Slot=game.Vault;Backup=backup==null?null:backup.Path;
+        Title="Noita · 世界地图  /  "+(backup==null?game.SlotName:backup.Caption);
+        FontFamily=owner.FontFamily;Icon=owner.Icon;Width=1050;Height=720;MinWidth=680;MinHeight=450;
+        WindowStartupLocation=WindowStartupLocation.CenterScreen;
+        var pane=new DockPanel{Background=AppWindow.Brush("#101C2B")};Content=pane;
+        var side=new StackPanel{Width=230,Margin=new Thickness(18)};
+        pane.Children.Add(side);
+        Action<string,int> text=(s,n)=>side.Children.Add(new TextBlock{Text=s,FontSize=n,Foreground=Brushes.White,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,8)});
+        text("Noita · 世界地图",22);
+        text(backup==null?"当前存档":backup.Caption,15);
+        text("普通世界参考图 · 地形因种子而异。平行世界坐标折回主世界。",13);
+        var bar=new WrapPanel();side.Children.Add(bar);
+        var search=new TextBox{Padding=new Thickness(8),Margin=new Thickness(0,12,0,8)};
+        text("搜索地点或区域",13);side.Children.Add(search);
+        var layers=new MapLayers(pane,new[]{"全部","真理魔球","首领","地标","区域","玩家位置"},null,0);
+        var list=new ListBox{Margin=new Thickness(0,10,0,0),Height=225,Background=AppWindow.Brush("#17293E"),Foreground=Brushes.White,BorderThickness=new Thickness(0),DisplayMemberPath="Key"};
+        side.Children.Add(list);
+        text("滚轮缩放 · 拖动平移 · 点击列表定位",12);
+        var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Hidden,VerticalScrollBarVisibility=ScrollBarVisibility.Hidden};
+        pane.Children.Add(view);
+        var map=new Canvas{Width=2800,Height=5760,Background=pane.Background};view.Content=map;
+        var transform=new ScaleTransform(1,1);map.LayoutTransform=transform;
+        object[] data;
+        using(var reader=new StreamReader(GetType().Assembly.GetManifestResourceStream("NoitaData")))data=(object[])new JavaScriptSerializer().DeserializeObject(reader.ReadToEnd());
+        var places=new System.Collections.Generic.List<Tuple<int,string,Point>>();
+        foreach(object[] zone in (object[])data[0]){
+            var shape=Geometry.Parse((string)zone[2]);
+            var name=((string)zone[0]).Replace('_',' ');
+            var path=new System.Windows.Shapes.Path{Data=shape,Fill=AppWindow.Brush((string)zone[1]),Stroke=Brushes.Black,StrokeThickness=.025,RenderTransform=new ScaleTransform(40,40),ToolTip=name};
+            Canvas.SetTop(path,1920);map.Children.Add(path);
+            var b=shape.Bounds;
+            places.Add(Tuple.Create(4,name,new Point((b.Left+b.Width/2)*40,1920+(b.Top+b.Height/2)*40)));
+        }
+        foreach(object[] p in (object[])data[1])places.Add(Tuple.Create((int)p[0]+1,(string)p[1],new Point((Convert.ToDouble(p[2])/512+35)*40,(Convert.ToDouble(p[3])/512+62)*40)));
+        double x=0,y=0;Point start=new Point(1430,2500);
+        bool found=false;
+        try{
+            if(Backup!=null&&File.Exists(Path.Combine(Backup,"data.zip"))){
+                using(var zip=System.IO.Compression.ZipFile.OpenRead(Path.Combine(Backup,"data.zip"))){
+                    foreach(var e in zip.Entries)if(e.FullName.Replace('\\','/')=="data/player.xml"){
+                        using(var input=e.Open())found=Player(input,out x,out y);
+                        break;
+                    }
+                }
+            }else{
+                string xml=Path.Combine(Backup==null?game.Source:Path.Combine(Backup,"data"),"player.xml");
+                if(File.Exists(xml))using(var input=File.OpenRead(xml))found=Player(input,out x,out y);
+            }
+        }
+        catch(Exception ex){text(ex.Message,13);}
+        if(found){
+            start=new Point(((x/512+35)%70+70)%70*40,(y/512+62)*40);
+            places.Add(Tuple.Create(5,"玩家位置  "+(int)x+", "+(int)y,start));
+        }else text("本存档没有可读取的玩家坐标",13);
+        var pins=new Canvas();map.Children.Add(pins);
+        Action<Point> center=p=>{view.UpdateLayout();view.ScrollToHorizontalOffset(p.X*transform.ScaleX-view.ViewportWidth/2);view.ScrollToVerticalOffset(p.Y*transform.ScaleY-view.ViewportHeight/2);};
+        var ring=new System.Windows.Shapes.Ellipse{Stroke=Brushes.White,StrokeThickness=2,Width=42,Height=42,Visibility=Visibility.Hidden,IsHitTestVisible=false};
+        map.Children.Add(ring);
+        Action refresh=()=>{
+            list.Items.Clear();pins.Children.Clear();ring.Visibility=Visibility.Hidden;
+            foreach(var p in places){
+                if(!layers.Includes(p.Item1)||p.Item2.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
+                var row=new System.Collections.Generic.KeyValuePair<string,Point>(p.Item2,p.Item3);list.Items.Add(row);
+
+                var dot=new System.Windows.Shapes.Ellipse{Width=20,Height=20,Stroke=Brushes.Black,StrokeThickness=2,Cursor=Cursors.Hand,ToolTip=p.Item2,Fill=new Brush[]{null,Brushes.Gold,Brushes.Salmon,Brushes.LightSkyBlue,Brushes.White,Brushes.SpringGreen}[p.Item1]};
+                Canvas.SetLeft(dot,p.Item3.X-10);Canvas.SetTop(dot,p.Item3.Y-10);pins.Children.Add(dot);
+                dot.MouseLeftButtonDown+=(s,e)=>{e.Handled=true;list.SelectedItem=row;list.ScrollIntoView(row);};
+            }
+        };
+        list.SelectionChanged+=(s,e)=>{if(list.SelectedIndex<0)return;var p=((System.Collections.Generic.KeyValuePair<string,Point>)list.SelectedItem).Value;
+            Canvas.SetLeft(ring,p.X-21);Canvas.SetTop(ring,p.Y-21);ring.Visibility=Visibility.Visible;center(p);};
+        layers.Changed=refresh;search.TextChanged+=(s,e)=>refresh();refresh();
+        Action reset=()=>{transform.ScaleX=transform.ScaleY=Math.Max(.1,view.ActualWidth/2800);center(new Point(1400,2880));};
+        bar.Children.Add(AppWindow.Button("主世界",false,reset));bar.Children.Add(AppWindow.Button("起始视角",false,()=>{transform.ScaleX=transform.ScaleY=1;center(start);}));
+        CaptureView=()=>new Viewport{Scale=transform.ScaleX,X=view.HorizontalOffset,Y=view.VerticalOffset,Layers=layers.Mask,Search=search.Text};
+        Loaded+=(s,e)=>{
+            if(resume==null){center(start);return;}
+            layers.Select(resume.Filter,resume.Layers);search.Text=resume.Search??"";
+            transform.ScaleX=transform.ScaleY=Math.Max(.06,Math.Min(4,resume.Scale));view.UpdateLayout();
+            view.ScrollToHorizontalOffset(resume.X);view.ScrollToVerticalOffset(resume.Y);
+        };
+        view.PreviewMouseWheel+=(s,e)=>{var pos=e.GetPosition(map);var mouse=e.GetPosition(view);
+            double z=Math.Min(4,Math.Max(.06,transform.ScaleX*(e.Delta>0?1.25:.8)));transform.ScaleX=transform.ScaleY=z;view.UpdateLayout();
+            view.ScrollToHorizontalOffset(pos.X*z-mouse.X);view.ScrollToVerticalOffset(pos.Y*z-mouse.Y);e.Handled=true;};
+        Point drag=new Point();
+        map.MouseLeftButtonDown+=(s,e)=>{drag=e.GetPosition(view);drag.Offset(view.HorizontalOffset,view.VerticalOffset);map.CaptureMouse();};
+        map.MouseMove+=(s,e)=>{if(map.IsMouseCaptured){var p=e.GetPosition(view);view.ScrollToHorizontalOffset(drag.X-p.X);view.ScrollToVerticalOffset(drag.Y-p.Y);}};
+        map.MouseLeftButtonUp+=(s,e)=>map.ReleaseMouseCapture();
+    }
+}

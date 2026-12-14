@@ -14,17 +14,20 @@ public partial class AppWindow : Window {
     static string home=Path.Combine(root,"data");
     static string config=Path.Combine(root,"var","games.xml");
     List<Game> games=new List<Game>();
-    ComboBox library=new ComboBox();ListBox history=new ListBox();TextBlock source=new TextBlock(),status=new TextBlock();
+    ComboBox library=new ComboBox();ListBox history=new ListBox();TextBlock source=new TextBlock();
     Grid body;
     TextBlock policy,count,empty;
     Button restore,backup,liveDetails;
+    uint scannedSteam;
     bool busy;
     Dictionary<Game,DateTime> due=new Dictionary<Game,DateTime>();
     System.Windows.Threading.DispatcherTimer timer=new System.Windows.Threading.DispatcherTimer();
-    internal static System.Windows.Media.Brush Brush(string s){return (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFromString(s);}
+    internal static System.Windows.Media.Brush Brush(string s){return Appearance.Ink(s);}
     internal static Button Button(string title,bool primary,Action click){
         var b=new Button{Content=title,Foreground=Brush(primary?"White":"#263344"),Background=Brush(primary?"#007AFF":"#E8EBF0"),Padding=new Thickness(15,8,15,8),Margin=new Thickness(0,0,8,0),Cursor=System.Windows.Input.Cursors.Hand};
-        b.Template=(ControlTemplate)XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border x:Name='box' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' CornerRadius='9' Background='{TemplateBinding Background}' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsEnabled' Value='False'><Setter TargetName='box' Property='Opacity' Value='0.45'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='box' Property='Opacity' Value='0.8'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
+        if(!Application.Current.Resources.Contains("DayButton"))Application.Current.Resources["DayButton"]=(ControlTemplate)XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border x:Name='box' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' CornerRadius='9' Background='{TemplateBinding Background}' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsEnabled' Value='False'><Setter TargetName='box' Property='Opacity' Value='0.45'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='box' Property='Opacity' Value='0.8'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
+        if(!Appearance.Night)Application.Current.Resources["ActionTemplate"]=Application.Current.Resources["DayButton"];
+        b.SetResourceReference(Control.TemplateProperty,"ActionTemplate");
         b.Click+=(s,e)=>click();return b;
     }
     static TextBlock Heading(string s,int size){return new TextBlock{Text=s,FontSize=size,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,12,0,9)};}
@@ -35,35 +38,73 @@ public partial class AppWindow : Window {
         var previous=preserve?Current:null;
         bool keepRecovery=preserve&&recoveryMode;
         try{
+            scannedSteam=Slots.ActiveSteam();
             var slots=LibraryGame==null?new List<Game>():Slots.Read(LibraryGame);
 
+            if(LibraryGame!=null&&LibraryGame.Preset=="silksong"&&slots.Count==0)Log("检测到多个账号，请登录 Steam 后刷新");
             slotList.ItemsSource=slots;
             slotList.SelectedItem=previous==null?null:slots.FirstOrDefault(x=>x.Vault==previous.Vault);
+            if(Current==null&&LibraryGame!=null)slotList.SelectedItem=slots.FirstOrDefault(x=>x.Live)??slots.FirstOrDefault();
             recoveryMode=keepRecovery&&Current!=null;
             ((TextBlock)body.FindName("SlotCount")).Text=slots.Count(x=>x.Live)+" / "+slots.Count;
-        }catch(Exception ex){slotList.ItemsSource=null;status.Text=ex.Message;}
+        }catch(Exception ex){slotList.ItemsSource=null;Log(ex.Message);}
         Refresh();
     }
+    void InstallFrame(){
+        System.Windows.Shell.WindowChrome.SetWindowChrome(this,new System.Windows.Shell.WindowChrome{
+            CaptionHeight=58,ResizeBorderThickness=new Thickness(6),GlassFrameThickness=new Thickness(0),
+            CornerRadius=new CornerRadius(16),UseAeroCaptionButtons=false
+        });
+        foreach(string name in new[]{"GlobalSettings","HelpButton","WindowActions","HomeLink","GameTitle"})
+            System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome((UIElement)body.FindName(name),true);
+        var maximize=(Button)body.FindName("MaximizeWindow");
+        ((Button)body.FindName("MinimizeWindow")).Click+=(s,e)=>SystemCommands.MinimizeWindow(this);
+        ((Button)body.FindName("CloseWindow")).Click+=(s,e)=>Close();
+        maximize.Click+=(s,e)=>{
+            if(WindowState==WindowState.Maximized)SystemCommands.RestoreWindow(this);
+            else SystemCommands.MaximizeWindow(this);
+        };
+        StateChanged+=(s,e)=>{
+            bool big=WindowState==WindowState.Maximized;
+            var label=big?"还原":"最大化";
+            maximize.ToolTip=label;
+            System.Windows.Automation.AutomationProperties.SetName(maximize,label);
+            ((System.Windows.Shapes.Path)body.FindName("MaxGlyph")).Data=System.Windows.Media.Geometry.Parse(
+                big?"M1,4 H9 V12 H1 Z M4,4 V1 H12 V9 H9":"M1,1 H11 V11 H1 Z");
+        };
+    }
     public AppWindow(){
+        Appearance.Init(root);
+        skipHome=File.Exists(StartupFile);defaults=CaptureVideo();
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream("AppIcon")){
             var decoder=new System.Windows.Media.Imaging.IconBitmapDecoder(stream,System.Windows.Media.Imaging.BitmapCreateOptions.None,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
             Icon=decoder.Frames[decoder.Frames.Count-1];
         }
-        Title="SavingController · 存档库";Width=Math.Min(1040,SystemParameters.WorkArea.Width);Height=670;MinWidth=790;MinHeight=530;WindowStartupLocation=WindowStartupLocation.CenterScreen;
-        Background=Brush("#F5F5F7");Foreground=Brush("#1D1D1F");FontFamily=new System.Windows.Media.FontFamily("Microsoft YaHei UI");FontSize=14;
+        Title="归线 Ariadne · 存档库";Width=Math.Min(1040,SystemParameters.WorkArea.Width);Height=670;MinWidth=790;MinHeight=530;WindowStartupLocation=WindowStartupLocation.CenterScreen;
+        SetResourceReference(BackgroundProperty,"Page");SetResourceReference(ForegroundProperty,"Theme1D1D1F");SetResourceReference(FontFamilyProperty,"BodyFont");FontSize=16;
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream("LibraryLayout"))
             body=(Grid)XamlReader.Load(stream);
         Content=body;
+        InstallFrame();
+        ((Button)body.FindName("GlobalSettings")).Click+=(s,e)=>GlobalSettings();
         ((Button)body.FindName("HelpButton")).Click+=(s,e)=>ShowGuide();
-        ((Image)body.FindName("Brand")).Source=Icon;
+        gamePreferences=(Border)body.FindName("GamePreferences");
+        body.Children.Remove(gamePreferences);
+        var titleButton=(Button)body.FindName("GameTitle");
+        titleButton.Click+=(s,e)=>GamePicker(titleButton);
         library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
-        source=(TextBlock)body.FindName("Source");status=(TextBlock)body.FindName("Status");
+        source=(TextBlock)body.FindName("Source");InitLog();
         policy=(TextBlock)body.FindName("Policy");count=(TextBlock)body.FindName("Count");empty=(TextBlock)body.FindName("Empty");
         slotList=(ListBox)body.FindName("Slots");
-        slotList.SelectionChanged+=(s,e)=>{recoveryMode=false;Refresh();};
-        var gameActions=(StackPanel)body.FindName("GameActions");
-        gameActions.Children.Add(Button("添加游戏",false,()=>Edit(null)));
-        gameActions.Children.Add(Button("设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
+        slotList.SelectionChanged+=(s,e)=>{
+            if(IsLoaded&&Current!=null&&slotList.IsKeyboardFocusWithin){
+                Transitions.Before(this);Log(Current.Name+" · 已切换槽位");
+            }
+            recoveryMode=false;Refresh();
+        };
+        var gameActions=(WrapPanel)body.FindName("GameActions");
+        ((Button)body.FindName("ChooseGame")).Click+=(s,e)=>ListGames(true);
+        gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
         gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
         var actions=(StackPanel)body.FindName("Actions");
         restore=Button("恢复选中备份",false,ConfirmRestore);
@@ -72,11 +113,17 @@ public partial class AppWindow : Window {
         actions.Children.Add(restore);actions.Children.Add(backup);
         liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
-        silkButton=Button("探索清单",true,()=>ShowSilkChecklist(false));
+        silkButton=Button("探索清单",true,()=>{
+            if(Current!=null&&Current.Preset=="noita")Track(new NoitaMap(this,Current,null));
+            else ShowSilkChecklist(false);
+        });
         infoActions.Children.Add(silkButton);
-        infoActions.Children.Add(liveDetails);
+        foreach(var button in new[]{silkButton,restore,backup,liveDetails})button.FontSize=19;
+        silkButton.Margin=new Thickness(0);
+        gameActions.Children.Add(liveDetails);
+        foreach(Button b in gameActions.Children.OfType<Button>())b.FontSize=18;
         SetupLibraryActions(gameActions);
-        history.SelectionChanged+=(sender,args)=>restore.IsEnabled=history.SelectedItem!=null;
+        history.SelectionChanged+=(sender,args)=>{if(history.IsKeyboardFocusWithin)Transitions.Before(this);restore.IsEnabled=history.SelectedItem!=null;};
         if(File.Exists(config))using(var f=File.OpenRead(config))games=(List<Game>)new XmlSerializer(typeof(List<Game>)).Deserialize(f);
         foreach(var game in games){
             if(!ValidFolder(game.GameFolder))throw new InvalidDataException("配置中的游戏目录名称无效。");
@@ -84,12 +131,22 @@ public partial class AppWindow : Window {
         }
         Presets.Load(games,home);
         if(!File.Exists(config))SaveConfig(games);
-        library.SelectionChanged+=(s,e)=>{UpdateGameIcon();Scan(false);};Bind(games.FirstOrDefault());
+        library.SelectionChanged+=(s,e)=>{
+            if(IsLoaded&&LibraryGame!=null){
+                Transitions.Before(this);Log(LibraryGame.Name+" · 已切换游戏");
+            }
+            if(LibraryGame!=null)LoadVideo(LibraryGame);
+            UpdateGameIcon();Scan(false);
+        };var last=ReadSession();
+        Bind(games.FirstOrDefault(x=>x.GameFolder==last.Game&&!x.Removed)??games.FirstOrDefault());
+        Resume(last);
+        SetupLanding();ShowLanding(!SkipHome);
         foreach(var g in games)Schedule(g);
+        timer.Tick+=(s,e)=>{if(!busy&&IsEnabled&&LibraryGame!=null&&LibraryGame.Preset=="silksong"&&scannedSteam!=Slots.ActiveSteam())Scan(false);};
         timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>!x.Removed && x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
-        Closing+=(s,e)=>{if(busy)e.Cancel=true;};
+        Closing+=(s,e)=>{if(busy)e.Cancel=true;else Remember();};
     }
-    bool IsActiveDialogClosed(){return OwnedWindows.Count==0;}
+    bool IsActiveDialogClosed(){return settings==null&&OwnedWindows.Count==0;}
     static bool ValidFolder(string name){
         return !String.IsNullOrWhiteSpace(name)&&name.IndexOfAny(Path.GetInvalidFileNameChars())<0
             &&!name.EndsWith(".")&&!name.EndsWith(" ")&&!System.Text.RegularExpressions.Regex.IsMatch(name,@"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
@@ -102,9 +159,9 @@ public partial class AppWindow : Window {
     }
     void Schedule(Game g){due[g]=DateTime.Now.AddMinutes(g.Minutes);}
     void Bind(Game g){
-        var visible=games.Where(x=>!x.Removed).ToList();
+        var visible=games.Where(x=>!x.Removed&&!x.Hidden).ToList();
         library.ItemsSource=null;library.ItemsSource=visible;
-        library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();Refresh();
+        library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();if(LibraryGame==null)UpdateGameIcon();Refresh();
     }
     void Refresh(){
         var g=LibraryGame;
@@ -121,23 +178,30 @@ public partial class AppWindow : Window {
         if(g!=null)empty.Text=recoveryMode?"回档前自动保存的进度会显示在这里":"拖入存档文件、文件夹或 ZIP 导入备份";
         empty.TextWrapping=TextWrapping.Wrap;
         try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
-        catch(Exception ex){history.ItemsSource=null;status.Text=ex.Message;}
+        catch(Exception ex){history.ItemsSource=null;Log(ex.Message);}
         history.SelectedIndex=0;
         count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
         restore.IsEnabled=history.SelectedItem!=null;
-        silkButton.Visibility=LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
-        silkButton.IsEnabled=g!=null&&g.Live;
-        liveDetails.IsEnabled=g!=null&&g.Live;
+        bool noita=LibraryGame!=null&&LibraryGame.Preset=="noita";
+        silkButton.Content=noita?"世界地图":"探索清单";
+        silkButton.Visibility=noita||LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        silkButton.IsEnabled=g!=null&&(g.Live||noita);
+        liveDetails.IsEnabled=g!=null&&g.Live||slotList.Items.Cast<Game>().Any(x=>x.Live);
         LoadInfo(g);
         backup.IsEnabled=g!=null&&g.Live;
     }
     void UpdateGameIcon(){
+        var title=(TextBlock)body.FindName("GameName");
+        title.Text=LibraryGame==null?"切换游戏":LibraryGame.Name;
+        ((TextBlock)body.FindName("PrefName")).Text=LibraryGame==null?"暂无可见游戏":LibraryGame.Name;
+        var brand=(Image)body.FindName("Brand");
+        brand.Source=Icon;
         var img=(Image)body.FindName("GameIcon");
         img.Source=Icon;
         if(LibraryGame==null)return;
         img.ToolTip=LibraryGame.Name;
-        img.Source=GameIcons.Find(LibraryGame)??Icon;
+        brand.Source=img.Source=GameIcons.Find(LibraryGame)??Icon;
     }
     int infoRequest;
     static bool VisibleField(Game game,ProgressInfo.Detail row){
@@ -150,7 +214,7 @@ public partial class AppWindow : Window {
             row.Alias=aliases.TryGetValue(row.FieldId,out name)?name:"";
         }
     }
-    async void LoadInfo(Game slot){
+    void LoadInfo(Game slot){
         int request=++infoRequest;
         var owner=LibraryGame;
         var label=(TextBlock)body.FindName("InfoSlot");
@@ -158,31 +222,54 @@ public partial class AppWindow : Window {
         list.ItemsSource=null;
         label.Text=slot==null?"请选择槽位":slot.SlotName+(slot.Live?"":" · 空槽位");
         if(slot==null||!slot.Live)return;
-        try{
-            var rows=await Task.Run(()=>ProgressInfo.All(slot,slot.Source));
-            if(request!=infoRequest)return;
-            var selected=rows.Where(r=>VisibleField(owner,r)).ToList();
-            ApplyLabels(owner,selected);
-            list.ItemsSource=selected;
-            if(selected.Count==0)label.Text=slot.SlotName+" · 尚无可显示的字段";
-        }catch(Exception ex){if(request==infoRequest)label.Text="读取失败 · "+ex.Message;}
+        // Selection can change during construction, before Application.Run installs
+        // the WPF synchronization context. Coalesce startup requests on the UI queue.
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background,new Action(()=>{
+            if(request!=infoRequest||!IsLoaded)return;
+            Task.Run(()=>{
+                List<ProgressInfo.Detail> rows=null;
+                string failure=null;
+                try{rows=ProgressInfo.All(slot,slot.Source);}
+                catch(Exception ex){failure=ex.Message;}
+                if(Dispatcher.HasShutdownStarted)return;
+                Dispatcher.BeginInvoke(new Action(()=>{
+                    if(request!=infoRequest||!IsLoaded)return;
+                    if(failure!=null){label.Text="读取失败 · "+failure;return;}
+                    try{
+                        var selected=rows.Where(r=>VisibleField(owner,r)).ToList();
+                        ApplyLabels(owner,selected);
+                        list.ItemsSource=selected;
+                        if(selected.Count==0)label.Text=slot.SlotName+" · 尚无可显示的字段";
+                    }catch(Exception ex){label.Text="读取失败 · "+ex.Message;}
+                }));
+            });
+        }));
     }
     void ShowDetails(bool snapshot,Window parent=null){
         Game game=Current;
+        if(!snapshot&&(game==null||!game.Live))game=slotList.Items.Cast<Game>().FirstOrDefault(x=>x.Live);
         var entry=history.SelectedItem as BackupEntry;
         if(game==null || (snapshot && entry==null))return;
         string root=snapshot?Path.Combine(entry.Path,"data"):game.Source;
         var window=new Window{Owner=parent??this,Icon=Icon,Title=snapshot?"备份详情":"存档详情",Width=820,Height=600,MinWidth=460,MinHeight=350,
-            WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily,FontSize=14,Background=Background};
+            WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily,FontSize=16,Background=Background};
         var screen=new DockPanel{Margin=new Thickness(20)};
         window.Content=screen;
         var head=new StackPanel();DockPanel.SetDock(head,Dock.Top);screen.Children.Add(head);
         head.Children.Add(Heading(game.Name,22));
         if(snapshot)head.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Caption});
-        var label=new TextBlock{Text="正在读取存档…",Margin=new Thickness(0,8,0,4)};
-        head.Children.Add(label);
-        var search=new TextBox{Padding=new Thickness(8),Margin=new Thickness(0,0,0,10)};
-        head.Children.Add(search);
+        window.Foreground=Foreground;
+        var bar=new DockPanel{Margin=new Thickness(0,16,0,14)};
+        var label=new TextBlock{Text="读取中…",Foreground=Brush("#58677A"),VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(16,0,0,0)};
+        DockPanel.SetDock(label,Dock.Right);bar.Children.Add(label);
+        var search=new TextBox{Padding=new Thickness(10,7,10,7),BorderThickness=new Thickness(0),Foreground=Foreground,Background=System.Windows.Media.Brushes.Transparent};
+        var input=new Grid();
+        input.Children.Add(search);
+        var hint=new TextBlock{Text="搜索字段、原名或值",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(12,0,0,0),IsHitTestVisible=false,Opacity=.65};
+        input.Children.Add(hint);
+        search.TextChanged+=(s,e)=>hint.Visibility=search.Text.Length==0?Visibility.Visible:Visibility.Collapsed;
+        bar.Children.Add(new Border{Child=input,Background=Brush("#FFFFFF"),BorderBrush=Brush("#CAD3DE"),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(7)});
+        head.Children.Add(bar);
         var owner=LibraryGame;
         List<ProgressInfo.Detail> choices=null;
         if(!snapshot){
@@ -208,21 +295,38 @@ public partial class AppWindow : Window {
         }
         var list=new DataGrid{IsReadOnly=true,AutoGenerateColumns=false,CanUserAddRows=false,HeadersVisibility=DataGridHeadersVisibility.Column,
             GridLinesVisibility=DataGridGridLinesVisibility.Horizontal,HorizontalGridLinesBrush=Brush("#EEF1F5"),
-            Background=Brush("White"),BorderThickness=new Thickness(0),RowHeight=30,EnableRowVirtualization=true};
+            Background=Brush("#FFFFFF"),BorderThickness=new Thickness(0),RowHeight=36,EnableRowVirtualization=true,RowBackground=Brush("#FFFFFF"),Foreground=Foreground};
+        var header=new Style(typeof(System.Windows.Controls.Primitives.DataGridColumnHeader));
+        header.Setters.Add(new Setter(Control.BackgroundProperty,Brush("#E8EBF0")));
+        header.Setters.Add(new Setter(Control.ForegroundProperty,Foreground));
+        header.Setters.Add(new Setter(Control.PaddingProperty,new Thickness(12,9,12,9)));
+        header.Setters.Add(new Setter(Control.BorderThicknessProperty,new Thickness(0)));
+        list.ColumnHeaderStyle=header;
+        var scrollStyle=body.TryFindResource(typeof(System.Windows.Controls.Primitives.ScrollBar));
+        if(scrollStyle!=null)list.Resources[typeof(System.Windows.Controls.Primitives.ScrollBar)]=scrollStyle;
+        Func<string,string,DataGridTextColumn> column=(name,key)=>{
+            var style=new Style(typeof(TextBlock));
+            style.Setters.Add(new Setter(FrameworkElement.MarginProperty,new Thickness(10,0,10,0)));
+            style.Setters.Add(new Setter(FrameworkElement.VerticalAlignmentProperty,VerticalAlignment.Center));
+            style.Setters.Add(new Setter(TextBlock.TextTrimmingProperty,TextTrimming.CharacterEllipsis));
+            style.Setters.Add(new Setter(FrameworkElement.ToolTipProperty,new System.Windows.Data.Binding(key=="DisplayName"?"Key":key)));
+            return new DataGridTextColumn{Header=name,ElementStyle=style,Binding=new System.Windows.Data.Binding(key),Width=new DataGridLength(1,DataGridLengthUnitType.Star)};
+        };
         if(!snapshot){
             var template=(DataTemplate)XamlReader.Parse("<DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'><CheckBox HorizontalAlignment='Center' VerticalAlignment='Center' IsChecked='{Binding Checked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}'/></DataTemplate>");
             list.Columns.Add(new DataGridTemplateColumn{Header="显示",CellTemplate=template,Width=54});
         }
-        list.Columns.Add(new DataGridTextColumn{Header="原始字段",Binding=new System.Windows.Data.Binding("Key"),Width=new DataGridLength(1.35,DataGridLengthUnitType.Star)});
+        list.Columns.Add(column(snapshot?"字段":"原始字段",snapshot?"DisplayName":"Key"));
         if(!snapshot){
             var editor=(DataTemplate)XamlReader.Parse("<DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'><TextBox AutomationProperties.Name='显示名称' MaxLength='100' Margin='2' Padding='4,1' BorderBrush='#CFD4DC' ToolTip='留空时使用原始字段名' Text='{Binding Alias, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}'/></DataTemplate>");
             list.Columns.Add(new DataGridTemplateColumn{Header="显示名称（可修改）",CellTemplate=editor,Width=new DataGridLength(1,DataGridLengthUnitType.Star)});
-        }else list.Columns.Add(new DataGridTextColumn{Header="显示名称",Binding=new System.Windows.Data.Binding("DisplayName"),Width=new DataGridLength(1,DataGridLengthUnitType.Star)});
-        list.Columns.Add(new DataGridTextColumn{Header="值",Binding=new System.Windows.Data.Binding("Value"),Width=new DataGridLength(1,DataGridLengthUnitType.Star)});
+        }
+        list.Columns.Add(column("值","Value"));
         screen.Children.Add(list);
         window.Loaded+=async (sender,args)=>{
             try{
-                var rows=await Task.Run(()=>ProgressInfo.All(game,root));
+                var rows=await Task.Run(()=>snapshot?SnapshotData.Read(entry.Path,path=>ProgressInfo.All(game,Path.Combine(path,"data"))):ProgressInfo.All(game,root));
+                if(snapshot)foreach(var row in rows)if(row.Key=="读取位置")row.Value=File.Exists(root+".zip")?root+".zip":root;
                 if(!window.IsVisible)return;
                 ApplyLabels(owner,rows);
                 choices=rows;
@@ -235,7 +339,7 @@ public partial class AppWindow : Window {
                         var row=(ProgressInfo.Detail)item;
                         return row.DisplayName.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0||row.Key.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0||row.Value.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0;
                     };
-                    label.Text="搜索字段或值  ·  "+view.Count+" / "+rows.Count+" 项";
+                    label.Text=term.Length==0?rows.Count.ToString("N0")+" 项":view.Count+" / "+rows.Count+" 项";
                 };
                 search.TextChanged+=(s,e)=>filter();filter();search.Focus();
             }catch(Exception ex){label.Text="读取失败 · "+ex.Message;}
@@ -254,23 +358,32 @@ public partial class AppWindow : Window {
         panel.Children.Add(Heading(creating?game.Name:"备份设置",22));
         if(!creating){
             var details=new StackPanel();
-            details.Children.Add(new TextBlock{Text=game.Name,FontSize=16,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
-            details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,12)});
+            details.Children.Add(new TextBlock{Text=game.Name,FontSize=18,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
+            details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,0)});
             var tools=new WrapPanel();
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
+            if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong")tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
             tools.Children.Add(Button("打开文件夹",false,()=>{
                 try{System.Diagnostics.Process.Start(entry.Path);}
                 catch(Exception ex){MessageBox.Show(dialog,ex.Message);}
             }));
-            details.Children.Add(tools);
-            panel.Children.Add(new Border{Background=Brush("White"),CornerRadius=new CornerRadius(12),Padding=new Thickness(16),Child=details});
+            panel.Children.Add(new Border{Background=Brush("#FFFFFF"),CornerRadius=new CornerRadius(12),Padding=new Thickness(16),Child=details});
+            tools.Margin=new Thickness(0,10,0,0);
+            tools.HorizontalAlignment=HorizontalAlignment.Center;
+            panel.Children.Add(tools);
         }
         panel.Children.Add(Heading("进度备注（可选）",14));
         var input=new TextBox{Text=creating?"":entry.Note,MaxLength=240,TextWrapping=TextWrapping.Wrap,
             MinHeight=62,Padding=new Thickness(9),BorderBrush=Brush("#CCD4DE")};
-        panel.Children.Add(input);
-        input.Margin=new Thickness(0,0,0,18);
+        input.BorderThickness=new Thickness(0);input.FocusVisualStyle=null;
+        input.Foreground=Brush("#1D1D1F");input.Background=System.Windows.Media.Brushes.Transparent;
+        input.CaretBrush=Brush("#1D1D1F");
+        var noteFrame=new Border{Child=input,Padding=new Thickness(3),Margin=new Thickness(0,0,0,18),
+            CornerRadius=new CornerRadius(9),BorderThickness=new Thickness(1),BorderBrush=Brush("#CCD4DE"),Background=Brush("#FFFFFF")};
+        input.GotKeyboardFocus+=(s,e)=>noteFrame.BorderBrush=Brush("#83A9DC");
+        input.LostKeyboardFocus+=(s,e)=>noteFrame.BorderBrush=Brush("#CCD4DE");
+        panel.Children.Add(noteFrame);
         var footer=new DockPanel();
         panel.Children.Add(footer);
         if(!creating){
@@ -292,8 +405,8 @@ public partial class AppWindow : Window {
             if(creating){Run(game,null,false,note);return;}
             Saves.SetNote(entry.Path,note);
             Refresh();history.SelectedValue=entry.Path;history.ScrollIntoView(history.SelectedItem);
-            status.Text=note.Length==0?"备注已清除":"备注已保存";
-        }catch(Exception ex){status.Text="操作失败 · "+ex.Message;}
+            Log(note.Length==0?"备注已清除":"备注已保存");
+        }catch(Exception ex){Log("操作失败 · "+ex.Message);}
         finally{timer.Start();}
     }
     void ConfirmDelete(Window dialog,Game slot,BackupEntry entry){
@@ -303,8 +416,8 @@ public partial class AppWindow : Window {
             string message=slot.Name+"\n"+entry.Details+" · "+entry.Caption+"\n\n删除这份备份？";
             if(MessageBox.Show(dialog,message,"删除备份",MessageBoxButton.OKCancel,MessageBoxImage.Warning,MessageBoxResult.Cancel)!=MessageBoxResult.OK)return;
             Saves.DeleteSnapshot(slot,entry.Path);
-            dialog.DialogResult=false;status.Text="备份已删除";Refresh();
-        }catch(OperationCanceledException){status.Text="已取消删除";}
+            dialog.DialogResult=false;Log("备份已删除");Refresh();
+        }catch(OperationCanceledException){Log("已取消删除");}
         catch(Exception ex){MessageBox.Show(dialog,ex.Message,"删除失败");}
         finally{busy=false;}
     }
@@ -314,25 +427,49 @@ public partial class AppWindow : Window {
         if(removed)due.Remove(game);else Schedule(game);
         Bind(removed?null:game);
         dialog.Close();
-        status.Text=game.Name+(removed?" · 已从列表移除":" · 已重新加入");
+        Log(game.Name+(removed?" · 已从列表移除":" · 已重新加入"));
+    }
+    bool ConfirmReplacement(string message){
+        var confirm=new Window{Title="确认恢复存档",Owner=this,Icon=Icon,Width=462,SizeToContent=SizeToContent.Height,
+            FontFamily=FontFamily,FontSize=17,Foreground=Foreground,Background=Background,ShowInTaskbar=false,
+            WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize};
+        var panel=new StackPanel{Margin=new Thickness(24,20,24,22)};
+        confirm.Content=panel;
+        panel.Children.Add(new TextBlock{Text="恢复此备份？",FontSize=24,FontWeight=FontWeights.SemiBold});
+        panel.Children.Add(new TextBlock{Text=message,TextWrapping=TextWrapping.Wrap,LineHeight=24,Margin=new Thickness(0,16,0,20)});
+        var line=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
+        var cancel=Button("取消",false,()=>confirm.DialogResult=false);cancel.IsCancel=true;
+        var accept=Button("确认恢复",true,()=>confirm.DialogResult=true);
+        accept.SetResourceReference(Control.TemplateProperty,"DayButton");
+        accept.Background=new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(255,187,94));
+        accept.Foreground=System.Windows.Media.Brushes.Black;
+        accept.FontWeight=FontWeights.Bold;
+        accept.Margin=new Thickness(8,0,0,0);
+        line.Children.Add(cancel);line.Children.Add(accept);
+        panel.Children.Add(line);
+        confirm.Loaded+=(s,e)=>cancel.Focus();
+        return confirm.ShowDialog()==true;
     }
     void ConfirmRestore(){
         var entry=history.SelectedItem as BackupEntry;var g=Current;
         if(entry==null||g==null)return;
         string message="将 "+g.Name+" 恢复到 "+entry.Date+" "+entry.Time+"（"+entry.Kind+"）。"+(entry.Note.Length==0?"":"\n备注："+entry.Note)+"\n\n请先退出游戏。现有进度会在替换前备份。";
         if(entry.Kind=="导入备份")message+="\n导入备份只替换其中包含的文件。";
-        if(MessageBox.Show(this,message,"确认恢复存档",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)Run(g,entry.Path);
+        if(ConfirmReplacement(message))Run(g,entry.Path);
     }
     async void Run(Game g,string snapshot,bool automatic=false,string note=""){
         if(g==null||busy)return;
+        if(!automatic&&g.Preset=="silksong"&&scannedSteam!=Slots.ActiveSteam()){
+            Scan(false);Log("Steam 账号已切换，请重新选择槽位");return;
+        }
         if(snapshot==null&&!automatic)recoveryMode=false;
-        busy=true;body.IsEnabled=false;status.Text=g.Name+" · 正在处理…";
-        try{await Task.Run(()=>Saves.Run(g,snapshot,automatic,note));status.Text=g.Name+(snapshot==null?" · 备份完成":" · 已恢复");}
-        catch(Exception ex){status.Text="操作失败 · "+ex.Message;}finally{if(automatic)Schedule(g);busy=false;body.IsEnabled=true;Scan(true);}
+        busy=true;body.IsEnabled=false;Log(g.Name+(snapshot==null?" · 正在备份…":" · 正在恢复备份…"));
+        try{await Task.Run(()=>Saves.Run(g,snapshot,automatic,note));Log(g.Name+(snapshot==null?" · 备份完成":" · 已恢复"));}
+        catch(Exception ex){Log("操作失败 · "+ex.Message);}finally{if(automatic)Schedule(g);busy=false;body.IsEnabled=true;Scan(true);}
     }
     void ShowGuide(){
         var window=new Window{Title="使用教程",Owner=this,Icon=Icon,Width=540,Height=530,MinWidth=380,MinHeight=320,
-            WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};
+            WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=16};
         var panel=new StackPanel{Margin=new Thickness(24,10,24,20)};
         window.Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         Action<string,string> section=(title,text)=>{
@@ -340,27 +477,27 @@ public partial class AppWindow : Window {
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
         };
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
-        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」里可调整自动备份间隔和恢复备份上限。");
+        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「存储设置」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
         section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
-        section("自定义信息","点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
+        section("自定义信息","进入「设置」中的「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
         section("找不到存档时","先在游戏中保存一次。点击「设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
         window.ShowDialog();
     }
     void Edit(Game g){
-        var w=new Window{Owner=this,Icon=Icon,Title=g==null?"添加游戏":"游戏设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.CanResizeWithGrip,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=14};
+        var w=new Window{Owner=this,Icon=Icon,Title=g==null?"添加游戏":"游戏设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.CanResizeWithGrip,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=16};
         var shell=new DockPanel();w.Content=shell;
         var footer=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(24,14,16,16)};
-        var bar=new Border{Child=footer,Background=Brush("White"),BorderBrush=Brush("#DFE2E7"),BorderThickness=new Thickness(0,1,0,0)};
+        var bar=new Border{Child=footer,Background=Brush("#FFFFFF"),BorderBrush=Brush("#DFE2E7"),BorderThickness=new Thickness(0,1,0,0)};
         DockPanel.SetDock(bar,Dock.Bottom);shell.Children.Add(bar);
         var p=new StackPanel{Margin=new Thickness(24,6,24,22)};
         shell.Children.Add(new ScrollViewer{Content=p,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
         Func<Panel,string,string,TextBox> field=(parent,label,value)=>{
             var group=new StackPanel{Margin=new Thickness(0,14,0,0)};parent.Children.Add(group);
             group.Children.Add(new TextBlock{Text=label,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6)});
-            var t=new TextBox{Text=value,Padding=new Thickness(9,6,9,6),BorderThickness=new Thickness(0),Background=Brush("White")};
-            group.Children.Add(new Border{Child=t,Background=Brush("White"),Padding=new Thickness(3),CornerRadius=new CornerRadius(8),BorderBrush=Brush("#CFD4DC"),BorderThickness=new Thickness(1)});
+            var t=new TextBox{Text=value,Padding=new Thickness(9,6,9,6),BorderThickness=new Thickness(0),Background=Brush("#FFFFFF")};
+            group.Children.Add(new Border{Child=t,Background=Brush("#FFFFFF"),Padding=new Thickness(3),CornerRadius=new CornerRadius(8),BorderBrush=Brush("#CFD4DC"),BorderThickness=new Thickness(1)});
             return t;
         };
         if(g==null&&games.Any(x=>x.Removed)){
@@ -389,12 +526,6 @@ public partial class AppWindow : Window {
         }));
         SlotSetup setup=null;
         if(g==null||g.Preset==null){setup=new SlotSetup(g,path);p.Children.Add(setup);}
-        var options=new Grid();options.ColumnDefinitions.Add(new ColumnDefinition());options.ColumnDefinitions.Add(new ColumnDefinition());p.Children.Add(options);
-        var left=new StackPanel{Margin=new Thickness(0,0,8,0)};var right=new StackPanel{Margin=new Thickness(8,0,0,0)};
-        options.Children.Add(left);Grid.SetColumn(right,1);options.Children.Add(right);
-        var recoveryLimit=field(left,"恢复备份上限",(g==null?5:g.RecoveryKeep).ToString());
-        var mins=field(right,"自动备份间隔（分钟）",(g==null?0:g.Minutes).ToString());
-        right.Children.Add(new TextBlock{Text="设为 0 可关闭自动备份",FontSize=12,Foreground=Brush("#646A73"),Margin=new Thickness(2,5,0,0)});
         if(g!=null){
             var remove=Button("移除游戏",false,()=>{
                 if(MessageBox.Show(w,"从列表移除 "+g.Name+" 并停止其自动备份？已有备份和游戏进度会保留。","移除游戏",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
@@ -404,11 +535,7 @@ public partial class AppWindow : Window {
         }
         var cancel=Button("取消",false,()=>w.Close());cancel.IsCancel=true;footer.Children.Add(cancel);
         footer.Children.Add(Button("保存",true,()=>{
-            int m,r;
-            if(!int.TryParse(recoveryLimit.Text,out r)||r<1){MessageBox.Show(w,"恢复备份至少保留一份。");return;}
-            if(name.Text.Trim()==""||!int.TryParse(mins.Text,out m)||m<0||m>525600){
-                MessageBox.Show(w,"请填写名称和有效间隔。");return;
-            }
+            if(name.Text.Trim()==""){MessageBox.Show(w,"请填写游戏名称。");return;}
             string src=Environment.ExpandEnvironmentVariables(path.Text.Trim().Trim('"'));
             try{
                 if(!Path.IsPathRooted(src)||Path.GetPathRoot(src).TrimEnd('\\').Length<2)throw new ArgumentException();
@@ -424,7 +551,7 @@ public partial class AppWindow : Window {
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
             }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),RecoveryKeep=r,Minutes=m};
+            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Compress=g!=null&&g.Compress,RecoveryKeep=g==null?5:g.RecoveryKeep,Minutes=g==null?0:g.Minutes,Video=g==null?null:g.Video};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
             if(setup!=null){
                 try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}

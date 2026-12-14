@@ -12,11 +12,23 @@ public partial class AppWindow {
     void ShowSilkChecklist(bool snapshot,Window parent=null){
         var entry=history.SelectedItem as BackupEntry;
         if(Current==null||Current.Preset!="silksong"||(snapshot?entry==null:!Current.Live))return;
-        new SilkWindow(parent??this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null).ShowDialog();
+        var checklist=new SilkWindow(this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null);
+        Track(checklist);
     }
 }
 
-internal class SilkWindow : Window {
+internal partial class SilkWindow : Window {
+    internal LastView RestoreView;
+    internal void Capture(LastView state){
+        var slot=profiles.SelectedItem as Game;
+        var choice=versions.SelectedItem as VersionChoice;
+        if(slot==null||choice==null)return;
+        state.Checklist=slot.Vault;state.Version=choice.Path;
+        state.Scope=scope;state.Mode=mode;state.Query=search.Text;state.Map=map!=null;
+        if(map!=null)state.SilkPosition=map.CaptureView();
+        var category=categories.SelectedItem as Category;
+        if(category!=null)state.Category=category.Name;
+    }
     class Category {
         public string Name {get;set;}
         public int Done,Total;
@@ -35,43 +47,53 @@ internal class SilkWindow : Window {
     readonly ListBox profiles;
     readonly ComboBox versions;
     readonly TextBox search;
-    readonly List<Button> tabs=new List<Button>();
+    Window journalDetail;
     List<SilkChecklist.Item> rows=new List<SilkChecklist.Item>();
     int mode=0,request,scope=1;
     readonly List<Button> scopes=new List<Button>();
+    SilkMapProgress mapProgress;
     List<SilkChecklist.Item> records=new List<SilkChecklist.Item>();
     T Part<T>(string name) where T:FrameworkElement{return (T)layout.FindName(name);}
     public SilkWindow(Window owner,List<Game> slots,Game selected,string initialPath){
-        Owner=owner;Icon=owner.Icon;FontFamily=owner.FontFamily;FontSize=14;Foreground=owner.Foreground;
+        Icon=owner.Icon;FontFamily=owner.FontFamily;FontSize=16;Foreground=owner.Foreground;
         Title="丝之歌 · 探索清单";Width=976;Height=Math.Min(766,SystemParameters.WorkArea.Height);
-        MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))layout=(Grid)XamlReader.Load(stream);
-        Content=layout;
+        SetResourceReference(ForegroundProperty,"Theme1D1D1F");SetResourceReference(FontFamilyProperty,"BodyFont");Content=layout;
+        Closed+=(s,e)=>{if(map!=null)map.Close();};
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
         profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
-        foreach(string text in new[]{"全部","未达成","已达成"}){
-            var tab=AppWindow.Button(text,false,()=>{});
-            int index=tabs.Count;
-            tab.Click+=(s,e)=>{mode=index;UpdateResults();};
-            tabs.Add(tab);Part<StackPanel>("Tabs").Children.Add(tab);
-        }
-        var bar=Part<StackPanel>("Scopes");
-        foreach(string title in new[]{"跳蚤","完成度","全收集"}){
+        var header=Part<Button>("FilterTitle");
+        header.Click+=(s,e)=>{
+            if(header.ContextMenu==null)return;
+            header.ContextMenu.PlacementTarget=header;
+            header.ContextMenu.Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            header.ContextMenu.IsOpen=true;
+        };
+        var bar=Part<WrapPanel>("Scopes");
+        foreach(string title in new[]{"跳蚤","完成度","全收集","猎人日志","钓鱼日志"}){
             int index=scopes.Count;
             var button=AppWindow.Button(title,false,()=>{
-                scope=index; search.Clear(); mode=0; ShowScope(null);
+                Transitions.Before(this);scope=index; search.Clear(); mode=0; ShowScope(null);
             });
             scopes.Add(button);bar.Children.Add(button);
         }
-        bar.Children.Add(AppWindow.Button("交互地图",false,()=>{
-            try{new SilkMap(this,records,scope,Part<TextBlock>("VersionTitle").Text).ShowDialog();}
-            catch(Exception ex){MessageBox.Show(this,ex.Message);}
-        }));
+        bar.Children.Add(AppWindow.Button("交互地图",false,()=>OpenMap(-1)));
+        items.MouseDoubleClick+=(s,e)=>{
+            if(e.ChangedButton!=System.Windows.Input.MouseButton.Left)return;
+            var source=e.OriginalSource as FrameworkElement;
+            var row=source==null?null:source.DataContext as SilkChecklist.Item;
+            if(row==null||row.Branch)return;
+            e.Handled=true;
+            if(row.Journal!=0){ShowJournal(row);return;}
+            if(row.Location>=0)OpenMap(row.Location);
+            else Part<TextBlock>("Hint").Text="「"+row.Name+"」暂无已核实的获取坐标。";
+        };
         search.TextChanged+=(s,e)=>UpdateResults();
-        categories.SelectionChanged+=(s,e)=>UpdateResults();
+        categories.SelectionChanged+=(s,e)=>{if(categories.IsKeyboardFocusWithin)Transitions.Before(this);UpdateResults();};
         items.SelectionChanged+=(s,e)=>{
             var item=items.SelectedItem as SilkChecklist.Item;
-            Part<Border>("Inspector").Visibility=item==null?Visibility.Collapsed:Visibility.Visible;
+            Part<Border>("Inspector").Visibility=item==null||item.Journal!=0?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=item==null?"":item.Name+"   ·   "+item.Key;
         };
         profiles.ItemsSource=slots;
@@ -85,7 +107,7 @@ internal class SilkWindow : Window {
             try{
                 foreach(string path in Saves.History(slot)){
                     var entry=BackupEntry.Read(path);
-                    choices.Add(new VersionChoice{Label=entry.Details,Path=path,Root=System.IO.Path.Combine(path,"data"),
+                    choices.Add(new VersionChoice{Label=String.IsNullOrWhiteSpace(entry.Note)?entry.Kind+" #"+(choices.Count+(slot.Live?0:1)):entry.Note.Replace("\r"," ").Replace("\n"," "),Path=path,Root=System.IO.Path.Combine(path,"data"),
                         Description=entry.Details+"  ·  "+entry.Caption});
                 }
             }catch(Exception ex){MessageBox.Show(this,ex.Message);}
@@ -96,7 +118,68 @@ internal class SilkWindow : Window {
         };
         Loaded+=(s,e)=>{profiles.SelectedItem=selected;search.Focus();};
     }
+    SilkMap map;
+    void OpenMap(int location){
+        var slot=profiles.SelectedItem as Game;
+        var version=versions.SelectedItem as VersionChoice;
+        if(slot==null||version==null||records.Count==0)return;
+        try{
+            if(map!=null){
+                if(map.WindowState==WindowState.Minimized)map.WindowState=WindowState.Normal;
+                if(location>=0)map.Locate(location);
+                map.Activate();
+                return;
+            }
+            map=new SilkMap(this,mapProgress,records,scope,Part<TextBlock>("VersionTitle").Text,slot.Vault+"|"+version.Root);
+            map.Closed+=(s,e)=>map=null;
+            map.Show();
+            if(location>=0)map.Locate(location);
+        }catch(Exception ex){MessageBox.Show(this,ex.Message);}
+    }
+    readonly Dictionary<string,List<SilkChecklist.Item>> pickups=new Dictionary<string,List<SilkChecklist.Item>>();
+    void LinkLocations(){
+        pickups.Clear();
+        var byKey=records.GroupBy(i=>i.Key).ToDictionary(g=>g.Key,g=>g.First());
+        for(int i=0;i<SilkMap.Points.Length;i++){
+            var p=(object[])SilkMap.Points[i];
+            var type=(string)p[0];
+            if(type=="gate")continue;
+            string key=SilkMap.PointKey(p);
+            SilkChecklist.Item item;
+            if(key=="Tools · Dazzle Bind Upgraded · IsUnlocked")key="Tools · Dazzle Bind · IsUnlocked";
+            if(key!=null&&byKey.TryGetValue(key,out item)&&item.Location<0)item.Location=i;
+            string family=type=="mask"?"maxHealthBase":type=="spool"?"silkMax":type=="silkheart"?"silkRegenMax":
+                type=="paleoil"?"nailUpgrades":(string)p[7]=="Tool Pouch Pickup"?"ToolPouchUpgrades":null;
+            if(family==null)continue;
+            if(!pickups.ContainsKey(family))pickups[family]=new List<SilkChecklist.Item>();
+            string reason;
+            int state=mapProgress.Resolve(p,key,byKey,out reason);
+            string title=type=="mask"?"面具碎片":type=="spool"?"丝轴碎片":type=="silkheart"?"丝心":type=="paleoil"?"苍白矿油":"工具袋";
+            pickups[family].Add(new SilkChecklist.Item{Name=title+" · "+p[1],Location=i,Key=reason,Done=state==2,
+                GroupSummary=state==3?"待核实":null});
+        }
+    }
+    List<SilkChecklist.Item> DisplayRows(List<SilkChecklist.Item> visible){
+        if(scope!=1)return visible;
+        var result=visible.Where(x=>x.Group!="强化").ToList();
+        foreach(var group in visible.Where(x=>x.Group=="强化").GroupBy(x=>x.Key.Split(' ')[0])){
+            var first=group.First();
+            var all=rows.Where(x=>x.Key.StartsWith(group.Key+" ≥ ")).ToList();
+            var children=group.ToList();
+            List<SilkChecklist.Item> locations;
+            if(pickups.TryGetValue(group.Key,out locations))
+                children.AddRange(locations.Where(x=>mode==0||(x.GroupSummary==null&&x.Done==(mode==2))));
+            result.Add(new SilkChecklist.Item{Key=first.Key,Group="强化",Name=first.Name.Split('·')[0].Trim(),
+                Children=children,Done=all.All(x=>x.Done),GroupSummary=all.Count(x=>x.Done)+" / "+all.Count+" 级"});
+        }
+        return result;
+    }
     async void LoadSlot(){
+        Transitions.Before(this);
+        if(journalDetail!=null)journalDetail.Close();
+        Part<Button>("FilterTitle").ContextMenu=null;
+        Part<TextBlock>("Result").Text="";
+        if(map!=null)map.Close();
         var slot=profiles.SelectedItem as Game;
         var choice=versions.SelectedItem as VersionChoice;
         int version=++request;
@@ -104,33 +187,47 @@ internal class SilkWindow : Window {
         string previous=old==null?null:old.Name;
         records.Clear();categories.ItemsSource=null;items.ItemsSource=null;
         Part<TextBlock>("Total").Text="—";
-        Part<TextBlock>("VersionTitle").Text=choice==null?"":slot.SlotName+"  ·  "+choice.Description;
+        Part<TextBlock>("VersionTitle").Text=choice==null?"":slot.SlotName+"  ·  "+choice.Label;
         Part<TextBlock>("Result").Text="";
         Part<TextBlock>("Title").Text="探索记录";
-        foreach(var tab in tabs)tab.IsEnabled=choice!=null;
+        Part<Button>("FilterTitle").IsEnabled=choice!=null;
         var empty=Part<TextBlock>("Empty");empty.Visibility=Visibility.Visible;empty.Text="正在读取…";
         if(choice==null){empty.Text="此槽位没有可读取的存档或备份";return;}
         try{
-            var data=await Task.Run(()=>SilkChecklist.Read(slot,choice.Root));
+            var data=await Task.Run(()=>choice.Path==null?SilkChecklist.Read(slot,choice.Root):SnapshotData.Read(choice.Path,path=>SilkChecklist.Read(slot,System.IO.Path.Combine(path,"data"))));
             if(version!=request||!IsVisible)return;
+            mapProgress=data.Map;
             records=data.Items.OrderBy(x=>x.Group=="其他标记").ToList();
             Part<TextBlock>("Total").Text=data.Completion;
+            LinkLocations();
+            var resume=RestoreView;RestoreView=null;
+            if(resume!=null){
+                scope=Math.Min(4,Math.Max(0,resume.Scope));mode=Math.Min(scope==3?3:2,Math.Max(0,resume.Mode));
+                search.Text=resume.Query??"";previous=resume.Category;
+            }
             ShowScope(previous);
+            if(resume!=null&&resume.Map){
+                OpenMap(-1);
+                if(map!=null&&resume.SilkPosition!=null)map.RestorePosition(resume.SilkPosition);
+            }
         }catch(Exception ex){if(version==request)empty.Text="读取失败 · "+ex.Message;}
     }
     void ShowScope(string previous){
         for(int i=0;i<scopes.Count;i++){
+            scopes[i].Tag=i==scope?"ActiveScope":null;
             scopes[i].Background=AppWindow.Brush(i==scope?"#153357":"#E4E9F0");
             scopes[i].Foreground=AppWindow.Brush(i==scope?"White":"#34465D");
         }
         if(records.Count==0)return;
-        rows=records.Where(x=>scope==2||(scope==0?x.Group=="跳蚤救援":x.Counts)).ToList();
+        rows=records.Where(x=>scope>=3?x.Journal==scope:x.Journal==0&&(scope==2||(scope==0?x.Group=="跳蚤救援":x.Counts))).ToList();
         Part<TextBlock>("Hint").Text=new[]{
             "按存档中的救援标记统计，房间编号可用于地图搜索。救援本身不直接加分。",
-            "本篇 100% · 扩展 7%。每项对应 1%，左侧百分比直接读取游戏存档。",
-            "包含计分项、跳蚤和其他探索记录。标记数量不代表游戏完成度。"
+            "双击带「定位」的道具查看地图。展开强化查看等级和已知拾取点，拾取点不重复计分。",
+            "包含计分项、跳蚤和其他探索记录。标记数量不代表游戏完成度。",
+            "击杀数 / 研究目标。双击查看立绘、双语描述及地图位置，部分敌人需满足剧情条件。",
+            "按钓鱼板交付记录统计。双击查看鱼类详情及相关水域，实际鱼种受鱼饵和剧情影响。"
         }[scope];
-        var all=new Category(new[]{"跳蚤救援","计分项目","全部项目"}[scope],rows);
+        var all=new Category(new[]{"跳蚤救援","计分项目","全部项目","全部怪物","全部鱼类"}[scope],rows);
         var groups=new List<Category>{all};
         if(scope!=0)groups.AddRange(rows.GroupBy(x=>x.Group).Select(x=>new Category(x.Key,x)));
         categories.ItemsSource=groups;
@@ -142,23 +239,27 @@ internal class SilkWindow : Window {
         Part<TextBlock>("Title").Text=category.Name;
         var term=search.Text.Trim();
         var found=rows.Where(x=>(categories.SelectedIndex==0||x.Group==category.Name)&&
-            (x.Name+" "+x.Key+" "+x.Group).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
+            (x.Name+" "+x.English+" "+x.Key+" "+x.Group+" "+x.Area+" "+x.Rooms).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
         int done=found.Count(x=>x.Done);
-        var counts=new[]{found.Count,found.Count-done,done};
-        var names=new[]{"全部","未达成","已达成"};
-        for(int i=0;i<tabs.Count;i++){
-            tabs[i].Content=names[i]+"  "+counts[i];
-            tabs[i].Background=AppWindow.Brush(i==mode?"#1767CF":"#E4E9F0");
-            tabs[i].Foreground=AppWindow.Brush(i==mode?"White":"#34465D");
+        int unseen=found.Count(x=>x.Unseen);
+        var counts=new[]{found.Count,found.Count-done-unseen,done,unseen};
+        var names=scope==4?new[]{"全部","未交付","已交付"}:scope==3?new[]{"全部","未完成","已完成","未见过"}:new[]{"全部","未达成","已达成"};
+        var menu=new ContextMenu{Style=(Style)layout.FindResource("StatusPopup"),FontFamily=FontFamily};
+        foreach(int index in scope==3?new[]{0,3,1,2}:new[]{0,1,2}){
+            int selected=index;
+            var option=new MenuItem{Header=names[index],Tag=counts[index],IsChecked=index==mode,Style=(Style)layout.FindResource("StatusOption")};
+            option.Click+=(s,e)=>{Transitions.Before(this);mode=selected;UpdateResults();};
+            menu.Items.Add(option);
         }
-        var visible=found.Where(x=>mode==0||x.Done==(mode==2)).ToList();
-        var view=new ListCollectionView(visible);
+        Part<Button>("FilterTitle").ContextMenu=menu;
+        var visible=found.Where(x=>mode==0||(mode==3?x.Unseen:mode==2?x.Done:!x.Done&&!x.Unseen)).ToList();
+        var view=new ListCollectionView(DisplayRows(visible));
         view.GroupDescriptions.Add(new PropertyGroupDescription("Group"));
         items.ItemsSource=view;
         items.SelectedIndex=-1;
-        Part<TextBlock>("Result").Text=visible.Count+" 项";
+        Part<TextBlock>("Result").Text="·  "+names[mode]+" "+visible.Count;
         var empty=Part<TextBlock>("Empty");
         empty.Visibility=visible.Count==0?Visibility.Visible:Visibility.Collapsed;
-        empty.Text=found.Count==0?"没有匹配项目":mode==1?"此分类的存档标记均已达成":"此分类暂无已达成项目";
+        empty.Text=found.Count==0?"没有匹配项目":"暂无「"+names[mode]+"」项目";
     }
 }
