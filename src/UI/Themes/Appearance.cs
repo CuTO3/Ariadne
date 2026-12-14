@@ -182,7 +182,7 @@ internal static partial class Appearance {
             }
             drawing.Freeze();
             var plain=new LinearGradientBrush(Parse("#06070C"),Parse("#131A29"),90);
-            if(illustration==null)illustration=Scene=="星夜山谷"||Scene=="暮色塔城"?GameThemes.Art(Scene=="暮色塔城"):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
+            if(illustration==null)illustration=Special?GameThemes.Art(Theme=="spire",Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
             var processed=Process(illustration);
             res["HomeScene"]=processed;
             if(!Night){

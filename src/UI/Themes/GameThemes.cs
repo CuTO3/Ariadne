@@ -9,8 +9,8 @@ internal static class GameThemes {
     static Brush B(string hex){return new SolidColorBrush(C(hex));}
     static Brush Fade(string a,string b){return new LinearGradientBrush(C(a),C(b),90);}
     static Brush tower;
-    public static Brush Art(bool spire){
-        return spire?(tower??(tower=PaintTower())):NoitaTheme.Valley;
+    public static Brush Art(bool spire,string scene){
+        return spire?(tower??(tower=PaintTower())):NoitaTheme.Background(scene);
     }
     static Brush PaintTower(){
         var g=new DrawingGroup();

@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 
 internal static class NoitaTheme {
     static ImageSource title;
-    static Brush valley;
+    static readonly System.Collections.Generic.Dictionary<string,Brush> scenes=new System.Collections.Generic.Dictionary<string,Brush>();
     static ControlTemplate actions;
 
     static ImageSource Raster(NoitaPixels p){
@@ -16,15 +16,14 @@ internal static class NoitaTheme {
         return image;
     }
     internal static ImageSource Title {get{return title??(title=Raster(NoitaPixels.Title()));}}
-    internal static Brush Valley {
-        get{
-            if(valley==null){
-                var scene=new ImageBrush(Raster(NoitaPixels.Valley())){Stretch=Stretch.Fill};
-                RenderOptions.SetBitmapScalingMode(scene,BitmapScalingMode.NearestNeighbor);
-                scene.Freeze();valley=scene;
-            }
-            return valley;
-        }
+    internal static Brush Background(string name){
+        Brush cached;
+        if(scenes.TryGetValue(name,out cached))return cached;
+        var scene=new ImageBrush(Raster(NoitaPixels.Landscape(name))){Stretch=Stretch.Fill};
+        RenderOptions.SetBitmapScalingMode(scene,BitmapScalingMode.NearestNeighbor);
+        scene.Freeze();
+        scenes[name]=scene;
+        return scene;
     }
 
     // These resources also drive controls already on screen when a game or
