@@ -1,50 +1,94 @@
-﻿<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="278" Background="#142237" BorderBrush="#293B52" BorderThickness="0,0,1,0" TextElement.Foreground="#EDF5FF">
+﻿<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="278" Background="{DynamicResource ThemeFFFFFF}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="0,0,1,0" TextElement.Foreground="{DynamicResource Theme1D1D1F}">
  <Border.Resources>
   <Style TargetType="Button">
-   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#BCD1EA"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Padding" Value="8,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Theme104C97}"/><Setter Property="Background" Value="Transparent"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-    <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,10"><ContentPresenter HorizontalAlignment="Center"/></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".75"/></Trigger></ControlTemplate.Triggers>
+    <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".5"/></Trigger>
+    </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
-  <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="Foreground" Value="#9AAFC8"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,20,0,9"/></Style>
+  <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Theme58677A}"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,20,0,9"/></Style>
+  <Style TargetType="ToggleButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="{DynamicResource Theme58677A}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
+    <Border x:Name="Tile" CornerRadius="6" Background="Transparent" BorderThickness="1" BorderBrush="{DynamicResource ThemeCAD3DE}" Margin="2,0">
+     <Grid><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Rectangle x:Name="On" Width="14" Height="2" VerticalAlignment="Bottom" Fill="{DynamicResource Theme104C97}" Visibility="Collapsed"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True">
+      <Setter Property="Foreground" Value="{DynamicResource Theme104C97}"/>
+      <Setter TargetName="Tile" Property="Background" Value="{DynamicResource ThemeE5F0FF}"/>
+      <Setter TargetName="On" Property="Visibility" Value="Visible"/>
+     </Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Theme104C97}"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Theme104C97}"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
  </Border.Resources>
  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
  <StackPanel Margin="20,16,20,8">
   <DockPanel>
    <Grid Width="40" Height="40" Margin="0,0,12,0">
-    <Ellipse Fill="#203E57" Stroke="#406681"/>
-    <Path Data="M 29,10 L 23,23 10,29 16,16 Z" Fill="#75E1D0"/>
-    <Path Data="M 29,10 L 23,23 16,16 Z" Fill="#ECFFFF"/>
+    <Ellipse Fill="{DynamicResource ThemeE5F0FF}" Stroke="{DynamicResource ThemeCAD3DE}"/>
+    <Path Data="M 29,10 L 23,23 10,29 16,16 Z" Fill="{DynamicResource Theme104C97}"/>
+    <Path Data="M 29,10 L 23,23 16,16 Z" Fill="{DynamicResource ThemeF4F5F8}"/>
    </Grid>
    <StackPanel><TextBlock Text="纺络地图" FontSize="24" FontWeight="SemiBold"/>
-   <TextBlock x:Name="Version" FontSize="14" Foreground="#A3B9D3" TextTrimming="CharacterEllipsis"/></StackPanel>
+   <TextBlock x:Name="Version" FontSize="14" Foreground="{DynamicResource Theme58677A}" TextTrimming="CharacterEllipsis"/></StackPanel>
   </DockPanel>
-  <Border CornerRadius="10" Background="#1D3049" Padding="13,0" Margin="0,14,0,10" Height="40">
-   <DockPanel><Path Data="M 12,12 L 17,17 M 7,1 A 6,6 0 1 1 6.99,1" Stroke="#A2B9D1" StrokeThickness="1.7" VerticalAlignment="Center" Margin="0,0,10,0"/>
-   <Grid><TextBox x:Name="Search" AutomationProperties.Name="搜索区域、工具或房间" Background="Transparent" BorderThickness="0" Foreground="White" CaretBrush="White" VerticalContentAlignment="Center"/>
-   <TextBlock Text="搜索区域、工具或房间" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="#A3B7CF">
+  <Border CornerRadius="10" Background="{DynamicResource ThemeE8EBF0}" Padding="13,0" Margin="0,14,0,10" Height="40">
+   <DockPanel><Path Data="M 12,12 L 17,17 M 7,1 A 6,6 0 1 1 6.99,1" Stroke="{DynamicResource Theme58677A}" StrokeThickness="1.7" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <Grid><TextBox x:Name="Search" AutomationProperties.Name="搜索点位、工具或房间号" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Theme1D1D1F}" CaretBrush="{DynamicResource Theme1D1D1F}" VerticalContentAlignment="Center"/>
+   <TextBlock Text="搜索点位、工具或房间号" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="{DynamicResource Theme58677A}">
     <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Search}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
    </TextBlock></Grid></DockPanel>
   </Border>
 
+  <StackPanel x:Name="RoomPanel" Visibility="Collapsed">
+   <TextBlock x:Name="RoomTitle" Foreground="{DynamicResource Theme104C97}" TextWrapping="Wrap"/>
+   <ComboBox x:Name="RoomPicker" Margin="0,6,0,8" MaxDropDownHeight="280" AutomationProperties.Name="相关房间"/>
+  </StackPanel>
+  <UniformGrid Rows="1" Columns="6" Height="36" Margin="0,2,0,8">
+   <Button x:Name="ZoomOut" Content="−" Padding="0,6" ToolTip="缩小" AutomationProperties.Name="缩小"/>
+   <Button x:Name="ZoomIn" Content="＋" Padding="0,6" ToolTip="放大" AutomationProperties.Name="放大"/>
+   <Button x:Name="Fit" Content="全图" Padding="0,6" FontSize="14" ToolTip="显示全图"/>
+   <ToggleButton x:Name="PointLayer" IsChecked="True" AutomationProperties.Name="点位与标记" ToolTip="点位与标记 · 隐藏时保留筛选">
+    <Path Data="M10,19 C8,16 3,11 3,8 A7,7 0 1 1 17,8 C17,11 12,16 10,19 Z M13,8 A3,3 0 1 1 7,8 A3,3 0 1 1 13,8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.5" Width="20" Height="20"/>
+   </ToggleButton>
+   <ToggleButton x:Name="AreaLayer" IsChecked="True" AutomationProperties.Name="区域名" ToolTip="区域名">
+    <Path Data="M1,4 L7,1 13,4 19,1 19,16 13,19 7,16 1,19 Z M7,1 V16 M13,4 V19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.5" Width="20" Height="20"/>
+   </ToggleButton>
+   <ToggleButton x:Name="RoomLayer" IsChecked="True" AutomationProperties.Name="房间名" ToolTip="房间名 · 放大后显示可搜索的场景编号">
+    <Path Data="M2,18 H18 M4,18 V3 H16 V18 M12,10 H13" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.7" Width="20" Height="20"/>
+   </ToggleButton>
+  </UniformGrid>
+  <Button x:Name="Jump" Background="{DynamicResource ThemeE5F0FF}" FontWeight="SemiBold" Content="定位下一处"/>
   <TextBlock Style="{StaticResource Caption}" Text="收集状态"/>
+  <WrapPanel Margin="0,0,0,6">
+   <CheckBox x:Name="HideDone" Content="隐藏已达成" Foreground="{DynamicResource Theme1D1D1F}" Margin="0,0,12,0"/>
+   <CheckBox x:Name="NotesOnly" Content="仅看笔记" Foreground="{DynamicResource Theme1D1D1F}"/>
+  </WrapPanel>
   <ListBox x:Name="Status" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
    <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
      <Border x:Name="Row" Background="Transparent" CornerRadius="9" Padding="12,9" Margin="0,1"><ContentPresenter/></Border>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#20334C"/></Trigger>
-      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#284966"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeE8EBF0}"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeE5F0FF}"/></Trigger>
      </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value></Setter>
    </Style></ListBox.ItemContainerStyle>
   </ListBox>
-  <Border Background="#293D56" Height="1" Margin="0,15,0,0"/>
+  <Border Background="{DynamicResource ThemeCAD3DE}" Height="1" Margin="0,15,0,0"/>
   <TextBlock Style="{StaticResource Caption}" Text="点位详情"/>
-  <TextBlock x:Name="Info" TextWrapping="Wrap" LineHeight="23" MinHeight="50" Foreground="#CFDEEF"/>
-  <Button x:Name="Fit" Background="#A0E5DC" Foreground="#102D39" FontWeight="SemiBold" Content="显示全图" Margin="0,12,0,4"/>
+  <TextBlock x:Name="Info" TextWrapping="Wrap" LineHeight="23" MinHeight="50" Foreground="{DynamicResource Theme1D1D1F}"/>
   <Button x:Name="Online" Content="MapGenie 在线地图  ↗"/>
-  <TextBlock Text="滚轮缩放   ·   拖动平移" FontSize="14" Foreground="#92A9C3" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+  <TextBlock Text="滚轮缩放   ·   拖动平移" FontSize="14" Foreground="{DynamicResource Theme58677A}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
  </StackPanel></ScrollViewer>
 </Border>
