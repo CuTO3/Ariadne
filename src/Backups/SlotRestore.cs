@@ -12,6 +12,8 @@ internal static class SlotRestore {
         var data=Path.Combine(snapshot,"data");
         var wanted=Slots.Parts(g,data).ToList();
         if(wanted.Count==0)throw new IOException("备份中没有此槽位的数据。");
+        if(g.Preset=="silksong"&&new FileInfo(Path.Combine(data,wanted[0])).Length==0)
+            throw new InvalidDataException("备份的主存档为空，已取消恢复。");
         var current=Slots.Parts(g,g.Source).ToList();
         if(current.Count>0)Saves.Backup(g,"恢复前备份");
         if(File.Exists(Path.Combine(snapshot,"partial")))

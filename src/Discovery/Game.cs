@@ -24,7 +24,7 @@ public class Game {
     [XmlIgnore] public string SlotName {get;set;}
 
     public string SlotState {get{return Live?"已有存档":"空槽位";}}
-    public bool Folder;
+    public bool Folder, Compress;
     public int RecoveryKeep=5, Minutes;
     public override string ToString(){ return Name; }
 }

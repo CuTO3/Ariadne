@@ -11,10 +11,34 @@ public static class Slots {
     }
     static Game Slot(Game game,string title,string id,string source,int number,bool live){
         return new Game{Name=game.Name+" · "+title,SlotName=title,Source=source,Folder=game.Folder,
-            Preset=game.Preset,Number=number,Live=live,RecoveryKeep=game.RecoveryKeep,Minutes=game.Minutes,
+            Preset=game.Preset,Number=number,Live=live,Compress=game.Compress,RecoveryKeep=game.RecoveryKeep,Minutes=game.Minutes,
             Vault=Path.Combine(game.Vault,id??"slot01")};
     }
     static bool IsNoitaSlot(string path){return Regex.IsMatch(Path.GetFileName(path),@"^save\d\d$",RegexOptions.IgnoreCase);}
+    internal static uint ActiveSteam(){
+        try{
+            object value=Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess","ActiveUser",null);
+            return value is int?unchecked((uint)(int)value):0;
+        }catch(System.Security.SecurityException){return 0;}
+        catch(UnauthorizedAccessException){return 0;}
+        catch(IOException){return 0;}
+    }
+    internal static string SelectAccount(string root,List<string> paths,uint active){
+        var all=paths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if(all.Count<=1)return all.FirstOrDefault()??root;
+        var numeric=all.Where(p=>p!=root&&Regex.IsMatch(Path.GetFileName(p),@"^\d+$")).ToList();
+        if(active!=0&&numeric.Count>0){
+            string shortPath=Path.Combine(root,active.ToString());
+            string longPath=Path.Combine(root,(76561197960265728UL+active).ToString());
+            if(Directory.Exists(shortPath))return shortPath;
+            if(Directory.Exists(longPath))return longPath;
+            return numeric.Contains(longPath)&&!numeric.Contains(shortPath)?longPath:shortPath;
+        }
+        var local=all.Where(Directory.Exists).ToList();
+        var used=local.Where(p=>Enumerable.Range(1,4).Any(i=>File.Exists(Path.Combine(p,"user"+i+".dat")))).ToList();
+        var choices=used.Count>0?used:local.Count>0?local:all;
+        return choices.Count>1?null:choices.FirstOrDefault()??root;
+    }
     public static List<Game> Read(Game g){
         if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
         var result=new List<Game>();
@@ -48,11 +72,12 @@ public static class Slots {
                 var m=Regex.Match(Path.GetFileName(dir),"^"+Regex.Escape(g.GameFolder??Path.GetFileName(g.Vault))+@" @([0-9]+|default)$");
                 if(m.Success)accounts.Add(Path.Combine(g.Source,m.Groups[1].Value));
             }
-            if(accounts.Count==0)accounts.Add(g.Source);
-            foreach(string account in accounts.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(p=>p)){
+            string account=SelectAccount(g.Source,accounts,ActiveSteam());
+            if(account==null)return result;
+            {
                 string key=account==g.Source?"root":Path.GetFileName(account);
                 for(int i=1;i<=4;i++){
-                    var title="槽位 "+i+(accounts.Distinct(StringComparer.OrdinalIgnoreCase).Count()>1?" · "+key:"");
+                    var title="槽位 "+i;
                     var slot=Slot(g,title,"slot"+i.ToString("00"),account,i,File.Exists(Path.Combine(account,"user"+i+".dat")));
                     if(key!="root")slot.Vault=Path.Combine(g.Vault+" @"+key,"slot"+i.ToString("00"));
                     result.Add(slot);
@@ -81,12 +106,8 @@ public static class Slots {
     // Relative files or directories owned by this slot. Shared settings stay outside slot snapshots.
     public static IEnumerable<string> Parts(Game g,string root){
         if(g.Preset=="silksong"){
-            string user="user"+g.Number;
-            foreach(string p in Entries(root)){
-                string n=Path.GetFileName(p);
-                if((File.Exists(p)&&Regex.IsMatch(n,"^"+user+@"(?:_\d+(?:\.\d+)*)?\.dat(?:\.bak\d*)?$",RegexOptions.IgnoreCase))
-                    ||(Directory.Exists(p)&&String.Equals(n,"Restore_Points"+g.Number,StringComparison.OrdinalIgnoreCase)))yield return n;
-            }
+            string main="user"+g.Number+".dat";
+            if(File.Exists(Path.Combine(root,main)))yield return main;
         }else{
             foreach(string dir in SpireDirs){
                 string baseDir=Path.Combine(root,dir);SavePaths.Guard(baseDir);

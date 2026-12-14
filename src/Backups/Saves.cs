@@ -22,7 +22,7 @@ public static class Saves {
     }
     public static string[] History(Game g){
         if(!Directory.Exists(g.Vault))return new string[0];
-        return Directory.GetDirectories(g.Vault,"backup_*").Where(x=>File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
+        return Directory.GetDirectories(g.Vault,"backup_*").Where(x=>File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
     }
     public static string Backup(Game g){return Backup(g,"手动备份");}
     public static string Backup(Game g,string kind,string note=""){
@@ -41,6 +41,8 @@ public static class Saves {
                     string target=Path.Combine(data,rel);
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
                     Copy(Path.Combine(g.Source,rel),target);
+                    if(g.Preset=="silksong"&&new FileInfo(target).Length==0)
+                        throw new InvalidDataException("主存档为空，已取消备份。");
                 }
             }else if(g.Preset=="spire"){
                 var parts=SpireParts.Where(x=>Directory.Exists(Path.Combine(g.Source,x))).ToList();
@@ -50,6 +52,7 @@ public static class Saves {
             }else Copy(g.Source,data);
 
 
+            if(g.Compress)SnapshotData.Pack(tmp);
             if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
             File.WriteAllText(Path.Combine(tmp,"kind.txt"),kind);
@@ -114,6 +117,9 @@ public static class Saves {
     }
     static void Move(string a,string b,bool folder){if(folder)Directory.Move(a,b);else File.Move(a,b);}
     public static void Restore(Game g,string snapshot){
+        SnapshotData.Read(snapshot,path=>{RestoreData(g,path);return true;});
+    }
+    static void RestoreData(Game g,string snapshot){
         SavePaths.Guard(g.Source);SavePaths.Guard(g.Vault);
         if(g.Number>0){SlotRestore.Restore(g,snapshot);return;}
         if(g.Preset=="spire"){RestoreSpire(g,snapshot);return;}

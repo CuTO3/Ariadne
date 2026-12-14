@@ -32,7 +32,7 @@ internal static class CustomSlots {
                 mapping.Item.IndexOfAny(Path.GetInvalidFileNameChars())>=0)throw new InvalidDataException("槽位配置无效。");
             string path=Path.Combine(game.Source,mapping.Item);
             slots.Add(new Game{Name=game.Name+" · "+mapping.Item,SlotName=mapping.Item,Source=path,Folder=mapping.Folder,
-                Vault=Path.Combine(game.Vault,"slot"+mapping.Id.ToString("00")),RecoveryKeep=game.RecoveryKeep,Minutes=game.Minutes,
+                Vault=Path.Combine(game.Vault,"slot"+mapping.Id.ToString("00")),Compress=game.Compress,RecoveryKeep=game.RecoveryKeep,Minutes=game.Minutes,
                 Live=mapping.Folder?Directory.Exists(path):File.Exists(path)});
         }
         return slots;
