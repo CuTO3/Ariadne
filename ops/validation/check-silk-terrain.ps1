@@ -12,7 +12,7 @@ public static class CheckSilkTerrain {
     static void Assert(bool ok,string message){
         if(!ok)throw new Exception(message);
     }
-    public static void Run(object[] cells,object[] bounds,string[] ids,string atlas){
+    public static void Run(object[] cells,object[] bounds,string[] ids,string atlas,string raw){
         // Golden SHA-256 of [x,y,w,h,u,v] tuples (Int32 LE) in HTML paint order,
         // independently generated from ea1ab1dc js/map.js and js/rooms.js.
         string before="bce8f97c4ce2b95ea91b5dafef2a7f4c749ed4c441ed62df491ea144df531fc1";
@@ -37,13 +37,14 @@ public static class CheckSilkTerrain {
         foreach(bool updated in new[]{false,true}){
             Assert(!SilkTerrain.Visible("Cog_11_Destroyed",updated),"Dark scene exposed");
             Assert(SilkTerrain.Visible("Crawl_08",updated),"Unrelated room lost");
-            var labels=new SilkMapLabels(110,id=>SilkTerrain.Visible(id,updated),id=>updated?SilkTerrain.Anchor(id):null);
+            var catalog=new SilkMapLabels.Catalog(raw,bounds,ids,updated);
+            var labels=new SilkMapLabels(110,catalog);
             var names=new HashSet<string>();
-            labels.Place(bounds,ids,false,true,Array.IndexOf(ids,"Cog_08_Destroyed"),
-                (name,area)=>new SilkMapLabels.Box(0,0,80,18),
-                (name,area,box,at)=>{
+            labels.Place(false,true,"Cog_08_Destroyed",
+                (name,area,font)=>new SilkMapLabels.Box(0,0,80,18),
+                (name,area,box,alpha)=>{
                     Assert(SilkTerrain.Visible(name,updated),"Inactive room label: "+name);
-                    if(name=="Cog_08_Destroyed")Assert(Math.Abs(at.X-1280*110.0/48)<0.001&&Math.Abs(at.Y-529.5*110/48)<0.001,"Wrong anchor");
+                    if(name=="Cog_08_Destroyed")Assert(Math.Abs(box.X+box.W/2-1280*110.0/48)<0.001&&Math.Abs(box.Y+box.H/2-529.5*110/48)<0.001,"Wrong anchor");
                     names.Add(name);
                 });
             Assert(names.Contains("Cog_08_Destroyed")==updated,"Selection filtering");
@@ -63,4 +64,5 @@ $cells=[object[]]::new($map[2].Count)
 for($i=0;$i -lt $cells.Length;$i++){$cells[$i]=[object[]]([int[]]$map[2][$i])}
 $bounds=[object[]]::new($map[0].Count)
 for($i=0;$i -lt $bounds.Length;$i++){$bounds[$i]=$map[0][$i].PSObject.BaseObject}
-[CheckSilkTerrain]::Run($cells,$bounds,[string[]]$map[3],$Atlas)
+$raw=Get-Content -Raw -Encoding UTF8 (Join-Path $root 'assets/maps/PharloomLabels.tsv')
+[CheckSilkTerrain]::Run($cells,$bounds,[string[]]$map[3],$Atlas,$raw)
