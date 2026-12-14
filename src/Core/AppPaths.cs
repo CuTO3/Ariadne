@@ -16,9 +16,15 @@ internal static class AppPaths {
     internal static readonly string Art=Directory.Exists(Path.Combine(runtime,"SilksongArt"))
         ? Path.Combine(runtime,"SilksongArt") : Path.Combine(runtime,"cache","SilksongArt");
 
+    internal static string MapMarks(string key){
+        string name=key+".json";
+        string legacy=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SavingControllerMaps",name);
+        return Resolve(Path.Combine("data","map-marks"),name,legacy);
+    }
+
     static string Config(string name){return Resolve("config",name);}
-    static string Resolve(string group,string name){
-        string old=Path.Combine(runtime,name);
+    static string Resolve(string group,string name,string legacy=null){
+        string old=legacy??Path.Combine(runtime,name);
         string folder=Path.Combine(runtime,group);
         string file=Path.Combine(folder,name);
         try{
