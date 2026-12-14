@@ -90,6 +90,8 @@ public partial class AppWindow : Window {
         ((Button)body.FindName("HelpButton")).Click+=(s,e)=>ShowGuide();
         gamePreferences=(Border)body.FindName("GamePreferences");
         body.Children.Remove(gamePreferences);
+        chooseGame=(Button)body.FindName("ChooseGame");
+        body.Children.Remove(chooseGame);
         var titleButton=(Button)body.FindName("GameTitle");
         titleButton.Click+=(s,e)=>GamePicker(titleButton);
         library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
@@ -103,7 +105,7 @@ public partial class AppWindow : Window {
             recoveryMode=false;Refresh();
         };
         var gameActions=(WrapPanel)body.FindName("GameActions");
-        ((Button)body.FindName("ChooseGame")).Click+=(s,e)=>ListGames(true);
+        chooseGame.Click+=(s,e)=>ListGames(true);
         gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
         gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
         var actions=(StackPanel)body.FindName("Actions");
@@ -121,7 +123,7 @@ public partial class AppWindow : Window {
         foreach(var button in new[]{silkButton,restore,backup,liveDetails})button.FontSize=19;
         silkButton.Margin=new Thickness(0);
         gameActions.Children.Add(liveDetails);
-        foreach(Button b in gameActions.Children.OfType<Button>())b.FontSize=18;
+        foreach(Button b in gameActions.Children.OfType<Button>())b.FontSize=17;
         SetupLibraryActions(gameActions);
         history.SelectionChanged+=(sender,args)=>{if(history.IsKeyboardFocusWithin)Transitions.Before(this);restore.IsEnabled=history.SelectedItem!=null;};
         if(File.Exists(config))using(var f=File.OpenRead(config))games=(List<Game>)new XmlSerializer(typeof(List<Game>)).Deserialize(f);
@@ -162,6 +164,10 @@ public partial class AppWindow : Window {
         var visible=games.Where(x=>!x.Removed&&!x.Hidden).ToList();
         library.ItemsSource=null;library.ItemsSource=visible;
         library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();if(LibraryGame==null)UpdateGameIcon();Refresh();
+        // Editing can replace the game object or remove it from the library.
+        if(gamePreferences.Parent!=null){
+            if(LibraryGame==null)GlobalSettings();else StorageOptions();
+        }
     }
     void Refresh(){
         var g=LibraryGame;

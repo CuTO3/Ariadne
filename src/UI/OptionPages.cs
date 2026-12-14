@@ -9,12 +9,14 @@ using System.Windows.Threading;
 
 public partial class AppWindow {
     Border gamePreferences;
+    Button chooseGame;
     Grid settings;
     Action goBack;
     bool fromHome;
     void ReturnToApp(){
         Transitions.Before(this);
         body.Children.Remove(settings);settings=null;goBack=null;
+        if(chooseGame.Parent is Panel)((Panel)chooseGame.Parent).Children.Remove(chooseGame);
         if(gamePreferences.Parent is Panel)((Panel)gamePreferences.Parent).Children.Remove(gamePreferences);
         AllowDrop=!fromHome;
         foreach(UIElement child in body.Children)if(child!=landing&&child!=body.FindName("WindowActions")){
@@ -25,13 +27,14 @@ public partial class AppWindow {
     }
     Button Choice(string name,Action action){
         var b=Button(name,false,action);
-        b.FontSize=21;b.Height=41;b.Width=242;b.Margin=new Thickness(0,2,0,2);
+        b.FontSize=19;b.Height=41;b.Width=242;b.Margin=new Thickness(0,2,0,2);
         return b;
     }
     StackPanel Page(string title,Action back){
         Transitions.Before(this);
         if(settings==null)fromHome=landing.Visibility==Visibility.Visible;
         else body.Children.Remove(settings);
+        if(chooseGame.Parent is Panel)((Panel)chooseGame.Parent).Children.Remove(chooseGame);
         if(gamePreferences.Parent is Panel)((Panel)gamePreferences.Parent).Children.Remove(gamePreferences);
         landing.Visibility=Visibility.Collapsed;AllowDrop=false;
         foreach(UIElement child in body.Children)if(child!=landing&&child!=body.FindName("WindowActions")){
@@ -52,9 +55,9 @@ public partial class AppWindow {
         ornament.SetResourceReference(Image.SourceProperty,"HollowTop");ornament.SetResourceReference(VisibilityProperty,"NightOnly");
         top.Children.Add(ornament);DockPanel.SetDock(top,Dock.Top);dock.Children.Add(top);
         var exit=Choice("返回",back);DockPanel.SetDock(exit,Dock.Bottom);dock.Children.Add(exit);
-        var rows=new StackPanel{Width=570,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
-        var scroll=new ScrollViewer{Content=rows,VerticalContentAlignment=VerticalAlignment.Center,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-        var frame=new Border{Child=scroll,Padding=new Thickness(8),MaxWidth=628,BorderBrush=Brush("#DEE3EA"),CornerRadius=new CornerRadius(4),VerticalAlignment=VerticalAlignment.Center};
+        var rows=new StackPanel{Width=570,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Top};
+        var scroll=new ScrollViewer{Content=rows,VerticalContentAlignment=VerticalAlignment.Top,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+        var frame=new Border{Child=scroll,Padding=new Thickness(8),MaxWidth=628,BorderBrush=Brush("#DEE3EA"),CornerRadius=new CornerRadius(4),VerticalAlignment=VerticalAlignment.Top};
         frame.SetResourceReference(Border.BackgroundProperty,"SettingsFill");
         frame.SetResourceReference(Border.BorderThicknessProperty,"SettingsEdge");
         dock.Children.Add(frame);
@@ -73,23 +76,26 @@ public partial class AppWindow {
     }
     void GlobalSettings(){
         var rows=Page("设置",ReturnToApp);
-        rows.Children.Add(Choice("添加游戏",()=>{Edit(null);GlobalSettings();}));
-        gamePreferences.Margin=new Thickness(0,2,0,8);
-        rows.Children.Add(gamePreferences);
+        rows.Children.Add(chooseGame);
         var storage=Choice("存储设置",StorageOptions);
         storage.IsEnabled=LibraryGame!=null;
         rows.Children.Add(storage);
-        var video=Choice("视频",VideoOptions);video.IsEnabled=LibraryGame!=null;rows.Children.Add(video);
+        var video=Choice("视频",VideoOptions);
+        video.IsEnabled=LibraryGame!=null;
+        rows.Children.Add(video);
         rows.Children.Add(Choice("使用教程",ShowGuide));
+        foreach(var item in rows.Children.OfType<Button>()){
+            item.Width=540;item.FontSize=21;item.Height=50;item.Margin=new Thickness(0,2,0,6);
+        }
     }
     Button SettingRow(string title,string hint,Func<string> value,Action<int> change){
-        var label=new TextBlock{FontSize=21,VerticalAlignment=VerticalAlignment.Center};
+        var label=new TextBlock{FontSize=19,VerticalAlignment=VerticalAlignment.Center};
         var row=new DockPanel{Width=500};
         DockPanel.SetDock(label,Dock.Right);row.Children.Add(label);
-        row.Children.Add(new TextBlock{Text=title,FontSize=21,FontWeight=FontWeights.SemiBold});
+        row.Children.Add(new TextBlock{Text=title,FontSize=19,FontWeight=FontWeights.SemiBold});
         var stack=new StackPanel();
         stack.Children.Add(row);
-        stack.Children.Add(new TextBlock{Text=hint,FontSize=15,Margin=new Thickness(0,3,0,0),Opacity=.76});
+        stack.Children.Add(new TextBlock{Text=hint,FontSize=14,Margin=new Thickness(0,3,0,0),Opacity=.76});
         Action<int> move=amount=>{
             try{change(amount);label.Text=value();}
             catch(Exception ex){MessageBox.Show(this,ex.Message,"无法更改设置");}
@@ -108,31 +114,33 @@ public partial class AppWindow {
     void StorageOptions(){
         var g=LibraryGame;if(g==null)return;
         var rows=Page("存储设置",GlobalSettings);
-        rows.Children.Add(new TextBlock{Text=g.Name,FontSize=21,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,0,0,10)});
+        rows.Children.Add(new TextBlock{Text=g.Name,FontSize=19,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,0,0,10)});
+        gamePreferences.Margin=new Thickness(0,0,0,8);
+        rows.Children.Add(gamePreferences);
         bool compressed=g.Compress;
         rows.Children.Add(SettingRow("备份格式","仅影响新备份，每份 ZIP 单独校验。",()=>compressed?"独立 ZIP":"原文件",d=>compressed=!compressed));
         Func<string,string,int,TextBox> input=(name,tip,value)=>{
-            var box=new TextBox{Width=112,FontSize=19,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
+            var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
                 Background=Brush("#FFFFFF"),Foreground=Foreground,BorderBrush=Brush("#CAD3DE"),VerticalAlignment=VerticalAlignment.Center};
             System.Windows.Automation.AutomationProperties.SetName(box,name);
             var line=new DockPanel{Width=500,Margin=new Thickness(0,8,0,8)};
             DockPanel.SetDock(box,Dock.Right);line.Children.Add(box);
             var text=new StackPanel();
-            text.Children.Add(new TextBlock{Text=name,FontSize=20});
-            text.Children.Add(new TextBlock{Text=tip,Opacity=.76,FontSize=15,Margin=new Thickness(0,3,0,0)});
+            text.Children.Add(new TextBlock{Text=name,FontSize=19});
+            text.Children.Add(new TextBlock{Text=tip,Opacity=.76,FontSize=14,Margin=new Thickness(0,3,0,0)});
             line.Children.Add(text);rows.Children.Add(line);
             return box;
         };
         var minutes=input("自动备份间隔（分钟）","设置为 0 时关闭自动备份。",g.Minutes);
         var keep=input("恢复前备份保留份数","仅限制回档前的安全副本，普通备份不限量。",g.RecoveryKeep);
         string directory=Current==null?g.Vault:Current.Vault;
-        if(g.Preset=="silksong")rows.Children.Add(new TextBlock{Text="仅备份槽位主存档，不复制游戏自带的恢复点。",TextAlignment=TextAlignment.Center,FontSize=15,Opacity=.8});
-        var actions=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,12,0,0)};
+        if(g.Preset=="silksong")rows.Children.Add(new TextBlock{Text="仅备份槽位主存档，不复制游戏自带的恢复点。",TextAlignment=TextAlignment.Center,FontSize=14,Opacity=.8});
+        var actions=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,8,0,0)};
         var open=Choice("打开备份目录",()=>{
             try{Directory.CreateDirectory(directory);System.Diagnostics.Process.Start(directory);}
             catch(Exception ex){MessageBox.Show(this,ex.Message);}
         });
-        open.ToolTip=directory;actions.Children.Add(open);
+        open.ToolTip=directory;open.Margin=new Thickness(0,2,12,2);actions.Children.Add(open);
         actions.Children.Add(Choice("保存",()=>{
             int m,r;
             if(!int.TryParse(minutes.Text,out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
@@ -198,15 +206,15 @@ public partial class AppWindow {
     void ListGames(bool manage){
         var rows=Page("切换游戏",manage?(Action)GlobalSettings:ReturnToApp);
         var available=games.Where(x=>!x.Removed&&(manage||!x.Hidden)).ToList();
-        if(available.Count==0)rows.Children.Add(Choice(manage?"添加游戏":"管理游戏",()=>{if(manage){Edit(null);GlobalSettings();}else ListGames(true);}));
+        if(!manage&&available.Count==0)rows.Children.Add(Choice("管理游戏",()=>ListGames(true)));
         foreach(Game target in available){
             var group=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center};
             var line=new DockPanel{Width=380};
             line.Children.Add(new Image{Width=30,Height=30,Source=GameIcons.Find(target)??Icon,Margin=new Thickness(0,0,14,0)});
             string hint=available.Count(x=>x.Name==target.Name)>1?(String.IsNullOrEmpty(target.Preset)?"自定义":"预设"):"";
-            var mark=new TextBlock{Text=hint+(target==LibraryGame?"  ✓":""),VerticalAlignment=VerticalAlignment.Center,FontSize=16,Opacity=.85};
+            var mark=new TextBlock{Text=hint+(target==LibraryGame?"  ✓":""),VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
             DockPanel.SetDock(mark,Dock.Right);line.Children.Add(mark);
-            line.Children.Add(new TextBlock{Text=target.Name,VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=19});
+            line.Children.Add(new TextBlock{Text=target.Name,VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=18});
             var b=Choice("",()=>{
                 if(target.Hidden&&!ToggleHidden(target))return;
                 if(LibraryGame!=target)Bind(target);
@@ -227,6 +235,11 @@ public partial class AppWindow {
                 group.Children.Add(eye);
             }
             rows.Children.Add(group);
+        }
+        if(manage){
+            var add=Choice("添加游戏",()=>{Edit(null);ListGames(true);});
+            add.Width=508;add.Margin=new Thickness(0,10,0,2);
+            rows.Children.Add(add);
         }
     }
     bool ToggleHidden(Game target){
