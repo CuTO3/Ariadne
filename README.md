@@ -1,6 +1,6 @@
 # SavingController
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
+Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Hollow Knight、Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
 
 ## 构建与运行
 
@@ -33,6 +33,13 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 - 更新时保留原有 `data/` 和 `var/`；它们不提交到 Git。旧版散落在 `var/` 下的设置按原规则兼容，已安装的 `var/SilksongArt/` 继续原地使用。
 - 旧地图笔记首次读取时从 `%LOCALAPPDATA%\SavingControllerMaps` 复制到 `var/data/map-marks/`；不删除旧文件，也不覆盖已有的新文件。
 - 恢复存档前请退出游戏。自动备份在管理器运行期间生效。
+
+## 初代空洞骑士（Hollow Knight）
+
+- 只支持 Windows 本机 [Team Cherry 官方目录](https://www.hollowknight.com/help) `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight` 的原版主档。请先退出游戏，自动备份默认关闭。
+- 只显示当前存在、非空且名称严格为 `user1.dat` 至 `user4.dat` 的文件（[槽位依据](https://github.com/ArixAR/hollow-sync/blob/fbc6ba064f9f584b8b56e7a89fca73490915ee9f/src-tauri/src/save_manager.rs#L137)）。不读写相邻槽位、`.bak*` 文件或其他附属文件；检测到对应 [`userN.modded.json`](https://github.com/hk-modding/api/blob/2df238a0c188b6c0c55b2c5b3ea074f876a47aa3/Assembly-CSharp/Patches/GameManager.cs#L45) 时跳过该槽位。不能据此排除所有 Mod。
+- 存档作为不透明字节备份，不解密或判断进度和内容有效性。普通备份和独立 ZIP 均在备份目录中保存槽位名与 SHA-256 校验文件，恢复时必须匹配。不能跨槽位、跨游戏、拖入导入或重建已删除的主档；不支持 Mod、网络位置或其他平台，非标准布局可用自定义游戏单独管理。
+- PowerShell 7 脚本 `ops/validation/check-hollow-knight.ps1` 和 `ops/validation/check-save-zip.ps1` 仅使用合成文件，不读取真实存档。已做离线验证，未在 Windows 游戏实机上测试。
 
 ## 星露谷物语（Stardew Valley）
 
