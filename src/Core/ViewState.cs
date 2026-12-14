@@ -1,6 +1,6 @@
 ﻿public class Viewport {
     public double Scale,X,Y;
-    public string Search;
+    public string Search,Region;
     public int Filter,Status;
     public int? Layers;
     public bool Hide,Notes;

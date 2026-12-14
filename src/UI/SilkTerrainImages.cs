@@ -8,8 +8,15 @@ using System.Windows.Media.Imaging;
 // below: arbitrary same-size WebP sheets need not have the same sprite layout.
 internal sealed class SilkTerrainImages {
     internal readonly ImageSource Before,After;
+    readonly BitmapImage source;
+    readonly object[] beforeCells,afterCells;
     static SilkTerrainImages cached;
+    internal ImageSource Filter(bool updated,SilkRegions.Region region){
+        if(region==null)return updated?After:Before;
+        return Render(source,updated?afterCells:beforeCells,region);
+    }
     SilkTerrainImages(BitmapImage atlas,object[] original,object[] updated){
+        source=atlas;beforeCells=original;afterCells=updated;
         Before=Render(atlas,original);After=Render(atlas,updated);
     }
     internal static SilkTerrainImages Load(object[] cells){
@@ -35,11 +42,12 @@ internal sealed class SilkTerrainImages {
         catch(System.Runtime.InteropServices.COMException){return null;}
         return cached;
     }
-    static ImageSource Render(BitmapImage atlas,object[] cells){
+    static ImageSource Render(BitmapImage atlas,object[] cells,SilkRegions.Region region=null){
         var group=new DrawingGroup();
         using(var dc=group.Open()){
             dc.DrawRectangle(Brushes.Transparent,null,new Rect(0,0,3840,2544));
             foreach(object[] b in cells){
+                if(region!=null&&!region.Includes(b))continue;
                 var crop=new Int32Rect((int)b[4]*2,(int)b[5]*2,(int)b[2]*2,(int)b[3]*2);
                 var tile=new CroppedBitmap(atlas,crop);
                 tile.Freeze();

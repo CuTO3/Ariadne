@@ -90,6 +90,7 @@ internal sealed class SilkMapLabels {
     readonly List<Box> taken=new List<Box>();
     readonly double scale;
     readonly Catalog catalog;
+    internal Func<string,bool,bool> Include {get;set;}
     internal SilkMapLabels(double scale,Catalog catalog){this.scale=scale;this.catalog=catalog;}
     internal void Reserve(double x,double y,double w,double h){taken.Add(new Box(x,y,w,h));}
 
@@ -100,6 +101,7 @@ internal sealed class SilkMapLabels {
         bool area=scale<AreaLimit;
         var used=new HashSet<int>();
         Action<Label> put=label=>{
+            if(Include!=null&&!Include(label.Text,area))return;
             if(!area&&!used.Add(label.Tile))return;
             double font=area?Math.Max(11,Math.Min(20,scale*1.14))*(label.Minor ? .82 : 1):13;
             var size=measure(label.Text,area,font);
