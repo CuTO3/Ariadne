@@ -51,7 +51,7 @@ internal class SilkMap : Window {
     public SilkMap(Window owner,SilkMapProgress progress,List<SilkChecklist.Item> rows,int scope,string version,string identity){
         Icon=owner.Icon;Title="纺络 · 交互地图   /   "+version;
         Width=1100;Height=750;MinWidth=740;MinHeight=460;WindowStartupLocation=WindowStartupLocation.CenterScreen;
-        FontFamily=owner.FontFamily;FontSize=16;
+        MapChrome.Install(this);FontSize=16;
         var panel=new DockPanel{Background=AppWindow.Brush("#F4F5F8")};Content=panel;
         Border bar;
         using(var stream=GetType().Assembly.GetManifestResourceStream("MapSidebar"))
@@ -67,7 +67,7 @@ internal class SilkMap : Window {
                     if(image!=null)return image;
                 }
             return null;
-        },scope==0?1:0,true);
+        },scope==0?1:0);
         var status=(ListBox)bar.FindName("Status");
         var names=new[]{"全部状态","未达成","已达成","待核实","房间已到访","房间未到访"};
         var colors=new[]{"#E5F0FF","#FFB259","#49D6A3","#79BAFA","#B3A1EC","#9BADBF"};
@@ -75,9 +75,9 @@ internal class SilkMap : Window {
         for(int i=0;i<names.Length;i++){
             var row=new DockPanel();
             row.Children.Add(new Ellipse{Width=9,Height=9,Fill=AppWindow.Brush(colors[i]),Stroke=AppWindow.Brush("#58677A"),Margin=new Thickness(0,0,12,0)});
-            counts[i]=new TextBlock{Foreground=AppWindow.Brush("#58677A")};
+            counts[i]=new TextBlock();counts[i].SetResourceReference(TextBlock.ForegroundProperty,"Theme58677A");
             DockPanel.SetDock(counts[i],Dock.Right);row.Children.Add(counts[i]);
-            row.Children.Add(new TextBlock{Text=names[i],Foreground=AppWindow.Brush("#1D1D1F")});
+            row.Children.Add(new TextBlock{Text=names[i]});
             System.Windows.Automation.AutomationProperties.SetName(row,names[i]);
             status.Items.Add(row);
         }
@@ -85,7 +85,8 @@ internal class SilkMap : Window {
         var info=(TextBlock)bar.FindName("Info");
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         // Keep the pale atlas legible on a dark mat in daylight as well.
-        var canvas=new Canvas{Background=AppWindow.Brush(Appearance.Night?"#FFFFFF":"#263547")};view.Background=canvas.Background;view.Content=canvas;
+        var canvas=new Canvas();canvas.SetResourceReference(Panel.BackgroundProperty,"MapMat");
+        view.SetResourceReference(Control.BackgroundProperty,"MapMat");view.Content=canvas;
         var details=new SilkPointDetails(this,panel,view,info);
         var data=Atlas;
         var states=rows.GroupBy(i=>i.Key).ToDictionary(g=>g.Key,g=>g.First());
@@ -117,12 +118,13 @@ internal class SilkMap : Window {
         Action<string,string,double,double> edit=(id,title,x,y)=>{
             Mark old;
             if(!marks.TryGetValue(id,out old))old=new Mark();
-            var w=new Window{Owner=this,Title="地图笔记",Background=AppWindow.Brush("#FFFFFF"),Foreground=AppWindow.Brush("#1D1D1F"),Width=410,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily,FontSize=16};
+            var w=new Window{Owner=this,Title="地图笔记",Width=410,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontSize=16};
+            MapChrome.Install(w);
             var box=new StackPanel{Margin=new Thickness(20)};w.Content=box;
             box.Children.Add(new TextBlock{Text=title,TextWrapping=TextWrapping.Wrap});
-            var note=new TextBox{Foreground=w.Foreground,Background=AppWindow.Brush("#E8EBF0"),Text=old.Note,AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,Height=92,MaxLength=500,Padding=new Thickness(8),Margin=new Thickness(0,12,0,12)};
+            var note=new TextBox{Text=old.Note,AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,Height=92,MaxLength=500,Padding=new Thickness(8),Margin=new Thickness(0,12,0,12)};
             box.Children.Add(note);
-            var found=new CheckBox{Foreground=w.Foreground,Content="手动标为已找到（仅影响本地图）",IsChecked=old.Found};
+            var found=new CheckBox{Content="手动标为已找到（仅影响本地图）",IsChecked=old.Found};
             box.Children.Add(found);
             var buttons=new WrapPanel{Margin=new Thickness(0,16,0,0)};box.Children.Add(buttons);
             buttons.Children.Add(AppWindow.Button("保存",true,()=>w.DialogResult=true));
@@ -231,6 +233,7 @@ internal class SilkMap : Window {
             else if(hidden)info.Text="点位与标记已隐藏，筛选条件保留。";
             else if(matches.Count==0)info.Text="没有匹配的点位";
         };
+        Resources["MapRepaint"]=draw;
         var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
             updated=after; background=after?terrain.After:terrain.Before;
             catalog=after?fallenLabels:baseLabels;
@@ -414,11 +417,12 @@ internal class SilkMap : Window {
         if(!SilkMapLabels.Enabled(scale,areas,rooms))return;
         // The map mat is dark even in the daylight theme. Use pale ink with
         // theme-specific hues instead of the sidebar's dark daylight text.
-        string theme=Appearance.Theme;
-        var areaInk=AppWindow.Brush(theme=="spire"?"#FFE6A1":theme=="noita"?"#FFF1B8":theme=="hollow"?"#E2FFF5":"#F0FFFF");
-        var roomInk=AppWindow.Brush(theme=="spire"?"#C9EFFA":theme=="noita"?"#F5DDFB":"#E4EDFC");
-        var heading=new Media.Typeface(new Media.FontFamily("Georgia, Times New Roman"),FontStyles.Italic,FontWeights.Normal,FontStretches.Normal);
-        var roomFace=new Media.Typeface("Arial, Segoe UI");
+        var profile=MapProfile.For(Appearance.Theme);
+        var areaInk=AppWindow.Brush(profile.Area);
+        var roomInk=AppWindow.Brush(profile.Room);
+        var heading=profile.Pixel?new Media.Typeface(NoitaTypography.Family,FontStyles.Normal,FontWeights.Normal,FontStretches.Normal):
+            new Media.Typeface(new Media.FontFamily("Georgia, Times New Roman"),FontStyles.Italic,FontWeights.Normal,FontStretches.Normal);
+        var roomFace=profile.Pixel?heading:new Media.Typeface("Arial, Segoe UI");
         double dpi=Media.VisualTreeHelper.GetDpi(canvas).PixelsPerDip;
         var art=new Media.DrawingGroup();
         using(var dc=art.Open()){

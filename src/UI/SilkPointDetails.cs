@@ -13,7 +13,7 @@ internal sealed class SilkPointDetails {
     readonly TextBlock summary;
     readonly Canvas overlay=new Canvas{ClipToBounds=true};
     readonly Ellipse ring=new Ellipse{IsHitTestVisible=false,Stroke=AppWindow.Brush("#FFE58A"),StrokeThickness=2,Visibility=Visibility.Collapsed};
-    readonly Border card=new Border{CornerRadius=new CornerRadius(9),BorderThickness=new Thickness(1),Padding=new Thickness(14,10,10,12),Visibility=Visibility.Collapsed};
+    readonly Border card=new Border{Padding=new Thickness(14,10,10,12),Visibility=Visibility.Collapsed};
     readonly TextBlock heading=Line(18,"Theme1D1D1F"),location=Line(15,"Theme58677A"),state=Line(16,"Theme104C97"),
         reason=Line(14,"Theme58677A"),note=Line(15,"Theme1D1D1F");
     readonly ScrollViewer body=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Focusable=false};
@@ -34,16 +34,23 @@ internal sealed class SilkPointDetails {
         host.Children.Add(view);host.Children.Add(overlay);panel.Children.Add(host);
         overlay.Children.Add(ring);overlay.Children.Add(card);
         card.SetResourceReference(Border.BackgroundProperty,"ThemeFFFFFF");
-        card.SetResourceReference(Border.BorderBrushProperty,"ThemeCAD3DE");
+        card.SetResourceReference(Border.BorderBrushProperty,"MapEdge");
+        card.SetResourceReference(Border.CornerRadiusProperty,"MapCorners");
+        card.SetResourceReference(Border.BorderThicknessProperty,"MapFrame");
+        card.SetResourceReference(System.Windows.Media.TextOptions.TextFormattingModeProperty,"MapFormat");
         var root=new DockPanel();card.Child=root;
         var close=new Button{Content="×",Width=28,Height=28,FontSize=18,Padding=new Thickness(0),BorderThickness=new Thickness(0),ToolTip="关闭详情 (Esc)",Focusable=false};
+        close.SetResourceReference(Button.TemplateProperty,"MapCompact");
+        close.SetResourceReference(Button.BorderBrushProperty,"MapEdge");
         close.SetResourceReference(Button.ForegroundProperty,"Theme1D1D1F");
         close.SetResourceReference(Button.BackgroundProperty,"ThemeE8EBF0");
         System.Windows.Automation.AutomationProperties.SetName(close,"关闭点位详情");
         close.Click+=(s,e)=>Hide();
         DockPanel.SetDock(close,Dock.Right);close.VerticalAlignment=VerticalAlignment.Top;root.Children.Add(close);
         var lines=new StackPanel();
-        heading.FontWeight=FontWeights.SemiBold;
+        heading.SetResourceReference(TextBlock.FontWeightProperty,"SettingsWeight");
+        heading.SetResourceReference(TextBlock.FontFamilyProperty,"Heading");
+        heading.SetResourceReference(TextBlock.ForegroundProperty,"MapTitle");
         note.Margin=new Thickness(0,9,4,3);
         foreach(var line in new[]{heading,location,state,reason,note})lines.Children.Add(line);
         body.Content=lines;root.Children.Add(body);
