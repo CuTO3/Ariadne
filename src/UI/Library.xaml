@@ -71,10 +71,10 @@
       </Button>
     </StackPanel>
     <Button x:Name="HelpButton" DockPanel.Dock="Right" Content="?" Width="32" Height="32" FontSize="19" Foreground="{DynamicResource Theme38506A}" ToolTip="使用教程" AutomationProperties.Name="使用教程" Cursor="Hand">
-      <Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource ThemeFFFFFF}" CornerRadius="16" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
+      <Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource ThemeFFFFFF}" CornerRadius="{DynamicResource LibraryPill}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
     </Button>
     <Button x:Name="GlobalSettings" Height="32" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="0,0,10,0" Cursor="Hand" Foreground="{DynamicResource Theme38506A}" ToolTip="设置" AutomationProperties.Name="设置">
-      <Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Shell" Background="{DynamicResource ThemeFFFFFF}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1" CornerRadius="16" Padding="13,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Shell" Background="{DynamicResource ThemeFFFFFF}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1" CornerRadius="{DynamicResource LibraryPill}" Padding="13,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="Background" Value="{DynamicResource Selection}"/></Trigger></ControlTemplate.Triggers>
       </ControlTemplate></Button.Template>
       <StackPanel Orientation="Horizontal"><Path Data="M1,4 H17 M1,12 H17 M6,1 V7 M12,9 V15" Stroke="{DynamicResource Theme38506A}" StrokeThickness="1.6" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="设置" VerticalAlignment="Center" FontSize="18"/></StackPanel>
@@ -95,7 +95,7 @@
   <Button x:Name="ChooseGame" Width="540" Height="50" Margin="0,2,0,6" Padding="10,8" Background="{DynamicResource SecondaryFill}" Template="{DynamicResource ActionTemplate}" Cursor="Hand" Foreground="{DynamicResource Theme1D1D1F}" ToolTip="切换游戏与管理可见性">
     <DockPanel Width="480">
       <Image x:Name="GameIcon" Width="30" Height="30" Margin="0,0,10,0"/>
-      <TextBlock DockPanel.Dock="Right" Text="切换游戏  ›" FontSize="19" VerticalAlignment="Center" Margin="10,0,0,0"/>
+      <TextBlock DockPanel.Dock="Right" Text="{DynamicResource SwitchGameCaption}" FontSize="19" VerticalAlignment="Center" Margin="10,0,0,0"/>
       <TextBlock x:Name="PrefName" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     </DockPanel>
   </Button>

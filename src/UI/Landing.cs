@@ -106,6 +106,7 @@ public partial class AppWindow {
         landing=holder;
         landing.SetResourceReference(BackgroundProperty,"Page");
         var sea=new Border{IsHitTestVisible=false};sea.SetResourceReference(Border.BackgroundProperty,"HomeScene");
+        sea.SetResourceReference(RenderOptions.BitmapScalingModeProperty,"ScenerySampling");
         sea.SetResourceReference(VisibilityProperty,"DarkArt");landing.Children.Add(sea);
         var center=new StackPanel{Width=530,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
         var logo=new StackPanel{Margin=new Thickness(0,0,0,34)};
@@ -113,19 +114,25 @@ public partial class AppWindow {
         var bottom=new Image{Source=HomeImage("BayBottom"),Height=42};
         foreach(var img in new[]{top,bottom})img.SetResourceReference(VisibilityProperty,"NightOnly");
         center.SetResourceReference(MarginProperty,"TitleShift");
-        var gameArt=new Image{Height=146,Width=420,Margin=new Thickness(0,0,0,48)};
+        var gameArt=new Image{Margin=new Thickness(0,0,0,48)};
+        gameArt.SetResourceReference(RenderOptions.BitmapScalingModeProperty,"ScenerySampling");
+        gameArt.SetResourceReference(WidthProperty,"HomeTitleWidth");
+        gameArt.SetResourceReference(HeightProperty,"HomeTitleHeight");
         gameArt.SetResourceReference(Image.SourceProperty,"TitleArt");
         gameArt.SetResourceReference(VisibilityProperty,"GameTitleArt");
         center.Children.Add(gameArt);
         logo.SetResourceReference(VisibilityProperty,"ClassicTitle");
         logo.Children.Add(top);
-        logo.Children.Add(new TextBlock{Text="归   线",FontFamily=FontFamily,FontSize=33,HorizontalAlignment=HorizontalAlignment.Center});
-        logo.Children.Add(new TextBlock{Text="ARIADNE",FontFamily=FontFamily,FontSize=93,HorizontalAlignment=HorizontalAlignment.Center});
+        logo.Children.Add(new TextBlock{Text="归   线",FontSize=33,HorizontalAlignment=HorizontalAlignment.Center});
+        logo.Children.Add(new TextBlock{Text="ARIADNE",FontSize=93,HorizontalAlignment=HorizontalAlignment.Center});
         logo.Children.Add(bottom);
         logo.Effect=new System.Windows.Media.Effects.DropShadowEffect{ShadowDepth=0,BlurRadius=16,Opacity=.48,Color=Colors.LightSteelBlue};
         center.Children.Add(logo);
         Action<string,Action> add=(text,action)=>{
-            var b=Button(text,false,action);b.Width=214;b.FontSize=22;b.Height=45;b.Margin=new Thickness(0,4,0,4);
+            var b=Button(text,false,action);b.Width=214;
+            b.SetResourceReference(FontSizeProperty,"HomeTypeSize");
+            b.SetResourceReference(HeightProperty,"HomeRowHeight");
+            b.Margin=new Thickness(0,4,0,4);
             center.Children.Add(b);
         };
         add("进入存档库",()=>ShowLanding(false));add("设置",GlobalSettings);add("使用教程",ShowGuide);add("退出",Close);
