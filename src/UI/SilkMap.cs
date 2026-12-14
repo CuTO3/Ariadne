@@ -82,12 +82,12 @@ internal class SilkMap : Window {
         var row=new Grid();row.Children.Add(line);
         status.Template=OptionHover.RowTemplate;status.Content=row;
         OptionHover.Decorate(row,status);
-        var info=(TextBlock)bar.FindName("Info");
+        var searchError=(TextBlock)bar.FindName("SearchError");
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         // Keep the pale atlas legible on a dark mat in daylight as well.
         var canvas=new Canvas();canvas.SetResourceReference(Panel.BackgroundProperty,"MapMat");
         view.SetResourceReference(Control.BackgroundProperty,"MapMat");view.Content=canvas;
-        var details=new SilkPointDetails(this,panel,view,info);
+        var details=new SilkPointDetails(this,panel,view);
         var data=Atlas;
         var states=rows.GroupBy(i=>i.Key).ToDictionary(g=>g.Key,g=>g.First());
         var terrain=SilkTerrainImages.Load((object[])data[2]);
@@ -124,7 +124,6 @@ internal class SilkMap : Window {
         string file=AppPaths.MapMarks(hash);
         var marks=File.Exists(file)?json.Deserialize<Dictionary<string,Mark>>(File.ReadAllText(file)):new Dictionary<string,Mark>();
         double scale=12;
-        var pointsOn=(ToggleButton)bar.FindName("PointLayer");
         var areasOn=(ToggleButton)bar.FindName("AreaLayer");
         var roomsOn=(ToggleButton)bar.FindName("RoomLayer");
         var hide=(CheckBox)bar.FindName("HideDone");
@@ -187,7 +186,6 @@ internal class SilkMap : Window {
                 Canvas.SetLeft(rect,(N(b[0])+418)*scale);Canvas.SetTop(rect,(88-N(b[1])-N(b[3]))*scale);
                 canvas.Children.Add(rect);
             }
-            bool hidden=pointsOn.IsChecked!=true;
             var captions=new SilkMapLabels(scale,catalog);
             if(region!=null)captions.Include=region.Label;
             areasOn.ToolTip=areasOn.IsChecked!=true?"显示区域名 · 缩放小于 38":
@@ -195,12 +193,12 @@ internal class SilkMap : Window {
             roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 缩放达到 100 后可见":
                 scale<SilkMapLabels.DetailScale?"房间名已开启 · 缩放达到 100 后显示场景编号":"隐藏房间名";
             var totals=new int[names.Length];
-            info.Text="单击选中，双击或回车查看详情，右键添加笔记或标记已找到。右键空白处可插旗。";
+            searchError.Text="";
             int index=0;
             foreach(var pair in marks.Where(m=>m.Key.StartsWith("pin-"))){
                 var mark=pair.Value;
                 if(!inMap(mark.X,mark.Y))continue;
-                if(hidden||only.IsChecked==true&&mark.Note==""||hide.IsChecked==true&&mark.Found||mark.Note.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
+                if(only.IsChecked==true&&mark.Note==""||hide.IsChecked==true&&mark.Found||mark.Note.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 matches.Add(new Point(mark.X,mark.Y));
                 var pin=new TextBlock{Text="⚑",FontSize=27,Foreground=AppWindow.Brush(mark.Found?"#49D6A3":"#FFD366"),Cursor=Cursors.Hand,ToolTip=mark.Note};
                 Canvas.SetLeft(pin,mark.X*scale-4);Canvas.SetTop(pin,mark.Y*scale-26);
@@ -225,7 +223,7 @@ internal class SilkMap : Window {
                 string label=pointTitle+"\n"+p[2]+" · "+SilkMapLabels.Describe((string)p[1])+"\n"+names[state]+(mark.Found?" · 手动":"")+"\n"+reason+(mark.Note==""?"":"\n"+mark.Note);
                 if((label+" "+key).IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 totals[0]++;totals[state]++;
-                if(hidden||hide.IsChecked==true&&state==2||currentStatus>0&&currentStatus!=state)continue;
+                if(hide.IsChecked==true&&state==2||currentStatus>0&&currentStatus!=state)continue;
                 matches.Add(new Point(N(p[3])+418,88-N(p[4])));
                 var icon=scale>=22&&p.Length>7&&p[7]!=null?SilkArt.Load(p[7]+".png"):null;
                 double size=icon==null?Math.Min(16,scale*.5):Math.Min(34,scale*.8);
@@ -255,13 +253,10 @@ internal class SilkMap : Window {
             DrawNames(canvas,captions,scale,areasOn.IsChecked==true,roomsOn.IsChecked==true,selectedRoom);
             details.EndDraw();
             jump.IsEnabled=matches.Count>0;
-            jump.Content="定位下一处  ·  "+matches.Count;
             indicator.Fill=AppWindow.Brush(colors[currentStatus]);
             value.Text=names[currentStatus];count.Text=totals[currentStatus].ToString();
             System.Windows.Automation.AutomationProperties.SetName(status,"显示状态 "+value.Text+" "+count.Text);
-            if(inactive)info.Text=picker.SelectedItem+" · 当前形态不显示该房间";
-            else if(hidden)info.Text="点位与标记已隐藏，筛选条件保留。";
-            else if(matches.Count==0)info.Text="没有匹配的点位";
+            if(inactive)searchError.Text=picker.SelectedItem+" · 当前形态不显示该房间";
         };
         Resources["MapRepaint"]=draw;
         var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
@@ -275,7 +270,6 @@ internal class SilkMap : Window {
             cursor=-1;draw();
         };
         only.Click+=(s,e)=>{cursor=-1;draw();};
-        pointsOn.Click+=(s,e)=>{cursor=-1;draw();};
         areasOn.Click+=(s,e)=>draw();roomsOn.Click+=(s,e)=>draw();
         Action fit=()=>{scale=Math.Max(3,Math.Min((view.ActualWidth-4)/80,(view.ActualHeight-4)/53));draw();};
         regions.SelectionChanged+=(s,e)=>{
@@ -302,9 +296,9 @@ internal class SilkMap : Window {
             var id=picker.SelectedItem as string;
             if(id==null)return;
             Transitions.Before(this);selectedRoom=RoomIndex(id);
-            if(selectedRoom<0){draw();info.Text=id+" · 独立场景，暂无地图边界";return;}
+            if(selectedRoom<0){draw();searchError.Text=id+" · 独立场景，暂无地图边界";return;}
             if(region!=null&&!region.Rooms.Contains((string)((object[])data[3])[selectedRoom])){
-                selectedRoom=-1;draw();info.Text=id+" · 不在当前区域，请切换全图。";return;
+                selectedRoom=-1;draw();searchError.Text=id+" · 不在当前区域，请切换全图。";return;
             }
             if(!visibleRoom((string)((object[])data[3])[selectedRoom])){draw();return;}
             positioned=true;
@@ -314,8 +308,6 @@ internal class SilkMap : Window {
             var anchor=catalog.Room(actual);
             focus(anchor==null?new Point(N(b[0])+418+N(b[2])/2,88-N(b[1])-N(b[3])/2):
                 new Point(anchor.X,anchor.Y));
-            info.Text=SilkMapLabels.Describe(actual)+(actual.Equals(id,StringComparison.OrdinalIgnoreCase)?" · 房间范围":" · 对应主图房间")+
-                (anchor==null?"\n仅显示房间边界，暂无可靠的标注位置。":"\n黄框表示房间边界，圆圈为定位点。");
         };
         ShowRooms=item=>{
             clearRooms();search.Clear();
@@ -332,14 +324,13 @@ internal class SilkMap : Window {
             var area=catalog.Area(q);
             if(area==null)return;
             if(region!=null&&!region.Areas.Contains(area.Text)){
-                e.Handled=true;info.Text=area.Alias+" · 不在当前区域，请切换全图。";return;
+                e.Handled=true;searchError.Text=area.Alias+" · 不在当前区域，请切换全图。";return;
             }
             e.Handled=true;clearRooms();positioned=true;scale=26;
             search.Clear();
             view.UpdateLayout();
             view.ScrollToHorizontalOffset(area.X*scale-view.ViewportWidth/2);
             view.ScrollToVerticalOffset(area.Y*scale-view.ViewportHeight/2);
-            info.Text=area.Text+" · "+area.Alias;
         };
         search.ToolTip="输入中英文区域名或完整房间号，按回车定位。同名区域可用 area:Shellgrave";
         jump.Click+=(s,e)=>{
@@ -347,7 +338,6 @@ internal class SilkMap : Window {
             if(matches.Count==0)return;
             cursor=(cursor+1)%matches.Count;
             focus(matches[cursor]);details.Jump(cursor);
-            jump.Content="定位下一处  ·  "+(cursor+1)+" / "+matches.Count;
         };
         ((Button)bar.FindName("Online")).Click+=(s,e)=>{
             try{System.Diagnostics.Process.Start("https://mapgenie.io/hollow-knight-silksong/maps/pharloom");}
@@ -356,7 +346,7 @@ internal class SilkMap : Window {
 
         CaptureView=()=>new Viewport{X=view.HorizontalOffset,Y=view.VerticalOffset,Scale=scale,Search=search.Text,
             Layers=layers.Mask,Status=currentStatus,Hide=hide.IsChecked==true,Notes=only.IsChecked==true,
-            Region=region==null?null:region.Id,UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
+            Region=region==null?null:region.Id,UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true};
         RestorePosition=state=>{
             positioned=true;
             chooseTerrain(state.UpdatedTerrain);
@@ -365,7 +355,7 @@ internal class SilkMap : Window {
             layers.Select(state.Filter,state.Layers);
             currentStatus=Math.Max(0,Math.Min(names.Length-1,state.Status));
             hide.IsChecked=state.Hide&&currentStatus!=2;only.IsChecked=state.Notes;
-            areasOn.IsChecked=!state.HideAreas;roomsOn.IsChecked=!state.HideRooms;pointsOn.IsChecked=!state.HidePoints;
+            areasOn.IsChecked=!state.HideAreas;roomsOn.IsChecked=!state.HideRooms;
             scale=Math.Max(3,Math.Min(240,state.Scale));draw();view.UpdateLayout();
             view.ScrollToHorizontalOffset(state.X);view.ScrollToVerticalOffset(state.Y);
         };
@@ -373,7 +363,6 @@ internal class SilkMap : Window {
         Locate=index=>{
             clearRooms();
             positioned=true;
-            pointsOn.IsChecked=true;
             search.Clear();hide.IsChecked=false;only.IsChecked=false;currentStatus=0;
             var point=(object[])Points[index];
             if(region!=null&&!region.Rooms.Contains((string)point[1]))regions.SelectedIndex=0;
@@ -381,12 +370,9 @@ internal class SilkMap : Window {
             var position=new Point(N(point[3])+418,88-N(point[4]));
             focus(position);
             cursor=matches.IndexOf(position);
-            string reason;
-            int state=progress.Resolve(point,PointKey(point),states,out reason);
-            info.Text=labels[category]+" · "+point[1]+"\n"+names[state]+" · "+reason;
         };
         search.TextChanged+=(s,e)=>{cursor=-1;draw();};
-        layers.Changed=()=>{pointsOn.IsChecked=true;cursor=-1;draw();};
+        layers.Changed=()=>{cursor=-1;draw();};
         Action<int> cycle=step=>{
             Transitions.Before(this);
             currentStatus=(currentStatus+names.Length+step)%names.Length;

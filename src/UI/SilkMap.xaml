@@ -52,18 +52,20 @@
    </TextBlock></Grid></DockPanel>
   </Border>
 
+  <TextBlock x:Name="SearchError" TextWrapping="Wrap" Foreground="{DynamicResource Theme58677A}">
+   <TextBlock.Style><Style TargetType="TextBlock">
+    <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+   </Style></TextBlock.Style>
+  </TextBlock>
   <ComboBox x:Name="Region" MaxDropDownHeight="300" Margin="0,0,0,8" AutomationProperties.Name="显示区域" ToolTip="只显示所选区域的地形与点位"/>
   <StackPanel x:Name="RoomPanel" Visibility="Collapsed">
    <TextBlock x:Name="RoomTitle" Foreground="{DynamicResource Theme104C97}" TextWrapping="Wrap"/>
    <ComboBox x:Name="RoomPicker" Margin="0,6,0,8" MaxDropDownHeight="280" AutomationProperties.Name="相关房间"/>
   </StackPanel>
-  <UniformGrid Rows="1" Columns="6" Height="36" Margin="0,2,0,8">
+  <UniformGrid Rows="1" Columns="5" Height="36" Margin="0,2,0,8">
    <Button x:Name="ZoomOut" Content="−" Padding="0,6" ToolTip="缩小" AutomationProperties.Name="缩小"/>
    <Button x:Name="ZoomIn" Content="＋" Padding="0,6" ToolTip="放大" AutomationProperties.Name="放大"/>
    <Button x:Name="Fit" Content="全图" Padding="0,6" FontSize="14" ToolTip="显示全图"/>
-   <ToggleButton x:Name="PointLayer" IsChecked="True" AutomationProperties.Name="点位与标记" ToolTip="点位与标记 · 隐藏时保留筛选">
-    <Path Data="M10,19 C8,16 3,11 3,8 A7,7 0 1 1 17,8 C17,11 12,16 10,19 Z M13,8 A3,3 0 1 1 7,8 A3,3 0 1 1 13,8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.5" Width="20" Height="20"/>
-   </ToggleButton>
    <ToggleButton x:Name="AreaLayer" IsChecked="True" AutomationProperties.Name="区域名" ToolTip="区域名">
     <Path Data="M1,4 L7,1 13,4 19,1 19,16 13,19 7,16 1,19 Z M7,1 V16 M13,4 V19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.5" Width="20" Height="20"/>
    </ToggleButton>
@@ -78,10 +80,6 @@
    <CheckBox x:Name="NotesOnly" Content="仅看笔记" Foreground="{DynamicResource Theme1D1D1F}"/>
   </WrapPanel>
   <Button x:Name="Status" MinHeight="38" ToolTip="单击或 → 下一项，右击或 ← 上一项"/>
-  <Border Background="{DynamicResource ThemeCAD3DE}" Height="1" Margin="0,15,0,0"/>
-  <TextBlock Style="{StaticResource Caption}" Text="点位详情"/>
-  <TextBlock x:Name="Info" TextWrapping="Wrap" LineHeight="23" MinHeight="50" Foreground="{DynamicResource Theme1D1D1F}"/>
   <Button x:Name="Online" MinHeight="37" Template="{DynamicResource ActionTemplate}" Content="MapGenie 在线地图  ↗"/>
-  <TextBlock Text="滚轮缩放   ·   拖动平移" FontSize="14" Foreground="{DynamicResource Theme58677A}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
  </StackPanel></ScrollViewer>
 </Border>

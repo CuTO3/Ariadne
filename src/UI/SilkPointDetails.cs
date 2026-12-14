@@ -10,7 +10,6 @@ using System.Windows.Threading;
 // canvas space lets mouse input reach the existing pan, wheel and note handlers.
 internal sealed class SilkPointDetails {
     readonly ScrollViewer view;
-    readonly TextBlock summary;
     readonly Canvas overlay=new Canvas{ClipToBounds=true};
     readonly Ellipse ring=new Ellipse{IsHitTestVisible=false,Stroke=AppWindow.Brush("#FFE58A"),StrokeThickness=2,Visibility=Visibility.Collapsed};
     readonly Border card=new Border{Padding=new Thickness(14,10,10,12),Visibility=Visibility.Collapsed};
@@ -28,8 +27,8 @@ internal sealed class SilkPointDetails {
         t.SetResourceReference(TextBlock.ForegroundProperty,key);
         return t;
     }
-    internal SilkPointDetails(Window owner,DockPanel panel,ScrollViewer scroll,TextBlock info){
-        view=scroll;view.Focusable=true;summary=info;
+    internal SilkPointDetails(Window owner,DockPanel panel,ScrollViewer scroll){
+        view=scroll;view.Focusable=true;
         var host=new Grid();
         host.Children.Add(view);host.Children.Add(overlay);panel.Children.Add(host);
         overlay.Children.Add(ring);overlay.Children.Add(card);
@@ -125,7 +124,6 @@ internal sealed class SilkPointDetails {
     }
     void Describe(){
         var item=(Item)selected.Tag;
-        summary.Text=item.Title+"\n"+item.Scene+" · "+item.Status;
         heading.Text=item.Title;location.Text=Area(item.Area)+" · "+SilkMapLabels.Describe(item.Scene);
         state.Text=item.Status;
         reason.Text=item.Reason;reason.Visibility=String.IsNullOrWhiteSpace(item.Reason)?Visibility.Collapsed:Visibility.Visible;
