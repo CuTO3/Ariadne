@@ -12,10 +12,12 @@ public partial class AppWindow {
     Button chooseGame;
     Grid settings;
     Action goBack;
+    Func<bool> leaveOptionPage;
+    bool CanLeaveOptionPage(){return leaveOptionPage==null||leaveOptionPage();}
     bool fromHome;
     void ReturnToApp(){
         Transitions.Before(this);
-        body.Children.Remove(settings);settings=null;goBack=null;
+        body.Children.Remove(settings);settings=null;goBack=null;leaveOptionPage=null;
         if(chooseGame.Parent is Panel)((Panel)chooseGame.Parent).Children.Remove(chooseGame);
         if(gamePreferences.Parent is Panel)((Panel)gamePreferences.Parent).Children.Remove(gamePreferences);
         AllowDrop=!fromHome;
@@ -40,7 +42,7 @@ public partial class AppWindow {
         foreach(UIElement child in body.Children)if(child!=landing&&child!=body.FindName("WindowActions")){
             child.Opacity=0;child.IsEnabled=false;
         }
-        goBack=back;
+        goBack=back;leaveOptionPage=null;
         settings=new Grid{Focusable=true,FocusVisualStyle=null,Margin=new Thickness(-28,-20,-28,-20)};
         Panel.SetZIndex(settings,10);Grid.SetRowSpan(settings,4);body.Children.Add(settings);
         settings.SetResourceReference(BackgroundProperty,"Page");
@@ -113,7 +115,7 @@ public partial class AppWindow {
     }
     void StorageOptions(){
         var g=LibraryGame;if(g==null)return;
-        var rows=Page("存储设置",GlobalSettings);
+        var rows=Page("存储设置",()=>{if(CanLeaveOptionPage())GlobalSettings();});
         rows.Children.Add(new TextBlock{Text=g.Name,FontSize=19,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,0,0,10)});
         gamePreferences.Margin=new Thickness(0,0,0,8);
         rows.Children.Add(gamePreferences);
@@ -133,6 +135,13 @@ public partial class AppWindow {
         };
         var minutes=input("自动备份间隔（分钟）","设置为 0 时关闭自动备份。",g.Minutes);
         var keep=input("恢复前备份保留份数","仅限制回档前的安全副本，普通备份不限量。",g.RecoveryKeep);
+        leaveOptionPage=()=>{
+            int interval,count;
+            if(compressed==g.Compress&&int.TryParse(minutes.Text,out interval)&&interval==g.Minutes&&
+                int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
+            return MessageBox.Show(this,"存储设置尚未保存。要放弃修改吗？","未保存的设置",
+                MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
+        };
         string directory=Current==null?g.Vault:Current.Vault;
         if(g.Preset=="silksong")rows.Children.Add(new TextBlock{Text="仅备份槽位主存档，不复制游戏自带的恢复点。",TextAlignment=TextAlignment.Center,FontSize=14,Opacity=.8});
         var actions=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,8,0,0)};
@@ -147,41 +156,72 @@ public partial class AppWindow {
                 MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return;
             }
             int oldM=g.Minutes,oldR=g.RecoveryKeep;bool oldC=g.Compress;
+            if(m==oldM&&r==oldR&&compressed==oldC){GlobalSettings();return;}
             g.Minutes=m;g.RecoveryKeep=r;g.Compress=compressed;
             try{SaveConfig(games);}
             catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Compress=oldC;MessageBox.Show(this,ex.Message);return;}
-            Schedule(g);Scan(true);GlobalSettings();
+            if(m!=oldM){
+                if(m>0)Schedule(g);
+                else due.Remove(g);
+            }
+            Scan(true);GlobalSettings();
         }));
         rows.Children.Add(actions);
     }
     void VideoOptions(){
+        var game=LibraryGame;if(game==null)return;
+        var saved=CaptureVideo();
         var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(50)};
         var sliders=new OptionSlider[3];
+        OptionSlider duration=null;
+        Button theme=null,background=null,startup=null;
+        bool restoring=false;
+        Func<bool> commit=()=>{
+            var draft=CaptureVideo();
+            if(SameVideo(saved,draft))return true;
+            var prior=game.Video;
+            game.Video=draft;
+            try{SaveConfig(games);saved=draft;return true;}
+            catch(Exception ex){
+                game.Video=prior;timer.Stop();
+                restoring=true;
+                try{
+                    Appearance.LoadProfile(saved);
+                    Transitions.Milliseconds=saved.Duration;skipHome=saved.SkipHome;
+                    sliders[0].Value=saved.Frost;sliders[1].Value=saved.Blur;sliders[2].Value=saved.Brightness;
+                    duration.Value=saved.Duration/1000.0;
+                    foreach(var option in new[]{theme,background,startup})((Action)option.Tag)();
+                }finally{restoring=false;}
+                MessageBox.Show(this,ex.Message,"无法保存视频设置");
+                return false;
+            }
+        };
         Action preview=()=>{
             timer.Stop();
             Appearance.Preview(Appearance.Scene,(int)sliders[0].Value,(int)sliders[1].Value,(int)sliders[2].Value);
         };
-        var rows=Page("视频",()=>{preview();SaveVideo();GlobalSettings();});
+        var rows=Page("视频",()=>{if(CanLeaveOptionPage())GlobalSettings();});
+        leaveOptionPage=()=>{preview();return commit();};
         settings.Unloaded+=(s,e)=>timer.Stop();
         ((Border)settings.Children[0]).Opacity=1;
-        Button background=null;
-        rows.Children.Add(SettingRow("界面主题","为当前游戏选择界面，切换时同时载入配套背景。",()=>themeNames[Array.IndexOf(themeIds,Appearance.Theme)],d=>{
+        theme=SettingRow("界面主题","为当前游戏选择界面，切换时同时载入配套背景。",()=>themeNames[Array.IndexOf(themeIds,Appearance.Theme)],d=>{
             int index=(Array.IndexOf(themeIds,Appearance.Theme)+themeIds.Length+d)%themeIds.Length;
-            Transitions.Before(this);timer.Stop();
+            Transitions.Before(this);preview();
             var v=CaptureVideo();v.Theme=themeIds[index];
             v.Scene=index==2?"星夜山谷":index==3?"暮色塔城":"素夜";
-            Appearance.LoadProfile(v);SaveVideo();((Action)background.Tag)();
-        }));
+            Appearance.LoadProfile(v);commit();((Action)background.Tag)();
+        });
+        rows.Children.Add(theme);
         background=SettingRow("背景","单击切换到下一张，右键返回上一张。",()=>Appearance.Scene,d=>{
-            Transitions.Before(this);
+            Transitions.Before(this);preview();
             var scenes=Appearance.Scenes;
             var next=scenes[(Array.IndexOf(scenes,Appearance.Scene)+scenes.Length+d)%scenes.Length];
             Appearance.Preview(next,Appearance.Frost,Appearance.Blur,Appearance.Brightness);
-            SaveVideo();
+            commit();
         });
         rows.Children.Add(background);
-        var duration=new OptionSlider("过渡时长","秒",0,1,.01,Transitions.Milliseconds/1000.0,0,.25,.5,.75,1);
-        duration.Committed=v=>{Transitions.Milliseconds=(int)Math.Round(v*1000);SaveVideo();};
+        duration=new OptionSlider("过渡时长","秒",0,1,.01,Transitions.Milliseconds/1000.0,0,.25,.5,.75,1);
+        duration.Committed=v=>{preview();Transitions.Milliseconds=(int)Math.Round(v*1000);commit();};
         rows.Children.Add(duration);
         sliders[0]=new OptionSlider("磨砂度","%",0,100,1,Appearance.Frost,0,25,50,75,100);
         sliders[1]=new OptionSlider("模糊半径","px",0,32,1,Appearance.Blur,0,8,16,24,32);
@@ -189,17 +229,18 @@ public partial class AppWindow {
         timer.Tick+=(s,e)=>preview();
         foreach(var slider in sliders){
             rows.Children.Add(slider);
-            slider.Changed=v=>{if(!timer.IsEnabled)timer.Start();};
-            slider.Committed=v=>{preview();SaveVideo();};
+            slider.Changed=v=>{if(!restoring&&!timer.IsEnabled)timer.Start();};
+            slider.Committed=v=>{preview();commit();};
         }
-        rows.Children.Add(SettingRow("启动时显示主界面","关闭后，启动程序直接进入存档库。",()=>SkipHome?"关":"开",d=>{
-            skipHome=!skipHome;SaveVideo();
-        }));
+        startup=SettingRow("启动时显示主界面","关闭后，启动程序直接进入存档库。",()=>SkipHome?"关":"开",d=>{
+            preview();skipHome=!skipHome;commit();
+        });
+        rows.Children.Add(startup);
         rows.Children.Add(Choice("恢复默认",()=>{
             Transitions.Before(this);timer.Stop();
             Appearance.Preview(Appearance.Theme=="noita"?"星夜山谷":Appearance.Theme=="spire"?"暮色塔城":"素夜",0,0,100);
-            Transitions.Milliseconds=250;SaveVideo();
-            VideoOptions();
+            Transitions.Milliseconds=250;
+            if(commit())VideoOptions();
         }));
     }
     void GamePicker(Button title){ListGames(false);}
@@ -268,10 +309,8 @@ public partial class AppWindow {
         Transitions.Milliseconds=Math.Max(0,Math.Min(1000,v.Duration));
         Appearance.LoadProfile(v);
     }
-    void SaveVideo(){
-        var game=LibraryGame;if(game==null)return;
-        var previous=game.Video;
-        game.Video=CaptureVideo();
-        try{SaveConfig(games);}catch(Exception ex){game.Video=previous;MessageBox.Show(this,ex.Message,"无法保存视频设置");}
+    static bool SameVideo(VideoProfile a,VideoProfile b){
+        return a.Theme==b.Theme&&a.Scene==b.Scene&&a.Frost==b.Frost&&a.Blur==b.Blur
+            &&a.Brightness==b.Brightness&&a.Duration==b.Duration&&a.SkipHome==b.SkipHome;
     }
 }
