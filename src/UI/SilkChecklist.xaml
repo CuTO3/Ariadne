@@ -1,9 +1,15 @@
 ﻿<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Page}" UseLayoutRounding="True">
   <Grid.Resources>
+    <Style x:Key="ProgressInk" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource JournalQuiet}"/>
+      <Style.Triggers><DataTrigger Binding="{Binding Done}" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource JournalDone}"/>
+      </DataTrigger></Style.Triggers>
+    </Style>
     <Style x:Key="StatusPopup" TargetType="ContextMenu">
       <Setter Property="HasDropShadow" Value="False"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
-        <Border Margin="7,4,7,10" Padding="5" Width="182" CornerRadius="14" Background="{DynamicResource ThemeFFFFFF}" BorderBrush="{DynamicResource ThemeDEE5EE}" BorderThickness="1">
+        <Border Margin="7,4,7,10" Padding="5" Width="182" CornerRadius="{DynamicResource JournalRadius}" Background="{DynamicResource JournalSheet}" BorderBrush="{DynamicResource JournalLine}" BorderThickness="1">
           <Border.Effect><DropShadowEffect Color="#253852" BlurRadius="12" ShadowDepth="3" Opacity="0.16"/></Border.Effect>
           <ItemsPresenter/>
         </Border>
@@ -12,21 +18,21 @@
     <Style x:Key="StatusOption" TargetType="MenuItem">
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
-        <Border x:Name="Row" Background="Transparent" CornerRadius="9" Margin="0,1" Padding="11,0" Height="36">
+        <Border x:Name="Row" Background="Transparent" CornerRadius="{DynamicResource JournalRadius}" Margin="0,1" Padding="11,0" Height="36">
           <Grid VerticalAlignment="Center">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="46"/><ColumnDefinition Width="23"/></Grid.ColumnDefinitions>
-            <TextBlock x:Name="Label" Text="{Binding Header,RelativeSource={RelativeSource TemplatedParent}}" FontSize="16" Foreground="{DynamicResource Theme203752}"/>
-            <TextBlock x:Name="Number" Grid.Column="1" Text="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Right" Foreground="{DynamicResource Theme687D97}" FontSize="15" VerticalAlignment="Center"/>
-            <Path x:Name="Tick" Grid.Column="2" Visibility="Hidden" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M1,6 L5,10 13,1" Stroke="{DynamicResource Theme1261C9}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <TextBlock x:Name="Label" Text="{Binding Header,RelativeSource={RelativeSource TemplatedParent}}" FontSize="16" Foreground="{DynamicResource JournalInk}"/>
+            <TextBlock x:Name="Number" Grid.Column="1" Text="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Right" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalStatus}" VerticalAlignment="Center"/>
+            <Path x:Name="Tick" Grid.Column="2" Visibility="Hidden" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M1,6 L5,10 13,1" Stroke="{DynamicResource JournalAccent}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
           </Grid>
         </Border>
         <ControlTemplate.Triggers>
-          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeF1F5FA}"/></Trigger>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
           <Trigger Property="IsChecked" Value="True">
-            <Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeE5F0FF}"/>
-            <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Theme125AB8}"/>
-            <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource Theme125AB8}"/>
-            <Setter TargetName="Label" Property="FontWeight" Value="SemiBold"/>
+            <Setter TargetName="Row" Property="Background" Value="{DynamicResource JournalSelected}"/>
+            <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource JournalAccent}"/>
+            <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource JournalAccent}"/>
+            <Setter TargetName="Label" Property="FontWeight" Value="{DynamicResource SettingsWeight}"/>
             <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
           </Trigger>
         </ControlTemplate.Triggers>
@@ -37,7 +43,7 @@
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
         <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
           <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
-          <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource ThemeC4CBD6}" CornerRadius="4" Margin="1,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+          <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border x:Name="Grip" Background="{DynamicResource JournalThumb}" CornerRadius="{DynamicResource JournalThumbRadius}" Margin="1,2"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource JournalAccent}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
           <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
         </Track>
       </ControlTemplate></Setter.Value></Setter>
@@ -45,68 +51,80 @@
     <Style TargetType="ListBoxItem">
       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-        <Border x:Name="box" Background="Transparent" Padding="10,8" CornerRadius="8" Margin="0,1,8,1"><ContentPresenter/></Border>
+        <Border x:Name="box" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Padding="0,7,9,7" CornerRadius="{DynamicResource JournalRadius}" Margin="0,1,8,1">
+          <DockPanel><Path x:Name="pointer" Data="{DynamicResource JournalPointer}" Fill="{DynamicResource JournalAccent}" Width="9" Margin="2,0,4,0" VerticalAlignment="Center" Visibility="Hidden" IsHitTestVisible="False"/><ContentPresenter/></DockPanel>
+        </Border>
         <ControlTemplate.Triggers>
-          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource ThemeEDF1F7}"/></Trigger>
-          <Trigger Property="IsSelected" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource ThemeDFECFF}"/><Setter Property="Foreground" Value="{DynamicResource Theme0854AF}"/></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
+          <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="pointer" Property="Visibility" Value="Visible"/><Setter TargetName="box" Property="Background" Value="{DynamicResource JournalSelected}"/><Setter Property="Foreground" Value="{DynamicResource JournalAccent}"/></Trigger>
         </ControlTemplate.Triggers>
       </ControlTemplate></Setter.Value></Setter>
     </Style>
-    <Style TargetType="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/></Style>
+    <Style TargetType="ListBox"><Setter Property="Foreground" Value="{DynamicResource JournalInk}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/></Style>
   </Grid.Resources>
   <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition/></Grid.ColumnDefinitions>
-  <Border Background="{DynamicResource PanelFill}" BorderThickness="0,0,1,0" BorderBrush="{DynamicResource ThemeE0E4EC}" Padding="16,22,12,12">
+  <Border Background="{DynamicResource JournalRailFill}" BorderThickness="0,0,1,0" BorderBrush="{DynamicResource JournalLine}" Padding="16,22,12,12">
     <DockPanel>
       <StackPanel DockPanel.Dock="Top" Margin="9,0,12,14">
-        <TextBlock Text="丝之歌" Foreground="{DynamicResource Theme596B83}" FontSize="16"/>
-        <TextBlock Text="探索清单" FontSize="28" FontWeight="SemiBold" Margin="0,3,0,14"/>
-        <TextBlock Text="存档槽位" Foreground="{DynamicResource Theme526276}" FontSize="14" Margin="0,0,0,6"/>
-        <Border CornerRadius="10" Background="{DynamicResource ThemeEDF0F5}" Padding="3">
+        <TextBlock Text="丝之歌" Foreground="{DynamicResource JournalQuiet}" FontSize="16"/>
+        <TextBlock Text="探索清单" FontFamily="{DynamicResource Heading}" FontSize="{DynamicResource JournalTitleSize}" Foreground="{DynamicResource JournalAccent}" FontWeight="{DynamicResource SettingsWeight}" Margin="0,3,0,14"/>
+        <TextBlock Text="存档槽位" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" Margin="0,0,0,6"/>
+        <Border CornerRadius="{DynamicResource JournalRadius}" Background="{DynamicResource ThemeEDF0F5}" Padding="3">
           <ListBox x:Name="Profiles" AutomationProperties.Name="切换存档" MaxHeight="102" ScrollViewer.VerticalScrollBarVisibility="Auto">
             <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ListBox.ItemsPanel>
             <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
               <Setter Property="ToolTip" Value="{Binding SlotName}"/>
               <Setter Property="AutomationProperties.Name" Value="{Binding SlotName}"/>
               <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-                <Border x:Name="segment" Background="Transparent" CornerRadius="7" Height="30" Margin="1" Cursor="Hand">
-                  <TextBlock Text="{Binding Number}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border x:Name="segment" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" CornerRadius="{DynamicResource JournalRadius}" Height="30" Margin="1" Cursor="Hand">
+                  <TextBlock Text="{Binding Number}" FontWeight="{DynamicResource SettingsWeight}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <ControlTemplate.Triggers>
-                  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="segment" Property="Background" Value="{DynamicResource ThemeDFE6F0}"/></Trigger>
-                  <Trigger Property="IsSelected" Value="True"><Setter TargetName="segment" Property="Background" Value="{DynamicResource ThemeFFFFFF}"/><Setter Property="Foreground" Value="{DynamicResource Theme1265CF}"/></Trigger>
+                  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="segment" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
+                  <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="segment" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger>
+                  <Trigger Property="IsSelected" Value="True"><Setter TargetName="segment" Property="Background" Value="{DynamicResource JournalSheet}"/><Setter Property="Foreground" Value="{DynamicResource JournalAccent}"/></Trigger>
                 </ControlTemplate.Triggers>
               </ControlTemplate></Setter.Value></Setter>
             </Style></ListBox.ItemContainerStyle>
           </ListBox>
         </Border>
-        <ComboBox x:Name="Versions" AutomationProperties.Name="当前存档与历史备份" Margin="0,10,0,0" Height="38" DisplayMemberPath="Label" FocusVisualStyle="{x:Null}">
+        <ComboBox x:Name="Versions" Foreground="{DynamicResource JournalInk}" AutomationProperties.Name="当前存档与历史备份" Margin="0,10,0,0" Height="38" DisplayMemberPath="Label" >
           <ComboBox.Template><ControlTemplate TargetType="ComboBox">
             <Grid>
               <ToggleButton x:Name="Picker" Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
                 <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
-                  <Border x:Name="surface" Background="{DynamicResource ThemeF6F8FC}" BorderBrush="{DynamicResource ThemeDCE3EE}" BorderThickness="1" CornerRadius="10"/>
-                  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#83A9DC"/></Trigger></ControlTemplate.Triggers>
+                  <Border x:Name="surface" Background="{DynamicResource JournalSheet}" BorderBrush="{DynamicResource JournalLine}" BorderThickness="1" CornerRadius="{DynamicResource JournalRadius}"/>
+                  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger></ControlTemplate.Triggers>
                 </ControlTemplate></ToggleButton.Template>
               </ToggleButton>
-              <TextBlock Text="{Binding SelectedItem.Label,RelativeSource={RelativeSource TemplatedParent}}" Margin="12,0,27,0" TextTrimming="CharacterEllipsis" FontSize="15" VerticalAlignment="Center" IsHitTestVisible="False"/>
-              <Path Data="M0,4 L4,0 L8,4 M0,8 L4,12 L8,8" Stroke="{DynamicResource Theme516783}" StrokeThickness="1.4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
+              <TextBlock Text="{Binding SelectedItem.Label,RelativeSource={RelativeSource TemplatedParent}}" Margin="12,0,27,0" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource JournalStatus}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <Path Data="M0,4 L4,0 L8,4 M0,8 L4,12 L8,8" Stroke="{DynamicResource JournalQuiet}" StrokeThickness="1.4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
               <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
-                <Border Background="{DynamicResource ThemeFFFFFF}" CornerRadius="10" BorderBrush="{DynamicResource ThemeD6E0ED}" BorderThickness="1" Padding="5" Margin="0,4" MinWidth="202">
+                <Border Background="{DynamicResource JournalSheet}" CornerRadius="{DynamicResource JournalRadius}" BorderBrush="{DynamicResource JournalLine}" BorderThickness="1" Padding="5" Margin="0,4" MinWidth="202">
                   <ScrollViewer MaxHeight="285"><ItemsPresenter/></ScrollViewer>
                 </Border>
               </Popup>
             </Grid>
           </ControlTemplate></ComboBox.Template>
-          <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="10,8"/><Setter Property="ToolTip" Value="{Binding Description}"/></Style></ComboBox.ItemContainerStyle>
+          <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="10,8"/><Setter Property="ToolTip" Value="{Binding Description}"/>
+            <Setter Property="Foreground" Value="{DynamicResource JournalInk}"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+              <Border x:Name="Entry" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="{DynamicResource JournalRadius}"><ContentPresenter/></Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Entry" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter TargetName="Entry" Property="Background" Value="{DynamicResource JournalSelected}"/><Setter Property="Foreground" Value="{DynamicResource JournalAccent}"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter></Style></ComboBox.ItemContainerStyle>
         </ComboBox>
-        <TextBlock Text="游戏完成度" Foreground="{DynamicResource Theme526276}" Margin="0,12,0,0"/>
-        <TextBlock x:Name="Total" FontSize="29" FontWeight="SemiBold" Foreground="{DynamicResource Theme1265CF}" Margin="0,0,0,8"/>
+        <TextBlock Text="游戏完成度" Foreground="{DynamicResource JournalQuiet}" Margin="0,12,0,0"/>
+        <TextBlock x:Name="Total" FontSize="{DynamicResource JournalTitleSize}" FontFamily="{DynamicResource Heading}" FontWeight="{DynamicResource SettingsWeight}" Foreground="{DynamicResource JournalAccent}" Margin="0,0,0,8"/>
 
       </StackPanel>
       <ListBox x:Name="Categories" AutomationProperties.Name="探索分类">
         <ListBox.ItemTemplate><DataTemplate><DockPanel>
-          <TextBlock DockPanel.Dock="Right" Text="{Binding CountLabel}" Foreground="{DynamicResource Theme586C86}" FontSize="14" VerticalAlignment="Center"/>
-          <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding CountLabel}" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="{DynamicResource SettingsWeight}"/>
         </DockPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
@@ -114,46 +132,50 @@
   <DockPanel Grid.Column="1" Margin="24,22,24,18">
     <WrapPanel x:Name="Scopes" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14"/>
     <Image DockPanel.Dock="Top" Source="{DynamicResource HollowBottom}" Height="17" Margin="0,0,0,12" Visibility="{DynamicResource NightOnly}"/>
-    <TextBlock x:Name="VersionTitle" DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Theme526276}" Margin="0,0,0,10"/>
+    <TextBlock x:Name="VersionTitle" DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource JournalQuiet}" Margin="0,0,0,10"/>
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-      <Border DockPanel.Dock="Right" Background="{DynamicResource ThemeFFFFFF}" CornerRadius="9" Padding="10,8" Width="230" BorderBrush="{DynamicResource ThemeDCE1E9}" BorderThickness="1">
-        <DockPanel><TextBlock Text="搜索" Foreground="{DynamicResource Theme607087}" Margin="0,0,10,0"/><TextBox x:Name="Search" AutomationProperties.Name="搜索项目或房间" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"/></DockPanel>
+      <Border DockPanel.Dock="Right" Background="{DynamicResource JournalSheet}" CornerRadius="{DynamicResource JournalRadius}" Padding="10,8" Width="210" BorderThickness="1">
+        <Border.Style><Style TargetType="Border">
+          <Setter Property="BorderBrush" Value="{DynamicResource JournalLine}"/>
+          <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger></Style.Triggers>
+        </Style></Border.Style>
+        <DockPanel><TextBlock Text="搜索" Foreground="{DynamicResource JournalQuiet}" Margin="0,0,10,0"/><TextBox x:Name="Search" Foreground="{DynamicResource JournalInk}" CaretBrush="{DynamicResource JournalAccent}" AutomationProperties.Name="搜索项目或房间" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"/></DockPanel>
       </Border>
-      <Button x:Name="FilterTitle" HorizontalAlignment="Left" Cursor="Hand" ToolTip="切换显示状态">
+      <Button x:Name="FilterTitle" Foreground="{DynamicResource JournalInk}" HorizontalAlignment="Left" Cursor="Hand" ToolTip="切换显示状态">
         <Button.Template><ControlTemplate TargetType="Button">
-          <Border x:Name="Pill" Padding="4,5,9,5" CornerRadius="8" Background="Transparent"><ContentPresenter/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pill" Property="Background" Value="{DynamicResource ThemeE5ECF7}"/></Trigger></ControlTemplate.Triggers>
+          <Border x:Name="Pill" Padding="4,5,9,5" CornerRadius="{DynamicResource JournalRadius}" Background="Transparent"><ContentPresenter/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pill" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger></ControlTemplate.Triggers>
         </ControlTemplate></Button.Template>
         <DockPanel>
-          <Path DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" Stroke="{DynamicResource Theme256AD5}" StrokeThickness="1.6" Data="M0,5 L4,1 8,5 M0,9 L4,13 8,9"/>
-          <TextBlock x:Name="Result" DockPanel.Dock="Right" FontSize="16" VerticalAlignment="Center" Foreground="{DynamicResource Theme2463BF}" Margin="7,0,0,0"/>
-          <TextBlock x:Name="Title" TextTrimming="CharacterEllipsis" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Path DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" Stroke="{DynamicResource JournalAccent}" StrokeThickness="1.6" Data="M0,5 L4,1 8,5 M0,9 L4,13 8,9"/>
+          <TextBlock x:Name="Result" DockPanel.Dock="Right" FontSize="16" VerticalAlignment="Center" Foreground="{DynamicResource JournalAccent}" Margin="7,0,0,0"/>
+          <TextBlock x:Name="Title" FontFamily="{DynamicResource Heading}" TextTrimming="CharacterEllipsis" FontSize="20" FontWeight="{DynamicResource SettingsWeight}" VerticalAlignment="Center"/>
         </DockPanel>
       </Button>
     </DockPanel>
-    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="{DynamicResource Theme56677E}" FontSize="14" TextWrapping="Wrap" x:Name="Hint"/>
-    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeE6EDF7}" Padding="10,8" CornerRadius="8" Margin="0,10,0,0" x:Name="Inspector" Visibility="Collapsed">
-      <TextBox x:Name="Raw" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" Foreground="{DynamicResource Theme344F70}"/>
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,12,0,0" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" TextWrapping="Wrap" x:Name="Hint"/>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeE6EDF7}" Padding="10,8" CornerRadius="{DynamicResource JournalRadius}" Margin="0,10,0,0" x:Name="Inspector" Visibility="Collapsed">
+      <TextBox x:Name="Raw" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" Foreground="{DynamicResource JournalInk}"/>
     </Border>
-    <Border Background="{DynamicResource PanelFill}" Padding="12" CornerRadius="{DynamicResource PanelRadius}" BorderBrush="{DynamicResource ThemeE0E5EC}" BorderThickness="1">
+    <Border Background="{DynamicResource PanelFill}" Padding="9" CornerRadius="{DynamicResource PanelRadius}" BorderBrush="{DynamicResource JournalLine}" BorderThickness="1">
       <Grid>
         <ListBox x:Name="Items" AutomationProperties.Name="探索项目">
           <ListBox.GroupStyle><GroupStyle><GroupStyle.HeaderTemplate><DataTemplate>
-            <DockPanel Margin="10,12,10,6"><TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Theme2D4563}"/><Border Height="1" Background="{DynamicResource ThemeE7EAF1}" Margin="12,0,0,0"/></DockPanel>
+            <DockPanel Margin="10,12,10,6"><TextBlock Text="{Binding Name}" FontFamily="{DynamicResource Heading}" FontSize="17" FontWeight="{DynamicResource SettingsWeight}" Foreground="{DynamicResource JournalInk}"/><Border Height="1" Background="{DynamicResource JournalLine}" Margin="12,0,0,0"/></DockPanel>
           </DataTemplate></GroupStyle.HeaderTemplate></GroupStyle></ListBox.GroupStyle>
           <ListBox.ItemTemplate><DataTemplate><StackPanel>
-          <Expander HorizontalContentAlignment="Stretch">
+          <Expander Foreground="{DynamicResource JournalInk}" HorizontalContentAlignment="Stretch">
             <Expander.Style><Style TargetType="Expander"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Branch}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Expander.Style>
             <Expander.Header><StackPanel Orientation="Horizontal">
               <Image Source="{Binding Icon}" Width="32" Height="32" Margin="8,0,12,0"/>
-              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center"/>
-              <TextBlock Text="{Binding State}" Foreground="{DynamicResource Theme456281}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+              <TextBlock Text="{Binding Name}" FontWeight="{DynamicResource SettingsWeight}" VerticalAlignment="Center"/>
+              <TextBlock Text="{Binding State}" Foreground="{DynamicResource JournalQuiet}" VerticalAlignment="Center" Margin="20,0,0,0"/>
             </StackPanel></Expander.Header>
             <ItemsControl ItemsSource="{Binding Children}" Margin="32,6,0,4">
               <ItemsControl.ItemTemplate><DataTemplate>
                 <DockPanel Background="Transparent" Height="32">
-                  <TextBlock DockPanel.Dock="Right" Text="{Binding State}" Foreground="{Binding StateInk}" VerticalAlignment="Center"/>
-                  <TextBlock DockPanel.Dock="Right" Text="{Binding LocationHint}" Foreground="{DynamicResource Theme1265CF}" Margin="8,0,16,0" VerticalAlignment="Center"/>
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding State}" Style="{StaticResource ProgressInk}" VerticalAlignment="Center"/>
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding LocationHint}" Foreground="{DynamicResource JournalAccent}" Margin="8,0,16,0" VerticalAlignment="Center"/>
                   <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
               </DataTemplate></ItemsControl.ItemTemplate>
@@ -161,12 +183,12 @@
           </Expander>
           <DockPanel>
             <DockPanel.Style><Style TargetType="DockPanel"><Style.Triggers><DataTrigger Binding="{Binding Branch}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></DockPanel.Style>
-            <TextBlock Text="{Binding LocationHint}" DockPanel.Dock="Right" Foreground="{DynamicResource Theme1265CF}" VerticalAlignment="Center" Margin="12,0,0,0"/>
-            <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Foreground="{Binding StateInk}" FontSize="15" VerticalAlignment="Center"/>
-            <TextBlock Text="{Binding Mark}" FontSize="19" Width="28" Foreground="{Binding StateInk}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding LocationHint}" DockPanel.Dock="Right" Foreground="{DynamicResource JournalAccent}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Style="{StaticResource ProgressInk}" FontSize="{DynamicResource JournalStatus}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Mark}" FontSize="19" Width="28" Style="{StaticResource ProgressInk}" VerticalAlignment="Center"/>
             <Grid Width="48" Height="53" Margin="0,2,10,2">
               <Grid.Style><Style TargetType="Grid"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Hunter}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Grid.Style>
-              <Ellipse Width="39" Height="39" Fill="#192131"/>
+              <Ellipse Width="39" Height="39" Fill="{DynamicResource JournalPortrait}"/>
               <Ellipse Width="39" Height="39"><Ellipse.Fill><ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill"/></Ellipse.Fill></Ellipse>
               <Image Source="{Binding Ring}" RenderOptions.BitmapScalingMode="HighQuality"/>
             </Grid>
@@ -175,14 +197,14 @@
               <Image Source="{Binding Icon}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-              <TextBlock Text="{Binding Area}" Foreground="{DynamicResource Theme536984}" FontSize="14" TextWrapping="Wrap" Margin="0,3,0,0">
+              <TextBlock Text="{Binding Name}" FontWeight="{DynamicResource SettingsWeight}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding Area}" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" TextWrapping="Wrap" Margin="0,3,0,0">
                 <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Area}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
               </TextBlock>
             </StackPanel>
           </DockPanel></StackPanel></DataTemplate></ListBox.ItemTemplate>
         </ListBox>
-        <TextBlock x:Name="Empty" Text="正在读取…" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Theme5B6B80}"/>
+        <TextBlock x:Name="Empty" Text="正在读取…" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource JournalQuiet}"/>
       </Grid>
     </Border>
   </DockPanel>
