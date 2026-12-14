@@ -15,7 +15,6 @@ internal static partial class Appearance {
     internal static bool Special {get{return Theme=="noita"||Theme=="spire";}}
     static string path;
     static string scenePath;
-    internal static readonly string[] Scenes={"素夜","虚空","畸芽","钢铁","海湾","圣堡","幽雾","星夜山谷","暮色塔城"};
     internal static string Scene="素夜";
     static Brush illustration;
     static Color Parse(string s){return (Color)ColorConverter.ConvertFromString(s);}
@@ -84,13 +83,13 @@ internal static partial class Appearance {
         </ControlTemplate>");
         path=AppPaths.Appearance;
         scenePath=AppPaths.Background;
-        try{if(File.Exists(scenePath)){
-            string saved=File.ReadAllText(scenePath).Trim();
-            if(Array.IndexOf(Scenes,saved)>=0)Scene=saved;
-        }}catch(IOException){}catch(UnauthorizedAccessException){}
+        string saved=null;
+        try{if(File.Exists(scenePath))saved=File.ReadAllText(scenePath).Trim();}
+        catch(IOException){}catch(UnauthorizedAccessException){}
         ReadEffects();Transitions.Init();
         bool night=true;
         try{if(File.Exists(path))Theme=File.ReadAllText(path).Trim();night=Theme!="light";}catch(IOException){}catch(UnauthorizedAccessException){}
+        Scene=ThemeScenes.Resolve(Theme,saved);
         Apply(night);
         EventManager.RegisterClassHandler(typeof(Window),FrameworkElement.LoadedEvent,new RoutedEventHandler((s,e)=>{Caption((Window)s);Transitions.Open((Window)s);}));
     }
@@ -209,7 +208,7 @@ internal static partial class Appearance {
     }
     internal static void LoadProfile(VideoProfile v){
         Theme=v.Theme=="light"||v.Theme=="spire"||v.Theme=="noita"?v.Theme:"hollow";
-        string scene=Array.IndexOf(Scenes,v.Scene)>=0?v.Scene:"素夜";
+        string scene=ThemeScenes.Resolve(Theme,v.Scene);
         if(Scene!=scene)illustration=null;
         Scene=scene;Frost=Math.Max(0,Math.Min(100,v.Frost));Blur=Math.Max(0,Math.Min(32,v.Blur));
         Brightness=Math.Max(30,Math.Min(130,v.Brightness));

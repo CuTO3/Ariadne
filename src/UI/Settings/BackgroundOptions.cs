@@ -87,6 +87,7 @@ internal static partial class Appearance {
         brush.Freeze();return brush;
     }
     internal static void Preview(string name,int f,int b,int l){
+        name=ThemeScenes.Resolve(Theme,name);
         if(Scene!=name){Scene=name;illustration=null;}
         Frost=f;Blur=b;Brightness=l;UpdateBackground();
     }

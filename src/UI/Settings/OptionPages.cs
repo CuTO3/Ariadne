@@ -208,14 +208,14 @@ public partial class AppWindow {
             int index=(Array.IndexOf(themeIds,Appearance.Theme)+themeIds.Length+d)%themeIds.Length;
             Transitions.Before(this);preview();
             var v=CaptureVideo();v.Theme=themeIds[index];
-            v.Scene=index==2?"星夜山谷":index==3?"暮色塔城":"素夜";
+            v.Scene=ThemeScenes.Default(v.Theme);
             Appearance.LoadProfile(v);commit();((Action)background.Tag)();
         });
         rows.Children.Add(theme);
         background=SettingRow("背景","单击切换到下一张，右键返回上一张。",()=>Appearance.Scene,d=>{
+            var next=ThemeScenes.Step(Appearance.Theme,Appearance.Scene,d);
+            if(next==Appearance.Scene)return;
             Transitions.Before(this);preview();
-            var scenes=Appearance.Scenes;
-            var next=scenes[(Array.IndexOf(scenes,Appearance.Scene)+scenes.Length+d)%scenes.Length];
             Appearance.Preview(next,Appearance.Frost,Appearance.Blur,Appearance.Brightness);
             commit();
         });
@@ -238,7 +238,7 @@ public partial class AppWindow {
         rows.Children.Add(startup);
         rows.Children.Add(Choice("恢复默认",()=>{
             Transitions.Before(this);timer.Stop();
-            Appearance.Preview(Appearance.Theme=="noita"?"星夜山谷":Appearance.Theme=="spire"?"暮色塔城":"素夜",0,0,100);
+            Appearance.Preview(ThemeScenes.Default(Appearance.Theme),0,0,100);
             Transitions.Milliseconds=250;
             if(commit())VideoOptions();
         }));
@@ -300,8 +300,8 @@ public partial class AppWindow {
     void LoadVideo(Game game){
         var v=game.Video;
         if(v==null){
-            if(game.Preset=="noita")v=new VideoProfile{Theme="noita",Scene="星夜山谷",SkipHome=defaults.SkipHome};
-            else if((game.Preset??"").StartsWith("spire"))v=new VideoProfile{Theme="spire",Scene="暮色塔城",SkipHome=defaults.SkipHome};
+            if(game.Preset=="noita")v=new VideoProfile{Theme="noita",Scene=ThemeScenes.Default("noita"),SkipHome=defaults.SkipHome};
+            else if((game.Preset??"").StartsWith("spire"))v=new VideoProfile{Theme="spire",Scene=ThemeScenes.Default("spire"),SkipHome=defaults.SkipHome};
             else if(game.Preset=="silksong"&&defaults.Theme!="hollow"&&defaults.Theme!="light")v=new VideoProfile{SkipHome=defaults.SkipHome};
             else v=defaults;
         }
