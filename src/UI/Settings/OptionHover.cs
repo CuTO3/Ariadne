@@ -11,16 +11,17 @@ internal static class OptionHover {
     <Border Background='Transparent'><ContentPresenter VerticalAlignment='Center'/></Border>
 </ControlTemplate>");
 
-    static readonly Geometry leaf=Geometry.Parse(
+    internal static readonly Geometry Leaf=Geometry.Parse(
         "M0,12 C6,11 9,5 14,9 Q16,11 21,12 Q16,13 14,15 C9,19 6,13 0,12 Z "+
         "M7,12 Q11,11 13,12 Q11,13 7,12 Z "+
         "M25,11 C19,11 11,7 13,3 C15,-1 22,1 19,5 C19,2 15,3 16,5 Q17,8 25,11 Z "+
         "M25,13 C19,13 11,17 13,21 C15,25 22,23 19,19 C19,22 15,21 16,19 Q17,16 25,13 Z");
 
     static Path Arrow(HorizontalAlignment side){
-        var arrow=new Path{Data=leaf,Stretch=Stretch.Uniform,Width=22,Height=21,
+        var arrow=new Path{Stretch=Stretch.Uniform,Width=22,Height=21,
             HorizontalAlignment=side,VerticalAlignment=VerticalAlignment.Center,IsHitTestVisible=false};
-        arrow.SetResourceReference(Shape.FillProperty,"Theme1D1D1F");
+        arrow.SetResourceReference(Path.DataProperty,"OptionPointer");
+        arrow.SetResourceReference(Shape.FillProperty,"OptionPointerInk");
         if(side==HorizontalAlignment.Right){
             arrow.RenderTransformOrigin=new Point(.5,.5);
             arrow.RenderTransform=new ScaleTransform(-1,1);

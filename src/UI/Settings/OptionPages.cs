@@ -47,17 +47,22 @@ public partial class AppWindow {
         Panel.SetZIndex(settings,10);Grid.SetRowSpan(settings,4);body.Children.Add(settings);
         settings.SetResourceReference(BackgroundProperty,"Page");
         var art=new Border{IsHitTestVisible=false,Opacity=.52};
+        art.SetResourceReference(RenderOptions.BitmapScalingModeProperty,"ScenerySampling");
         art.SetResourceReference(BackgroundProperty,"HomeScene");art.SetResourceReference(VisibilityProperty,"DarkArt");settings.Children.Add(art);
         var dock=new DockPanel{Margin=new Thickness(34,48,34,12)};
         settings.Children.Add(dock);
         var top=new StackPanel{Margin=new Thickness(0,0,0,12)};
-        var caption=new TextBlock{Text=title,FontSize=32,HorizontalAlignment=HorizontalAlignment.Center,FontWeight=FontWeights.SemiBold};
+        var caption=new TextBlock{Text=title,FontSize=32,HorizontalAlignment=HorizontalAlignment.Center};
+        caption.SetResourceReference(FontWeightProperty,"SettingsWeight");
+        caption.SetResourceReference(ForegroundProperty,"SettingsTitleInk");
+        caption.SetResourceReference(EffectProperty,"SettingsShadow");
         caption.SetResourceReference(FontFamilyProperty,"Heading");top.Children.Add(caption);
         var ornament=new Image{Height=28,Margin=new Thickness(0,2,0,0)};
         ornament.SetResourceReference(Image.SourceProperty,"HollowTop");ornament.SetResourceReference(VisibilityProperty,"NightOnly");
         top.Children.Add(ornament);DockPanel.SetDock(top,Dock.Top);dock.Children.Add(top);
         var exit=Choice("返回",back);DockPanel.SetDock(exit,Dock.Bottom);dock.Children.Add(exit);
         var rows=new StackPanel{Width=570,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Top};
+        rows.SetResourceReference(EffectProperty,"SettingsShadow");
         var scroll=new ScrollViewer{Content=rows,VerticalContentAlignment=VerticalAlignment.Top,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         var frame=new Border{Child=scroll,Padding=new Thickness(8),MaxWidth=628,BorderBrush=Brush("#DEE3EA"),CornerRadius=new CornerRadius(4),VerticalAlignment=VerticalAlignment.Top};
         frame.SetResourceReference(Border.BackgroundProperty,"SettingsFill");
@@ -294,7 +299,8 @@ public partial class AppWindow {
             var line=new DockPanel{Width=380};
             line.Children.Add(new Image{Width=30,Height=30,Source=GameIcons.Find(target)??Icon,Margin=new Thickness(0,0,14,0)});
             string hint=available.Count(x=>x.Name==target.Name)>1?(String.IsNullOrEmpty(target.Preset)?"自定义":"预设"):"";
-            var mark=new TextBlock{Text=hint+(target==LibraryGame?"  ✓":""),VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
+            string currentMark=Appearance.Theme=="noita"?"  ◆":"  ✓";
+            var mark=new TextBlock{Text=hint+(target==LibraryGame?currentMark:""),VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
             DockPanel.SetDock(mark,Dock.Right);line.Children.Add(mark);
             line.Children.Add(new TextBlock{Text=target.Name,VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=18});
             var b=Choice("",()=>{

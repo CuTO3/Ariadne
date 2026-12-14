@@ -110,19 +110,22 @@ internal static partial class Appearance {
             string color=night?pair.Value:pair.Key;
             if(Special){
                 bool blue=Theme=="spire";
+                if(!blue&&color=="#F5F1E7")color="#EAE7F1";
                 switch(color){
-                    case "#101117":color=blue?"#172932":"#110F14";break;
-                    case "#202129":color=blue?"#29434E":"#241D28";break;
-                    case "#494953":color=blue?"#557985":"#998367";break;
-                    case "#39383C":color=blue?"#355E70":"#47342A";break;
-                    case "#FFF6E2":color=blue?"#FFCE51":"#FFF49A";break;
-                    case "#C5C3C6":color=blue?"#B8DDEA":"#CABFCC";break;
+                    case "#101117":color=blue?"#172932":"#171627";break;
+                    case "#202129":color=blue?"#29434E":"#29263D";break;
+                    case "#494953":color=blue?"#557985":"#544C67";break;
+                    case "#39383C":color=blue?"#355E70":"#45334C";break;
+                    case "#FFF6E2":color=blue?"#FFCE51":"#FFD27C";break;
+                    case "#C5C3C6":color=blue?"#B8DDEA":"#C1BBD0";break;
                 }
             }
             paint.Color=Parse(color);
             res["Theme"+pair.Key.Substring(1)]=paint.Clone();
         }
         bool spire=Theme=="spire";
+        bool pixel=Theme=="noita";
+        NoitaTheme.SetMetrics(res,pixel);
         res["DefaultThumb"]=Special?Visibility.Collapsed:Visibility.Visible;
         res["SpireThumb"]=spire?Visibility.Visible:Visibility.Collapsed;
         res["PixelThumb"]=Theme=="noita"?Visibility.Visible:Visibility.Collapsed;
@@ -131,7 +134,7 @@ internal static partial class Appearance {
         res["GameTitleArt"]=Special?Visibility.Visible:Visibility.Collapsed;
         res["NightOnly"]=night&&!Special?Visibility.Visible:Visibility.Collapsed;
         res["LightOnly"]=night?Visibility.Collapsed:Visibility.Visible;
-        res["Heading"]=res["BodyFont"]=new FontFamily("FangSong, 仿宋, STFangsong, SimSun");
+        res["Heading"]=res["BodyFont"]=pixel?NoitaTypography.Family:new FontFamily("FangSong, 仿宋, STFangsong, SimSun");
         res[SystemFonts.MessageFontFamilyKey]=res["BodyFont"];
         res["PanelRadius"]=new CornerRadius(night?0:16);
         res["PanelEdge"]=new Thickness(night?0:1);
@@ -139,15 +142,15 @@ internal static partial class Appearance {
         res["Selection"]=night?(Brush)new LinearGradientBrush(new GradientStopCollection{
             new GradientStop(Colors.Transparent,0),new GradientStop(Color.FromArgb(56,226,226,234),.45),new GradientStop(Colors.Transparent,1)},0):(Brush)res["ThemeE5F0FF"];
         if(Special){
-            res["PanelFill"]=Ink("#FFFFFF");
+            res["PanelFill"]=spire?Ink("#FFFFFF"):new SolidColorBrush(Parse("#D2161526"));
             res["PanelEdge"]=new Thickness(spire?2:1);
             res["PanelRadius"]=new CornerRadius(spire?9:0);
             res["Selection"]=Ink("#E5F0FF");
-            res["Heading"]=new FontFamily(spire?"Georgia, FangSong":"Consolas, FangSong");
+            if(spire)res["Heading"]=new FontFamily("Georgia, FangSong");
             res["TitleArt"]=GameThemes.Title(spire);
             res["TitleShift"]=spire?new Thickness(0,0,190,0):new Thickness(0);
-            res["SettingsFill"]=new SolidColorBrush(Parse(spire?"#C4151A22":"#EC100F13"));
-            res["SettingsEdge"]=new Thickness(1);
+            res["SettingsFill"]=spire?new SolidColorBrush(Parse("#C4151A22")):Brushes.Transparent;
+            res["SettingsEdge"]=new Thickness(spire?1:0);
         }else{
             res["TitleShift"]=new Thickness(0);
             res["SettingsFill"]=Brushes.Transparent;
