@@ -11,6 +11,7 @@ internal static class GameIcons {
     public static ImageSource Find(Game game){
         string relative;
         switch(game.Preset){
+            case VanillaSlots.Celeste: relative=@"Celeste\Celeste.exe";break;
             case StardewFarms.Preset: relative=@"Stardew Valley\Stardew Valley.exe";break;
             case "noita": relative=@"Noita\noita.exe";break;
             case "silksong": relative=@"Hollow Knight Silksong\Hollow Knight Silksong.exe";break;

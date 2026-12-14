@@ -6,7 +6,7 @@ $work=Join-Path ([IO.Path]::GetTempPath()) ('ariadne-farm-'+[guid]::NewGuid().To
 $null=New-Item -Type Directory -Path $work
 try {
     $sources='Core/VideoProfile','Discovery/Game','Discovery/SavePaths','Discovery/CustomSlots',
-        'Discovery/Slots','Discovery/HollowKnightSlots','Discovery/StardewFarms','Discovery/Presets','Backups/SaveImport','Backups/Saves',
+        'Discovery/Slots','Discovery/VanillaSlots','Discovery/StardewFarms','Discovery/Presets','Backups/SaveImport','Backups/Saves',
         'Backups/SlotRestore','Backups/SnapshotData' | ForEach-Object {Join-Path $root "src/$_.cs"}
     Add-Type -Path $sources
     function Assert($condition,$name){if(!$condition){throw "Failed: $name"};Write-Host "OK $name"}
