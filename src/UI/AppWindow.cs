@@ -181,7 +181,7 @@ public partial class AppWindow : Window {
         switchList.ToolTip=recoveryMode?"点击查看普通备份":"点击查看回档前自动保存的恢复备份";
         if(g!=null)empty.Text=recoveryMode?"回档前自动保存的进度会显示在这里":"拖入存档文件、文件夹或 ZIP 导入备份";
         if(g!=null&&g.Preset==StardewFarms.Preset&&!recoveryMode)empty.Text="点击「新建备份」保存当前农场的完整存档。";
-        if(g!=null&&g.Preset==HollowKnightSlots.Preset&&!recoveryMode)empty.Text="点击「新建备份」保存此槽位的原版主档。";
+        if(VanillaSlots.Supports(g)&&!recoveryMode)empty.Text="点击「新建备份」保存此槽位的原版主档。";
         empty.TextWrapping=TextWrapping.Wrap;
         try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
         catch(Exception ex){history.ItemsSource=null;Log(ex.Message);}
@@ -549,9 +549,9 @@ public partial class AppWindow : Window {
                 src=Path.GetFullPath(src).TrimEnd('\\');
                 if(src==Path.GetPathRoot(src).TrimEnd('\\'))throw new ArgumentException();
             }catch(Exception){MessageBox.Show(w,"请输入完整的存档文件或文件夹路径。");return;}
-            if(g!=null&&g.Preset==HollowKnightSlots.Preset){
+            if(VanillaSlots.Supports(g)){
                 try{
-                    if(!HollowKnightSlots.LocalRoot(src)){MessageBox.Show(w,@"请选择本机 Team Cherry\Hollow Knight 目录。");return;}
+                    if(!VanillaSlots.LocalRoot(src,g.Preset)){MessageBox.Show(w,g.Preset==VanillaSlots.Celeste?@"请选择本机 steamapps\common\Celeste\Saves 目录。":@"请选择本机 Team Cherry\Hollow Knight 目录。");return;}
                 }catch(Exception ex){MessageBox.Show(w,ex.Message);return;}
             }
             if(g==null || !String.Equals(src,g.Source,StringComparison.OrdinalIgnoreCase)){

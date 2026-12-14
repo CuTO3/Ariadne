@@ -1,6 +1,6 @@
 # SavingController
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Hollow Knight、Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
+Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Celeste、Hollow Knight、Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
 
 ## 构建与运行
 
@@ -33,6 +33,13 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 - 更新时保留原有 `data/` 和 `var/`；它们不提交到 Git。旧版散落在 `var/` 下的设置按原规则兼容，已安装的 `var/SilksongArt/` 继续原地使用。
 - 旧地图笔记首次读取时从 `%LOCALAPPDATA%\SavingControllerMaps` 复制到 `var/data/map-marks/`；不删除旧文件，也不覆盖已有的新文件。
 - 恢复存档前请退出游戏。自动备份在管理器运行期间生效。
+
+## 蔚蓝（Celeste，Windows Steam 原版）
+
+- 在已知 Steam 库中查找 `steamapps\common\Celeste\Saves`，优先选择有存档目录的库。找不到时不会创建游戏目录，可在游戏设置中手动选择本机相同结构的 `Saves` 目录。自动备份默认关闭。操作前请退出游戏。
+- 槽位 1、2、3 分别对应 `0.celeste`、`1.celeste`、`2.celeste`。只处理存在的非空主档，逐槽进行普通或 ZIP 备份，按槽位名及 SHA-256 校验后恢复。不会覆盖其他槽位、全局 `settings.celeste`、`debug.celeste` 或游戏的 `Backups` 目录。
+- 不支持 Microsoft Store / Game Pass WGS、其他平台、Everest 或其他 Mod。发现同槽 `N-mod*.celeste` 会跳过该槽，包括 `N-modsavedata.celeste`、`N-modsave-*.celeste` 和 `N-modsession-*.celeste`。没有这些文件不保证是原版。主档按字节处理，不解析游戏内容，不支持拖入导入或重建已删除的主档。
+- 依据：[Ludusavi 的 Windows / Steam 路径及配置分类](https://github.com/mtkennerly/ludusavi-manifest/blob/715e30f2ebf932fd2c63135fa4c429144c4a512b/data/manifest.yaml#L127651-L127723)、[Everest 槽位编号](https://github.com/EverestAPI/Everest/blob/38f95b776049b10f12e24dad2c06504cd5eab26a/Celeste.Mod.mm/Patches/OuiFileSelect.cs#L42-L67)、[Mod 文件与调试档名](https://github.com/EverestAPI/Everest/blob/38f95b776049b10f12e24dad2c06504cd5eab26a/Celeste.Mod.mm/Patches/SaveData.cs#L331-L384)。PowerShell 7 脚本 `ops/validation/check-celeste.ps1` 仅使用临时模拟库和合成文件，未实测 Windows 游戏。
 
 ## 初代空洞骑士（Hollow Knight）
 

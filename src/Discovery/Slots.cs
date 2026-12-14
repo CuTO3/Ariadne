@@ -41,7 +41,7 @@ public static class Slots {
     }
     public static List<Game> Read(Game g){
         if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
-        if(g.Preset==HollowKnightSlots.Preset)return HollowKnightSlots.Read(g);
+        if(VanillaSlots.Supports(g))return VanillaSlots.Read(g);
         var result=new List<Game>();
         if(g.Preset==StardewFarms.Preset){
             foreach(string name in StardewFarms.Names(g)){

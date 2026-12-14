@@ -8,14 +8,31 @@ public static class Presets {
         string low=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),@"AppData\LocalLow");
         Add(games,home,"noita","Noita",Path.Combine(low,@"Nolla_Games_Noita\save00"));
         Add(games,home,"silksong","Hollow Knight: Silksong",Path.Combine(low,@"Team Cherry\Hollow Knight Silksong"));
-        var installs=SteamLibraries().Select(x=>Path.Combine(x,@"steamapps\common\SlayTheSpire"));
+        var libraries=SteamLibraries().ToArray();
+        var installs=libraries.Select(x=>Path.Combine(x,@"steamapps\common\SlayTheSpire"));
         Add(games,home,"spire","Slay the Spire",installs.FirstOrDefault(Directory.Exists)??installs.First());
         string spire2=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"SlayTheSpire2","steam");
         Add(games,home,"spire2","Slay the Spire 2",spire2);
         Add(games,home,"spire2mod","Slay the Spire 2 with Mod",spire2);
         Add(games,home,"cultist","Cultist Simulator",Path.Combine(low,@"Weather Factory\Cultist Simulator\save.json"));
-        AddIsolated(games,home,Path.Combine(low,"Team Cherry","Hollow Knight"),HollowKnightSlots.Preset,"Hollow Knight");
+        AddIsolated(games,home,Path.Combine(low,"Team Cherry","Hollow Knight"),VanillaSlots.HollowKnight,"Hollow Knight");
+        if(!games.Any(g=>g.Preset==VanillaSlots.Celeste))
+            AddIsolated(games,home,CelestePath(libraries),VanillaSlots.Celeste,"Celeste");
         AddStardew(games,home,Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"StardewValley","Saves"));
+    }
+    internal static string CelestePath(IEnumerable<string> libraries){
+        string fallback=null,installed=null;
+        foreach(string library in libraries){
+            if(String.IsNullOrWhiteSpace(library))continue;
+            try{
+                string path=Path.Combine(library,"steamapps","common","Celeste","Saves");
+                if(!VanillaSlots.LocalRoot(path,VanillaSlots.Celeste))continue;
+                if(Directory.Exists(path))return path;
+                if(installed==null&&Directory.Exists(Path.GetDirectoryName(path)))installed=path;
+                if(fallback==null)fallback=path;
+            }catch(IOException){}catch(UnauthorizedAccessException){}catch(ArgumentException){}catch(NotSupportedException){}
+        }
+        return installed??fallback??String.Empty;
     }
     internal static void AddStardew(List<Game> games,string home,string source){
         AddIsolated(games,home,source,StardewFarms.Preset,"Stardew Valley");
