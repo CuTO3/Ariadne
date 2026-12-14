@@ -180,6 +180,7 @@ public partial class AppWindow : Window {
         switchList.IsEnabled=g!=null;
         switchList.ToolTip=recoveryMode?"点击查看普通备份":"点击查看回档前自动保存的恢复备份";
         if(g!=null)empty.Text=recoveryMode?"回档前自动保存的进度会显示在这里":"拖入存档文件、文件夹或 ZIP 导入备份";
+        if(g!=null&&g.Preset==StardewFarms.Preset&&!recoveryMode)empty.Text="点击「新建备份」保存当前农场的完整存档。";
         empty.TextWrapping=TextWrapping.Wrap;
         try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
         catch(Exception ex){history.ItemsSource=null;Log(ex.Message);}

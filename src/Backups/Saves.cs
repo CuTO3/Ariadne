@@ -21,12 +21,19 @@ public static class Saves {
         foreach(var p in Directory.GetFileSystemEntries(src)) Copy(p,Path.Combine(dst,Path.GetFileName(p)));
     }
     public static string[] History(Game g){
+        if(g.Preset==StardewFarms.Preset)StardewFarms.RequireSlot(g);
         if(!Directory.Exists(g.Vault))return new string[0];
-        return Directory.GetDirectories(g.Vault,"backup_*").Where(x=>File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
+        return Directory.GetDirectories(g.Vault,"backup_*")
+            .Where(x=>g.Preset!=StardewFarms.Preset||StardewFarms.SafeSnapshot(x))
+            .Where(x=>File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
     }
     public static string Backup(Game g){return Backup(g,"手动备份");}
     public static string Backup(Game g,string kind,string note=""){
         SavePaths.Guard(g.Vault);SavePaths.Guard(g.Source);
+        if(g.Preset==StardewFarms.Preset){
+            StardewFarms.RequireSlot(g);
+            StardewFarms.RequirePair(g.Source,g.SlotName);
+        }
         if(Full(g.Vault).StartsWith(Full(g.Source),StringComparison.OrdinalIgnoreCase)||Full(g.Source).StartsWith(Full(g.Vault),StringComparison.OrdinalIgnoreCase))throw new IOException("存档和备份目录必须分开。");
         if(!(g.Folder?Directory.Exists(g.Source):File.Exists(g.Source)))throw new IOException("找不到存档，请检查路径。");
         Directory.CreateDirectory(g.Vault);
@@ -52,6 +59,7 @@ public static class Saves {
             }else Copy(g.Source,data);
 
 
+            if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(data,g.SlotName);
             if(g.Compress)SnapshotData.Pack(tmp);
             if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
@@ -117,10 +125,13 @@ public static class Saves {
     }
     static void Move(string a,string b,bool folder){if(folder)Directory.Move(a,b);else File.Move(a,b);}
     public static void Restore(Game g,string snapshot){
+        if(g.Preset==StardewFarms.Preset&&!History(g).Contains(snapshot,StringComparer.Ordinal))
+            throw new IOException("所选备份不属于此农场或不完整。");
         SnapshotData.Read(snapshot,path=>{RestoreData(g,path);return true;});
     }
     static void RestoreData(Game g,string snapshot){
         SavePaths.Guard(g.Source);SavePaths.Guard(g.Vault);
+        if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(Path.Combine(snapshot,"data"),g.SlotName);
         if(g.Number>0){SlotRestore.Restore(g,snapshot);return;}
         if(g.Preset=="spire"){RestoreSpire(g,snapshot);return;}
         string tmp=g.Source+".restore-"+Guid.NewGuid().ToString("N"),old=tmp+".previous";

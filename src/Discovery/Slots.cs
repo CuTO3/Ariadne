@@ -42,6 +42,14 @@ public static class Slots {
     public static List<Game> Read(Game g){
         if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
         var result=new List<Game>();
+        if(g.Preset==StardewFarms.Preset){
+            foreach(string name in StardewFarms.Names(g)){
+                string path=Path.Combine(g.Source,name);
+                var farm=Slot(g,name,StardewFarms.Prefix+name,path,0,Directory.Exists(path));
+                if(StardewFarms.Available(farm))result.Add(farm);
+            }
+            return result;
+        }
         if(g.Preset=="spire2"||g.Preset=="spire2mod"){
             var accounts=Entries(g.Source).Where(p=>Directory.Exists(p)&&Regex.IsMatch(Path.GetFileName(p),@"^\d+$"))
                 .Select(Path.GetFileName).ToList();

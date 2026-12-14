@@ -146,6 +146,7 @@ public static class ProgressInfo {
         var rows=new List<Detail>();
         rows.Add(new Detail("游戏与槽位",g.Name));
         rows.Add(new Detail("读取位置",root));
+        if(g.Preset==StardewFarms.Preset)Summary(rows,"存档目录",g.SlotName);
         if(g.Preset==null && (File.Exists(root)||Directory.Exists(root))){
             var file=new FileInfo(root);
             bool directory=Directory.Exists(root);
