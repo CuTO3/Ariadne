@@ -71,13 +71,12 @@
    </ToggleButton>
   </UniformGrid>
   <Button x:Name="Jump" MinHeight="37" Template="{DynamicResource ActionTemplate}" Background="{DynamicResource ThemeE5F0FF}" FontWeight="SemiBold" Content="定位下一处"/>
-  <TextBlock Style="{StaticResource Caption}" Text="收集状态"/>
+  <TextBlock Style="{StaticResource Caption}" Text="显示状态"/>
   <WrapPanel Margin="0,0,0,6">
    <CheckBox x:Name="HideDone" Content="隐藏已达成" Foreground="{DynamicResource Theme1D1D1F}" Margin="0,0,12,0"/>
    <CheckBox x:Name="NotesOnly" Content="仅看笔记" Foreground="{DynamicResource Theme1D1D1F}"/>
   </WrapPanel>
-  <ListBox x:Name="Status" ItemContainerStyle="{DynamicResource MapStatusRow}" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-  </ListBox>
+  <Button x:Name="Status" MinHeight="38" ToolTip="单击或 → 下一项，右击或 ← 上一项"/>
   <Border Background="{DynamicResource ThemeCAD3DE}" Height="1" Margin="0,15,0,0"/>
   <TextBlock Style="{StaticResource Caption}" Text="点位详情"/>
   <TextBlock x:Name="Info" TextWrapping="Wrap" LineHeight="23" MinHeight="50" Foreground="{DynamicResource Theme1D1D1F}"/>

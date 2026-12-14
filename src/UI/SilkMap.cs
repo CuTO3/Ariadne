@@ -68,20 +68,20 @@ internal class SilkMap : Window {
                 }
             return null;
         },scope==0?1:0);
-        var status=(ListBox)bar.FindName("Status");
+        var status=(Button)bar.FindName("Status");
         var names=new[]{"全部状态","未达成","已达成","待核实","房间已到访","房间未到访"};
         var colors=new[]{"#E5F0FF","#FFB259","#49D6A3","#79BAFA","#B3A1EC","#9BADBF"};
-        var counts=new TextBlock[names.Length];
-        for(int i=0;i<names.Length;i++){
-            var row=new DockPanel();
-            row.Children.Add(new Ellipse{Width=9,Height=9,Fill=AppWindow.Brush(colors[i]),Stroke=AppWindow.Brush("#58677A"),Margin=new Thickness(0,0,12,0)});
-            counts[i]=new TextBlock();counts[i].SetResourceReference(TextBlock.ForegroundProperty,"Theme58677A");
-            DockPanel.SetDock(counts[i],Dock.Right);row.Children.Add(counts[i]);
-            row.Children.Add(new TextBlock{Text=names[i]});
-            System.Windows.Automation.AutomationProperties.SetName(row,names[i]);
-            status.Items.Add(row);
-        }
-        status.SelectedIndex=0;
+        int currentStatus=0;
+        var indicator=new Ellipse{Width=9,Height=9,Stroke=AppWindow.Brush("#58677A"),Margin=new Thickness(0,0,10,0)};
+        var value=new TextBlock{VerticalAlignment=VerticalAlignment.Center};
+        var count=new TextBlock{VerticalAlignment=VerticalAlignment.Center};
+        count.SetResourceReference(TextBlock.ForegroundProperty,"Theme58677A");
+        var line=new DockPanel{Margin=new Thickness(28,0,28,0)};
+        DockPanel.SetDock(count,Dock.Right);
+        line.Children.Add(count);line.Children.Add(indicator);line.Children.Add(value);
+        var row=new Grid();row.Children.Add(line);
+        status.Template=OptionHover.RowTemplate;status.Content=row;
+        OptionHover.Decorate(row,status);
         var info=(TextBlock)bar.FindName("Info");
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         // Keep the pale atlas legible on a dark mat in daylight as well.
@@ -197,7 +197,7 @@ internal class SilkMap : Window {
                 string label=pointTitle+"\n"+p[2]+" · "+SilkMapLabels.Describe((string)p[1])+"\n"+names[state]+(mark.Found?" · 手动":"")+"\n"+reason+(mark.Note==""?"":"\n"+mark.Note);
                 if((label+" "+key).IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 totals[0]++;totals[state]++;
-                if(hidden||hide.IsChecked==true&&state==2||status.SelectedIndex>0&&status.SelectedIndex!=state)continue;
+                if(hidden||hide.IsChecked==true&&state==2||currentStatus>0&&currentStatus!=state)continue;
                 matches.Add(new Point(N(p[3])+418,88-N(p[4])));
                 var icon=scale>=22&&p.Length>7&&p[7]!=null?SilkArt.Load(p[7]+".png"):null;
                 double size=icon==null?Math.Min(16,scale*.5):Math.Min(34,scale*.8);
@@ -228,7 +228,9 @@ internal class SilkMap : Window {
             details.EndDraw();
             jump.IsEnabled=matches.Count>0;
             jump.Content="定位下一处  ·  "+matches.Count;
-            for(int i=0;i<names.Length;i++)counts[i].Text=totals[i].ToString();
+            indicator.Fill=AppWindow.Brush(colors[currentStatus]);
+            value.Text=names[currentStatus];count.Text=totals[currentStatus].ToString();
+            System.Windows.Automation.AutomationProperties.SetName(status,"显示状态 "+value.Text+" "+count.Text);
             if(inactive)info.Text=picker.SelectedItem+" · 当前形态不显示该房间";
             else if(hidden)info.Text="点位与标记已隐藏，筛选条件保留。";
             else if(matches.Count==0)info.Text="没有匹配的点位";
@@ -241,7 +243,7 @@ internal class SilkMap : Window {
             draw();
         });
         hide.Click+=(s,e)=>{
-            if(hide.IsChecked==true&&status.SelectedIndex==2){status.SelectedIndex=0;return;}
+            if(hide.IsChecked==true&&currentStatus==2){currentStatus=0;}
             cursor=-1;draw();
         };
         only.Click+=(s,e)=>{cursor=-1;draw();};
@@ -309,15 +311,15 @@ internal class SilkMap : Window {
         };
 
         CaptureView=()=>new Viewport{X=view.HorizontalOffset,Y=view.VerticalOffset,Scale=scale,Search=search.Text,
-            Layers=layers.Mask,Status=status.SelectedIndex,Hide=hide.IsChecked==true,Notes=only.IsChecked==true,
+            Layers=layers.Mask,Status=currentStatus,Hide=hide.IsChecked==true,Notes=only.IsChecked==true,
             UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
         RestorePosition=state=>{
             positioned=true;
             chooseTerrain(state.UpdatedTerrain);
             search.Text=state.Search??"";
             layers.Select(state.Filter,state.Layers);
-            status.SelectedIndex=Math.Max(0,Math.Min(names.Length-1,state.Status));
-            hide.IsChecked=state.Hide&&status.SelectedIndex!=2;only.IsChecked=state.Notes;
+            currentStatus=Math.Max(0,Math.Min(names.Length-1,state.Status));
+            hide.IsChecked=state.Hide&&currentStatus!=2;only.IsChecked=state.Notes;
             areasOn.IsChecked=!state.HideAreas;roomsOn.IsChecked=!state.HideRooms;pointsOn.IsChecked=!state.HidePoints;
             scale=Math.Max(3,Math.Min(240,state.Scale));draw();view.UpdateLayout();
             view.ScrollToHorizontalOffset(state.X);view.ScrollToVerticalOffset(state.Y);
@@ -327,7 +329,7 @@ internal class SilkMap : Window {
             clearRooms();
             positioned=true;
             pointsOn.IsChecked=true;
-            search.Clear();hide.IsChecked=false;only.IsChecked=false;status.SelectedIndex=0;
+            search.Clear();hide.IsChecked=false;only.IsChecked=false;currentStatus=0;
             var point=(object[])Points[index];
             int category=Array.IndexOf(types,(string)point[0]);layers.Select(category);
             var position=new Point(N(point[3])+418,88-N(point[4]));
@@ -339,10 +341,17 @@ internal class SilkMap : Window {
         };
         search.TextChanged+=(s,e)=>{cursor=-1;draw();};
         layers.Changed=()=>{pointsOn.IsChecked=true;cursor=-1;draw();};
-        status.SelectionChanged+=(s,e)=>{
+        Action<int> cycle=step=>{
             Transitions.Before(this);
-            if(status.SelectedIndex==2)hide.IsChecked=false;
+            currentStatus=(currentStatus+names.Length+step)%names.Length;
+            if(currentStatus==2)hide.IsChecked=false;
             cursor=-1;draw();
+        };
+        status.Click+=(s,e)=>cycle(1);
+        status.MouseRightButtonUp+=(s,e)=>{e.Handled=true;cycle(-1);};
+        status.PreviewKeyDown+=(s,e)=>{
+            if(e.Key!=Key.Left&&e.Key!=Key.Right)return;
+            e.Handled=true;cycle(e.Key==Key.Left?-1:1);
         };
         var pan=new SilkMapPan();
         Action endPan=()=>{
