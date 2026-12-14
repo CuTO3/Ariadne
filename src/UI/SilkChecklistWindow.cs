@@ -59,7 +59,7 @@ internal partial class SilkWindow : Window {
         Title="丝之歌 · 探索清单";Width=976;Height=Math.Min(766,SystemParameters.WorkArea.Height);
         MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))layout=(Grid)XamlReader.Load(stream);
-        SetResourceReference(ForegroundProperty,"Theme1D1D1F");SetResourceReference(FontFamilyProperty,"BodyFont");Content=layout;
+        JournalSkin.Bind(this);Content=layout;
         Closed+=(s,e)=>{if(map!=null)map.Close();};
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
         profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
@@ -76,7 +76,9 @@ internal partial class SilkWindow : Window {
             var button=AppWindow.Button(title,false,()=>{
                 Transitions.Before(this);scope=index; search.Clear(); mode=0; ShowScope(null);
             });
-            scopes.Add(button);bar.Children.Add(button);
+            button.MinHeight=34;
+            scopes.Add(button);
+            bar.Children.Add(new Border{Child=button,BorderThickness=new Thickness(0,0,0,2),Margin=new Thickness(0,0,0,4)});
         }
         bar.Children.Add(AppWindow.Button("交互地图",false,()=>OpenMap(-1)));
         items.MouseDoubleClick+=(s,e)=>{
@@ -215,8 +217,11 @@ internal partial class SilkWindow : Window {
     void ShowScope(string previous){
         for(int i=0;i<scopes.Count;i++){
             scopes[i].Tag=i==scope?"ActiveScope":null;
-            scopes[i].Background=AppWindow.Brush(i==scope?"#153357":"#E4E9F0");
-            scopes[i].Foreground=AppWindow.Brush(i==scope?"White":"#34465D");
+            scopes[i].SetResourceReference(Control.BackgroundProperty,i==scope?"JournalTabFill":"SecondaryFill");
+            scopes[i].SetResourceReference(Control.ForegroundProperty,i==scope?"JournalTabInk":"JournalInk");
+            var frame=(Border)scopes[i].Parent;
+            if(i==scope)frame.SetResourceReference(Border.BorderBrushProperty,"JournalTabRule");
+            else frame.ClearValue(Border.BorderBrushProperty);
         }
         if(records.Count==0)return;
         rows=records.Where(x=>scope>=3?x.Journal==scope:x.Journal==0&&(scope==2||(scope==0?x.Group=="跳蚤救援":x.Counts))).ToList();
@@ -244,7 +249,8 @@ internal partial class SilkWindow : Window {
         int unseen=found.Count(x=>x.Unseen);
         var counts=new[]{found.Count,found.Count-done-unseen,done,unseen};
         var names=scope==4?new[]{"全部","未交付","已交付"}:scope==3?new[]{"全部","未完成","已完成","未见过"}:new[]{"全部","未达成","已达成"};
-        var menu=new ContextMenu{Style=(Style)layout.FindResource("StatusPopup"),FontFamily=FontFamily};
+        var menu=new ContextMenu{Style=(Style)layout.FindResource("StatusPopup")};
+        JournalSkin.Bind(menu);
         foreach(int index in scope==3?new[]{0,3,1,2}:new[]{0,1,2}){
             int selected=index;
             var option=new MenuItem{Header=names[index],Tag=counts[index],IsChecked=index==mode,Style=(Style)layout.FindResource("StatusOption")};

@@ -17,53 +17,81 @@ internal partial class SilkWindow {
             return picture;
         }
     }
-    static TextBlock JournalText(string text,double size,string color,bool bold=false){
-        return new TextBlock{Text=text,FontSize=size,Foreground=AppWindow.Brush(color),
-            FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,TextWrapping=TextWrapping.Wrap,
-            Margin=new Thickness(0,3,0,4),LineHeight=size*1.5};
+    static TextBlock JournalText(string text,double size,string ink,bool bold=false){
+        var t=new TextBlock{Text=text,FontSize=size,TextWrapping=TextWrapping.Wrap,
+            Margin=new Thickness(0,3,0,4),LineHeight=Math.Max(24,size*1.5)};
+        t.SetResourceReference(TextBlock.ForegroundProperty,"Journal"+ink);
+        if(bold)t.SetResourceReference(TextBlock.FontWeightProperty,"SettingsWeight");
+        if(size>=20)t.SetResourceReference(TextBlock.FontFamilyProperty,"Heading");
+        if(size<=14)t.SetResourceReference(TextBlock.FontSizeProperty,"JournalSmall");
+        else if(size==15)t.SetResourceReference(TextBlock.FontSizeProperty,"JournalStatus");
+        return t;
     }
-    static StackPanel DetailCard(Panel host){
-        var panel=new StackPanel();
-        host.Children.Add(new Border{Background=AppWindow.Brush("#FFFFFF"),CornerRadius=new CornerRadius(15),
-            Margin=new Thickness(0,0,0,12),Padding=new Thickness(18,14,18,14),Child=panel});
-        return panel;
+    static Border JournalRule(){
+        var rule=new Border{Height=1,Margin=new Thickness(0,9,0,9)};
+        rule.SetResourceReference(Border.BackgroundProperty,"JournalLine");
+        return rule;
+    }
+    static StackPanel Section(Panel host){
+        if(host.Children.Count>0)host.Children.Add(JournalRule());
+        var section=new StackPanel{Margin=new Thickness(0,3,0,3)};
+        host.Children.Add(section);
+        return section;
     }
     void ShowJournal(SilkChecklist.Item row){
         if(journalDetail!=null)journalDetail.Close();
         var w=new Window{Owner=this,Title=row.Name+" · "+(row.Journal==3?"猎人日志":"钓鱼日志"),
-            Icon=Icon,FontFamily=FontFamily,FontSize=16,Background=AppWindow.Brush("#F4F5F8"),
+            Icon=Icon,FontSize=16,
             WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=550,MinWidth=390,
             Height=Math.Min(760,SystemParameters.WorkArea.Height-24),MinHeight=360};
+        JournalSkin.Bind(w);
+        w.SetResourceReference(BackgroundProperty,"Page");
+        w.Resources[typeof(System.Windows.Controls.Primitives.ScrollBar)]=layout.FindResource(typeof(System.Windows.Controls.Primitives.ScrollBar));
         journalDetail=w;
         w.Closed+=(s,e)=>journalDetail=null;
         var main=new StackPanel{Margin=new Thickness(22,14,22,14)};
         w.Content=new ScrollViewer{Content=main,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
-        main.Children.Add(JournalText(Part<TextBlock>("VersionTitle").Text,13,"#566880"));
-        var top=DetailCard(main);
+        main.Children.Add(JournalText(Part<TextBlock>("VersionTitle").Text,13,"Quiet"));
+        // One continuous page; another independent opaque panel per paragraph
+        // would obscure the scene and make the bilingual notes harder to scan.
+        var page=new StackPanel();
+        var sheet=new Border{Padding=new Thickness(19,12,19,15),Child=page,BorderThickness=new Thickness(1),Margin=new Thickness(0,6,0,4)};
+        sheet.SetResourceReference(Border.BackgroundProperty,"PanelFill");
+        sheet.SetResourceReference(Border.BorderBrushProperty,"JournalLine");
+        sheet.SetResourceReference(Border.CornerRadiusProperty,"PanelRadius");
+        main.Children.Add(sheet);
+        var top=Section(page);
+        var crest=new Image{Height=21,Margin=new Thickness(0,0,0,8)};
+        crest.SetResourceReference(Image.SourceProperty,"HollowTop");
+        crest.SetResourceReference(VisibilityProperty,"NightOnly");
+        top.Children.Add(crest);
         var line=new DockPanel();
-        var status=JournalText(row.Journal==4||row.Unseen?row.State:(row.Done?"已完成":"未完成")+"  "+row.State,14,row.Tint,true);
+        var status=JournalText(row.Journal==4||row.Unseen?row.State:(row.Done?"已完成":"未完成")+"  "+row.State,14,row.Done?"Done":"Quiet",true);
         DockPanel.SetDock(status,Dock.Right);line.Children.Add(status);
-        line.Children.Add(JournalText(row.Name,23,"#132B49",true));
+        line.Children.Add(JournalText(row.Name,23,"Accent",true));
         top.Children.Add(line);
-        top.Children.Add(JournalText(row.English,16,"#526885"));
+        top.Children.Add(JournalText(row.English,16,"Quiet"));
         var image=new Image{Source=Portrait(row.Index),Height=row.Journal==3?202:130,Margin=new Thickness(0,6,0,4),Stretch=System.Windows.Media.Stretch.Uniform};
         System.Windows.Media.RenderOptions.SetBitmapScalingMode(image,System.Windows.Media.BitmapScalingMode.HighQuality);
-        top.Children.Add(image);
-        var text=DetailCard(main);
-        if(row.Journal==3)text.Children.Add(JournalText("怪物描述",13,"#2564AF",true));
-        text.Children.Add(JournalText(row.Description,15,"#182F4E"));
-        text.Children.Add(new Border{Height=1,Background=AppWindow.Brush("#E6ECF4"),Margin=new Thickness(0,8,0,8)});
-        text.Children.Add(JournalText(row.Original,14,"#435E7B"));
+        var portrait=new Border{Child=image,Margin=new Thickness(0,6,0,3)};
+        portrait.SetResourceReference(Border.BackgroundProperty,"JournalPortrait");
+        portrait.SetResourceReference(Border.CornerRadiusProperty,"JournalRadius");
+        top.Children.Add(portrait);
+        var text=Section(page);
+        if(row.Journal==3)text.Children.Add(JournalText("怪物描述",13,"Accent",true));
+        text.Children.Add(JournalText(row.Description,15,"Ink"));
+        text.Children.Add(JournalRule());
+        text.Children.Add(JournalText(row.Original,14,"Quiet"));
         if(row.Journal==3){
-            var notes=DetailCard(main);
-            notes.Children.Add(JournalText("大黄蜂的观察笔记",13,"#2564AF",true));
-            notes.Children.Add(JournalText(row.NoteChinese,15,"#182F4E"));
-            notes.Children.Add(new Border{Height=1,Background=AppWindow.Brush("#E6ECF4"),Margin=new Thickness(0,8,0,8)});
-            notes.Children.Add(JournalText(row.NoteEnglish,14,"#435E7B"));
+            var notes=Section(page);
+            notes.Children.Add(JournalText("大黄蜂的观察笔记",13,"Accent",true));
+            notes.Children.Add(JournalText(row.NoteChinese,15,"Ink"));
+            notes.Children.Add(JournalRule());
+            notes.Children.Add(JournalText(row.NoteEnglish,14,"Quiet"));
         }
-        var where=DetailCard(main);
-        where.Children.Add(JournalText("地图位置",16,"#182F4E",true));
-        where.Children.Add(JournalText(row.Area,14,"#526885"));
+        var where=Section(page);
+        where.Children.Add(JournalText("地图位置",16,"Ink",true));
+        where.Children.Add(JournalText(row.Area,14,"Quiet"));
         var links=new WrapPanel();
         where.Children.Add(links);
         foreach(string id in row.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>SilkMap.RoomIndex(x)<0)){
@@ -76,7 +104,11 @@ internal partial class SilkWindow {
             link.IsEnabled=known;link.Margin=new Thickness(0,6,7,0);
             links.Children.Add(link);
         }
-        if(links.Children.Count==0)where.Children.Add(JournalText("暂无已核实的房间编号",13,"#637994"));
+        if(links.Children.Count==0)where.Children.Add(JournalText("暂无已核实的房间编号",13,"Quiet"));
+        var tail=new Image{Height=17,Margin=new Thickness(0,12,0,0)};
+        tail.SetResourceReference(Image.SourceProperty,"HollowBottom");
+        tail.SetResourceReference(VisibilityProperty,"NightOnly");
+        page.Children.Add(tail);
         w.Show();
     }
 }
