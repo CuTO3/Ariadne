@@ -30,25 +30,46 @@ internal class NoitaMap:Window {
     public NoitaMap(AppWindow owner,Game game,BackupEntry backup,Viewport resume=null){
         Slot=game.Vault;Backup=backup==null?null:backup.Path;
         Title="Noita · 世界地图  /  "+(backup==null?game.SlotName:backup.Caption);
-        FontFamily=owner.FontFamily;Icon=owner.Icon;Width=1050;Height=720;MinWidth=680;MinHeight=450;
+        MapChrome.Install(this);FontSize=15;Icon=owner.Icon;Width=1050;Height=720;MinWidth=680;MinHeight=450;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
-        var pane=new DockPanel{Background=AppWindow.Brush("#101C2B")};Content=pane;
-        var side=new StackPanel{Width=230,Margin=new Thickness(18)};
-        pane.Children.Add(side);
-        Action<string,int> text=(s,n)=>side.Children.Add(new TextBlock{Text=s,FontSize=n,Foreground=Brushes.White,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,8)});
+        var pane=new DockPanel();Content=pane;
+        var side=new StackPanel{Margin=new Thickness(16)};
+        var rail=new Border{Width=266,Child=new ScrollViewer{Content=side,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled}};
+        rail.SetResourceReference(Border.BorderBrushProperty,"MapEdge");
+        rail.SetResourceReference(Border.BorderThicknessProperty,"MapSidebarEdge");
+        rail.SetResourceReference(TextOptions.TextFormattingModeProperty,"MapFormat");
+        pane.Children.Add(rail);
+        Action<string,int> text=(s,n)=>{
+            var block=new TextBlock{Text=s,FontSize=n,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,8)};
+            block.SetResourceReference(TextBlock.ForegroundProperty,n>=20?"MapTitle":n<=13?"Theme58677A":"Theme1D1D1F");
+            if(n>=20){
+                block.SetResourceReference(TextBlock.FontFamilyProperty,"Heading");
+                block.SetResourceReference(TextBlock.FontWeightProperty,"SettingsWeight");
+                block.SetResourceReference(EffectProperty,"SettingsShadow");
+            }
+            side.Children.Add(block);
+        };
         text("Noita · 世界地图",22);
         text(backup==null?"当前存档":backup.Caption,15);
         text("普通世界参考图 · 地形因种子而异。平行世界坐标折回主世界。",13);
+        var ornament=new Image{Height=18,Stretch=Stretch.Uniform,IsHitTestVisible=false};
+        ornament.SetResourceReference(Image.SourceProperty,"HollowTop");
+        ornament.SetResourceReference(VisibilityProperty,"NightOnly");side.Children.Add(ornament);
         var bar=new WrapPanel();side.Children.Add(bar);
         var search=new TextBox{Padding=new Thickness(8),Margin=new Thickness(0,12,0,8)};
+        System.Windows.Automation.AutomationProperties.SetName(search,"搜索地点或区域");
         text("搜索地点或区域",13);side.Children.Add(search);
         var layers=new MapLayers(pane,new[]{"全部","真理魔球","首领","地标","区域","玩家位置"},null,0);
-        var list=new ListBox{Margin=new Thickness(0,10,0,0),Height=225,Background=AppWindow.Brush("#17293E"),Foreground=Brushes.White,BorderThickness=new Thickness(0),DisplayMemberPath="Key"};
+        var list=new ListBox{Margin=new Thickness(0,10,0,0),Height=225,Background=Brushes.Transparent,BorderThickness=new Thickness(1),DisplayMemberPath="Key"};
+        list.SetResourceReference(Control.BorderBrushProperty,"MapEdge");
+        list.SetResourceReference(Control.ForegroundProperty,"Theme1D1D1F");
         side.Children.Add(list);
         text("滚轮缩放 · 拖动平移 · 点击列表定位",12);
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Hidden,VerticalScrollBarVisibility=ScrollBarVisibility.Hidden};
         pane.Children.Add(view);
-        var map=new Canvas{Width=2800,Height=5760,Background=pane.Background};view.Content=map;
+        var map=new Canvas{Width=2800,Height=5760};
+        map.SetResourceReference(Panel.BackgroundProperty,"MapMat");
+        view.SetResourceReference(Control.BackgroundProperty,"MapMat");view.Content=map;
         var transform=new ScaleTransform(1,1);map.LayoutTransform=transform;
         object[] data;
         using(var reader=new StreamReader(GetType().Assembly.GetManifestResourceStream("NoitaData")))data=(object[])new JavaScriptSerializer().DeserializeObject(reader.ReadToEnd());

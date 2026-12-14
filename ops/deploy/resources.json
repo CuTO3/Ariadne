@@ -15,6 +15,7 @@
   "LibraryLayout": "src/UI/Library.xaml",
   "SilkLayout": "src/UI/SilkChecklist.xaml",
   "MapSidebar": "src/UI/SilkMap.xaml",
+  "MapChrome": "src/UI/MapChrome.xaml",
   "JournalArt": "assets/journal/JournalArt.zip",
   "JournalRing": "assets/journal/JournalRing.png",
   "JournalIcons": "assets/journal/Journal.png",
