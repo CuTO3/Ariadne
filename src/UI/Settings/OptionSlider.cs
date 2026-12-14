@@ -36,23 +36,23 @@ internal sealed class OptionSlider : Grid {
     public double Value {get{return slider.Value;}set{slider.Value=value;Display();}}
     public Action<double> Changed,Committed;
     public OptionSlider(string name,string unit,double minimum,double maximum,double increment,double initial,params double[] anchors){
-        Height=36;Margin=new Thickness(0,1,0,1);Background=Brushes.Transparent;
+        Height=42;Margin=new Thickness(0,1,0,1);Background=Brushes.Transparent;
         stops=anchors;step=increment;format=step<1?"0.00":"0";
-        foreach(double width in new[]{10,122,0,62,30,10})ColumnDefinitions.Add(new ColumnDefinition{Width=width==0?new GridLength(1,GridUnitType.Star):new GridLength(width)});
-        Children.Add(new TextBlock{Text=name,FontSize=14,VerticalAlignment=VerticalAlignment.Center});
+        foreach(double width in new[]{24,152,0,72,36,24})ColumnDefinitions.Add(new ColumnDefinition{Width=width==0?new GridLength(1,GridUnitType.Star):new GridLength(width)});
+        Children.Add(new TextBlock{Text=name,FontSize=19,VerticalAlignment=VerticalAlignment.Center});
         SetColumn(Children[0],1);
         slider=new Slider{Minimum=minimum,Maximum=maximum,SmallChange=step,LargeChange=step*5,
             Value=initial,Template=skin,Height=36,VerticalAlignment=VerticalAlignment.Center,Cursor=Cursors.Hand,FocusVisualStyle=null};
         System.Windows.Automation.AutomationProperties.SetName(slider,name);
         SetColumn(slider,2);Children.Add(slider);
-        number=new TextBox{FontSize=14,TextAlignment=TextAlignment.Right,Background=Brushes.Transparent,
+        number=new TextBox{FontSize=18,TextAlignment=TextAlignment.Right,Background=Brushes.Transparent,
             BorderThickness=new Thickness(0),VerticalContentAlignment=VerticalAlignment.Center,Height=34,
             Padding=new Thickness(2),MaxLength=8,ToolTip="点击输入数值，Enter 确认，Esc 取消"};
         number.SetResourceReference(TextBox.ForegroundProperty,"Theme1D1D1F");
         number.SetResourceReference(TextBox.CaretBrushProperty,"Theme1D1D1F");
         System.Windows.Automation.AutomationProperties.SetName(number,name+"数值");
         SetColumn(number,3);Children.Add(number);
-        var label=new TextBlock{Text=unit,VerticalAlignment=VerticalAlignment.Center,FontSize=12,Opacity=.85};
+        var label=new TextBlock{Text=unit,VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
         SetColumn(label,4);Children.Add(label);
         var left=new TextBlock{Text="✧",VerticalAlignment=VerticalAlignment.Center,FontSize=19};
         var right=new TextBlock{Text="✧",VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right,FontSize=19};
