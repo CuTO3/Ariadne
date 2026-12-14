@@ -4,6 +4,7 @@
     public int Filter,Status;
     public int? Layers;
     public bool Hide,Notes;
+    public bool HideAreas,HideRooms,HidePoints;
 }
 public sealed class LastView {
     public Viewport SilkPosition,NoitaPosition;
