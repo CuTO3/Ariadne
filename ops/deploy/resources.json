@@ -20,6 +20,7 @@
   "JournalIcons": "assets/journal/Journal.png",
   "JournalData": "assets/journal/Journal.tsv",
   "Points": "assets/maps/Pharloom.json",
+  "MapLabels": "assets/maps/PharloomLabels.tsv",
   "MapLicense": "assets/maps/Pharloom.LICENSE",
   "NoitaFont": "assets/fonts/FusionPixel-12px-zh-Hans-2026.11.10.zip",
   "NoitaData": "assets/maps/Noita.json",

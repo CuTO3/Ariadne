@@ -2,22 +2,15 @@
 using System.Collections.Generic;
 using System.Linq;
 
-// Layout in canvas DIPs, never stored in the save or the atlas. A named area uses
-// one room as its anchor, NOT a blanket assignment of every room with that prefix.
+// All anchors are fixed in map units. Only opacity changes with overlap or zoom.
 internal sealed class SilkMapLabels {
-    internal const double DetailScale=38;
-    static readonly string[] anchors={
-        "蚀阶 Coral_11","雪灵山 Peak_06","壳木林 Shellwood_02","灰沼 Greymoor_12",
-        "深坞 Bellshrine_05","远野 Bone_East_09","腐汁泽 Shadow_11","深渊 Abyss_05",
-        "圣歌盟地 Song_11","圣堡工厂 Under_12","髓骨洞窟 Bone_10","纺络湾 Bay_06",
-        "罪石牢狱 Slab_03","低语书库 Library_08","罪途 Dust_Chef","摇篮圣所 Cradle_03",
-        "织巢 Weave_02","卡拉卡沙川 Coral_41","机枢核心 Cog_Bench","腐殖渠 Aqueduct_02",
-        "翠庭 Clover_18","高庭 Hang_16","忆廊 Arborium_08","白愈厅 Ward_01",
-        "沙噬虫道 Crawl_02","苔藓洞穴 Tut_03","火灵竹丛 Wisp_04","苍湖 Aqueduct_05",
-        "迷瘴 Dust_Maze_01","远野边际 Sprintmaster_Cave","苔栖乡 Mosstown_01",
-        "钟心镇 Belltown","骸底镇 Bonetown","甲壳墓 Shellgrave","中途酒馆 Halfway_01",
-        "废鸣管风琴 Organ_01","无名镇 Abandoned_Town"
-    };
+    internal const double FadeStart=32,AreaLimit=38,DetailScale=100;
+    internal static double AreaFade(double scale){
+        return Math.Max(0,Math.Min(1,(AreaLimit-scale)/(AreaLimit-FadeStart)));
+    }
+    internal static bool Enabled(double scale,bool areas,bool rooms){
+        return areas&&scale<AreaLimit||rooms&&scale>=DetailScale;
+    }
     // Descriptions for exact, unambiguous scene IDs, not official room titles.
     // Keep the original searchable ID visible, including any directional suffix.
     static readonly Dictionary<string,string> descriptions=new Dictionary<string,string>{
@@ -33,10 +26,62 @@ internal sealed class SilkMapLabels {
         string description;
         return descriptions.TryGetValue(id,out description)?description+" · "+id:id;
     }
-    // Existing island captions sit over water, in 3840 x 2544 atlas pixels.
-    static readonly string[] islands={"悲恸之海","蓝岛","堡垒","旗舰","海藻林","石柱岛","酒馆","双子岛","巨蚌","礁区","宅邸"};
-    static readonly int[,] pixels={{3180,102},{3463,178},{3459,625},{3458,1110},{3095,1692},
-        {3003,208},{3005,479},{2998,696},{3005,927},{3012,1212},{3005,1403}};
+    internal sealed class Label {
+        internal readonly string Text,Alias;
+        internal readonly double X,Y;
+        internal readonly bool Minor;
+        internal readonly int Tile;
+        internal Label(string text,double x,double y,int tile,string alias=null,bool minor=false){
+            Text=text;X=x;Y=y;Tile=tile;Alias=alias;Minor=minor;
+        }
+    }
+    internal sealed class Catalog {
+        internal readonly Label[] Areas,Rooms;
+        readonly Dictionary<string,Label> byId;
+        internal Catalog(string raw,object[] bounds,object[] ids,bool updated){
+            var indices=ids.Select((name,i)=>new {name,i}).ToDictionary(v=>(string)v.name,v=>v.i);
+            var areas=new List<Label>();
+            var rooms=new List<Label>();
+            foreach(string row in raw.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)){
+                if(row.StartsWith("#"))continue;
+                var f=row.Split('\t');
+                if(f[0]=="A"){
+                    double x,y;
+                    if(f[3]=="-"){x=int.Parse(f[4])/48.0;y=int.Parse(f[5])/48.0;}
+                    else{
+                        // A region's location is independent of the room label layer.
+                        var b=(object[])bounds[indices[f[3]]];
+                        x=Convert.ToDouble(b[0])+418+Convert.ToDouble(b[2])/2;
+                        y=88-Convert.ToDouble(b[1])-Convert.ToDouble(b[3])/2;
+                    }
+                    areas.Add(new Label(f[2],x,y,-1,f[1],f[6]=="1"));
+                }else if(f[0]=="R"&&SilkTerrain.Visible(f[1],updated)){
+                    // HD safe insets use 96 pixels per map unit, not 48.
+                    rooms.Add(new Label(f[1],(int.Parse(f[2])+int.Parse(f[4])*.5)/96,
+                        (int.Parse(f[3])+int.Parse(f[5])*.5)/96,int.Parse(f[6])));
+                }
+            }
+            Areas=areas.OrderByDescending(a=>a.Minor).ToArray();
+            var ordered=rooms.OrderBy(r=>r.Text.Length).ThenBy(r=>r.Tile).ToList();
+            int extraTile=832;
+            if(updated)foreach(string id in ids){
+                var anchor=SilkTerrain.Anchor(id);
+                if(anchor!=null)ordered.Add(new Label(id,anchor[0]/48,anchor[1]/48,extraTile++));
+            }
+            Rooms=ordered.ToArray();
+            byId=Rooms.ToDictionary(r=>r.Text,StringComparer.OrdinalIgnoreCase);
+        }
+        internal Label Room(string id){
+            Label label;return id!=null&&byId.TryGetValue(id,out label)?label:null;
+        }
+        internal Label Area(string query){
+            // Shellgrave is both an area and an exact scene ID. Bare IDs retain priority.
+            if(query.StartsWith("area:",StringComparison.OrdinalIgnoreCase))query=query.Substring(5).Trim();
+            if(query=="卡莎咯沙川")query="卡拉卡沙川";
+            query=query.Replace('\'','’');
+            return Areas.FirstOrDefault(a=>a.Alias==query||a.Text.Equals(query,StringComparison.OrdinalIgnoreCase));
+        }
+    }
     internal struct Box {
         internal readonly double X,Y,W,H;
         internal Box(double x,double y,double w,double h){X=x;Y=y;W=w;H=h;}
@@ -44,81 +89,27 @@ internal sealed class SilkMapLabels {
     }
     readonly List<Box> taken=new List<Box>();
     readonly double scale;
-    readonly Predicate<string> visible;
-    readonly Func<string,double[]> fixedAnchor;
-    internal SilkMapLabels(double scale,Predicate<string> visible=null,Func<string,double[]> fixedAnchor=null){
-        this.scale=scale;this.visible=visible;this.fixedAnchor=fixedAnchor;
-    }
+    readonly Catalog catalog;
+    internal SilkMapLabels(double scale,Catalog catalog){this.scale=scale;this.catalog=catalog;}
     internal void Reserve(double x,double y,double w,double h){taken.Add(new Box(x,y,w,h));}
-    static IEnumerable<Box> Slots(Box at,double gap,int limit,bool area){
-        yield return at;
-        if(gap==0)yield break;
-        for(int i=1;i<=limit;i++){
-            double d=gap*i;
-            yield return new Box(at.X,at.Y-d,0,0);
-            yield return new Box(at.X,at.Y+d,0,0);
-            if(!area)yield break;
-            foreach(int side in new[]{-1,1}){
-                yield return new Box(at.X+d*side,at.Y,0,0);
-                yield return new Box(at.X+d*side*.7,at.Y-d*.7,0,0);
-                yield return new Box(at.X+d*side*.7,at.Y+d*.7,0,0);
-            }
-        }
-    }
-    // Measure and paint callbacks keep the same layout testable without WPF.
-    internal void Place(object[] bounds,object[] ids,bool areas,bool rooms,int selected,
-        Func<string,bool,Box> measure,Action<string,bool,Box,Box> paint){
-        bool detail=rooms&&scale>=DetailScale;
-        if(!areas&&!detail)return;
-        var positions=new Dictionary<string,Box>(StringComparer.OrdinalIgnoreCase);
-        for(int i=0;i<ids.Length;i++){
-            var id=(string)ids[i];
-            if(visible!=null&&!visible(id))continue;
-            var anchor=fixedAnchor==null?null:fixedAnchor(id);
-            if(anchor!=null){
-                // Explicit terrain anchors stay put; omit rather than shift on collision.
-                positions[id]=new Box(anchor[0]*scale/48,anchor[1]*scale/48,0,0);
-                continue;
-            }
-            var b=(object[])bounds[i];
-            double w=Convert.ToDouble(b[2]),h=Convert.ToDouble(b[3]);
-            positions[(string)ids[i]]=new Box((Convert.ToDouble(b[0])+418+w/2)*scale,
-                (88-Convert.ToDouble(b[1])-h/2)*scale,w*scale,h*scale);
-        }
-        Action<string,bool,Box> place=(name,area,at)=>{
-            var size=measure(name,area);
-            // At overview scale the dense point cloud leaves little room over
-            // central areas. Try nearby clear space and connect displaced captions.
-            double gap=area?Math.Min(scale,8):Math.Min(at.H/2,size.H+4);
-            int limit=area?(int)Math.Ceiling(Math.Min(48,scale*5)/gap):1;
-            foreach(var origin in Slots(at,gap,limit,area)){
-                var box=new Box(origin.X-size.W/2,origin.Y-size.H/2,size.W,size.H);
-                if(box.X<0||box.Y<0||box.X+box.W>80*scale||box.Y+box.H>53*scale||taken.Any(box.Meets))continue;
-                taken.Add(box);paint(name,area,box,at);break;
-            }
+
+    // The layout rules are shared by WPF and standalone tests with synthetic font metrics.
+    internal void Place(bool areas,bool rooms,string selected,
+        Func<string,bool,double,Box> measure,Action<string,bool,Box,double> paint){
+        if(!Enabled(scale,areas,rooms))return;
+        bool area=scale<AreaLimit;
+        var used=new HashSet<int>();
+        Action<Label> put=label=>{
+            if(!area&&!used.Add(label.Tile))return;
+            double font=area?Math.Max(11,Math.Min(20,scale*1.14))*(label.Minor ? .82 : 1):13;
+            var size=measure(label.Text,area,font);
+            var box=new Box(label.X*scale-size.W/2,label.Y*scale-size.H/2,size.W,size.H);
+            double alpha=area?(label.Minor ? .65 : .80)*AreaFade(scale):(taken.Any(box.Meets) ? .39 : .61);
+            taken.Add(box);
+            paint(label.Text,area,box,alpha);
         };
-        var shownBounds=new HashSet<Box>();
-        if(detail&&selected>=0&&selected<ids.Length&&positions.ContainsKey((string)ids[selected])){
-            string id=(string)ids[selected];
-            shownBounds.Add(positions[id]);
-            place(Describe(id),false,positions[id]);
-        }
-        if(areas){
-            for(int i=0;i<islands.Length;i++)
-                place(islands[i],true,new Box(pixels[i,0]*scale/48,pixels[i,1]*scale/48,0,0));
-            foreach(string anchor in anchors){
-                var pair=anchor.Split(' ');Box at;
-                if(positions.TryGetValue(pair[1],out at)||
-                    (pair[1]=="Cradle_03"&&positions.TryGetValue("Cradle_03_Destroyed",out at)))place(pair[0],true,at);
-            }
-        }
-        if(!detail)return;
-        // Larger rooms win ties. Prefer the base scene over suffixes sharing its bounds.
-        foreach(var room in positions.OrderByDescending(r=>r.Value.W*r.Value.H).ThenBy(r=>r.Key.Length)){
-            if(selected>=0&&selected<ids.Length&&room.Key==(string)ids[selected])continue;
-            var at=room.Value;
-            if((at.W!=0&&at.W*at.H<420)||!shownBounds.Add(at))continue;
-            place(Describe(room.Key),false,at);
-        }
+        var focus=area?null:catalog.Room(selected);
+        if(focus!=null)put(focus);
+        foreach(var label in area?catalog.Areas:catalog.Rooms)put(label);
     }
 }

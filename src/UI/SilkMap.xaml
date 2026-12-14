@@ -44,8 +44,8 @@
   </DockPanel>
   <Border CornerRadius="10" Background="{DynamicResource ThemeE8EBF0}" Padding="13,0" Margin="0,14,0,10" Height="40">
    <DockPanel><Path Data="M 12,12 L 17,17 M 7,1 A 6,6 0 1 1 6.99,1" Stroke="{DynamicResource Theme58677A}" StrokeThickness="1.7" VerticalAlignment="Center" Margin="0,0,10,0"/>
-   <Grid><TextBox x:Name="Search" AutomationProperties.Name="搜索点位、工具或房间号" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Theme1D1D1F}" CaretBrush="{DynamicResource Theme1D1D1F}" VerticalContentAlignment="Center"/>
-   <TextBlock Text="搜索点位、工具或房间号" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="{DynamicResource Theme58677A}">
+   <Grid><TextBox x:Name="Search" AutomationProperties.Name="搜索区域、点位或房间号" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Theme1D1D1F}" CaretBrush="{DynamicResource Theme1D1D1F}" VerticalContentAlignment="Center"/>
+   <TextBlock Text="搜索区域、点位或房间号" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="{DynamicResource Theme58677A}">
     <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Search}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
    </TextBlock></Grid></DockPanel>
   </Border>
@@ -64,7 +64,7 @@
    <ToggleButton x:Name="AreaLayer" IsChecked="True" AutomationProperties.Name="区域名" ToolTip="区域名">
     <Path Data="M1,4 L7,1 13,4 19,1 19,16 13,19 7,16 1,19 Z M7,1 V16 M13,4 V19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.5" Width="20" Height="20"/>
    </ToggleButton>
-   <ToggleButton x:Name="RoomLayer" IsChecked="True" AutomationProperties.Name="房间名" ToolTip="房间名 · 放大后显示可搜索的场景编号">
+   <ToggleButton x:Name="RoomLayer" IsChecked="True" AutomationProperties.Name="房间名" ToolTip="房间名 · 缩放达到 100 后可见">
     <Path Data="M2,18 H18 M4,18 V3 H16 V18 M12,10 H13" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" StrokeThickness="1.7" Width="20" Height="20"/>
    </ToggleButton>
   </UniformGrid>

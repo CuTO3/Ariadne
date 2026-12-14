@@ -21,6 +21,11 @@ internal class SilkMap : Window {
         using(var reader=new StreamReader(typeof(SilkMap).Assembly.GetManifestResourceStream("Points")))
             return (object[])new JavaScriptSerializer().DeserializeObject(reader.ReadToEnd());
     }
+    static SilkMapLabels.Catalog LoadCatalog(bool updated){
+        using(var reader=new StreamReader(typeof(SilkMap).Assembly.GetManifestResourceStream("MapLabels")))
+            return new SilkMapLabels.Catalog(reader.ReadToEnd(),(object[])Atlas[0],(object[])Atlas[3],updated);
+    }
+    static readonly SilkMapLabels.Catalog baseLabels=LoadCatalog(false),fallenLabels=LoadCatalog(true);
     internal static object[] Points {get{return (object[])Atlas[1];}}
     internal static string PointKey(object[] p){
         string tool=(string)p[6];
@@ -88,7 +93,7 @@ internal class SilkMap : Window {
         bool updated=false;
         var background=terrain==null?null:terrain.Before;
         Predicate<string> visibleRoom=id=>terrain==null||SilkTerrain.Visible(id,updated);
-        Func<string,double[]> roomAnchor=id=>updated?SilkTerrain.Anchor(id):null;
+        var catalog=baseLabels;
         var json=new JavaScriptSerializer();
         string hash;
         using(var sha=System.Security.Cryptography.SHA256.Create())
@@ -156,9 +161,11 @@ internal class SilkMap : Window {
                 canvas.Children.Add(rect);
             }
             bool hidden=pointsOn.IsChecked!=true;
-            var captions=new SilkMapLabels(scale,visibleRoom,roomAnchor);
-            roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 放大后可见":
-                scale<SilkMapLabels.DetailScale?"房间名已开启 · 继续放大后显示场景编号":"隐藏房间名";
+            var captions=new SilkMapLabels(scale,catalog);
+            areasOn.ToolTip=areasOn.IsChecked!=true?"显示区域名 · 缩放小于 38":
+                scale>=SilkMapLabels.AreaLimit?"区域名已开启 · 缩小至 38 以下可见":"隐藏区域名";
+            roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 缩放达到 100 后可见":
+                scale<SilkMapLabels.DetailScale?"房间名已开启 · 缩放达到 100 后显示场景编号":"隐藏房间名";
             var totals=new int[names.Length];
             info.Text="单击选中，双击或回车查看详情，右键添加笔记或标记已找到。右键空白处可插旗。";
             int index=0;
@@ -226,6 +233,7 @@ internal class SilkMap : Window {
         };
         var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
             updated=after; background=after?terrain.After:terrain.Before;
+            catalog=after?fallenLabels:baseLabels;
             // Both drawings use identical world bounds. Retain scroll, scale, filters and notes.
             draw();
         });
@@ -243,7 +251,7 @@ internal class SilkMap : Window {
             view.ScrollToVerticalOffset(target.Y*scale-view.ViewportHeight/2);
             var halo=new Ellipse{Width=48,Height=48,Stroke=AppWindow.Brush("#FFE58A"),StrokeThickness=2,IsHitTestVisible=false};
             Canvas.SetLeft(halo,target.X*scale-24);Canvas.SetTop(halo,target.Y*scale-24);
-            if(areasOn.IsChecked==true||roomsOn.IsChecked==true)canvas.Children.Insert(canvas.Children.Count-1,halo);
+            if(SilkMapLabels.Enabled(scale,areasOn.IsChecked==true,roomsOn.IsChecked==true))canvas.Children.Insert(canvas.Children.Count-1,halo);
             else canvas.Children.Add(halo);
         };
         Action clearRooms=()=>{selectedRoom=-1;roomPanel.Visibility=Visibility.Collapsed;picker.ItemsSource=null;};
@@ -256,11 +264,12 @@ internal class SilkMap : Window {
             positioned=true;
             var b=(object[])((object[])data[0])[selectedRoom];
             var actual=(string)((object[])data[3])[selectedRoom];
-            scale=55;
-            var anchor=roomAnchor(actual);
+            scale=120;
+            var anchor=catalog.Room(actual);
             focus(anchor==null?new Point(N(b[0])+418+N(b[2])/2,88-N(b[1])-N(b[3])/2):
-                new Point(anchor[0]/48,anchor[1]/48));
-            info.Text=SilkMapLabels.Describe(actual)+(actual.Equals(id,StringComparison.OrdinalIgnoreCase)?" · 房间范围":" · 对应主图房间")+"\n黄框表示房间边界，圆圈为定位点。";
+                new Point(anchor.X,anchor.Y));
+            info.Text=SilkMapLabels.Describe(actual)+(actual.Equals(id,StringComparison.OrdinalIgnoreCase)?" · 房间范围":" · 对应主图房间")+
+                (anchor==null?"\n仅显示房间边界，暂无可靠的标注位置。":"\n黄框表示房间边界，圆圈为定位点。");
         };
         ShowRooms=item=>{
             clearRooms();search.Clear();
@@ -269,10 +278,21 @@ internal class SilkMap : Window {
             roomPanel.Visibility=Visibility.Visible;picker.ItemsSource=ids;picker.SelectedIndex=0;
         };
         search.KeyDown+=(s,e)=>{
-            if(e.Key!=Key.Enter||RoomIndex(search.Text.Trim())<0)return;
-            e.Handled=true;ShowRooms(new SilkChecklist.Item{Name="房间定位",Rooms=search.Text.Trim()});
+            if(e.Key!=Key.Enter)return;
+            var q=search.Text.Trim();
+            if(RoomIndex(q)>=0){
+                e.Handled=true;ShowRooms(new SilkChecklist.Item{Name="房间定位",Rooms=q});return;
+            }
+            var area=catalog.Area(q);
+            if(area==null)return;
+            e.Handled=true;clearRooms();positioned=true;scale=26;
+            search.Clear();
+            view.UpdateLayout();
+            view.ScrollToHorizontalOffset(area.X*scale-view.ViewportWidth/2);
+            view.ScrollToVerticalOffset(area.Y*scale-view.ViewportHeight/2);
+            info.Text=area.Text+" · "+area.Alias;
         };
-        search.ToolTip="输入完整房间号，按回车定位";
+        search.ToolTip="输入中英文区域名或完整房间号，按回车定位。同名区域可用 area:Shellgrave";
         jump.Click+=(s,e)=>{
             clearRooms();
             if(matches.Count==0)return;
@@ -391,34 +411,36 @@ internal class SilkMap : Window {
     // A single non-interactive vector layer scrolls with the map. Never create a
     // hit target over a marker, and never remeasure labels during drag-panning.
     void DrawNames(Canvas canvas,SilkMapLabels captions,double scale,bool areas,bool rooms,int selected){
-        if(!areas&&(!rooms||scale<SilkMapLabels.DetailScale))return;
-        var art=new Media.DrawingGroup();
-        var surface=AppWindow.Brush("#FFFFFF");
-        var leaders=new Media.DrawingGroup();
-        var stroke=new Media.Pen(AppWindow.Brush("#CAD3DE"),1);
-        var guide=new Media.Pen(AppWindow.Brush("#C4CBD6"),1);
-        var heading=new Media.Typeface(FontFamily,FontStyles.Normal,FontWeights.SemiBold,FontStretches.Normal);
-        var roomFace=new Media.Typeface("Segoe UI, Microsoft YaHei");
+        if(!SilkMapLabels.Enabled(scale,areas,rooms))return;
+        // The map mat is dark even in the daylight theme. Use pale ink with
+        // theme-specific hues instead of the sidebar's dark daylight text.
+        string theme=Appearance.Theme;
+        var areaInk=AppWindow.Brush(theme=="spire"?"#FFE6A1":theme=="noita"?"#FFF1B8":theme=="hollow"?"#E2FFF5":"#F0FFFF");
+        var roomInk=AppWindow.Brush(theme=="spire"?"#C9EFFA":theme=="noita"?"#F5DDFB":"#E4EDFC");
+        var heading=new Media.Typeface(new Media.FontFamily("Georgia, Times New Roman"),FontStyles.Italic,FontWeights.Normal,FontStretches.Normal);
+        var roomFace=new Media.Typeface("Arial, Segoe UI");
         double dpi=Media.VisualTreeHelper.GetDpi(canvas).PixelsPerDip;
-        using(var line=leaders.Open())
+        var art=new Media.DrawingGroup();
         using(var dc=art.Open()){
-            dc.DrawRectangle(Media.Brushes.Transparent,null,new Rect(0,0,canvas.Width,canvas.Height));
+            // Clip any edge overhang so the DrawingImage cannot rescale the anchors.
+            var extent=new Rect(0,0,canvas.Width,canvas.Height);
+            dc.PushClip(new Media.RectangleGeometry(extent));
+            dc.DrawRectangle(Media.Brushes.Transparent,null,extent);
             Media.FormattedText text=null;
-            captions.Place((object[])Atlas[0],(object[])Atlas[3],areas,rooms,selected,
-                (name,area)=>{
+            captions.Place(areas,rooms,selected<0?null:(string)((object[])Atlas[3])[selected],
+                (name,area,font)=>{
                     text=new Media.FormattedText(name,System.Globalization.CultureInfo.CurrentUICulture,
-                        FlowDirection.LeftToRight,area?heading:roomFace,area?(scale<10?12:15):13,
-                        AppWindow.Brush(area?"#104C97":"#1D1D1F"),dpi);
-                    return new SilkMapLabels.Box(0,0,Math.Ceiling(text.Width)+10,Math.Ceiling(text.Height)+4);
-                },(name,area,box,at)=>{
-                    if(area&&(Math.Abs(box.X+box.W/2-at.X)>box.W/2+2||Math.Abs(box.Y+box.H/2-at.Y)>box.H/2+2))
-                        line.DrawLine(guide,new Point(at.X,at.Y),new Point(box.X+box.W/2,box.Y+box.H/2));
-                    dc.DrawRoundedRectangle(surface,stroke,new Rect(box.X,box.Y,box.W,box.H),4,4);
-                    dc.DrawText(text,new Point(box.X+5,box.Y+2));
+                        FlowDirection.LeftToRight,area?heading:roomFace,font,Media.Brushes.Black,dpi);
+                    return new SilkMapLabels.Box(0,0,text.Width+(area?12:4),Math.Max(area?22:16,text.Height));
+                },(name,area,box,alpha)=>{
+                    var at=new Point(box.X+(box.W-text.Width)/2,box.Y+(box.H-text.Height)/2);
+                    dc.PushOpacity(alpha*(area ? .65 : .34));
+                    dc.DrawText(text,new Point(at.X,at.Y+1));dc.Pop();
+                    text.SetForegroundBrush(area?areaInk:roomInk);
+                    dc.PushOpacity(alpha);dc.DrawText(text,at);dc.Pop();
                 });
+            dc.Pop();
         }
-        // Keep leader lines under labels; the layout already excludes marker bounds.
-        art.Children.Insert(1,leaders);
         canvas.Children.Add(new Image{Source=new Media.DrawingImage(art),Width=canvas.Width,Height=canvas.Height,
             Stretch=Media.Stretch.Fill,IsHitTestVisible=false});
     }
