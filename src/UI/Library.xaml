@@ -99,12 +99,14 @@
       <TextBlock x:Name="PrefName" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     </DockPanel>
   </Button>
-  <Border x:Name="GamePreferences" Grid.Row="1" Style="{StaticResource Card}" Padding="14,12">
+  <Border x:Name="GamePreferences" Grid.Row="1" Width="500">
     <StackPanel>
       <ComboBox x:Name="Library" Visibility="Collapsed"/>
-      <TextBlock x:Name="Policy" Margin="8,0,0,0" Foreground="{DynamicResource Theme58677A}" FontSize="15"/>
+      <DockPanel>
+        <TextBlock Text="存档位置" FontSize="19" FontWeight="SemiBold" Margin="0,0,16,0"/>
+        <TextBlock x:Name="Source" VerticalAlignment="Center" TextAlignment="Right" TextTrimming="CharacterEllipsis" FontSize="16"/>
+      </DockPanel>
       <WrapPanel x:Name="GameActions" Margin="0,8,0,0"/>
-      <TextBlock x:Name="Source" TextWrapping="Wrap" Foreground="{DynamicResource Theme576579}" Margin="0,12,0,0" TextTrimming="CharacterEllipsis" FontSize="15"/>
     </StackPanel>
   </Border>
   <Grid Grid.Row="2" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False" Margin="-7,5,-7,-7" Panel.ZIndex="2">

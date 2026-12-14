@@ -15,7 +15,7 @@ public partial class AppWindow : Window {
     List<Game> games=new List<Game>();
     ComboBox library=new ComboBox();ListBox history=new ListBox();TextBlock source=new TextBlock();
     Grid body;
-    TextBlock policy,count,empty;
+    TextBlock count,empty;
     Button restore,backup,liveDetails;
     uint scannedSteam;
     bool busy;
@@ -95,7 +95,7 @@ public partial class AppWindow : Window {
         titleButton.Click+=(s,e)=>GamePicker(titleButton);
         library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
         source=(TextBlock)body.FindName("Source");InitLog();
-        policy=(TextBlock)body.FindName("Policy");count=(TextBlock)body.FindName("Count");empty=(TextBlock)body.FindName("Empty");
+        count=(TextBlock)body.FindName("Count");empty=(TextBlock)body.FindName("Empty");
         slotList=(ListBox)body.FindName("Slots");
         slotList.SelectionChanged+=(s,e)=>{
             if(IsLoaded&&Current!=null&&slotList.IsKeyboardFocusWithin){
@@ -173,7 +173,6 @@ public partial class AppWindow : Window {
         deleteCustom.Visibility=g!=null&&String.IsNullOrEmpty(g.Preset)?Visibility.Visible:Visibility.Collapsed;
         source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在设置中选择位置":"");
         source.ToolTip=source.Text;
-        policy.Text=g==null?"":(g.Minutes>0?"每 "+g.Minutes+" 分钟自动备份":"手动备份");
         g=Current;
         switchList.Content=g==null?"槽位备份":g.SlotName+(recoveryMode?" · 恢复备份":" · 备份");
         empty.Text=g==null?"先选择左侧槽位":g.Live?"暂无备份，点击「新建备份」保存进度。":"此槽位暂无备份";
@@ -482,7 +481,7 @@ public partial class AppWindow : Window {
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
         };
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
-        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「存储设置」里调整自动备份间隔和恢复前备份上限。");
+        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「储存」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
         section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
         section("自定义信息","进入「设置」中的「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
