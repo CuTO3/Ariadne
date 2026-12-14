@@ -90,22 +90,38 @@ public partial class AppWindow {
             item.Width=540;item.FontSize=21;item.Height=50;item.Margin=new Thickness(0,2,0,6);
         }
     }
-    Button SettingRow(string title,string hint,Func<string> value,Action<int> change){
+    Button SettingRow(string title,string hint,Func<string> value,Action<int> change,Func<bool> canCycle=null){
         var label=new TextBlock{FontSize=19,VerticalAlignment=VerticalAlignment.Center};
         var row=new DockPanel{Width=500};
         DockPanel.SetDock(label,Dock.Right);row.Children.Add(label);
         row.Children.Add(new TextBlock{Text=title,FontSize=19,FontWeight=FontWeights.SemiBold});
-        var stack=new StackPanel();
-        stack.Children.Add(row);
-        stack.Children.Add(new TextBlock{Text=hint,FontSize=14,Margin=new Thickness(0,3,0,0),Opacity=.76});
+        Action refresh=null;
         Action<int> move=amount=>{
-            try{change(amount);label.Text=value();}
+            try{change(amount);refresh();}
             catch(Exception ex){MessageBox.Show(this,ex.Message,"无法更改设置");}
         };
         var button=Choice("",()=>move(1));
-        button.Tag=(Action)(()=>label.Text=value());
-        label.Text=value();button.Content=stack;button.Width=560;button.Height=58;
-        button.Margin=new Thickness(0,2,0,2);button.Padding=new Thickness(15,2,15,2);
+        button.Template=OptionHover.RowTemplate;
+        button.Width=560;button.Height=Double.NaN;button.MinHeight=58;
+        button.Margin=new Thickness(0,2,0,2);button.Padding=new Thickness(0);
+        var stack=new StackPanel();
+        var heading=new Grid();
+        heading.Children.Add(row);
+        OptionHover.Decorate(heading,button);
+        stack.Children.Add(heading);
+        var note=OptionHover.Hint(button,hint);
+        note.Width=500;
+        stack.Children.Add(note);
+        button.Content=stack;
+        refresh=()=>{
+            label.Text=value();
+            System.Windows.Automation.AutomationProperties.SetName(button,title+" "+label.Text);
+            button.IsEnabled=canCycle==null||canCycle();
+            note.Text=button.IsEnabled?hint:"当前主题仅有这一张背景。";
+            System.Windows.Automation.AutomationProperties.SetHelpText(button,note.Text);
+        };
+        button.Tag=refresh;
+        refresh();
         button.PreviewKeyDown+=(s,e)=>{
             if(e.Key!=Key.Left&&e.Key!=Key.Right)return;
             e.Handled=true;move(e.Key==Key.Left?-1:1);
@@ -125,11 +141,12 @@ public partial class AppWindow {
             var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
                 Background=Brush("#FFFFFF"),Foreground=Foreground,BorderBrush=Brush("#CAD3DE"),VerticalAlignment=VerticalAlignment.Center};
             System.Windows.Automation.AutomationProperties.SetName(box,name);
-            var line=new DockPanel{Width=500,Margin=new Thickness(0,8,0,8)};
+            var line=new DockPanel{Width=500,Background=Brushes.Transparent,Margin=new Thickness(0,8,0,8)};
             DockPanel.SetDock(box,Dock.Right);line.Children.Add(box);
             var text=new StackPanel();
             text.Children.Add(new TextBlock{Text=name,FontSize=19});
-            text.Children.Add(new TextBlock{Text=tip,Opacity=.76,FontSize=14,Margin=new Thickness(0,3,0,0)});
+            text.Children.Add(OptionHover.Hint(line,tip));
+            System.Windows.Automation.AutomationProperties.SetHelpText(box,tip);
             line.Children.Add(text);rows.Children.Add(line);
             return box;
         };
@@ -218,7 +235,7 @@ public partial class AppWindow {
             Transitions.Before(this);preview();
             Appearance.Preview(next,Appearance.Frost,Appearance.Blur,Appearance.Brightness);
             commit();
-        });
+        },()=>ThemeScenes.Step(Appearance.Theme,Appearance.Scene,1)!=Appearance.Scene);
         rows.Children.Add(background);
         duration=new OptionSlider("过渡时长","秒",0,1,.01,Transitions.Milliseconds/1000.0,0,.25,.5,.75,1);
         duration.Committed=v=>{preview();Transitions.Milliseconds=(int)Math.Round(v*1000);commit();};
