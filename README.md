@@ -1,6 +1,6 @@
 # SavingController
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
+Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
 
 ## 构建与运行
 
@@ -33,6 +33,13 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 - 更新时保留原有 `data/` 和 `var/`；它们不提交到 Git。旧版散落在 `var/` 下的设置按原规则兼容，已安装的 `var/SilksongArt/` 继续原地使用。
 - 旧地图笔记首次读取时从 `%LOCALAPPDATA%\SavingControllerMaps` 复制到 `var/data/map-marks/`；不删除旧文件，也不覆盖已有的新文件。
 - 恢复存档前请退出游戏。自动备份在管理器运行期间生效。
+
+## 星露谷物语（Stardew Valley）
+
+- 默认读取 Windows 的 `%APPDATA%\StardewValley\Saves`，可把存档位置改为其他 **Saves 根目录**。自动备份默认关闭。请先退出游戏。
+- 每个农场单独一个槽位，按角色存档目录名（如 `Robin_123456`）区分，不把角色名当成农场名。只识别根目录下同时有非空同名主档和 `SaveGameInfo` 的常规目录。跳过临时目录、含链接或配对不完整的目录，不判断 XML 内容是否有效。
+- 完整备份和恢复所选目录，保留其中的 `_old` 和附加文件，不碰其他农场。恢复前先备份当前完整存档。原目录已移走时，可从该槽位已有的备份恢复；不覆盖残缺存档，也不支持拖入合并。历史位于 `data/Stardew Valley/farm-<目录名>/`（若自定义游戏已占用该目录，使用独立编号）。
+- [官方存档说明](https://www.stardewvalley.net/missing-corrupt-save-file-troubleshooting-guide/)。运行 PowerShell 7 脚本 `ops/validation/check-stardew.ps1` 可用临时合成存档离线验证；尚未在 Windows 游戏实机上测试。
 
 ## 自定义游戏
 
