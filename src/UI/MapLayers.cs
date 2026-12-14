@@ -56,4 +56,44 @@ internal sealed class MapLayers:Border {
         }
         Select(first);
     }
+
+    // A separate control: terrain is not a point category and never changes Mask.
+    internal Action<bool> AddTerrain(bool available,Action<bool> changed){
+        var group=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,0,6,0)};
+        ((WrapPanel)Child).Children.Insert(0,group);
+        if(!available){
+            var unavailable=new Button{Template=buttons[0].Template,Height=30,Margin=new Thickness(1),
+                Content="地形不可用",IsEnabled=false,Background=AppWindow.Brush("#FFFFFF"),
+                Foreground=AppWindow.Brush("#58677A"),BorderBrush=AppWindow.Brush("#CAD3DE"),
+                ToolTip="缺少匹配的 pieces-hd.webp 图集，或系统无法解码。当前仅显示房间示意图。"};
+            ToolTipService.SetShowOnDisabled(unavailable,true);
+            group.Children.Add(unavailable);return ignored=>{};
+        }
+        var options=new Button[2];
+        bool active=false;
+        Action<bool> select=updated=>{
+            for(int i=0;i<2;i++){
+                bool on=updated==(i==1);
+                var b=options[i];
+                b.Background=AppWindow.Brush(on?"#E5F0FF":"#FFFFFF");
+                b.Foreground=AppWindow.Brush(on?"#104C97":"#58677A");
+                b.BorderBrush=AppWindow.Brush(on?"#104C97":"#CAD3DE");
+                b.FontWeight=on?FontWeights.Bold:FontWeights.Normal;
+                System.Windows.Automation.AutomationProperties.SetItemStatus(b,on?"已选中":"未选中");
+            }
+            if(active==updated)return;
+            active=updated;changed(updated);
+        };
+        for(int i=0;i<2;i++){
+            bool after=i==1;
+            string name=after?"第三幕 · 地图已更新":"第二幕 · 地图更新前";
+            var b=options[i]=new Button{Content=after?"Act III":"Act II",Template=buttons[0].Template,
+                Height=30,MinWidth=58,Margin=new Thickness(1),FontSize=15,Cursor=System.Windows.Input.Cursors.Hand,
+                ToolTip=name+"。仅预览地形，点位与笔记共用，不代表当前剧情进度。"};
+            System.Windows.Automation.AutomationProperties.SetName(b,name);
+            b.Click+=(s,e)=>select(after);
+            group.Children.Add(b);
+        }
+        select(false);return select;
+    }
 }

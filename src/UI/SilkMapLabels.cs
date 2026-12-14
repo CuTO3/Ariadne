@@ -44,10 +44,15 @@ internal sealed class SilkMapLabels {
     }
     readonly List<Box> taken=new List<Box>();
     readonly double scale;
-    internal SilkMapLabels(double scale){this.scale=scale;}
+    readonly Predicate<string> visible;
+    readonly Func<string,double[]> fixedAnchor;
+    internal SilkMapLabels(double scale,Predicate<string> visible=null,Func<string,double[]> fixedAnchor=null){
+        this.scale=scale;this.visible=visible;this.fixedAnchor=fixedAnchor;
+    }
     internal void Reserve(double x,double y,double w,double h){taken.Add(new Box(x,y,w,h));}
     static IEnumerable<Box> Slots(Box at,double gap,int limit,bool area){
         yield return at;
+        if(gap==0)yield break;
         for(int i=1;i<=limit;i++){
             double d=gap*i;
             yield return new Box(at.X,at.Y-d,0,0);
@@ -67,6 +72,14 @@ internal sealed class SilkMapLabels {
         if(!areas&&!detail)return;
         var positions=new Dictionary<string,Box>(StringComparer.OrdinalIgnoreCase);
         for(int i=0;i<ids.Length;i++){
+            var id=(string)ids[i];
+            if(visible!=null&&!visible(id))continue;
+            var anchor=fixedAnchor==null?null:fixedAnchor(id);
+            if(anchor!=null){
+                // Explicit terrain anchors stay put; omit rather than shift on collision.
+                positions[id]=new Box(anchor[0]*scale/48,anchor[1]*scale/48,0,0);
+                continue;
+            }
             var b=(object[])bounds[i];
             double w=Convert.ToDouble(b[2]),h=Convert.ToDouble(b[3]);
             positions[(string)ids[i]]=new Box((Convert.ToDouble(b[0])+418+w/2)*scale,
@@ -85,7 +98,7 @@ internal sealed class SilkMapLabels {
             }
         };
         var shownBounds=new HashSet<Box>();
-        if(detail&&selected>=0&&selected<ids.Length){
+        if(detail&&selected>=0&&selected<ids.Length&&positions.ContainsKey((string)ids[selected])){
             string id=(string)ids[selected];
             shownBounds.Add(positions[id]);
             place(Describe(id),false,positions[id]);
@@ -95,7 +108,8 @@ internal sealed class SilkMapLabels {
                 place(islands[i],true,new Box(pixels[i,0]*scale/48,pixels[i,1]*scale/48,0,0));
             foreach(string anchor in anchors){
                 var pair=anchor.Split(' ');Box at;
-                if(positions.TryGetValue(pair[1],out at))place(pair[0],true,at);
+                if(positions.TryGetValue(pair[1],out at)||
+                    (pair[1]=="Cradle_03"&&positions.TryGetValue("Cradle_03_Destroyed",out at)))place(pair[0],true,at);
             }
         }
         if(!detail)return;
@@ -103,7 +117,7 @@ internal sealed class SilkMapLabels {
         foreach(var room in positions.OrderByDescending(r=>r.Value.W*r.Value.H).ThenBy(r=>r.Key.Length)){
             if(selected>=0&&selected<ids.Length&&room.Key==(string)ids[selected])continue;
             var at=room.Value;
-            if(at.W*at.H<420||!shownBounds.Add(at))continue;
+            if((at.W!=0&&at.W*at.H<420)||!shownBounds.Add(at))continue;
             place(Describe(room.Key),false,at);
         }
     }
