@@ -80,7 +80,8 @@ internal class SilkMap : Window {
         var info=(TextBlock)bar.FindName("Info");
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         // Keep the pale atlas legible on a dark mat in daylight as well.
-        var canvas=new Canvas{Background=AppWindow.Brush(Appearance.Night?"#FFFFFF":"#263547")};view.Background=canvas.Background;view.Content=canvas;panel.Children.Add(view);
+        var canvas=new Canvas{Background=AppWindow.Brush(Appearance.Night?"#FFFFFF":"#263547")};view.Background=canvas.Background;view.Content=canvas;
+        var details=new SilkPointDetails(this,panel,view,info);
         var data=Atlas;
         var states=rows.GroupBy(i=>i.Key).ToDictionary(g=>g.Key,g=>g.First());
         var terrain=SilkTerrainImages.Load((object[])data[2]);
@@ -140,7 +141,7 @@ internal class SilkMap : Window {
             edit("pin-"+Guid.NewGuid().ToString("N"),"自定义地点",pt.X/scale,pt.Y/scale);
         };
         draw=()=>{
-            matches.Clear();
+            matches.Clear();details.BeginDraw();
             canvas.Children.Clear();canvas.Width=80*scale;canvas.Height=53*scale;
             if(background!=null){
                 var art=new Image{Source=background,Width=canvas.Width,Height=canvas.Height,
@@ -159,7 +160,7 @@ internal class SilkMap : Window {
             roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 放大后可见":
                 scale<SilkMapLabels.DetailScale?"房间名已开启 · 继续放大后显示场景编号":"隐藏房间名";
             var totals=new int[names.Length];
-            info.Text="左键查看详情，右键添加笔记或标记已找到。右键空白处可插旗。";
+            info.Text="单击选中，双击或回车查看详情，右键添加笔记或标记已找到。右键空白处可插旗。";
             int index=0;
             foreach(var pair in marks.Where(m=>m.Key.StartsWith("pin-"))){
                 var mark=pair.Value;
@@ -183,14 +184,15 @@ internal class SilkMap : Window {
                 if(mark.Found)state=2;
                 if(only.IsChecked==true&&mark.Note=="")continue;
                 string title=key=="MushroomSeries"?"蘑菇先生":key!=null&&key.StartsWith("QuestCompletionData")?key.Split('·')[1].Trim():tool??(string)p[7];
-                string label=labels[Array.IndexOf(types,type)]+" "+title+"\n"+p[2]+" · "+SilkMapLabels.Describe((string)p[1])+"\n"+names[state]+(mark.Found?" · 手动":"")+"\n"+reason+(mark.Note==""?"":"\n"+mark.Note);
+                string pointTitle=(labels[Array.IndexOf(types,type)]+" "+title).Trim();
+                string label=pointTitle+"\n"+p[2]+" · "+SilkMapLabels.Describe((string)p[1])+"\n"+names[state]+(mark.Found?" · 手动":"")+"\n"+reason+(mark.Note==""?"":"\n"+mark.Note);
                 if((label+" "+key).IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 totals[0]++;totals[state]++;
                 if(hidden||hide.IsChecked==true&&state==2||status.SelectedIndex>0&&status.SelectedIndex!=state)continue;
                 matches.Add(new Point(N(p[3])+418,88-N(p[4])));
                 var icon=scale>=22&&p.Length>7&&p[7]!=null?SilkArt.Load(p[7]+".png"):null;
                 double size=icon==null?Math.Min(16,scale*.5):Math.Min(34,scale*.8);
-                var dot=new Ellipse{Width=size,Height=size,Cursor=Cursors.Hand,ToolTip=label,Stroke=canvas.Background,
+                var dot=new Ellipse{Width=size,Height=size,Cursor=Cursors.Hand,Stroke=canvas.Background,
                     Fill=AppWindow.Brush(colors[state])};
                 if(icon!=null){
                     dot.Stroke=dot.Fill;dot.StrokeThickness=2;
@@ -198,8 +200,9 @@ internal class SilkMap : Window {
                 }
                 Canvas.SetLeft(dot,(N(p[3])+418)*scale-size/2);Canvas.SetTop(dot,(88-N(p[4]))*scale-size/2);
                 if(mark.Note!=""){dot.Stroke=AppWindow.Brush("#FFD366");dot.StrokeThickness=2;}
-                dot.MouseRightButtonDown+=(s,e)=>{e.Handled=true;edit(id,label.Split('\n')[0]+" · "+p[1],0,0);};
-                dot.MouseLeftButtonDown+=(s,e)=>{info.Text=label;e.Handled=true;};
+                dot.MouseRightButtonDown+=(s,e)=>{e.Handled=true;edit(id,pointTitle+" · "+p[1],0,0);};
+                details.Add(dot,id,pointTitle,(string)p[2],(string)p[1],
+                    names[state]+(mark.Found?" · 手动":""),reason,mark.Note);
                 captions.Reserve(Canvas.GetLeft(dot),Canvas.GetTop(dot),size,size);
                 canvas.Children.Add(dot);
             }
@@ -213,6 +216,7 @@ internal class SilkMap : Window {
                 canvas.Children.Add(box);
             }
             DrawNames(canvas,captions,scale,areasOn.IsChecked==true,roomsOn.IsChecked==true,selectedRoom);
+            details.EndDraw();
             jump.IsEnabled=matches.Count>0;
             jump.Content="定位下一处  ·  "+matches.Count;
             for(int i=0;i<names.Length;i++)counts[i].Text=totals[i].ToString();
@@ -273,7 +277,7 @@ internal class SilkMap : Window {
             clearRooms();
             if(matches.Count==0)return;
             cursor=(cursor+1)%matches.Count;
-            focus(matches[cursor]);
+            focus(matches[cursor]);details.Jump(cursor);
             jump.Content="定位下一处  ·  "+(cursor+1)+" / "+matches.Count;
         };
         ((Button)bar.FindName("Online")).Click+=(s,e)=>{
