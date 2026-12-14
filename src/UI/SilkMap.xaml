@@ -52,6 +52,7 @@
    </TextBlock></Grid></DockPanel>
   </Border>
 
+  <ComboBox x:Name="Region" MaxDropDownHeight="300" Margin="0,0,0,8" AutomationProperties.Name="显示区域" ToolTip="只显示所选区域的地形与点位"/>
   <StackPanel x:Name="RoomPanel" Visibility="Collapsed">
    <TextBlock x:Name="RoomTitle" Foreground="{DynamicResource Theme104C97}" TextWrapping="Wrap"/>
    <ComboBox x:Name="RoomPicker" Margin="0,6,0,8" MaxDropDownHeight="280" AutomationProperties.Name="相关房间"/>

@@ -95,6 +95,28 @@ internal class SilkMap : Window {
         var background=terrain==null?null:terrain.Before;
         Predicate<string> visibleRoom=id=>terrain==null||SilkTerrain.Visible(id,updated);
         var catalog=baseLabels;
+        var regions=(ComboBox)bar.FindName("Region");
+        SilkRegions regionData;
+        using(var stream=new StreamReader(typeof(SilkMap).Assembly.GetManifestResourceStream("MapRegions")))
+            regionData=new SilkRegions(stream.ReadToEnd());
+        regions.Items.Add("全图");
+        foreach(var item in regionData.All)regions.Items.Add(item.Title);
+        regions.SelectedIndex=0;
+        SilkRegions.Region region=null;
+        var footprints=new List<Rect>();
+        Rect extent=Rect.Empty;
+        Action refreshTerrain=()=>{
+            background=terrain==null?null:terrain.Filter(updated,region);
+            footprints.Clear();extent=Rect.Empty;
+            if(region==null)return;
+            var cells=(object[])data[2];
+            foreach(object[] cell in updated?SilkTerrain.Updated(cells):cells){
+                if(!region.Includes(cell))continue;
+                var tile=new Rect(N(cell[0])/48,N(cell[1])/48,N(cell[2])/48,N(cell[3])/48);
+                footprints.Add(tile);extent.Union(tile);
+            }
+        };
+        Func<double,double,bool> inMap=(x,y)=>region==null||footprints.Any(tile=>tile.Contains(x,y));
         var json=new JavaScriptSerializer();
         string hash;
         using(var sha=System.Security.Cryptography.SHA256.Create())
@@ -145,6 +167,7 @@ internal class SilkMap : Window {
         canvas.MouseRightButtonDown+=(s,e)=>{
             if(e.OriginalSource!=canvas||canvas.IsMouseCaptured)return;
             var pt=e.GetPosition(canvas);
+            if(!inMap(pt.X/scale,pt.Y/scale))return;
             edit("pin-"+Guid.NewGuid().ToString("N"),"自定义地点",pt.X/scale,pt.Y/scale);
         };
         draw=()=>{
@@ -156,7 +179,9 @@ internal class SilkMap : Window {
                 System.Windows.Media.RenderOptions.SetBitmapScalingMode(art,System.Windows.Media.BitmapScalingMode.HighQuality);
 
                 canvas.Children.Add(art);
-            }else foreach(object[] b in (object[])data[0]){
+            }else for(int n=0;n<((object[])data[0]).Length;n++){
+                if(region!=null&&!region.Rooms.Contains((string)((object[])data[3])[n]))continue;
+                var b=(object[])((object[])data[0])[n];
                 var rect=new Rectangle{Width=N(b[2])*scale,Height=N(b[3])*scale,RadiusX=3,RadiusY=3,
                     Fill=AppWindow.Brush("#293E57"),Stroke=AppWindow.Brush("#536880"),IsHitTestVisible=false};
                 Canvas.SetLeft(rect,(N(b[0])+418)*scale);Canvas.SetTop(rect,(88-N(b[1])-N(b[3]))*scale);
@@ -164,6 +189,7 @@ internal class SilkMap : Window {
             }
             bool hidden=pointsOn.IsChecked!=true;
             var captions=new SilkMapLabels(scale,catalog);
+            if(region!=null)captions.Include=region.Label;
             areasOn.ToolTip=areasOn.IsChecked!=true?"显示区域名 · 缩放小于 38":
                 scale>=SilkMapLabels.AreaLimit?"区域名已开启 · 缩小至 38 以下可见":"隐藏区域名";
             roomsOn.ToolTip=roomsOn.IsChecked!=true?"显示房间名 · 缩放达到 100 后可见":
@@ -173,6 +199,7 @@ internal class SilkMap : Window {
             int index=0;
             foreach(var pair in marks.Where(m=>m.Key.StartsWith("pin-"))){
                 var mark=pair.Value;
+                if(!inMap(mark.X,mark.Y))continue;
                 if(hidden||only.IsChecked==true&&mark.Note==""||hide.IsChecked==true&&mark.Found||mark.Note.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 matches.Add(new Point(mark.X,mark.Y));
                 var pin=new TextBlock{Text="⚑",FontSize=27,Foreground=AppWindow.Brush(mark.Found?"#49D6A3":"#FFD366"),Cursor=Cursors.Hand,ToolTip=mark.Note};
@@ -183,6 +210,7 @@ internal class SilkMap : Window {
             }
             foreach(object[] p in (object[])data[1]){
                 string id="point-"+index++;
+                if(region!=null&&!region.Rooms.Contains((string)p[1]))continue;
                 string type=(string)p[0],key=(string)p[5],tool=(string)p[6];
                 if(!layers.Includes(Array.IndexOf(types,type)))continue;
                 key=PointKey(p);
@@ -237,7 +265,7 @@ internal class SilkMap : Window {
         };
         Resources["MapRepaint"]=draw;
         var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
-            updated=after; background=after?terrain.After:terrain.Before;
+            updated=after;refreshTerrain();
             catalog=after?fallenLabels:baseLabels;
             // Both drawings use identical world bounds. Retain scroll, scale, filters and notes.
             draw();
@@ -250,6 +278,16 @@ internal class SilkMap : Window {
         pointsOn.Click+=(s,e)=>{cursor=-1;draw();};
         areasOn.Click+=(s,e)=>draw();roomsOn.Click+=(s,e)=>draw();
         Action fit=()=>{scale=Math.Max(3,Math.Min((view.ActualWidth-4)/80,(view.ActualHeight-4)/53));draw();};
+        regions.SelectionChanged+=(s,e)=>{
+            region=regions.SelectedIndex<=0?null:regionData.All[regions.SelectedIndex-1];
+            cursor=-1;selectedRoom=-1;picker.ItemsSource=null;roomPanel.Visibility=Visibility.Collapsed;
+            refreshTerrain();
+            if(region==null||extent.IsEmpty){fit();return;}
+            scale=Math.Max(3,Math.Min(240,Math.Min((view.ActualWidth-56)/extent.Width,(view.ActualHeight-56)/extent.Height)));
+            draw();view.UpdateLayout();
+            view.ScrollToHorizontalOffset((extent.Left+extent.Width/2)*scale-view.ViewportWidth/2);
+            view.ScrollToVerticalOffset((extent.Top+extent.Height/2)*scale-view.ViewportHeight/2);
+        };
         Action<Point> focus=target=>{
             scale=Math.Max(55,scale);draw();view.UpdateLayout();
             view.ScrollToHorizontalOffset(target.X*scale-view.ViewportWidth/2);
@@ -265,6 +303,9 @@ internal class SilkMap : Window {
             if(id==null)return;
             Transitions.Before(this);selectedRoom=RoomIndex(id);
             if(selectedRoom<0){draw();info.Text=id+" · 独立场景，暂无地图边界";return;}
+            if(region!=null&&!region.Rooms.Contains((string)((object[])data[3])[selectedRoom])){
+                selectedRoom=-1;draw();info.Text=id+" · 不在当前区域，请切换全图。";return;
+            }
             if(!visibleRoom((string)((object[])data[3])[selectedRoom])){draw();return;}
             positioned=true;
             var b=(object[])((object[])data[0])[selectedRoom];
@@ -290,6 +331,9 @@ internal class SilkMap : Window {
             }
             var area=catalog.Area(q);
             if(area==null)return;
+            if(region!=null&&!region.Areas.Contains(area.Text)){
+                e.Handled=true;info.Text=area.Alias+" · 不在当前区域，请切换全图。";return;
+            }
             e.Handled=true;clearRooms();positioned=true;scale=26;
             search.Clear();
             view.UpdateLayout();
@@ -312,10 +356,11 @@ internal class SilkMap : Window {
 
         CaptureView=()=>new Viewport{X=view.HorizontalOffset,Y=view.VerticalOffset,Scale=scale,Search=search.Text,
             Layers=layers.Mask,Status=currentStatus,Hide=hide.IsChecked==true,Notes=only.IsChecked==true,
-            UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
+            Region=region==null?null:region.Id,UpdatedTerrain=updated,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true,HidePoints=pointsOn.IsChecked!=true};
         RestorePosition=state=>{
             positioned=true;
             chooseTerrain(state.UpdatedTerrain);
+            regions.SelectedIndex=1+Array.FindIndex(regionData.All,r=>r.Id==state.Region);
             search.Text=state.Search??"";
             layers.Select(state.Filter,state.Layers);
             currentStatus=Math.Max(0,Math.Min(names.Length-1,state.Status));
@@ -331,6 +376,7 @@ internal class SilkMap : Window {
             pointsOn.IsChecked=true;
             search.Clear();hide.IsChecked=false;only.IsChecked=false;currentStatus=0;
             var point=(object[])Points[index];
+            if(region!=null&&!region.Rooms.Contains((string)point[1]))regions.SelectedIndex=0;
             int category=Array.IndexOf(types,(string)point[0]);layers.Select(category);
             var position=new Point(N(point[3])+418,88-N(point[4]));
             focus(position);
@@ -400,7 +446,7 @@ internal class SilkMap : Window {
             if(pan.Active&&(!canvas.IsMouseCaptured||e.LeftButton!=MouseButtonState.Pressed))endPan();
             zoom(e.GetPosition(view),e.Delta>0?1.35:1/1.35);e.Handled=true;
         };
-        ((Button)bar.FindName("Fit")).Click+=(s,e)=>fit();
+        ((Button)bar.FindName("Fit")).Click+=(s,e)=>{if(region==null)fit();else regions.SelectedIndex=0;};
         ((Button)bar.FindName("ZoomIn")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1.5);
         ((Button)bar.FindName("ZoomOut")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1/1.5);
         canvas.MouseLeftButtonDown+=(s,e)=>{

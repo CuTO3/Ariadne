@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -59,6 +60,9 @@ internal class NoitaMap:Window {
         var search=new TextBox{Padding=new Thickness(8),Margin=new Thickness(0,12,0,8)};
         System.Windows.Automation.AutomationProperties.SetName(search,"搜索地点或区域");
         text("搜索地点或区域",13);side.Children.Add(search);
+        var regions=new ComboBox{MaxDropDownHeight=300};
+        System.Windows.Automation.AutomationProperties.SetName(regions,"显示区域");
+        text("显示区域",13);side.Children.Add(regions);
         var layers=new MapLayers(pane,new[]{"全部","真理魔球","首领","地标","区域","玩家位置"},null,0);
         var list=new ListBox{Margin=new Thickness(0,10,0,0),Height=225,Background=Brushes.Transparent,BorderThickness=new Thickness(1),DisplayMemberPath="Key"};
         list.SetResourceReference(Control.BorderBrushProperty,"MapEdge");
@@ -74,14 +78,19 @@ internal class NoitaMap:Window {
         object[] data;
         using(var reader=new StreamReader(GetType().Assembly.GetManifestResourceStream("NoitaData")))data=(object[])new JavaScriptSerializer().DeserializeObject(reader.ReadToEnd());
         var places=new System.Collections.Generic.List<Tuple<int,string,Point>>();
+        var shapes=new System.Collections.Generic.List<System.Windows.Shapes.Path>();
         foreach(object[] zone in (object[])data[0]){
             var shape=Geometry.Parse((string)zone[2]);
             var name=((string)zone[0]).Replace('_',' ');
             var path=new System.Windows.Shapes.Path{Data=shape,Fill=AppWindow.Brush((string)zone[1]),Stroke=Brushes.Black,StrokeThickness=.025,RenderTransform=new ScaleTransform(40,40),ToolTip=name};
-            Canvas.SetTop(path,1920);map.Children.Add(path);
+            shapes.Add(path);Canvas.SetTop(path,1920);map.Children.Add(path);
             var b=shape.Bounds;
             places.Add(Tuple.Create(4,name,new Point((b.Left+b.Width/2)*40,1920+(b.Top+b.Height/2)*40)));
         }
+        regions.Items.Add("全图");
+        foreach(var name in shapes.Select(path=>(string)path.ToolTip).Distinct().OrderBy(n=>n))regions.Items.Add(name);
+        regions.SelectedIndex=0;
+        string region=null;
         foreach(object[] p in (object[])data[1])places.Add(Tuple.Create((int)p[0]+1,(string)p[1],new Point((Convert.ToDouble(p[2])/512+35)*40,(Convert.ToDouble(p[3])/512+62)*40)));
         double x=0,y=0;Point start=new Point(1430,2500);
         bool found=false;
@@ -110,6 +119,10 @@ internal class NoitaMap:Window {
         Action refresh=()=>{
             list.Items.Clear();pins.Children.Clear();ring.Visibility=Visibility.Hidden;
             foreach(var p in places){
+                if(region!=null){
+                    var local=new Point(p.Item3.X/40,(p.Item3.Y-1920)/40);
+                    if(p.Item1==4?p.Item2!=region:!shapes.Any(path=>path.Visibility==Visibility.Visible&&path.Data.FillContains(local)))continue;
+                }
                 if(!layers.Includes(p.Item1)||p.Item2.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 var row=new System.Collections.Generic.KeyValuePair<string,Point>(p.Item2,p.Item3);list.Items.Add(row);
 
@@ -122,10 +135,25 @@ internal class NoitaMap:Window {
             Canvas.SetLeft(ring,p.X-21);Canvas.SetTop(ring,p.Y-21);ring.Visibility=Visibility.Visible;center(p);};
         layers.Changed=refresh;search.TextChanged+=(s,e)=>refresh();refresh();
         Action reset=()=>{transform.ScaleX=transform.ScaleY=Math.Max(.1,view.ActualWidth/2800);center(new Point(1400,2880));};
-        bar.Children.Add(AppWindow.Button("主世界",false,reset));bar.Children.Add(AppWindow.Button("起始视角",false,()=>{transform.ScaleX=transform.ScaleY=1;center(start);}));
-        CaptureView=()=>new Viewport{Scale=transform.ScaleX,X=view.HorizontalOffset,Y=view.VerticalOffset,Layers=layers.Mask,Search=search.Text};
+        regions.SelectionChanged+=(s,e)=>{
+            region=regions.SelectedIndex<=0?null:(string)regions.SelectedItem;
+            var bounds=Rect.Empty;
+            foreach(var path in shapes){
+                bool show=region==null||(string)path.ToolTip==region;
+                path.Visibility=show?Visibility.Visible:Visibility.Collapsed;
+                if(show)bounds.Union(path.Data.Bounds);
+            }
+            refresh();
+            if(region==null||bounds.IsEmpty){reset();return;}
+            transform.ScaleX=transform.ScaleY=Math.Max(.06,Math.Min(4,Math.Min(
+                (view.ActualWidth-48)/(bounds.Width*40),(view.ActualHeight-48)/(bounds.Height*40))));
+            center(new Point((bounds.Left+bounds.Width/2)*40,1920+(bounds.Top+bounds.Height/2)*40));
+        };
+        bar.Children.Add(AppWindow.Button("主世界",false,()=>{if(region==null)reset();else regions.SelectedIndex=0;}));bar.Children.Add(AppWindow.Button("起始视角",false,()=>{regions.SelectedIndex=0;transform.ScaleX=transform.ScaleY=1;center(start);}));
+        CaptureView=()=>new Viewport{Region=region,Scale=transform.ScaleX,X=view.HorizontalOffset,Y=view.VerticalOffset,Layers=layers.Mask,Search=search.Text};
         Loaded+=(s,e)=>{
             if(resume==null){center(start);return;}
+            if(resume.Region!=null&&regions.Items.Contains(resume.Region))regions.SelectedItem=resume.Region;
             layers.Select(resume.Filter,resume.Layers);search.Text=resume.Search??"";
             transform.ScaleX=transform.ScaleY=Math.Max(.06,Math.Min(4,resume.Scale));view.UpdateLayout();
             view.ScrollToHorizontalOffset(resume.X);view.ScrollToVerticalOffset(resume.Y);
