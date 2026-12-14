@@ -105,7 +105,7 @@ public partial class AppWindow : Window {
         };
         var gameActions=(WrapPanel)body.FindName("GameActions");
         chooseGame.Click+=(s,e)=>ListGames(true);
-        gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
+        gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null&&CanLeaveOptionPage())Edit(LibraryGame);}));
         gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
         var actions=(StackPanel)body.FindName("Actions");
         restore=Button("恢复选中备份",false,ConfirmRestore);
@@ -145,7 +145,7 @@ public partial class AppWindow : Window {
         foreach(var g in games)Schedule(g);
         timer.Tick+=(s,e)=>{if(!busy&&IsEnabled&&LibraryGame!=null&&LibraryGame.Preset=="silksong"&&scannedSteam!=Slots.ActiveSteam())Scan(false);};
         timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>!x.Removed && x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
-        Closing+=(s,e)=>{if(busy)e.Cancel=true;else Remember();};
+        Closing+=(s,e)=>{if(busy||!CanLeaveOptionPage())e.Cancel=true;else Remember();};
     }
     bool IsActiveDialogClosed(){return settings==null&&OwnedWindows.Count==0;}
     static bool ValidFolder(string name){
