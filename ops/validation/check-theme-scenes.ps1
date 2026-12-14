@@ -18,9 +18,10 @@ public static class ThemeSceneTests {
 }
 '@)
 $hollow=@('素夜','虚空','畸芽','钢铁','海湾','圣堡','幽雾')
-$candidates=$hollow+@('星夜山谷','暮色塔城','unknown','',$null)
+$noita=@('星夜山谷','极夜雪原','翠晶矿洞','熔岩深窟')
+$candidates=$hollow+$noita+@('暮色塔城','unknown','',$null)
 [ThemeSceneTests]::Check('light',@('素夜'),$candidates)
 [ThemeSceneTests]::Check('hollow',$hollow,$candidates)
-[ThemeSceneTests]::Check('noita',@('星夜山谷'),$candidates)
+[ThemeSceneTests]::Check('noita',$noita,$candidates)
 [ThemeSceneTests]::Check('spire',@('暮色塔城'),$candidates)
 Write-Host 'Theme defaults, profile fallback and both cycle directions OK.'

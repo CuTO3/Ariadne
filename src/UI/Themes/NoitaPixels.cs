@@ -2,7 +2,7 @@ using System;
 
 // Paint at native pixel resolution, independent of window DPI. All coordinates
 // are cells in the original artwork, not screen pixels.
-internal sealed class NoitaPixels {
+internal sealed partial class NoitaPixels {
     internal readonly int Width,Height;
     internal readonly uint[] Data;
     NoitaPixels(int w,int h){Width=w;Height=h;Data=new uint[w*h];}
