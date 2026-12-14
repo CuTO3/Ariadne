@@ -68,7 +68,6 @@ internal class NoitaMap:Window {
         list.SetResourceReference(Control.BorderBrushProperty,"MapEdge");
         list.SetResourceReference(Control.ForegroundProperty,"Theme1D1D1F");
         side.Children.Add(list);
-        text("滚轮缩放 · 拖动平移 · 点击列表定位",12);
         var view=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Hidden,VerticalScrollBarVisibility=ScrollBarVisibility.Hidden};
         pane.Children.Add(view);
         var map=new Canvas{Width=2800,Height=5760};
