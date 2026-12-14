@@ -79,13 +79,13 @@ public partial class AppWindow {
     void GlobalSettings(){
         var rows=Page("设置",ReturnToApp);
         rows.Children.Add(chooseGame);
-        var storage=Choice("存储设置",StorageOptions);
-        storage.IsEnabled=LibraryGame!=null;
-        rows.Children.Add(storage);
         var video=Choice("视频",VideoOptions);
         video.IsEnabled=LibraryGame!=null;
         rows.Children.Add(video);
-        rows.Children.Add(Choice("使用教程",ShowGuide));
+        var storage=Choice("储存",StorageOptions);
+        storage.IsEnabled=LibraryGame!=null;
+        rows.Children.Add(storage);
+        rows.Children.Add(Choice("快捷键",ShowShortcutSettings));
         foreach(var item in rows.Children.OfType<Button>()){
             item.Width=540;item.FontSize=21;item.Height=50;item.Margin=new Thickness(0,2,0,6);
         }
@@ -131,7 +131,7 @@ public partial class AppWindow {
     }
     void StorageOptions(){
         var g=LibraryGame;if(g==null)return;
-        var rows=Page("存储设置",()=>{if(CanLeaveOptionPage())GlobalSettings();});
+        var rows=Page("储存",()=>{if(CanLeaveOptionPage())GlobalSettings();});
         rows.Children.Add(new TextBlock{Text=g.Name,FontSize=19,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,0,0,10)});
         gamePreferences.Margin=new Thickness(0,0,0,8);
         rows.Children.Add(gamePreferences);
@@ -152,11 +152,23 @@ public partial class AppWindow {
         };
         var minutes=input("自动备份间隔（分钟）","设置为 0 时关闭自动备份。",g.Minutes);
         var keep=input("恢复前备份保留份数","仅限制回档前的安全副本，普通备份不限量。",g.RecoveryKeep);
+        // Keep the editable value numeric, but show a plain off state between edits.
+        const string off="已关闭";
+        Action formatInterval=()=>{
+            int value;
+            if(int.TryParse(minutes.Text,out value)&&value==0)minutes.Text=off;
+        };
+        formatInterval();
+        minutes.GotKeyboardFocus+=(s,e)=>{
+            if(minutes.Text==off){minutes.Text="0";minutes.SelectAll();}
+        };
+        minutes.LostKeyboardFocus+=(s,e)=>formatInterval();
+        Func<string> intervalText=()=>minutes.Text==off?"0":minutes.Text;
         leaveOptionPage=()=>{
             int interval,count;
-            if(compressed==g.Compress&&int.TryParse(minutes.Text,out interval)&&interval==g.Minutes&&
+            if(compressed==g.Compress&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
                 int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
-            return MessageBox.Show(this,"存储设置尚未保存。要放弃修改吗？","未保存的设置",
+            return MessageBox.Show(this,"储存设置尚未保存。要放弃修改吗？","未保存的设置",
                 MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
         };
         string directory=Current==null?g.Vault:Current.Vault;
@@ -169,7 +181,7 @@ public partial class AppWindow {
         open.ToolTip=directory;open.Margin=new Thickness(0,2,12,2);actions.Children.Add(open);
         actions.Children.Add(Choice("保存",()=>{
             int m,r;
-            if(!int.TryParse(minutes.Text,out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
+            if(!int.TryParse(intervalText(),out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
                 MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return;
             }
             int oldM=g.Minutes,oldR=g.RecoveryKeep;bool oldC=g.Compress;
@@ -237,6 +249,10 @@ public partial class AppWindow {
             commit();
         },()=>ThemeScenes.Step(Appearance.Theme,Appearance.Scene,1)!=Appearance.Scene);
         rows.Children.Add(background);
+        startup=SettingRow("启动时显示主界面","关闭后，启动程序直接进入存档库。",()=>SkipHome?"关":"开",d=>{
+            preview();skipHome=!skipHome;commit();
+        });
+        rows.Children.Add(startup);
         duration=new OptionSlider("过渡时长","秒",0,1,.01,Transitions.Milliseconds/1000.0,0,.25,.5,.75,1);
         duration.Committed=v=>{preview();Transitions.Milliseconds=(int)Math.Round(v*1000);commit();};
         rows.Children.Add(duration);
@@ -249,10 +265,6 @@ public partial class AppWindow {
             slider.Changed=v=>{if(!restoring&&!timer.IsEnabled)timer.Start();};
             slider.Committed=v=>{preview();commit();};
         }
-        startup=SettingRow("启动时显示主界面","关闭后，启动程序直接进入存档库。",()=>SkipHome?"关":"开",d=>{
-            preview();skipHome=!skipHome;commit();
-        });
-        rows.Children.Add(startup);
         rows.Children.Add(Choice("恢复默认",()=>{
             Transitions.Before(this);timer.Stop();
             Appearance.Preview(ThemeScenes.Default(Appearance.Theme),0,0,100);
