@@ -141,7 +141,7 @@ public partial class AppWindow : Window {
         };var last=ReadSession();
         Bind(games.FirstOrDefault(x=>x.GameFolder==last.Game&&!x.Removed)??games.FirstOrDefault());
         Resume(last);
-        SetupLanding();ShowLanding(!SkipHome);
+        SetupLanding();ShowLanding(!SkipHome);InstallShortcuts();
         foreach(var g in games)Schedule(g);
         timer.Tick+=(s,e)=>{if(!busy&&IsEnabled&&LibraryGame!=null&&LibraryGame.Preset=="silksong"&&scannedSteam!=Slots.ActiveSteam())Scan(false);};
         timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>!x.Removed && x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
