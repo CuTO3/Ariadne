@@ -158,7 +158,7 @@ public partial class AppWindow : Window {
         using(var f=File.Create(temp))new XmlSerializer(typeof(List<Game>)).Serialize(f,updated);
         if(File.Exists(config))File.Replace(temp,config,null);else File.Move(temp,config);
     }
-    void Schedule(Game g){due[g]=DateTime.Now.AddMinutes(g.Minutes);}
+    void Schedule(Game g){BackupSchedule.Replace(due,null,g,DateTime.Now);}
     void Bind(Game g){
         var visible=games.Where(x=>!x.Removed&&!x.Hidden).ToList();
         library.ItemsSource=null;library.ItemsSource=visible;
@@ -565,7 +565,7 @@ public partial class AppWindow : Window {
             }
             var updated=new List<Game>(games);if(g==null)updated.Add(n);else updated[updated.IndexOf(g)]=n;
             try{SaveConfig(updated);}catch(Exception ex){MessageBox.Show(w,ex.Message);return;}
-            games=updated;Schedule(n);Bind(n);w.Close();
+            games=updated;BackupSchedule.Replace(due,g,n,DateTime.Now);Bind(n);w.Close();
         }));w.ShowDialog();
     }
     [STAThread] public static void Main(){bool first;using(var mutex=new System.Threading.Mutex(true,"Local\\SavingControllerPortable",out first)){if(!first)return;try{new Application().Run(new AppWindow());}catch(Exception ex){MessageBox.Show(ex.Message,"SavingController");}}}

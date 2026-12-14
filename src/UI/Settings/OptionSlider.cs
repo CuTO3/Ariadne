@@ -13,7 +13,7 @@ internal sealed class OptionSlider : Grid {
     readonly double[] stops;
     readonly double step;
     readonly string format;
-    bool dragging;
+    bool dragging,warning;
     static readonly ControlTemplate skin=(ControlTemplate)XamlReader.Parse(@"
 <ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Slider'>
  <Grid Background='Transparent'>
@@ -73,17 +73,34 @@ internal sealed class OptionSlider : Grid {
         number.GotKeyboardFocus+=(s,e)=>{number.SelectAll();number.SetResourceReference(BackgroundProperty,"ThemeE5F0FF");};
         number.LostKeyboardFocus+=(s,e)=>{
             number.Background=Brushes.Transparent;
-            double v;
-            if(double.TryParse(number.Text.Trim().Replace(',','.'),NumberStyles.AllowDecimalPoint|NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out v)){
-                slider.Value=Normalize(v);Commit();
-            }
-            Display();
+            if(warning||!Pending)return;
+            if(FinishNumber(false))Commit();
+            else Display();
         };
         number.PreviewKeyDown+=(s,e)=>{
             if(e.Key!=Key.Enter&&e.Key!=Key.Escape)return;
             e.Handled=true;if(e.Key==Key.Escape)Display();slider.Focus();
         };
         Display();
+    }
+    bool Pending {get{return number.Text!=Value.ToString(format,CultureInfo.InvariantCulture);}}
+    // Stage the edit only. On close the page saves all four controls together,
+    // so a failed write can restore the profile and veto closing.
+    public bool FinishNumber(bool closing=true){
+        if(!Pending)return true;
+        double v;
+        if(!double.TryParse(number.Text.Trim().Replace(',','.'),NumberStyles.AllowDecimalPoint|NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out v)
+            ||double.IsNaN(v)||double.IsInfinity(v)||(closing&&(v<slider.Minimum||v>slider.Maximum))){
+            if(closing){
+                warning=true;
+                try{MessageBox.Show(Window.GetWindow(this),"请输入 "+slider.Minimum+" 到 "+slider.Maximum+" 之间的数值，或按 Esc 取消修改。","数值无效");}
+                finally{warning=false;}
+                number.Focus();number.SelectAll();
+            }
+            return false;
+        }
+        Value=Normalize(v);
+        return true;
     }
     void Commit(){if(Committed!=null)Committed(Value);}
     double Normalize(double v){return Math.Max(slider.Minimum,Math.Min(slider.Maximum,Math.Round(v/step,MidpointRounding.AwayFromZero)*step));}

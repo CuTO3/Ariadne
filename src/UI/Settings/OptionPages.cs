@@ -136,7 +136,8 @@ public partial class AppWindow {
         gamePreferences.Margin=new Thickness(0,0,0,8);
         rows.Children.Add(gamePreferences);
         bool compressed=g.Compress;
-        rows.Children.Add(SettingRow("备份格式","仅影响新备份，每份 ZIP 单独校验。",()=>compressed?"独立 ZIP":"原文件",d=>compressed=!compressed));
+        var format=SettingRow("备份格式","仅影响新备份，每份 ZIP 单独校验。",()=>compressed?"独立 ZIP":"原文件",d=>compressed=!compressed);
+        rows.Children.Add(format);
         Func<string,string,int,TextBox> input=(name,tip,value)=>{
             var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
                 Background=Brush("#FFFFFF"),Foreground=Foreground,BorderBrush=Brush("#CAD3DE"),VerticalAlignment=VerticalAlignment.Center};
@@ -168,8 +169,13 @@ public partial class AppWindow {
             int interval,count;
             if(compressed==g.Compress&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
                 int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
-            return MessageBox.Show(this,"储存设置尚未保存。要放弃修改吗？","未保存的设置",
-                MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
+            if(MessageBox.Show(this,"储存设置尚未保存。要放弃修改吗？","未保存的设置",
+                MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
+            // The game editor can be cancelled without rebuilding this page.
+            compressed=g.Compress;((Action)format.Tag)();
+            minutes.Text=g.Minutes.ToString();formatInterval();
+            keep.Text=g.RecoveryKeep.ToString();
+            return true;
         };
         string directory=Current==null?g.Vault:Current.Vault;
         if(g.Preset=="silksong")rows.Children.Add(new TextBlock{Text="仅备份槽位主存档，不复制游戏自带的恢复点。",TextAlignment=TextAlignment.Center,FontSize=14,Opacity=.8});
@@ -230,7 +236,13 @@ public partial class AppWindow {
             Appearance.Preview(Appearance.Scene,(int)sliders[0].Value,(int)sliders[1].Value,(int)sliders[2].Value);
         };
         var rows=Page("视频",()=>{if(CanLeaveOptionPage())GlobalSettings();});
-        leaveOptionPage=()=>{preview();return commit();};
+        leaveOptionPage=()=>{
+            // Closing (Alt+F4) can precede the number box losing focus.
+            if(!duration.FinishNumber())return false;
+            foreach(var slider in sliders)if(!slider.FinishNumber())return false;
+            Transitions.Milliseconds=(int)Math.Round(duration.Value*1000);
+            preview();return commit();
+        };
         settings.Unloaded+=(s,e)=>timer.Stop();
         ((Border)settings.Children[0]).Opacity=1;
         theme=SettingRow("界面主题","为当前游戏选择界面，切换时同时载入配套背景。",()=>themeNames[Array.IndexOf(themeIds,Appearance.Theme)],d=>{
