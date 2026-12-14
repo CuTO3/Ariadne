@@ -13,7 +13,7 @@ public static class Saves {
             Backup(game,"手动备份",note);
         }else Restore(game,snapshot);
     }
-    public static string Full(string p){return Path.GetFullPath(p).TrimEnd('\\')+"\\";}
+    public static string Full(string p){return Path.GetFullPath(p).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;}
     public static void Copy(string src,string dst){
         SavePaths.Guard(src);
         if(File.Exists(src)){File.Copy(src,dst);return;}

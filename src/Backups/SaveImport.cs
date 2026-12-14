@@ -7,17 +7,24 @@ using System.Text.RegularExpressions;
 
 public static class SaveImport {
     internal static void Extract(string archive,string root,bool own=false){
+        char separator=Path.DirectorySeparatorChar;
+        var comparison=separator=='\\'?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+        SavePaths.Guard(root);
+        string prefix=Saves.Full(root);
+        var entries=new HashSet<string>(comparison==StringComparison.Ordinal?StringComparer.Ordinal:StringComparer.OrdinalIgnoreCase);
         using(var zip=ZipFile.OpenRead(archive)){
             long remaining=own?long.MaxValue:2L*1024*1024*1024;
             if(!own&&zip.Entries.Count>30000)throw new IOException("ZIP 文件数量超出上限。");
             foreach(var item in zip.Entries){
-                string name=item.FullName.Replace('/','\\');
-                if(name.Contains(":")||Path.IsPathRooted(name)||name.Split('\\').Contains(".."))
+                string name=item.FullName.Replace('/',separator).Replace('\\',separator);
+                if(name.Contains(":")||Path.IsPathRooted(name)||name.Split(separator).Contains(".."))
                     throw new InvalidDataException("ZIP 路径无效。");
                 string path=Path.GetFullPath(Path.Combine(root,name));
-                if(!path.StartsWith(Saves.Full(root),StringComparison.OrdinalIgnoreCase))
+                if(!path.StartsWith(prefix,comparison))
                     throw new InvalidDataException("ZIP 路径越界。");
-                if(name.EndsWith("\\")){Directory.CreateDirectory(path);continue;}
+                if(!entries.Add(path.TrimEnd(separator)))throw new InvalidDataException("ZIP 路径重复。");
+                SavePaths.Guard(path);
+                if(name.EndsWith(separator.ToString(),StringComparison.Ordinal)){Directory.CreateDirectory(path);continue;}
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 using(var input=item.Open())
                 using(var output=new FileStream(path,FileMode.CreateNew)){
