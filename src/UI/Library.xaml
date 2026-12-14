@@ -183,6 +183,7 @@
     <DockPanel>
       <TextBlock DockPanel.Dock="Top" Text="存档信息" FontSize="19" FontWeight="SemiBold"/>
       <TextBlock DockPanel.Dock="Top" x:Name="InfoSlot" Margin="0,4,0,12" Foreground="{DynamicResource Theme58677A}"/>
+      <WrapPanel DockPanel.Dock="Bottom" x:Name="LiveDetailsAction" HorizontalAlignment="Center"/>
       <ListBox Background="Transparent" x:Name="InfoRows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
         <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding DisplayName}" ToolTip="{Binding Key}" FontSize="14" Foreground="{DynamicResource Theme58677A}" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
@@ -193,7 +194,6 @@
   <Grid Grid.Row="3" Margin="0,14,0,-10">
     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
     <StackPanel x:Name="Status" Height="72" Margin="0,0,8,0" Background="Transparent" VerticalAlignment="Center" AutomationProperties.Name="近期操作"/>
-    <WrapPanel Grid.Column="1" x:Name="LiveDetailsAction" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     <StackPanel Grid.Column="2" x:Name="Actions" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
   </Grid>
 </Grid>
