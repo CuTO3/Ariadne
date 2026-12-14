@@ -155,7 +155,7 @@ internal class SilkMap : Window {
             }catch(Exception ex){MessageBox.Show(this,ex.Message);}
         };
         canvas.MouseRightButtonDown+=(s,e)=>{
-            if(e.OriginalSource!=canvas)return;
+            if(e.OriginalSource!=canvas||canvas.IsMouseCaptured)return;
             var pt=e.GetPosition(canvas);
             edit("pin-"+Guid.NewGuid().ToString("N"),"自定义地点",pt.X/scale,pt.Y/scale);
         };
@@ -326,20 +326,71 @@ internal class SilkMap : Window {
             if(status.SelectedIndex==2)hide.IsChecked=false;
             cursor=-1;draw();
         };
-        Action<Point,double> zoom=(pos,factor)=>{
-            double old=scale;
-            scale=Math.Max(4,Math.Min(240,scale*factor));
-            double x=(view.HorizontalOffset+pos.X)*scale/old-pos.X,y=(view.VerticalOffset+pos.Y)*scale/old-pos.Y;
-            draw();view.UpdateLayout();view.ScrollToHorizontalOffset(x);view.ScrollToVerticalOffset(y);
+        var pan=new SilkMapPan();
+        Action endPan=()=>{
+            pan.End();
+            if(canvas.IsMouseCaptured)canvas.ReleaseMouseCapture();
         };
-        view.PreviewMouseWheel+=(s,e)=>{zoom(e.GetPosition(view),e.Delta>0?1.35:1/1.35);e.Handled=true;};
+        // Physical scrolling: write to the presenter directly so successive wheel
+        // events cannot read stale offsets from ScrollViewer's queued commands.
+        Func<IScrollInfo> content=()=>view.Template.FindName("PART_ScrollContentPresenter",view) as IScrollInfo;
+        Func<Point> offset=()=>{
+            var presenter=content();
+            return presenter==null?new Point(view.HorizontalOffset,view.VerticalOffset):
+                new Point(presenter.HorizontalOffset,presenter.VerticalOffset);
+        };
+        Action<double,double> scroll=(x,y)=>{
+            var presenter=content();
+            if(presenter!=null){
+                presenter.SetHorizontalOffset(x);presenter.SetVerticalOffset(y);
+            }else{
+                view.ScrollToHorizontalOffset(x);view.ScrollToVerticalOffset(y);
+            }
+        };
+        Action<Point> move=pos=>{
+            if(pan.Move(pos.X,pos.Y,view.ScrollableWidth,view.ScrollableHeight))scroll(pan.X,pan.Y);
+        };
+        Action<Point,double> zoom=(pos,factor)=>{
+            if(pan.Active)move(pos);
+            double next=SilkMapPan.Scale(scale,factor);
+            if(next==scale)return;
+            view.UpdateLayout();
+            var before=view.TranslatePoint(pos,canvas);
+            double ratio=next/scale;
+            scale=next;draw();view.UpdateLayout();
+            var after=view.TranslatePoint(pos,canvas);
+            var current=offset();
+            double x=SilkMapPan.Anchor(before.X,ratio,after.X,current.X,view.ScrollableWidth);
+            double y=SilkMapPan.Anchor(before.Y,ratio,after.Y,current.Y,view.ScrollableHeight);
+            scroll(x,y);view.UpdateLayout();
+            if(pan.Active){
+                var actual=offset();
+                pan.Begin(pos.X,pos.Y,actual.X,actual.Y);
+            }
+        };
+        view.PreviewMouseWheel+=(s,e)=>{
+            if(e.Delta==0)return;
+            if(pan.Active&&(!canvas.IsMouseCaptured||e.LeftButton!=MouseButtonState.Pressed))endPan();
+            zoom(e.GetPosition(view),e.Delta>0?1.35:1/1.35);e.Handled=true;
+        };
         ((Button)bar.FindName("Fit")).Click+=(s,e)=>fit();
         ((Button)bar.FindName("ZoomIn")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1.5);
         ((Button)bar.FindName("ZoomOut")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1/1.5);
-        Point start=new Point();
-        canvas.MouseLeftButtonDown+=(s,e)=>{start=e.GetPosition(view);start.Offset(view.HorizontalOffset,view.VerticalOffset);canvas.CaptureMouse();};
-        canvas.MouseMove+=(s,e)=>{if(canvas.IsMouseCaptured){var p=e.GetPosition(view);view.ScrollToHorizontalOffset(start.X-p.X);view.ScrollToVerticalOffset(start.Y-p.Y);}};
-        canvas.MouseLeftButtonUp+=(s,e)=>canvas.ReleaseMouseCapture();
+        canvas.MouseLeftButtonDown+=(s,e)=>{
+            if(e.OriginalSource!=canvas||!canvas.CaptureMouse())return;
+            view.UpdateLayout();
+            var pos=e.GetPosition(view);
+            var actual=offset();
+            if(canvas.IsMouseCaptured)pan.Begin(pos.X,pos.Y,actual.X,actual.Y);
+        };
+        canvas.MouseMove+=(s,e)=>{
+            if(!pan.Active)return;
+            if(!canvas.IsMouseCaptured||e.LeftButton!=MouseButtonState.Pressed){endPan();return;}
+            move(e.GetPosition(view));
+        };
+        canvas.MouseLeftButtonUp+=(s,e)=>endPan();
+        canvas.LostMouseCapture+=(s,e)=>pan.End();
+        Deactivated+=(s,e)=>endPan();
     }
 
     // A single non-interactive vector layer scrolls with the map. Never create a
