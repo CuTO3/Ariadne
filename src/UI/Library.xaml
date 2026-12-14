@@ -92,6 +92,13 @@
     </Button>
   </DockPanel>
   <Image Grid.Row="2" Panel.ZIndex="3" Source="{DynamicResource HollowTop}" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False" VerticalAlignment="Top" Height="38" Margin="0,-12,0,0" Stretch="Uniform"/>
+  <Button x:Name="ChooseGame" Width="540" Height="50" Margin="0,2,0,6" Padding="10,8" Background="{DynamicResource SecondaryFill}" Template="{DynamicResource ActionTemplate}" Cursor="Hand" Foreground="{DynamicResource Theme1D1D1F}" ToolTip="切换游戏与管理可见性">
+    <DockPanel Width="480">
+      <Image x:Name="GameIcon" Width="30" Height="30" Margin="0,0,10,0"/>
+      <TextBlock DockPanel.Dock="Right" Text="切换游戏  ›" FontSize="19" VerticalAlignment="Center" Margin="10,0,0,0"/>
+      <TextBlock x:Name="PrefName" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+  </Button>
   <Border x:Name="GamePreferences" Grid.Row="1" Style="{StaticResource Card}" Padding="14,12">
     <StackPanel>
       <ComboBox x:Name="Library" Visibility="Collapsed"/>

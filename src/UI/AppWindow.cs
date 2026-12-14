@@ -87,6 +87,10 @@ public partial class AppWindow : Window {
         InstallFrame();
         ((Button)body.FindName("GlobalSettings")).Click+=(s,e)=>GlobalSettings();
         ((Button)body.FindName("HelpButton")).Click+=(s,e)=>ShowGuide();
+        gamePreferences=(Border)body.FindName("GamePreferences");
+        body.Children.Remove(gamePreferences);
+        chooseGame=(Button)body.FindName("ChooseGame");
+        body.Children.Remove(chooseGame);
         var titleButton=(Button)body.FindName("GameTitle");
         titleButton.Click+=(s,e)=>GamePicker(titleButton);
         library=(ComboBox)body.FindName("Library");history=(ListBox)body.FindName("History");
@@ -100,6 +104,7 @@ public partial class AppWindow : Window {
             recoveryMode=false;Refresh();
         };
         var gameActions=(WrapPanel)body.FindName("GameActions");
+        chooseGame.Click+=(s,e)=>ListGames(true);
         gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null)Edit(LibraryGame);}));
         gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
         var actions=(StackPanel)body.FindName("Actions");
@@ -140,7 +145,7 @@ public partial class AppWindow : Window {
         foreach(var g in games)Schedule(g);
         timer.Tick+=(s,e)=>{if(!busy&&IsEnabled&&LibraryGame!=null&&LibraryGame.Preset=="silksong"&&scannedSteam!=Slots.ActiveSteam())Scan(false);};
         timer.Interval=TimeSpan.FromSeconds(10);timer.Tick+=(s,e)=>{if(!busy){var g=games.FirstOrDefault(x=>!x.Removed && x.Minutes>0 && due.ContainsKey(x)&&due[x]<=DateTime.Now);if(g!=null && IsEnabled && IsActiveDialogClosed())Run(g,null,true);}};timer.Start();
-        Closing+=(s,e)=>{if(busy||!CanLeaveSettings())e.Cancel=true;else Remember();};
+        Closing+=(s,e)=>{if(busy)e.Cancel=true;else Remember();};
     }
     bool IsActiveDialogClosed(){return settings==null&&OwnedWindows.Count==0;}
     static bool ValidFolder(string name){
@@ -158,11 +163,15 @@ public partial class AppWindow : Window {
         var visible=games.Where(x=>!x.Removed&&!x.Hidden).ToList();
         library.ItemsSource=null;library.ItemsSource=visible;
         library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();if(LibraryGame==null)UpdateGameIcon();Refresh();
+        // Editing can replace the game object or remove it from the library.
+        if(gamePreferences.Parent!=null){
+            if(LibraryGame==null)GlobalSettings();else StorageOptions();
+        }
     }
     void Refresh(){
         var g=LibraryGame;
         deleteCustom.Visibility=g!=null&&String.IsNullOrEmpty(g.Preset)?Visibility.Visible:Visibility.Collapsed;
-        source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在游戏设置中选择位置":"");
+        source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在设置中选择位置":"");
         source.ToolTip=source.Text;
         policy.Text=g==null?"":(g.Minutes>0?"每 "+g.Minutes+" 分钟自动备份":"手动备份");
         g=Current;
@@ -190,10 +199,14 @@ public partial class AppWindow : Window {
     void UpdateGameIcon(){
         var title=(TextBlock)body.FindName("GameName");
         title.Text=LibraryGame==null?"切换游戏":LibraryGame.Name;
+        ((TextBlock)body.FindName("PrefName")).Text=LibraryGame==null?"暂无可见游戏":LibraryGame.Name;
         var brand=(Image)body.FindName("Brand");
         brand.Source=Icon;
+        var img=(Image)body.FindName("GameIcon");
+        img.Source=Icon;
         if(LibraryGame==null)return;
-        brand.Source=GameIcons.Find(LibraryGame)??Icon;
+        img.ToolTip=LibraryGame.Name;
+        brand.Source=img.Source=GameIcons.Find(LibraryGame)??Icon;
     }
     int infoRequest;
     static bool VisibleField(Game game,ProgressInfo.Detail row){
@@ -469,12 +482,12 @@ public partial class AppWindow : Window {
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
         };
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
-        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「存档与备份」里调整自动备份间隔和恢复前备份上限。");
+        section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「存储设置」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
         section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
-        section("自定义信息","在存档库点击「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
+        section("自定义信息","进入「设置」中的「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
-        section("找不到存档时","先在游戏中保存一次。点击存档库的「游戏设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
+        section("找不到存档时","先在游戏中保存一次。点击「设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
         window.ShowDialog();
     }
     void Edit(Game g){
