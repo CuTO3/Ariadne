@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Windows.Media.Imaging;
 
 internal static class SilkArt {
-    static readonly string directory=Path.Combine(Path.GetDirectoryName(typeof(SilkArt).Assembly.Location),"var","SilksongArt");
+    static readonly string directory=AppPaths.Art;
     static readonly Dictionary<string,BitmapImage> cache=new Dictionary<string,BitmapImage>();
     static readonly Dictionary<string,string> aliases=new Dictionary<string,string>{
         {"hasNeedolin","Ability Needolin"},{"hasDash","Ability Sprint"},{"hasWalljump","Ability Wall Jump"},

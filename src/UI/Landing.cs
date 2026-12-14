@@ -9,7 +9,7 @@ using System.Windows.Input;
 public partial class AppWindow {
     Grid landing;
     Action resumeWindows;
-    static string StartupFile {get{return Path.Combine(root,"var","startup.txt");}}
+    static string StartupFile {get{return AppPaths.Startup;}}
     bool SkipHome {get{return skipHome;}}
     static ImageSource HomeImage(string id){
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream(id)){

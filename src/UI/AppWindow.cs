@@ -10,9 +10,8 @@ using System.Windows.Markup;
 using Forms = System.Windows.Forms;
 
 public partial class AppWindow : Window {
-    static string root=Path.GetDirectoryName(typeof(AppWindow).Assembly.Location);
-    static string home=Path.Combine(root,"data");
-    static string config=Path.Combine(root,"var","games.xml");
+    static string home=AppPaths.Backups;
+    static string config=AppPaths.Games;
     List<Game> games=new List<Game>();
     ComboBox library=new ComboBox();ListBox history=new ListBox();TextBlock source=new TextBlock();
     Grid body;
@@ -74,7 +73,7 @@ public partial class AppWindow : Window {
         };
     }
     public AppWindow(){
-        Appearance.Init(root);
+        Appearance.Init();
         skipHome=File.Exists(StartupFile);defaults=CaptureVideo();
         using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream("AppIcon")){
             var decoder=new System.Windows.Media.Imaging.IconBitmapDecoder(stream,System.Windows.Media.Imaging.BitmapCreateOptions.None,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);

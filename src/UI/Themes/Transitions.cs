@@ -9,8 +9,8 @@ using System.Windows.Media.Imaging;
 internal static class Transitions {
     internal static int Milliseconds=250;
     static string file;
-    internal static void Init(string root){
-        file=Path.Combine(root,"var","motion.txt");
+    internal static void Init(){
+        file=AppPaths.Motion;
         try{
             int ms;
             if(File.Exists(file)&&Int32.TryParse(File.ReadAllText(file),out ms)&&ms>=0&&ms<=1000)Milliseconds=ms;

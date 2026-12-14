@@ -12,8 +12,8 @@ internal static partial class Appearance {
     static string effectsPath;
     static Brush lastSource,blurred;
     static int lastBlur;
-    internal static void ReadEffects(string root){
-        effectsPath=Path.Combine(root,"var","effects.txt");
+    internal static void ReadEffects(){
+        effectsPath=AppPaths.Effects;
         try{
             if(!File.Exists(effectsPath))return;
             var parts=File.ReadAllText(effectsPath).Split(',');

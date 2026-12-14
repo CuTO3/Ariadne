@@ -8,6 +8,7 @@ if(!$Archive){
 }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $dir=Join-Path (Split-Path $PSScriptRoot) 'var/SilksongArt'
+if(!(Test-Path -LiteralPath $dir)){$dir=Join-Path (Split-Path $PSScriptRoot) "var/cache/SilksongArt"}
 [void][IO.Directory]::CreateDirectory($dir)
 $z=[IO.Compression.ZipFile]::OpenRead($Archive)
 try{

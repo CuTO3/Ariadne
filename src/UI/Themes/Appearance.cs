@@ -45,7 +45,7 @@ internal static partial class Appearance {
         if(!shared.TryGetValue(value,out brush))shared[value]=brush=new SolidColorBrush(Parse(Night?dark[value]:value));
         return brush;
     }
-    internal static void Init(string root){
+    internal static void Init(){
         var res=Application.Current.Resources;
         foreach(string id in new[]{"HollowCity","HollowTop","HollowBottom","HollowCrown","HollowTail"}){
             using(var stream=typeof(Appearance).Assembly.GetManifestResourceStream(id)){
@@ -82,13 +82,13 @@ internal static partial class Appearance {
             <Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.42'/></Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>");
-        path=Path.Combine(root,"var","appearance.txt");
-        scenePath=Path.Combine(root,"var","background.txt");
+        path=AppPaths.Appearance;
+        scenePath=AppPaths.Background;
         try{if(File.Exists(scenePath)){
             string saved=File.ReadAllText(scenePath).Trim();
             if(Array.IndexOf(Scenes,saved)>=0)Scene=saved;
         }}catch(IOException){}catch(UnauthorizedAccessException){}
-        ReadEffects(root);Transitions.Init(root);
+        ReadEffects();Transitions.Init();
         bool night=true;
         try{if(File.Exists(path))Theme=File.ReadAllText(path).Trim();night=Theme!="light";}catch(IOException){}catch(UnauthorizedAccessException){}
         Apply(night);

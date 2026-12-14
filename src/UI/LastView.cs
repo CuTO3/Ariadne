@@ -4,22 +4,8 @@ using System.Linq;
 using System.Windows;
 using System.Web.Script.Serialization;
 
-public class Viewport {
-    public double Scale,X,Y;
-    public string Search;
-    public int Filter,Status;
-    public int? Layers;
-    public bool Hide,Notes;
-}
-public sealed class LastView {
-    public Viewport SilkPosition,NoitaPosition;
-    public string Game,Slot,Backup,Checklist,Version,Category,Query,Noita,NoitaBackup;
-    public bool Recovery,Map,Maximized;
-    public int Scope,Mode;
-    public double Width,Height,Left,Top;
-}
 public partial class AppWindow {
-    static string sessionFile=Path.Combine(root,"var","last-view.json");
+    static string sessionFile=AppPaths.Session;
     static LastView ReadSession(){
         try{return new JavaScriptSerializer().Deserialize<LastView>(File.ReadAllText(sessionFile))??new LastView();}
         catch(Exception){return new LastView();}
