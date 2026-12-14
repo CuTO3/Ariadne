@@ -59,13 +59,4 @@ internal static class StardewFarms {
          catch(UnauthorizedAccessException){return false;}
          catch(InvalidDataException){return false;}
     }
-    internal static bool SafeSnapshot(string path){
-        try{
-            SavePaths.Guard(path);
-            foreach(string child in Directory.EnumerateFileSystemEntries(path))
-                if((File.GetAttributes(child)&FileAttributes.ReparsePoint)!=0)return false;
-            return !File.Exists(Path.Combine(path,"partial"));
-        }catch(IOException){return false;}
-         catch(UnauthorizedAccessException){return false;}
-    }
 }

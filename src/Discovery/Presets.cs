@@ -14,16 +14,19 @@ public static class Presets {
         Add(games,home,"spire2","Slay the Spire 2",spire2);
         Add(games,home,"spire2mod","Slay the Spire 2 with Mod",spire2);
         Add(games,home,"cultist","Cultist Simulator",Path.Combine(low,@"Weather Factory\Cultist Simulator\save.json"));
+        AddIsolated(games,home,Path.Combine(low,"Team Cherry","Hollow Knight"),HollowKnightSlots.Preset,"Hollow Knight");
         AddStardew(games,home,Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"StardewValley","Saves"));
     }
     internal static void AddStardew(List<Game> games,string home,string source){
-        if(games.Any(g=>g.Preset==StardewFarms.Preset))return;
+        AddIsolated(games,home,source,StardewFarms.Preset,"Stardew Valley");
+    }
+    internal static void AddIsolated(List<Game> games,string home,string source,string preset,string name){
+        if(games.Any(g=>g.Preset==preset))return;
         // A custom game may already own this vault. Never share its history.
-        const string name="Stardew Valley";
         string folder=name;
         for(int i=2;games.Any(g=>String.Equals(g.GameFolder,folder,StringComparison.OrdinalIgnoreCase));i++)
             folder=name+" ("+i+")";
-        games.Add(new Game{Name=name,Preset=StardewFarms.Preset,Folder=true,Source=source,Minutes=0,
+        games.Add(new Game{Name=name,Preset=preset,Folder=true,Source=source,Minutes=0,
             GameFolder=folder,Vault=Path.Combine(home,folder)});
     }
     public static IEnumerable<string> SteamLibraries(){

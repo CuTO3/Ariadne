@@ -90,6 +90,8 @@ public static class SaveImport {
         return null;
     }
     public static Game Import(Game[] slots,Game selected,string input){
+        if(slots.Any(s=>s.Preset==HollowKnightSlots.Preset)||selected!=null&&selected.Preset==HollowKnightSlots.Preset)
+            throw new IOException("初代空洞骑士只支持原版主档，不支持拖入导入。");
         if(slots.Any(s=>s.Preset==StardewFarms.Preset))
             throw new IOException("星露谷物语仅支持按农场完整备份和恢复，不支持拖入导入。");
         string temp=Path.Combine(Path.GetTempPath(),"sc-"+Guid.NewGuid().ToString("N"));

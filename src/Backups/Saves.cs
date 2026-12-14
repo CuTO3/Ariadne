@@ -20,16 +20,27 @@ public static class Saves {
         Directory.CreateDirectory(dst);
         foreach(var p in Directory.GetFileSystemEntries(src)) Copy(p,Path.Combine(dst,Path.GetFileName(p)));
     }
+    static bool SafeFullSnapshot(string path){
+        try{
+            SavePaths.Guard(path);
+            foreach(string child in Directory.EnumerateFileSystemEntries(path))
+                if((File.GetAttributes(child)&FileAttributes.ReparsePoint)!=0)return false;
+            return !File.Exists(Path.Combine(path,"partial"));
+        }catch(IOException){return false;}
+         catch(UnauthorizedAccessException){return false;}
+    }
     public static string[] History(Game g){
+        if(g.Preset==HollowKnightSlots.Preset)HollowKnightSlots.RequireSlot(g);
         if(g.Preset==StardewFarms.Preset)StardewFarms.RequireSlot(g);
         if(!Directory.Exists(g.Vault))return new string[0];
         return Directory.GetDirectories(g.Vault,"backup_*")
-            .Where(x=>g.Preset!=StardewFarms.Preset||StardewFarms.SafeSnapshot(x))
+            .Where(x=>(g.Preset!=StardewFarms.Preset&&g.Preset!=HollowKnightSlots.Preset)||SafeFullSnapshot(x))
             .Where(x=>File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
     }
     public static string Backup(Game g){return Backup(g,"手动备份");}
     public static string Backup(Game g,string kind,string note=""){
         SavePaths.Guard(g.Vault);SavePaths.Guard(g.Source);
+        if(g.Preset==HollowKnightSlots.Preset)HollowKnightSlots.RequireSlot(g);
         if(g.Preset==StardewFarms.Preset){
             StardewFarms.RequireSlot(g);
             StardewFarms.RequirePair(g.Source,g.SlotName);
@@ -60,6 +71,7 @@ public static class Saves {
 
 
             if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(data,g.SlotName);
+            if(g.Preset==HollowKnightSlots.Preset)HollowKnightSlots.Seal(g,tmp);
             if(g.Compress)SnapshotData.Pack(tmp);
             if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
@@ -127,11 +139,17 @@ public static class Saves {
     public static void Restore(Game g,string snapshot){
         if(g.Preset==StardewFarms.Preset&&!History(g).Contains(snapshot,StringComparer.Ordinal))
             throw new IOException("所选备份不属于此农场或不完整。");
-        SnapshotData.Read(snapshot,path=>{RestoreData(g,path);return true;});
+        if(g.Preset==HollowKnightSlots.Preset){
+            if(!History(g).Contains(snapshot,StringComparer.Ordinal))
+                throw new IOException("所选备份不属于此空洞骑士槽位。");
+        }else if(File.Exists(Path.Combine(snapshot,HollowKnightSlots.Receipt)))
+            throw new IOException("初代空洞骑士备份不能用于其他游戏。");
+        SnapshotData.Read(snapshot,path=>{RestoreData(g,path,snapshot);return true;});
     }
-    static void RestoreData(Game g,string snapshot){
+    static void RestoreData(Game g,string snapshot,string original){
         SavePaths.Guard(g.Source);SavePaths.Guard(g.Vault);
         if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(Path.Combine(snapshot,"data"),g.SlotName);
+        if(g.Preset==HollowKnightSlots.Preset)HollowKnightSlots.Verify(g,original,Path.Combine(snapshot,"data"));
         if(g.Number>0){SlotRestore.Restore(g,snapshot);return;}
         if(g.Preset=="spire"){RestoreSpire(g,snapshot);return;}
         string tmp=g.Source+".restore-"+Guid.NewGuid().ToString("N"),old=tmp+".previous";
@@ -143,6 +161,10 @@ public static class Saves {
                 Copy(g.Source,tmp);
                 SaveImport.Merge(Path.Combine(snapshot,"data"),tmp);
             }else Copy(Path.Combine(snapshot,"data"),tmp);
+            if(g.Preset==HollowKnightSlots.Preset){
+                HollowKnightSlots.RequireSlot(g);
+                HollowKnightSlots.Verify(g,original,tmp);
+            }
             if(exists)Move(g.Source,old,g.Folder);
             try{Move(tmp,g.Source,g.Folder);}catch{if(exists)Move(old,g.Source,g.Folder);throw;}
             if(exists){if(g.Folder)Directory.Delete(old,true);else File.Delete(old);}
