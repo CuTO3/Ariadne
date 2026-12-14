@@ -54,11 +54,7 @@ internal sealed class OptionSlider : Grid {
         SetColumn(number,3);Children.Add(number);
         var label=new TextBlock{Text=unit,VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
         SetColumn(label,4);Children.Add(label);
-        var left=new TextBlock{Text="✧",VerticalAlignment=VerticalAlignment.Center,FontSize=19};
-        var right=new TextBlock{Text="✧",VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right,FontSize=19};
-        Children.Add(left);SetColumn(right,5);Children.Add(right);
-        Action active=()=>left.Opacity=right.Opacity=IsMouseOver||IsKeyboardFocusWithin?1:0;
-        MouseEnter+=(s,e)=>active();MouseLeave+=(s,e)=>active();IsKeyboardFocusWithinChanged+=(s,e)=>active();active();
+        OptionHover.Decorate(this,this);
         slider.ValueChanged+=(s,e)=>{Display();if(Changed!=null)Changed(Value);};
         slider.PreviewMouseLeftButtonDown+=(s,e)=>{
             e.Handled=true;slider.Focus();dragging=slider.CaptureMouse();MoveTo(e.GetPosition(slider).X);
