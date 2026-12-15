@@ -6,6 +6,45 @@
         <Setter Property="Foreground" Value="{DynamicResource JournalDone}"/>
       </DataTrigger></Style.Triggers>
     </Style>
+    <ItemsPanelTemplate x:Key="OverviewPanel"><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+    <Style x:Key="OverviewCell" TargetType="ListBoxItem">
+      <Setter Property="ToolTip" Value="{Binding OverviewTip}"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="140"/>
+      <Setter Property="AutomationProperties.Name" Value="{Binding OverviewTip}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="frame" CornerRadius="{DynamicResource JournalRadius}" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1,2" Width="74" Height="72">
+            <ContentPresenter/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalSelected}"/><Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <DataTemplate x:Key="OverviewItem">
+      <Grid Margin="1,2">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="20"/></Grid.RowDefinitions>
+        <Grid x:Name="picture" RenderOptions.BitmapScalingMode="HighQuality">
+          <Grid x:Name="portrait" Visibility="Collapsed" Width="44" Height="48">
+            <Ellipse Width="35" Height="35" Fill="{DynamicResource JournalPortrait}"/>
+            <Ellipse Width="35" Height="35"><Ellipse.Fill><ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill"/></Ellipse.Fill></Ellipse>
+            <Image Source="{Binding Ring}"/>
+          </Grid>
+          <Image x:Name="plain" Source="{Binding Icon}" Width="40" Height="40" Stretch="Uniform"/>
+        </Grid>
+        <TextBlock x:Name="fallback" Visibility="Collapsed" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextAlignment="Center" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" MaxHeight="44"/>
+        <Viewbox Grid.Row="1" StretchDirection="DownOnly" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding Badge}" FontSize="14" Style="{StaticResource ProgressInk}"/>
+        </Viewbox>
+      </Grid>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Hunter}" Value="True"><Setter TargetName="portrait" Property="Visibility" Value="Visible"/><Setter TargetName="plain" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter TargetName="picture" Property="Visibility" Value="Collapsed"/><Setter TargetName="fallback" Property="Visibility" Value="Visible"/></DataTrigger>
+        <DataTrigger Binding="{Binding Done}" Value="False"><Setter TargetName="picture" Property="Opacity" Value="0.65"/></DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
     <Style x:Key="StatusPopup" TargetType="ContextMenu">
       <Setter Property="HasDropShadow" Value="False"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">

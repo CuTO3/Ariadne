@@ -43,6 +43,8 @@ internal partial class SilkWindow : Window {
     HallownestMap hkMap;
     readonly Grid layout;
     readonly ListBox categories,items;
+    readonly ItemsPanelTemplate listPanel;
+    readonly DataTemplate listItem;
     readonly ListBox profiles;
     readonly ComboBox versions;
     readonly TextBox search;
@@ -66,6 +68,7 @@ internal partial class SilkWindow : Window {
         HollowFrame.Surround(Part<Border>("ChecklistFrame"),-12,88);
         Closed+=(s,e)=>{if(map!=null)map.Close();if(hkMap!=null)hkMap.Close();};
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
+        listPanel=items.ItemsPanel;listItem=items.ItemTemplate;
         profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
         var header=Part<Button>("FilterTitle");
         header.Click+=(s,e)=>{
@@ -89,7 +92,14 @@ internal partial class SilkWindow : Window {
             if(e.ChangedButton!=System.Windows.Input.MouseButton.Left)return;
             var source=e.OriginalSource as FrameworkElement;
             var row=source==null?null:source.DataContext as SilkChecklist.Item;
-            if(row==null||row.Branch)return;
+            if(row==null)return;
+            if(row.Branch){
+                if(items.ItemTemplate!=listItem){
+                    e.Handled=true;
+                    categories.SelectedItem=categories.Items.Cast<Category>().FirstOrDefault(c=>c.Name==row.Group);
+                }
+                return;
+            }
             e.Handled=true;
             if(row.Journal!=0){ShowJournal(row);return;}
             if(row.Location>=0)OpenMap(row.Location);
@@ -179,7 +189,7 @@ internal partial class SilkWindow : Window {
             if(pickups.TryGetValue(group.Key,out locations))
                 children.AddRange(locations.Where(x=>mode==0||(x.GroupSummary==null&&x.Done==(mode==2))));
             result.Add(new SilkChecklist.Item{Key=first.Key,Group="强化",Name=first.Name.Split('·')[0].Trim(),
-                Children=children,Done=all.All(x=>x.Done),GroupSummary=all.Count(x=>x.Done)+" / "+all.Count+" 级"});
+                CurrentCount=all.Count(x=>x.Done),TargetCount=all.Count,Children=children,Done=all.All(x=>x.Done),GroupSummary=all.Count(x=>x.Done)+" / "+all.Count+" 级"});
         }
         return result;
     }
@@ -275,9 +285,18 @@ internal partial class SilkWindow : Window {
         Part<Button>("FilterTitle").ContextMenu=menu;
         var visible=found.Where(x=>mode==0||(mode==3?x.Unseen:mode==2?x.Done:!x.Done&&!x.Unseen)).ToList();
         var view=new ListCollectionView(DisplayRows(visible));
-        view.GroupDescriptions.Add(new PropertyGroupDescription("Group"));
+        bool overview=categories.SelectedIndex==0&&mode==0&&term.Length==0;
+        if(!overview)view.GroupDescriptions.Add(new PropertyGroupDescription("Group"));
+        if(overview!=(items.ItemTemplate!=listItem)){
+            items.ItemsSource=null;
+            items.ItemsPanel=overview?(ItemsPanelTemplate)layout.FindResource("OverviewPanel"):listPanel;
+            items.ItemTemplate=overview?(DataTemplate)layout.FindResource("OverviewItem"):listItem;
+            items.ItemContainerStyle=overview?(Style)layout.FindResource("OverviewCell"):null;
+            ScrollViewer.SetCanContentScroll(items,!overview);
+        }
         items.ItemsSource=view;
         items.SelectedIndex=-1;
+        if(view.Count>0)items.ScrollIntoView(view.GetItemAt(0));
         Part<TextBlock>("Result").Text="·  "+names[mode]+" "+visible.Count;
         var empty=Part<TextBlock>("Empty");
         empty.Visibility=visible.Count==0?Visibility.Visible:Visibility.Collapsed;

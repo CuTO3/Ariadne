@@ -54,7 +54,7 @@ internal static class JournalData {
             string state=fishing?(done?"已交付":"未交付"):
                 (kills==0&&!true.Equals(Get(record,"HasBeenSeen"))?"未见过":kills+" / "+target);
             int note=e.Length>=12&&true.Equals(Get(data,"scholarAcolytesReleasedAct3"))?10:8;
-            items.Add(new SilkChecklist.Item{Index=i,NoteEnglish=fishing?null:e[note],NoteChinese=fishing?null:e[note+1],English=e[5],Original=e[6],Description=e[7],Unseen=!fishing&&kills==0&&!true.Equals(Get(record,"HasBeenSeen")),Journal=fishing?4:3,Name=e[1],Area=e[3],Rooms=e[4],
+            items.Add(new SilkChecklist.Item{Index=i,CurrentCount=kills,TargetCount=target,NoteEnglish=fishing?null:e[note],NoteChinese=fishing?null:e[note+1],English=e[5],Original=e[6],Description=e[7],Unseen=!fishing&&kills==0&&!true.Equals(Get(record,"HasBeenSeen")),Journal=fishing?4:3,Name=e[1],Area=e[3],Rooms=e[4],
                 Group=e[3].Split('、')[0],Key="Journal · "+e[0],Done=done,GroupSummary=state});
         }
     }

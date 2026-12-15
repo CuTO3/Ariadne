@@ -11,6 +11,16 @@ public static class SilkChecklist {
         internal int Points;
         public int Journal,Index;
         public bool Unseen;
+        internal int CurrentCount,TargetCount;
+        public string Badge {get{
+            if(TargetCount>0)return CurrentCount+" / "+TargetCount;
+            if(Hunter&&!Done&&State.StartsWith("还需 "))return State;
+            return Done?"✓":"";
+        }}
+        public string OverviewTip {get{
+            string place=String.IsNullOrEmpty(Area)?Group:Area;
+            return Name+"  ·  "+State+(String.IsNullOrEmpty(place)?"":"\n"+place);
+        }}
         public bool Hunter {get{return Journal==3;}}
         public System.Windows.Media.ImageSource Ring {get{return Hunter?JournalData.Ring:null;}}
         public string NoteEnglish,NoteChinese;
