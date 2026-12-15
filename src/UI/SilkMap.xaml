@@ -74,12 +74,18 @@
    </ToggleButton>
   </UniformGrid>
   <Button x:Name="Jump" MinHeight="37" Template="{DynamicResource ActionTemplate}" Background="{DynamicResource ThemeE5F0FF}" FontWeight="SemiBold" Content="定位下一处"/>
-  <TextBlock Style="{StaticResource Caption}" Text="显示状态"/>
-  <WrapPanel Margin="0,0,0,6">
-   <CheckBox x:Name="HideDone" Content="隐藏已达成" Foreground="{DynamicResource Theme1D1D1F}" Margin="0,0,12,0"/>
-   <CheckBox x:Name="NotesOnly" Content="仅看笔记" Foreground="{DynamicResource Theme1D1D1F}"/>
-  </WrapPanel>
-  <Button x:Name="Status" MinHeight="38" ToolTip="单击或 → 下一项，右击或 ← 上一项"/>
+  <ComboBox x:Name="Status" Margin="0,12,0,10" MinHeight="38" MaxDropDownHeight="295" AutomationProperties.Name="显示状态" ToolTip="选择点位状态，也可用左右键切换">
+   <ComboBox.ItemTemplate>
+    <DataTemplate>
+     <Grid Width="176" Height="24">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
+      <Ellipse Width="9" Height="9" HorizontalAlignment="Left" Fill="{Binding Ink}" Stroke="{DynamicResource Theme58677A}"/>
+      <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Label}"/>
+      <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding Count}" HorizontalAlignment="Right" Opacity=".82"/>
+     </Grid>
+    </DataTemplate>
+   </ComboBox.ItemTemplate>
+  </ComboBox>
   <Button x:Name="Online" MinHeight="37" Template="{DynamicResource ActionTemplate}" Content="MapGenie 在线地图  ↗"/>
  </StackPanel></ScrollViewer>
 </Border>

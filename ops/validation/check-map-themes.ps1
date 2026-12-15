@@ -80,7 +80,8 @@ if($env:OS -eq 'Windows_NT'){
     $resources=[Windows.Markup.XamlReader]::Parse($controls)
     $bar=[Windows.Markup.XamlReader]::Parse($sidebar)
     $bar.Resources.MergedDictionaries.Add($resources)
-    foreach($name in 'Search','RoomPicker','Status','RoomLayer','HideDone','Fit'){
+    if($bar.FindName('Status') -isnot [Windows.Controls.ComboBox] -or $bar.FindName('HideDone') -or $bar.FindName('NotesOnly')){throw "Unexpected status filter layout"}
+    foreach($name in 'Search','RoomPicker','Status','RoomLayer','Region','Fit'){
         $control=$bar.FindName($name)
         $null=$control.ApplyTemplate()
         if(!$control.Template){throw "Missing WPF template $name"}

@@ -39,7 +39,7 @@ internal static class MapChrome {
         res["MapMat"]=AppWindow.Brush(p.Mat);
         res["MapEdge"]=AppWindow.Brush(p.Edge);
         res["MapFocus"]=AppWindow.Brush(p.Focus);
-        res["MapCorners"]=new CornerRadius(p.Radius);
+        res["MapCorners"]=new CornerRadius(Appearance.Theme=="hollow"?9:p.Radius);
         res["MapSmall"]=new CornerRadius(Math.Min(p.Radius,4));
         res["MapFrame"]=new Thickness(p.Frame);
         res["MapSidebarEdge"]=new Thickness(0,0,p.Frame,0);
