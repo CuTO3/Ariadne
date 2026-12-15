@@ -34,6 +34,16 @@ try{
     }
     $zip=[Saves]::ExportZip($g,$b)
     Assert ((Test-Path "$zip/data.zip.sha256") -and [Saves]::History($g).Length -eq 3) 'standalone ZIP and mixed history'
+    foreach($snap in $a,$zip){
+        $files=[BackupExport]::Write($g,$snap,$work,$true)
+        $out=[BackupExport]::Write($g,$snap,$work,$false)
+        $unpacked=Join-Path $work ([guid]::NewGuid().ToString())
+        [IO.Compression.ZipFile]::ExtractToDirectory($out,$unpacked)
+        Assert ((Get-FileHash "$files/world.dat").Hash -eq (Get-FileHash "$unpacked/world.dat").Hash) 'ZIP and file exports match'
+        $failed=$false
+        try{[BackupExport]::Write($g,$snap,$work,$false)}catch [IO.IOException]{$failed=$true}
+        Assert $failed 'existing export preserved'
+    }
     [IO.Directory]::Delete($a,$true)
     $g.Format='Original'
     [IO.File]::WriteAllText($file,'changed')

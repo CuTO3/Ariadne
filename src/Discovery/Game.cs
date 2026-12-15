@@ -27,7 +27,7 @@ public class Game {
     [XmlIgnore] public string SlotName {get;set;}
 
     public string SlotState {get{return Live?"已有存档":"空槽位";}}
-    public bool Folder, Compress;
+    public bool Folder, Compress, ExportAsFiles;
     // Older profiles only store Compress=true and used Optimal.
     public bool FastZip, Deduplicate;
     [XmlIgnore] public BackupFormat Format {

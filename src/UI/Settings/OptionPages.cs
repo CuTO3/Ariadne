@@ -153,6 +153,10 @@ public partial class AppWindow {
             d=>selected=(BackupFormat)((formatIndex()+d+names.Length)%names.Length),
             description:()=>descriptions[formatIndex()]);
         rows.Children.Add(format);
+        bool asFiles=g.ExportAsFiles;
+        var export=SettingRow("导出格式","",()=>asFiles?"源文件":"ZIP",d=>asFiles=!asFiles,
+            description:()=>asFiles?"在所选目录新建文件夹，保留原始文件名和目录结构。":"将存档文件打包为独立 ZIP，可直接解压。");
+        rows.Children.Add(export);
         Func<string,string,int,TextBox> input=(name,tip,value)=>{
             var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
                 Background=Brush("#FFFFFF"),Foreground=Foreground,BorderBrush=Brush("#CAD3DE"),VerticalAlignment=VerticalAlignment.Center};
@@ -196,7 +200,7 @@ public partial class AppWindow {
         Func<bool> save=null;
         leaveOptionPage=()=>{
             int interval,count;
-            if(selected==g.Format&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
+            if(asFiles==g.ExportAsFiles&&selected==g.Format&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
                 int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
             var response=MessageBox.Show(this,"是否保存当前游戏的储存设置？","未保存的设置",
                 MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
@@ -204,6 +208,7 @@ public partial class AppWindow {
             if(response==MessageBoxResult.Yes)return save();
             // The game editor can be cancelled without rebuilding this page.
             selected=g.Format;((Action)format.Tag)();
+            asFiles=g.ExportAsFiles;((Action)export.Tag)();
             minutes.Text=g.Minutes.ToString();formatInterval();
             keep.Text=g.RecoveryKeep.ToString();
             return true;
@@ -220,11 +225,11 @@ public partial class AppWindow {
             if(!int.TryParse(intervalText(),out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
                 MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return false;
             }
-            int oldM=g.Minutes,oldR=g.RecoveryKeep;var oldC=g.Format;
-            if(m==oldM&&r==oldR&&selected==oldC)return true;
-            g.Minutes=m;g.RecoveryKeep=r;g.Format=selected;
+            int oldM=g.Minutes,oldR=g.RecoveryKeep;var oldC=g.Format;bool oldExport=g.ExportAsFiles;
+            if(m==oldM&&r==oldR&&selected==oldC&&asFiles==oldExport)return true;
+            g.Minutes=m;g.RecoveryKeep=r;g.Format=selected;g.ExportAsFiles=asFiles;
             try{SaveConfig(games);}
-            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Format=oldC;MessageBox.Show(this,ex.Message);return false;}
+            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Format=oldC;g.ExportAsFiles=oldExport;MessageBox.Show(this,ex.Message);return false;}
             if(m!=oldM){
                 if(m>0)Schedule(g);
                 else due.Remove(g);

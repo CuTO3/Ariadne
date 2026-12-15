@@ -381,8 +381,25 @@ public partial class AppWindow : Window {
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
             if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong")tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
+            bool asFiles=LibraryGame.ExportAsFiles;
+            var portable=Button("导出备份",false,async ()=>{
+                string directory;
+                using(var picker=new Forms.FolderBrowserDialog()){
+                    picker.Description=asFiles?"选择导出目录，将新建存档文件夹":"选择导出目录，将生成独立 ZIP 文件";
+                    if(picker.ShowDialog()!=Forms.DialogResult.OK)return;
+                    directory=picker.SelectedPath;
+                }
+                busy=true;dialog.IsEnabled=false;
+                try{
+                    string result=await Task.Run(()=>BackupExport.Write(game,entry.Path,directory,asFiles));
+                    MessageBox.Show(dialog,"备份已导出至"+Environment.NewLine+result,"导出完成");
+                }catch(Exception ex){MessageBox.Show(dialog,ex.Message,"导出失败");}
+                finally{busy=false;dialog.IsEnabled=true;}
+            });
+            portable.ToolTip="导出格式 · "+(asFiles?"源文件":"ZIP")+"（设置 → 储存）";
+            tools.Children.Add(portable);
             if(ChunkSnapshot.Present(entry.Path)){
-                var export=Button("导出独立 ZIP",false,async ()=>{
+                var export=Button("库内另存 ZIP",false,async ()=>{
                     dialog.IsEnabled=false;
                     busy=true;
                     try{
@@ -510,7 +527,7 @@ public partial class AppWindow : Window {
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
         section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「储存」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
-        section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
+        section("备份设置","双击备份或按 F2，修改备注、查看详情、导出备份、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
         section("自定义信息","点击「存档信息」右侧的字段图标，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
         section("找不到存档时","先在游戏中保存一次。在「设置 → 储存」更改存档位置，再点击问号右侧的刷新图标。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
@@ -598,7 +615,7 @@ public partial class AppWindow : Window {
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
             }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Format=g==null?BackupFormat.Original:g.Format,RecoveryKeep=g==null?5:g.RecoveryKeep,Minutes=g==null?0:g.Minutes,Hidden=g!=null&&g.Hidden,Video=g==null?null:g.Video};
+            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Format=g==null?BackupFormat.Original:g.Format,ExportAsFiles=g!=null&&g.ExportAsFiles,RecoveryKeep=g==null?5:g.RecoveryKeep,Minutes=g==null?0:g.Minutes,Hidden=g!=null&&g.Hidden,Video=g==null?null:g.Video};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
             if(setup!=null){
                 try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}
