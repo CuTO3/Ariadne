@@ -127,7 +127,7 @@ public partial class AppWindow : Window {
         silkButton=Button("探索清单",true,()=>{
             if(Explorer.Supports(LibraryGame)){
                 var available=Explorer.Profiles(LibraryGame,slotList.Items.Cast<Game>().ToList());
-                if(available.Count>0)Track(new Explorer(this,available,Current??available[0],null));
+                if(available.Count>0)Track(Explorer.Create(this,available,Current??available[0],null));
             }
             else ShowSilkChecklist(false);
         });
@@ -383,7 +383,7 @@ public partial class AppWindow : Window {
             details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,0)});
             var tools=new WrapPanel();
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
-            if(Explorer.Supports(game))tools.Children.Add(Button("备份清单",false,()=>Track(new Explorer(this,slotList.Items.Cast<Game>().ToList(),game,entry.Path))));
+            if(Explorer.Supports(game))tools.Children.Add(Button("备份清单",false,()=>Track(Explorer.Create(this,slotList.Items.Cast<Game>().ToList(),game,entry.Path))));
             if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong"||game.Preset==VanillaSlots.HollowKnight)tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
             bool asFiles=LibraryGame.ExportAsFiles;

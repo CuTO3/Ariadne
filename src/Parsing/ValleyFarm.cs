@@ -10,7 +10,10 @@ internal sealed class ValleyFarm {
     internal readonly Dictionary<string,int> Gifts=new Dictionary<string,int>();
     internal readonly Dictionary<string,string> Social=new Dictionary<string,string>();
     internal readonly HashSet<string> Events=new HashSet<string>();
-    internal readonly List<ExploreRow> Rows=new List<ExploreRow>();
+    internal readonly Dictionary<string,int> Fish=new Dictionary<string,int>(), Sizes=new Dictionary<string,int>(),
+        Shipped=new Dictionary<string,int>(),Crafted=new Dictionary<string,int>(),Cooked=new Dictionary<string,int>();
+    internal readonly HashSet<string> Recipes=new HashSet<string>();
+    internal readonly Dictionary<string,int> Skills=new Dictionary<string,int>();
     readonly Dictionary<string,string> recorded=new Dictionary<string,string>();
     internal int Season,Day,Year;
     internal string Spouse,Farm;
@@ -58,23 +61,20 @@ internal sealed class ValleyFarm {
         string[] titles={"耕种","采矿","采集","钓鱼","战斗"};
         for(int i=0;i<skills.Length;i++){
             int level=Number(player,skills[i]+"Level");
-            Rows.Add(new ExploreRow("技能",titles[i],"等级 "+level+" / 10",level>=10));
+            Skills[titles[i]]=level;
         }
         foreach(XmlNode pair in player.SelectNodes("fishCaught/item")){
             string id=Get(pair,"key").Replace("(O)","");
-            string size=Get(pair,"value/*/int[2]");
-            Rows.Add(new ExploreRow("垂钓记录",ValleyGifts.Item(id),"捕获 "+Get(pair,"value/*/int[1]")+" 次"+(size==""?"":" · 最大尺寸 "+size),null,id));
+            Fish[id]=Number(pair,"value/*/int[1]");
+            Sizes[id]=Number(pair,"value/*/int[2]");
         }
-        foreach(XmlNode pair in player.SelectNodes("basicShipped/item")){
-            string id=Get(pair,"key").Replace("(O)","");
-            Rows.Add(new ExploreRow("出货记录",ValleyGifts.Item(id),"累计出货 "+Get(pair,"value"),null,id));
-        }
-        foreach(XmlNode pair in player.SelectNodes("craftingRecipes/item")){
-            int made=Number(pair,"value");
-            Rows.Add(new ExploreRow("制作配方",Get(pair,"key"),"制作 "+made+" 次",made>0));
-        }
-        foreach(XmlNode pair in player.SelectNodes("cookingRecipes/item"))
-            Rows.Add(new ExploreRow("烹饪配方",Get(pair,"key"),"已学会"));
+        foreach(XmlNode pair in player.SelectNodes("basicShipped/item"))
+            Shipped[Get(pair,"key").Replace("(O)","")]=Number(pair,"value");
+        foreach(XmlNode pair in player.SelectNodes("craftingRecipes/item"))
+            Crafted[Get(pair,"key")]=Number(pair,"value");
+        foreach(XmlNode pair in player.SelectNodes("recipesCooked/item"))
+            Cooked[Get(pair,"key").Replace("(O)","")]=Number(pair,"value");
+        foreach(XmlNode pair in player.SelectNodes("cookingRecipes/item"))Recipes.Add(Get(pair,"key"));
     }
     internal IEnumerable<ValleyVisit> Visits(int season,int day,int time,bool rain,string npc=null){
         return ValleySchedule.Visits(npc,Seasons[season],day,time,rain,Year,Hearts,Spouse,Events,
@@ -83,11 +83,5 @@ internal sealed class ValleyFarm {
     internal string Friendship(string npc){
         if(!Hearts.ContainsKey(npc))return "暂无交往记录";
         return "♥ "+(Hearts[npc]/250)+"  ·  "+Hearts[npc]+" 点  ·  本周送礼 "+Gifts[npc]+" 次";
-    }
-    internal IEnumerable<ExploreRow> People(){
-        var names=Visits(Season,Day,1200,Rain).Select(v=>v.Name).Concat(Hearts.Keys).Distinct();
-        foreach(var id in names.OrderByDescending(n=>Hearts.ContainsKey(n)?Hearts[n]:-1)){
-            yield return new ExploreRow("村民",ValleyArt.Name(id),Friendship(id),null,id){Npc=id};
-        }
     }
 }

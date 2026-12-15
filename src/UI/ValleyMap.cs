@@ -27,7 +27,11 @@ internal sealed class ValleyMap:Window {
         RenderOptions.SetBitmapScalingMode(img,BitmapScalingMode.NearestNeighbor);return img;
     }
     static void Frame(Window window){
-        JournalSkin.Bind(window);window.FontSize=16;
+        window.FontFamily=new FontFamily("Microsoft YaHei UI");window.FontSize=16;
+        var colors=new[]{"FFF0B7","FFDE97","512811","753B19","8D300E","994C21","386423"};
+        int n=0;
+        foreach(string key in "Sheet Rail Ink Quiet Accent Line Done".Split())
+            window.Resources["Journal"+key]=new BrushConverter().ConvertFromString("#"+colors[n++]);
         window.SetResourceReference(BackgroundProperty,"JournalRail");
         window.WindowStartupLocation=WindowStartupLocation.CenterOwner;
         window.KeyDown+=(s,e)=>{if(e.Key==Key.Escape)window.Close();};
@@ -37,9 +41,9 @@ internal sealed class ValleyMap:Window {
         Title="星露谷 · 村民地图  /  "+farm.Farm+" · "+version;
         Width=Math.Min(1200,SystemParameters.WorkArea.Width);Height=Math.Min(746,SystemParameters.WorkArea.Height);
         MinWidth=850;MinHeight=540;Frame(this);
-        var root=new DockPanel{Margin=new Thickness(20)};
+        var root=new DockPanel();
         root.SetResourceReference(Panel.BackgroundProperty,"JournalRail");
-        Content=root;
+        Content=ValleyBook.Frame(root);
         var side=new DockPanel{Width=228,Margin=new Thickness(0,0,18,0)};
         root.Children.Add(side);
         var head=new StackPanel();
@@ -57,15 +61,15 @@ internal sealed class ValleyMap:Window {
         var line=new WrapPanel();top.Children.Add(line);
         for(int i=0;i<4;i++){
             int n=i;
-            var b=AppWindow.Button("春夏秋冬"[i].ToString(),false,()=>{season=n;Draw();});
-            seasons.Add(b);line.Children.Add(b);
+            var b=ValleyBook.ButtonFor("春夏秋冬"[i].ToString(),false,()=>{season=n;Draw();});
+            b.Width=44;seasons.Add(b);line.Children.Add(b);
         }
-        line.Children.Add(AppWindow.Button("‹",false,()=>{day=day==1?28:day-1;Draw();}));
+        line.Children.Add(ValleyBook.ButtonFor("‹",false,()=>{day=day==1?28:day-1;Draw();}));
         date.Width=158;date.TextAlignment=TextAlignment.Center;line.Children.Add(date);
-        line.Children.Add(AppWindow.Button("›",false,()=>{day=day%28+1;Draw();}));
-        weather=AppWindow.Button("",false,()=>{rain=!rain;Draw();});line.Children.Add(weather);
+        line.Children.Add(ValleyBook.ButtonFor("›",false,()=>{day=day%28+1;Draw();}));
+        weather=ValleyBook.ButtonFor("",false,()=>{rain=!rain;Draw();});weather.Width=66;line.Children.Add(weather);
         var slider=new Slider{Minimum=36,Maximum=155,Value=72,TickFrequency=1,IsSnapToTickEnabled=true,IsMoveToPointEnabled=true,VerticalAlignment=VerticalAlignment.Center};
-        line.Children.Add(AppWindow.Button("存档当天",false,()=>{season=farm.Season;day=farm.Day;rain=farm.Rain;slider.Value=72;search.Clear();Draw();}));
+        line.Children.Add(ValleyBook.ButtonFor("存档当天",false,()=>{season=farm.Season;day=farm.Day;rain=farm.Rain;slider.Value=72;search.Clear();Draw();}));
         var timeBar=new DockPanel{Margin=new Thickness(6,14,8,12)};
         top.Children.Add(timeBar);clock.Width=75;timeBar.Children.Add(clock);
         slider.ValueChanged+=(s,e)=>{int tick=(int)slider.Value;time=tick/6*100+tick%6*10;Draw();};
@@ -79,7 +83,7 @@ internal sealed class ValleyMap:Window {
         board.Children.Clear();people.Children.Clear();
         for(int i=0;i<4;i++){
             seasons[i].FontWeight=i==season?FontWeights.Bold:FontWeights.Normal;
-            seasons[i].Opacity=i==season?1:0.65;
+            seasons[i].Background=i==season?new SolidColorBrush(Color.FromRgb(255,171,70)):Brushes.LemonChiffon;
         }
         date.Text=DateText(season,day);clock.Text=Clock(time);weather.Content=rain?"雨天":"晴天";
         var art=ValleyArt.SeasonMap(ValleyFarm.Seasons[season]);
@@ -136,7 +140,7 @@ internal sealed class ValleyMap:Window {
         Frame(w);
         var content=new StackPanel{Margin=new Thickness(24,18,22,24)};
         var scroll=new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-        scroll.SetResourceReference(BackgroundProperty,"JournalSheet");w.Content=scroll;
+        scroll.SetResourceReference(BackgroundProperty,"JournalSheet");w.Content=ValleyBook.Frame(scroll);
         var head=new DockPanel();
         var icon=ValleyArt.Portrait(id);
         if(icon!=null)head.Children.Add(Picture(icon,92));

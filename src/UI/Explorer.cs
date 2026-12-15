@@ -8,24 +8,28 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 internal sealed class ExploreRow {
-    public string Group,Extra,Npc;
+    public string Group,Extra;
     public string Name {get;set;}
     public string Area {get;set;}
     public bool? Done {get;set;}
     public string Mark {get{return Done==null?"·":Done.Value?"✓":"○";}}
-    public string State {get{return Npc==null?"":"详情  ↗";}}
+    public string State {get{return "";}}
     public string LocationHint {get{return "";}}
     public bool Hunter {get{return false;}}
     public bool Branch {get{return false;}}
     public object Children {get{return null;}}
     public ImageSource Ring {get{return null;}}
-    public ImageSource Icon {get{return Npc==null?null:ValleyArt.Portrait(Npc);}}
+    public ImageSource Icon {get{return null;}}
     public ExploreRow(string group,string name,string detail,bool? done=null,string extra=""){
         Group=group;Name=name;Area=detail;Done=done;Extra=extra;
     }
 }
 
 internal sealed class Explorer:Window {
+    internal static Window Create(Window owner,List<Game> slots,Game selected,string initial){
+        if(selected.Preset==StardewFarms.Preset)return new ValleyBook(owner,slots,selected,initial);
+        return new Explorer(owner,slots,selected,initial);
+    }
     internal static bool Supports(Game g){
         return g!=null&&new[]{"stardew","celeste","spire","spire2","spire2mod","cultist","noita"}.Contains(g.Preset);
     }
@@ -55,7 +59,7 @@ internal sealed class Explorer:Window {
     readonly Button map;
     readonly string[] filters={"全部","未达成","已达成","记录"};
     Game slot;
-    ValleyFarm farm;
+
     Window atlas;
     int request,mode;
     T Part<T>(string name) where T:FrameworkElement{return (T)view.FindName(name);}
@@ -72,11 +76,11 @@ internal sealed class Explorer:Window {
         var heading=selected.Name.Split(new[]{" · "},StringSplitOptions.None)[0];
         Title=heading+" · 探索清单";
         Part<TextBlock>("GameHeading").Text=heading;
-        Part<TextBlock>("TotalLabel").Text=selected.Preset=="stardew"?"农场日期":"存档记录";
+        Part<TextBlock>("TotalLabel").Text="存档记录";
         Part<TextBlock>("Total").FontSize=20;
         var bar=Part<WrapPanel>("Scopes");
-        map=AppWindow.Button(selected.Preset=="noita"?"世界地图":"村民地图",false,OpenMap);
-        if(selected.Preset=="stardew"||selected.Preset=="noita")bar.Children.Add(map);
+        map=AppWindow.Button("世界地图",false,OpenMap);
+        if(selected.Preset=="noita")bar.Children.Add(map);
         bar.Children.Add(AppWindow.Button("刷新",false,LoadVersion));
         profiles.ItemsSource=slots.Select((g,i)=>new {Game=g,ChecklistSlot=g.Preset=="celeste"?g.SlotName.Split('.')[0]:(i+1).ToString(),SlotName=g.SlotName??g.Name}).ToList();
         profiles.SelectionChanged+=(s,e)=>{
@@ -97,17 +101,8 @@ internal sealed class Explorer:Window {
         };
         items.SelectionChanged+=(s,e)=>{
             var row=items.SelectedItem as ExploreRow;
-            Part<Border>("Inspector").Visibility=row==null||row.Npc!=null||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
+            Part<Border>("Inspector").Visibility=row==null||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=row==null?"":row.Extra;
-        };
-        items.PreviewMouseLeftButtonUp+=(s,e)=>{
-            var element=e.OriginalSource as FrameworkElement;
-            var row=element==null?null:element.DataContext as ExploreRow;
-            if(row!=null&&row.Npc!=null)ValleyMap.Detail(this,farm,row.Npc,farm.Season,farm.Day,farm.Rain);
-        };
-        items.KeyDown+=(s,e)=>{
-            var row=items.SelectedItem as ExploreRow;
-            if(e.Key==System.Windows.Input.Key.Enter&&row!=null&&row.Npc!=null)ValleyMap.Detail(this,farm,row.Npc,farm.Season,farm.Day,farm.Rain);
         };
         Loaded+=(s,e)=>{profiles.SelectedIndex=slots.IndexOf(selected);search.Focus();};
         Closed+=(s,e)=>{request++;if(atlas!=null)atlas.Close();};
@@ -116,7 +111,7 @@ internal sealed class Explorer:Window {
         if(atlas!=null){atlas.Activate();return;}
         var choice=versions.SelectedItem as VersionChoice;
         if(slot.Preset=="noita")atlas=new NoitaMap(this,slot,choice==null||choice.Path==null?null:BackupEntry.Read(choice.Path));
-        else if(farm!=null)atlas=new ValleyMap(this,farm,choice.Label);
+
         if(atlas==null)return;
         atlas.Closed+=(s,e)=>atlas=null;
         atlas.Show();
@@ -126,7 +121,7 @@ internal sealed class Explorer:Window {
         if(atlas!=null)atlas.Close();
         var game=slot;
         var choice=versions.SelectedItem as VersionChoice;
-        rows.Clear();categories.ItemsSource=null;farm=null;search.Clear();mode=0;
+        rows.Clear();categories.ItemsSource=null;search.Clear();mode=0;
         map.IsEnabled=game.Preset=="noita";
         Part<TextBlock>("Total").Text="—";
         Part<TextBlock>("VersionTitle").Text=game.Name+(choice==null?"":"  ·  "+choice.Description);
@@ -136,18 +131,12 @@ internal sealed class Explorer:Window {
         empty.Text=choice==null?"这个槽位暂无存档":"正在读取…";
         if(choice==null)return;
         try{
-            ValleyFarm parsed=null;
-            Func<string,List<ExploreRow>> parse=path=>{
-                if(game.Preset!="stardew")return OtherChecklists.Read(game,path).ToList();
-                parsed=new ValleyFarm(game,path);return parsed.Rows;
-            };
+            Func<string,List<ExploreRow>> parse=path=>OtherChecklists.Read(game,path).ToList();
             var data=await Task.Run(()=>choice.Path==null?parse(choice.Root):SnapshotData.Read(choice.Path,root=>parse(System.IO.Path.Combine(root,"data"))));
             if(id!=request)return;
-            farm=parsed;
-            if(farm!=null){rows.AddRange(farm.People());map.IsEnabled=true;}
             rows.AddRange(data);
-            Part<TextBlock>("Total").Text=farm==null?rows.Count+" 项":farm.Date;
-            Part<TextBlock>("Hint").Text=farm==null?"仅显示此版本中的记录。选择条目查看补充信息。":"点击村民查看礼物偏好、生日和行程。地图可预览四季日程。";
+            Part<TextBlock>("Total").Text=rows.Count+" 项";
+            Part<TextBlock>("Hint").Text="仅显示此版本中的记录。选择条目查看补充信息。";
             var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=g.Any(x=>x.Done==false)&&g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
             categories.ItemsSource=groups;
             if(groups.Count>0)categories.SelectedIndex=0;else empty.Text="这个版本没有可展示的记录";
