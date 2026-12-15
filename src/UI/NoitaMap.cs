@@ -28,7 +28,7 @@ internal class NoitaMap:Window {
         }catch(IOException){}catch(XmlException){}catch(UnauthorizedAccessException){}
         return false;
     }
-    public NoitaMap(AppWindow owner,Game game,BackupEntry backup,Viewport resume=null){
+    public NoitaMap(Window owner,Game game,BackupEntry backup,Viewport resume=null){
         Slot=game.Vault;Backup=backup==null?null:backup.Path;
         Title="Noita · 世界地图  /  "+(backup==null?game.SlotName:backup.Caption);
         MapChrome.Install(this);FontSize=15;Icon=owner.Icon;Width=1050;Height=720;MinWidth=680;MinHeight=450;

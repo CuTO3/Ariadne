@@ -87,3 +87,19 @@ python ops/import-hallownest.py "F:\SteamLibrary\steamapps\common\Hollow Knight"
 ```
 
 生成的 `var/cache/Hallownest` 仅保留在本机。没有缓存时仍可使用清单、进度和地图。
+
+## 其他游戏的探索清单
+
+在「存档信息 → 探索清单」查看当前进度，或双击历史备份选择「备份清单」。切换槽位和备份会重读该版本，关闭旧地图。记录类栏目只统计存档中存在的条目。
+
+- 星露谷物语可查看村民、技能、垂钓、出货及配方。点击村民或地图头像查看生日、关系、送礼次数、可搜索的礼物偏好和当天行程。地图默认使用存档日期与天气、中午 12 点，时间条步长 10 分钟。切换季节、日期、天气只用于预览，关系和事件仍取自所选版本。室外按地图区域估算，室内标注建筑。日程通常记录出发时间和目标位置，无法反映在途、随机分支、临时活动或模组变化。
+- 蔚蓝显示原版章节、草莓、磁带与水晶之心。带模组附加文件的槽位在清单中只读，仍受原有备份限制。
+- Noita 显示法杖、法术、天赋、击杀和世界地图。杀戮尖塔系列按版本展示角色、已见图鉴、选牌或敌人战绩。密教模拟器展示桌面、行动和限时卡牌。缺少本机翻译时保留原名或 ID。
+
+星露谷地图和人物头像由本机游戏生成，缓存位于 `var/cache/Stardew`，不随 Git 提交。新电脑上在项目根目录用 PowerShell 7 运行以下命令，将路径改为本机安装位置。
+
+```powershell
+pwsh -File ops/import-valley-art.ps1 "F:\SteamLibrary\steamapps\common\Stardew Valley"
+```
+
+日程与喜好表已嵌入程序。若游戏数据更新，维护者可使用同一安装路径运行 `ops/import-valley-schedules.ps1`，检查生成的三张 TSV 后重新编译。规则参考 [日程数据](https://stardewvalleywiki.com/Modding:Schedule_data) 和 [礼物偏好](https://stardewvalleywiki.com/Modding:Gift_taste_data)。

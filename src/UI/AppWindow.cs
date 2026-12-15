@@ -125,7 +125,10 @@ public partial class AppWindow : Window {
         liveDetails=(Button)body.FindName("FieldsButton");liveDetails.Click+=(s,e)=>ShowDetails(false);
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
         silkButton=Button("探索清单",true,()=>{
-            if(Current!=null&&Current.Preset=="noita")Track(new NoitaMap(this,Current,null));
+            if(Explorer.Supports(LibraryGame)){
+                var available=Explorer.Profiles(LibraryGame,slotList.Items.Cast<Game>().ToList());
+                if(available.Count>0)Track(new Explorer(this,available,Current??available[0],null));
+            }
             else ShowSilkChecklist(false);
         });
         infoActions.Children.Add(silkButton);
@@ -202,9 +205,9 @@ public partial class AppWindow : Window {
         restore.IsEnabled=history.SelectedItem!=null;
         bool noita=LibraryGame!=null&&LibraryGame.Preset=="noita";
         bool hallownest=LibraryGame!=null&&LibraryGame.Preset==VanillaSlots.HollowKnight;
-        silkButton.Content=noita?"世界地图":"探索清单";
-        silkButton.Visibility=hallownest||noita||LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
-        silkButton.IsEnabled=g!=null&&(g.Live||noita);
+        silkButton.Content="探索清单";
+        silkButton.Visibility=hallownest||Explorer.Supports(LibraryGame)||LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        silkButton.IsEnabled=g!=null&&(g.Live||noita)||LibraryGame!=null&&LibraryGame.Preset==VanillaSlots.Celeste&&Explorer.Profiles(LibraryGame,new List<Game>()).Count>0;
         liveDetails.IsEnabled=g!=null&&g.Live||slotList.Items.Cast<Game>().Any(x=>x.Live);
         LoadInfo(g);
         backup.IsEnabled=g!=null&&g.Live;
@@ -380,6 +383,7 @@ public partial class AppWindow : Window {
             details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,0)});
             var tools=new WrapPanel();
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
+            if(Explorer.Supports(game))tools.Children.Add(Button("备份清单",false,()=>Track(new Explorer(this,slotList.Items.Cast<Game>().ToList(),game,entry.Path))));
             if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong"||game.Preset==VanillaSlots.HollowKnight)tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
             bool asFiles=LibraryGame.ExportAsFiles;
@@ -528,7 +532,7 @@ public partial class AppWindow : Window {
         section("选择游戏与档案","先选游戏，再点左侧槽位。中间显示当前进度，右侧列出该槽位的备份。杀戮尖塔 2 的原版和 Mod 版请分别选择对应的游戏预设。");
         section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「储存」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
-        section("备份设置","双击备份或按 F2，修改备注、查看详情、导出备份、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
+        section("备份设置","双击备份或按 F2，修改备注、查看详情、导出备份、打开文件夹或删除备份。支持探索清单的游戏还可查看该版本的进度。");
         section("自定义信息","点击「存档信息」右侧的字段图标，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
         section("找不到存档时","先在游戏中保存一次。在「设置 → 储存」更改存档位置，再点击问号右侧的刷新图标。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
