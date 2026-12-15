@@ -136,10 +136,24 @@ public partial class AppWindow {
             center.Children.Add(b);
         };
         add("进入存档库",()=>ShowLanding(false));add("设置",GlobalSettings);add("使用教程",ShowGuide);add("退出",Close);
-        landing.Children.Add(new Viewbox{Child=center,StretchDirection=StretchDirection.DownOnly,Margin=new Thickness(0,64,0,38)});
+        var standard=new Viewbox{Child=center,StretchDirection=StretchDirection.DownOnly,Margin=new Thickness(0,64,0,38)};
+        standard.SetResourceReference(VisibilityProperty,"StandardHome");landing.Children.Add(standard);
+        var farmMenu=FarmTheme.Home(()=>ShowLanding(false),GlobalSettings,ShowGuide,Close);
+        farmMenu.SetResourceReference(VisibilityProperty,"FarmHome");landing.Children.Add(farmMenu);
         var home=(Button)body.FindName("HomeLink");home.Click+=(s,e)=>ShowLanding(true);
         PreviewKeyDown+=(s,e)=>{
             if(settings!=null||landing.Visibility!=Visibility.Visible)return;
+            if(farmMenu.IsVisible){
+                if(e.Key==Key.Left||e.Key==Key.Right||e.Key==Key.Up||e.Key==Key.Down){
+                    bool back=e.Key==Key.Left||e.Key==Key.Up;
+                    var buttons=(StackPanel)farmMenu.Tag;
+                    int index=buttons.Children.IndexOf(Keyboard.FocusedElement as UIElement);
+                    int count=buttons.Children.Count;
+                    buttons.Children[index<0?(back?count-1:0):(index+count+(back?-1:1))%count].Focus();
+                    e.Handled=true;
+                }
+                return;
+            }
             if(e.Key==Key.Up||e.Key==Key.Down){
                 int index=Keyboard.FocusedElement is UIElement?center.Children.IndexOf((UIElement)Keyboard.FocusedElement):0;
                 int next=index+(e.Key==Key.Up?-1:1);

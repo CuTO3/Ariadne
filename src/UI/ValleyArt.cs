@@ -146,6 +146,68 @@ internal static class ValleyArt {
         if(String.Equals(npc,"Leo",StringComparison.OrdinalIgnoreCase))return Image("ParrotBoy");
         return residents.ContainsKey(npc??"")?Image(npc):null;
     }
+    // The game's sheets use different cell strides. Only show the front
+    // frame of hats and clothing, and the menu frame of each tool.
+    public static ImageSource Item(string texture,int index){
+        if(index<0)return null;
+        string path=String.IsNullOrEmpty(texture)?"Maps/springobjects":texture.Replace('\\','/');
+        string id=path+"#"+index;
+        ImageSource found;
+        if(images.TryGetValue(id,out found))return found;
+        string[] spec=path.Split(':');
+        int strideX=16,strideY=16,width=16,height=16,offsetY=0;
+        bool furniture=false;
+        switch(spec[0].ToLowerInvariant()){
+            case "maps/springobjects":
+            case "tilesheets/objects_2":
+            case "tilesheets/tools":
+            case "tilesheets/weapons":break;
+            case "tilesheets/craftables":strideY=height=32;break;
+            case "characters/farmer/hats":strideX=width=height=20;strideY=80;break;
+            case "characters/farmer/shirts":strideX=width=height=8;strideY=32;break;
+            case "characters/farmer/pants":strideX=192;strideY=688;offsetY=16;break;
+            case "tilesheets/freecactuses":
+            case "tilesheets/furniture":
+            case "tilesheets/furniture_2":
+            case "tilesheets/furniture_3":
+            case "tilesheets/joja_furniture":
+            case "tilesheets/junimo_furniture":
+            case "tilesheets/retro_furniture":
+            case "tilesheets/wizard_furniture":
+            case "tilesheets/mannequin_furniture":furniture=true;break;
+            default:return null;
+        }
+        if(furniture&&spec.Length>1){
+            var cells=spec[1].Split('x');
+            int w,h;
+            if(cells.Length!=2||!int.TryParse(cells[0],out w)||!int.TryParse(cells[1],out h)||w<1||h<1||w>128||h>128)return null;
+            width=16*w;height=16*h;
+        }
+        var sheet=Image("atlas-"+Path.GetFileName(spec[0])) as BitmapSource;
+        if(sheet==null)return null;
+        // The right half of the shirts sheet holds dye masks.
+        int columns=sheet.PixelWidth/strideX/(strideX==8?2:1);
+        if(columns==0||index/columns>sheet.PixelHeight/strideY)return null;
+        int x=index%columns*strideX,y=index/columns*strideY+offsetY;
+        if(x+width>sheet.PixelWidth||y+height>sheet.PixelHeight)return null;
+        var icon=new CroppedBitmap(sheet,new Int32Rect(x,y,width,height));
+        icon.Freeze();
+        if(strideX==8){
+            var mask=new CroppedBitmap(sheet,new Int32Rect(x+sheet.PixelWidth/2,y,width,height));
+            var layer=new DrawingVisual();
+            var bounds=new Rect(0,0,width,height);
+            using(var dc=layer.RenderOpen()){dc.DrawImage(icon,bounds);dc.DrawImage(mask,bounds);}
+            var shirt=new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
+            shirt.Render(layer);shirt.Freeze();images[id]=shirt;return shirt;
+        }
+        images[id]=icon;return icon;
+    }
+    internal static ImageSource Sprite(string atlas,int x,int y,int w,int h){
+        var source=Image("atlas-"+atlas) as BitmapSource;
+        if(source==null||x+w>source.PixelWidth||y+h>source.PixelHeight)return null;
+        var image=new CroppedBitmap(source,new Int32Rect(x,y,w,h));
+        image.Freeze();return image;
+    }
     static ImageSource Image(string key){
         ImageSource image;
         if(images.TryGetValue(key,out image))return image;

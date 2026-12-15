@@ -35,6 +35,8 @@ function Export-ValleySprite($asset,$name,$width,$height){
         $w=$r.ReadInt32()
         $h=$r.ReadInt32()
         [void]$r.ReadInt32()
+        if(!$width){$width=$w}
+        if(!$height){$height=$h}
         if($format -ne 0 -or $w -lt $width -or $h -lt $height -or $r.ReadInt32() -ne $w*$h*4){throw "Unexpected texture $asset"}
         $bytes=$r.ReadBytes($w*$h*4)
         if($bytes.Length -ne $w*$h*4){throw "Incomplete texture $asset"}
@@ -70,4 +72,16 @@ foreach($npc in Get-ChildItem "$d/Content/Portraits" -Filter '*.xnb'){
         Export-ValleySprite "Portraits/$($npc.BaseName)" $npc.BaseName 64 64
     }
 }
-Write-Host "Cached valley maps and portraits in $cache"
+$atlases=@(
+    'Minigames/treestrip','Minigames/Intro','Minigames/TitleButtons','LooseSprites/Cursors','LooseSprites/Cursors_1_6','Minigames/Clouds',
+    'Maps/springobjects','TileSheets/Objects_2','TileSheets/Craftables','TileSheets/weapons',
+    'Characters/Farmer/hats','Characters/Farmer/shirts','Characters/Farmer/pants','TileSheets/tools',
+    'TileSheets/FreeCactuses','TileSheets/furniture','TileSheets/furniture_2','TileSheets/furniture_3','TileSheets/joja_furniture',
+    'TileSheets/junimo_furniture','TileSheets/retro_furniture','TileSheets/wizard_furniture','TileSheets/mannequin_furniture'
+)
+foreach($atlas in $atlases){
+    if(Test-Path -LiteralPath "$d/Content/$atlas.xnb"){
+        Export-ValleySprite $atlas ("atlas-"+[IO.Path]::GetFileName($atlas)) 0 0
+    }
+}
+Write-Host "Cached valley maps, portraits and item sprites in $cache"

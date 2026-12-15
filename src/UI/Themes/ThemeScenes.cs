@@ -6,6 +6,7 @@ internal static class ThemeScenes {
     static readonly string[] hollow={"素夜","虚空","畸芽","钢铁","海湾","圣堡","幽雾"};
     internal const string Snow="极夜雪原",Mine="翠晶矿洞",Lava="熔岩深窟";
     static readonly string[] noita={"星夜山谷",Snow,Mine,Lava};
+    static readonly string[] farm={"晴日牧场"};
     static readonly string[] spire={"暮色塔城"};
 
     static string[] Choices(string theme){
@@ -13,6 +14,7 @@ internal static class ThemeScenes {
             case "light": return light;
             case "noita": return noita;
             case "spire": return spire;
+            case "stardew": return farm;
             default: return hollow;
         }
     }

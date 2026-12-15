@@ -27,12 +27,12 @@ function Luminance([string]$hex) {
     return $sum
 }
 $rows=[regex]::Matches($source,'(?:case "(\w+)"|default):palette="([0-9A-F ]+)"')
-if($rows.Count -ne 4){throw "Expected four journal palettes"}
+if($rows.Count -ne 5){throw "Expected five journal palettes"}
 $seen=@()
 foreach($row in $rows){
     $name=$row.Groups[1].Value
     if(!$name){$name='hollow'}
-    if($name -cin $seen -or $name -cnotin @('light','hollow','spire','noita')){throw "Invalid theme $name"}
+    if($name -cin $seen -or $name -cnotin @('light','hollow','spire','noita','stardew')){throw "Invalid theme $name"}
     $seen+=$name
     $colors=$row.Groups[2].Value.Split(' ')
     if($colors.Count -ne $tokens.Count){throw "Missing palette value in $name"}

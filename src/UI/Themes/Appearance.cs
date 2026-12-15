@@ -12,7 +12,7 @@ internal static partial class Appearance {
     static readonly Dictionary<string,string> dark=new Dictionary<string,string>();
     internal static bool Night;
     internal static string Theme="hollow";
-    internal static bool Special {get{return Theme=="noita"||Theme=="spire";}}
+    internal static bool Special {get{return Theme=="noita"||Theme=="spire"||Theme=="stardew";}}
     static string path;
     static string scenePath;
     internal static string Scene="素夜";
@@ -108,7 +108,8 @@ internal static partial class Appearance {
             var paint=(SolidColorBrush)Ink(pair.Key);
             if(paint.IsFrozen)shared[pair.Key]=paint=paint.Clone();
             string color=night?pair.Value:pair.Key;
-            if(Special){
+            if(Theme=="stardew")color=FarmTheme.ColorFor(pair.Value);
+            else if(Special){
                 bool blue=Theme=="spire";
                 if(!blue&&color=="#F5F1E7")color="#EAE7F1";
                 switch(color){
@@ -124,11 +125,14 @@ internal static partial class Appearance {
             res["Theme"+pair.Key.Substring(1)]=paint.Clone();
         }
         bool spire=Theme=="spire";
-        bool pixel=Theme=="noita";
+        bool farm=Theme=="stardew";
+        res["FarmHome"]=farm?Visibility.Visible:Visibility.Collapsed;
+        res["StandardHome"]=farm?Visibility.Collapsed:Visibility.Visible;
+        bool pixel=Theme=="noita"||farm;
         NoitaTheme.SetMetrics(res,pixel);
         res["DefaultThumb"]=Special?Visibility.Collapsed:Visibility.Visible;
         res["SpireThumb"]=spire?Visibility.Visible:Visibility.Collapsed;
-        res["PixelThumb"]=Theme=="noita"?Visibility.Visible:Visibility.Collapsed;
+        res["PixelThumb"]=pixel?Visibility.Visible:Visibility.Collapsed;
         res["DarkArt"]=night?Visibility.Visible:Visibility.Collapsed;
         res["ClassicTitle"]=Special?Visibility.Collapsed:Visibility.Visible;
         res["GameTitleArt"]=Special?Visibility.Visible:Visibility.Collapsed;
@@ -141,7 +145,7 @@ internal static partial class Appearance {
         res["PanelFill"]=night?(Brush)new SolidColorBrush(Color.FromArgb(105,0,0,3)):(Brush)res["ThemeFFFFFF"];
         res["Selection"]=night?(Brush)new LinearGradientBrush(new GradientStopCollection{
             new GradientStop(Colors.Transparent,0),new GradientStop(Color.FromArgb(56,226,226,234),.45),new GradientStop(Colors.Transparent,1)},0):(Brush)res["ThemeE5F0FF"];
-        if(Special){
+        if(Special&&!farm){
             res["PanelFill"]=spire?Ink("#FFFFFF"):new SolidColorBrush(Parse("#D2161526"));
             res["PanelEdge"]=new Thickness(spire?2:1);
             res["PanelRadius"]=new CornerRadius(spire?9:0);
@@ -160,7 +164,8 @@ internal static partial class Appearance {
         res["PrimaryInk"]=Brushes.White;
         res["PrimaryFill"]=night?res["Theme007AFF"]:new SolidColorBrush(Parse("#245D89"));
         res["SecondaryFill"]=night?res["ThemeE8EBF0"]:new SolidColorBrush(Parse("#EDFFFFFF"));
-        if(Special)res["ActionTemplate"]=GameThemes.Buttons(spire);
+        if(farm)FarmTheme.Apply(res);
+        else if(Special)res["ActionTemplate"]=GameThemes.Buttons(spire);
         else res["ActionTemplate"]=res[night?"NightButton":"DayButton"];
         res[SystemColors.WindowBrushKey]=res["ThemeFFFFFF"];
         res[SystemColors.WindowTextBrushKey]=res["Theme1D1D1F"];
@@ -182,7 +187,7 @@ internal static partial class Appearance {
             }
             drawing.Freeze();
             var plain=new LinearGradientBrush(Parse("#06070C"),Parse("#131A29"),90);
-            if(illustration==null)illustration=Special?GameThemes.Art(Theme=="spire",Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
+            if(illustration==null)illustration=Theme=="stardew"?FarmTheme.LandscapeBrush:Special?GameThemes.Art(Theme=="spire",Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
             var processed=Process(illustration);
             res["HomeScene"]=processed;
             if(!Night){
@@ -210,7 +215,7 @@ internal static partial class Appearance {
         }
     }
     internal static void LoadProfile(VideoProfile v){
-        Theme=v.Theme=="light"||v.Theme=="spire"||v.Theme=="noita"?v.Theme:"hollow";
+        Theme=v.Theme=="light"||v.Theme=="spire"||v.Theme=="noita"||v.Theme=="stardew"?v.Theme:"hollow";
         string scene=ThemeScenes.Resolve(Theme,v.Scene);
         if(Scene!=scene)illustration=null;
         Scene=scene;Frost=Math.Max(0,Math.Min(100,v.Frost));Blur=Math.Max(0,Math.Min(32,v.Blur));
