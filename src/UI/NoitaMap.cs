@@ -14,6 +14,27 @@ using System.Globalization;
 internal class NoitaMap:Window {
     internal string Slot,Backup;
     internal readonly Func<Viewport> CaptureView;
+    static string RegionName(string id){
+        switch(id){
+            case "mountain tree":return "巨树";
+            case "mountain top":return "山顶";
+            case "coalmine":return "矿井";
+            case "excavationsite":return "煤矿";
+            case "snowcave":return "积雪深渊";
+            case "snowcastle":return "希西基地";
+            case "rainforest":return "地下丛林";
+            case "vault":return "金库";
+            case "crypt":return "艺术神殿";
+            case "lavalake":return "熔岩湖";
+            case "desert":return "沙漠";
+            case "lake":return "湖泊";
+            case "fungicave":return "真菌洞穴";
+            case "sandcave":return "沙穴";
+            case "pyramid":return "金字塔";
+            case "wizardcave":return "巫师巢穴";
+            default:return null;
+        }
+    }
     static bool Player(Stream input,out double x,out double y){
         x=y=0;
         try{
@@ -54,7 +75,9 @@ internal class NoitaMap:Window {
         text(backup==null?"当前存档":backup.Caption,15);
         var seedPanel=new StackPanel();
         side.Children.Add(seedPanel);
-        text("普通世界参考图 · 地形因种子而异。平行世界坐标折回主世界。",13);
+        var terrainStatus=new TextBlock{Text="正在加载地形…",FontSize=14,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,0)};
+        terrainStatus.SetResourceReference(TextBlock.ForegroundProperty,"MapTitle");side.Children.Add(terrainStatus);
+        text("普通世界 · 参考种子 78633191\n地形随种子变化，平行世界折回主世界。",13);
         var ornament=new Image{Height=18,Stretch=Stretch.Uniform,IsHitTestVisible=false};
         ornament.SetResourceReference(Image.SourceProperty,"HollowTop");
         ornament.SetResourceReference(VisibilityProperty,"NightOnly");side.Children.Add(ornament);
@@ -92,6 +115,14 @@ internal class NoitaMap:Window {
         foreach(var name in shapes.Select(path=>(string)path.ToolTip).Distinct().OrderBy(n=>n))regions.Items.Add(name);
         regions.SelectedIndex=0;
         string region=null;
+        var terrain=new NoitaTerrain(this,view,transform,terrainStatus);
+        map.Children.Add(terrain);
+        Button switchMap=null;
+        switchMap=AppWindow.Button("查看区域示意图",false,()=>{
+            terrain.Toggle();
+            switchMap.Content=terrain.Visibility==Visibility.Visible?"查看区域示意图":"查看实景地图";
+        });
+        side.Children.Insert(side.Children.IndexOf(terrainStatus)+1,switchMap);
         foreach(object[] p in (object[])data[1])places.Add(Tuple.Create((int)p[0]+1,(string)p[1],new Point((Convert.ToDouble(p[2])/512+35)*40,(Convert.ToDouble(p[3])/512+62)*40)));
         double x=0,y=0;Point start=new Point(1430,2500);
         string seed=null;
@@ -153,16 +184,37 @@ internal class NoitaMap:Window {
                     var local=new Point(p.Item3.X/40,(p.Item3.Y-1920)/40);
                     if(p.Item1==4?p.Item2!=region:!shapes.Any(path=>path.Visibility==Visibility.Visible&&path.Data.FillContains(local)))continue;
                 }
-                if(!layers.Includes(p.Item1)||p.Item2.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
-                var row=new System.Collections.Generic.KeyValuePair<string,Point>(p.Item2,p.Item3);list.Items.Add(row);
+                var translated=p.Item1==4?RegionName(p.Item2):null;
+                string title=translated==null?p.Item2:translated+" · "+p.Item2;
+                if(!layers.Includes(p.Item1)||title.IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
+                var row=new System.Collections.Generic.KeyValuePair<string,Point>(title,p.Item3);list.Items.Add(row);
 
-                var dot=new System.Windows.Shapes.Ellipse{Width=20,Height=20,Stroke=Brushes.Black,StrokeThickness=2,Cursor=Cursors.Hand,ToolTip=p.Item2,Fill=new Brush[]{null,Brushes.Gold,Brushes.Salmon,Brushes.LightSkyBlue,Brushes.White,Brushes.SpringGreen}[p.Item1]};
-                Canvas.SetLeft(dot,p.Item3.X-10);Canvas.SetTop(dot,p.Item3.Y-10);pins.Children.Add(dot);
+                FrameworkElement dot;
+                if(p.Item1==4){
+                    if(translated==null&&region==null&&String.IsNullOrWhiteSpace(search.Text))continue;
+                    var label=new TextBlock{Text=translated??p.Item2,FontSize=13,Foreground=Brushes.White,FontWeight=FontWeights.Bold};
+                    dot=new Border{Child=label,Background=new SolidColorBrush(Color.FromArgb(165,16,11,24)),Padding=new Thickness(4,1,4,1)};
+                }else{
+                    int size=p.Item1==5?18:13;
+                    dot=new System.Windows.Shapes.Ellipse{Width=size,Height=size,Stroke=Brushes.Black,StrokeThickness=2,
+                        Fill=new Brush[]{null,Brushes.Gold,Brushes.Salmon,Brushes.LightSkyBlue,Brushes.White,Brushes.SpringGreen}[p.Item1]};
+                }
+                dot.ToolTip=title;dot.Cursor=Cursors.Hand;
+                dot.RenderTransformOrigin=new Point(.5,.5);
+                dot.RenderTransform=new ScaleTransform(1/transform.ScaleX,1/transform.ScaleY);
+                dot.Measure(new Size(double.PositiveInfinity,double.PositiveInfinity));
+                Canvas.SetLeft(dot,p.Item3.X-dot.DesiredSize.Width/2);Canvas.SetTop(dot,p.Item3.Y-dot.DesiredSize.Height/2);pins.Children.Add(dot);
                 dot.MouseLeftButtonDown+=(s,e)=>{e.Handled=true;list.SelectedItem=row;list.ScrollIntoView(row);};
             }
         };
         list.SelectionChanged+=(s,e)=>{if(list.SelectedIndex<0)return;var p=((System.Collections.Generic.KeyValuePair<string,Point>)list.SelectedItem).Value;
             Canvas.SetLeft(ring,p.X-21);Canvas.SetTop(ring,p.Y-21);ring.Visibility=Visibility.Visible;center(p);};
+        transform.Changed+=(s,e)=>{
+            foreach(FrameworkElement pin in pins.Children){
+                pin.RenderTransform=new ScaleTransform(1/transform.ScaleX,1/transform.ScaleY);
+                pin.Visibility=pin is Border&&transform.ScaleX<.55&&region==null&&String.IsNullOrWhiteSpace(search.Text)?Visibility.Hidden:Visibility.Visible;
+            }
+        };
         layers.Changed=refresh;search.TextChanged+=(s,e)=>refresh();refresh();
         Action reset=()=>{transform.ScaleX=transform.ScaleY=Math.Max(.1,view.ActualWidth/2800);center(new Point(1400,2880));};
         regions.SelectionChanged+=(s,e)=>{
@@ -185,11 +237,11 @@ internal class NoitaMap:Window {
             if(resume==null){center(start);return;}
             if(resume.Region!=null&&regions.Items.Contains(resume.Region))regions.SelectedItem=resume.Region;
             layers.Select(resume.Filter,resume.Layers);search.Text=resume.Search??"";
-            transform.ScaleX=transform.ScaleY=Math.Max(.06,Math.Min(4,resume.Scale));view.UpdateLayout();
+            transform.ScaleX=transform.ScaleY=Math.Max(.06,Math.Min(12.8,resume.Scale));view.UpdateLayout();
             view.ScrollToHorizontalOffset(resume.X);view.ScrollToVerticalOffset(resume.Y);
         };
         view.PreviewMouseWheel+=(s,e)=>{var pos=e.GetPosition(map);var mouse=e.GetPosition(view);
-            double z=Math.Min(4,Math.Max(.06,transform.ScaleX*(e.Delta>0?1.25:.8)));transform.ScaleX=transform.ScaleY=z;view.UpdateLayout();
+            double z=Math.Min(12.8,Math.Max(.06,transform.ScaleX*(e.Delta>0?1.25:.8)));transform.ScaleX=transform.ScaleY=z;view.UpdateLayout();
             view.ScrollToHorizontalOffset(pos.X*z-mouse.X);view.ScrollToVerticalOffset(pos.Y*z-mouse.Y);e.Handled=true;};
         Point drag=new Point();
         map.MouseLeftButtonDown+=(s,e)=>{drag=e.GetPosition(view);drag.Offset(view.HorizontalOffset,view.VerticalOffset);map.CaptureMouse();};
