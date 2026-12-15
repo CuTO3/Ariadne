@@ -126,6 +126,7 @@ public partial class AppWindow : Window {
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
         silkButton=Button("探索清单",true,()=>{
             if(Current!=null&&Current.Preset=="noita")Track(new NoitaMap(this,Current,null));
+            else if(Current!=null&&Current.Preset==VanillaSlots.HollowKnight)Track(new HallownestMap(this,Current,null));
             else ShowSilkChecklist(false);
         });
         infoActions.Children.Add(silkButton);
@@ -201,8 +202,9 @@ public partial class AppWindow : Window {
         empty.Visibility=history.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
         restore.IsEnabled=history.SelectedItem!=null;
         bool noita=LibraryGame!=null&&LibraryGame.Preset=="noita";
-        silkButton.Content=noita?"世界地图":"探索清单";
-        silkButton.Visibility=noita||LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
+        bool hallownest=LibraryGame!=null&&LibraryGame.Preset==VanillaSlots.HollowKnight;
+        silkButton.Content=hallownest?"圣巢地图":noita?"世界地图":"探索清单";
+        silkButton.Visibility=hallownest||noita||LibraryGame!=null&&LibraryGame.Preset=="silksong"?Visibility.Visible:Visibility.Collapsed;
         silkButton.IsEnabled=g!=null&&(g.Live||noita);
         liveDetails.IsEnabled=g!=null&&g.Live||slotList.Items.Cast<Game>().Any(x=>x.Live);
         LoadInfo(g);
@@ -379,6 +381,7 @@ public partial class AppWindow : Window {
             details.Children.Add(new TextBlock{Text=entry.Details+"  ·  "+entry.Kind,Foreground=Brush("#58677A"),Margin=new Thickness(0,6,0,0)});
             var tools=new WrapPanel();
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
+            if(game.Preset==VanillaSlots.HollowKnight)tools.Children.Add(Button("备份地图",false,()=>Track(new HallownestMap(this,game,entry))));
             if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong")tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
             bool asFiles=LibraryGame.ExportAsFiles;

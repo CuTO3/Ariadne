@@ -9,8 +9,16 @@ $controls=Read-UI 'MapChrome.xaml'
 $sidebar=Read-UI 'SilkMap.xaml'
 [xml]$dict=$controls
 [xml]$layout=$sidebar
-foreach($component in 'SilkMap.cs','NoitaMap.cs'){
+foreach($component in 'SilkMap.cs','NoitaMap.cs','HallownestMap.cs'){
     if((Read-UI $component) -notmatch 'MapChrome.Install\(this\)'){throw "$component lacks map resources"}
+}
+foreach($component in 'SilkMap.cs','HallownestMap.cs'){
+    $code=Read-UI $component
+    if(!$code.Contains('MapChrome.Sidebar(')){throw "$component lacks shared sidebar"}
+    foreach($match in [regex]::Matches($code,'bar.FindName\("([^"]+)"\)')){
+        $key=$match.Groups[1].Value
+        if($layout.SelectNodes("//*[@*[local-name()='Name']='$key']").Count -ne 1){throw "Missing $component control $key"}
+    }
 }
 foreach($part in 'PART_ContentHost','PART_Popup'){
     if($dict.SelectNodes("//*[@*[local-name()='Name']='$part']").Count -ne 1){throw "Missing $part"}

@@ -45,7 +45,9 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 
 - 只支持 Windows 本机 [Team Cherry 官方目录](https://www.hollowknight.com/help) `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight` 的原版主档。请先退出游戏，自动备份默认关闭。
 - 只显示当前存在、非空且名称严格为 `user1.dat` 至 `user4.dat` 的文件（[槽位依据](https://github.com/ArixAR/hollow-sync/blob/fbc6ba064f9f584b8b56e7a89fca73490915ee9f/src-tauri/src/save_manager.rs#L137)）。不读写相邻槽位、`.bak*` 文件或其他附属文件；检测到对应 [`userN.modded.json`](https://github.com/hk-modding/api/blob/2df238a0c188b6c0c55b2c5b3ea074f876a47aa3/Assembly-CSharp/Patches/GameManager.cs#L45) 时跳过该槽位。不能据此排除所有 Mod。
-- 存档作为不透明字节备份，不解密或判断进度和内容有效性。普通备份和独立 ZIP 均在备份目录中保存槽位名与 SHA-256 校验文件，恢复时必须匹配。不能跨槽位、跨游戏、拖入导入或重建已删除的主档；不支持 Mod、网络位置或其他平台，非标准布局可用自定义游戏单独管理。
+- 存档信息和地图只读解析当前主档或指定备份。地图按场景显示到访、绘制与幼虫救援记录，救援地点数与幼虫总数分开统计。重生标记指向对应房间或入口，位置为估算值。
+- 首次打开地图会下载 [Hollow Knight Wiki 高清底图](https://hollowknight.wiki/w/File:Clean_map_updated.png)，校验 SHA-256 后缓存到 `var/cache/Hallownest/world.png`。区域名使用英文，可用中文、英文或房间编号搜索。房间和点位坐标来自本机原版地图数据，见 `assets/maps/Hallownest.tsv`。
+- 备份保留原始字节，解析失败不影响备份。普通备份和独立 ZIP 均在备份目录中保存槽位名与 SHA-256 校验文件，恢复时必须匹配。不能跨槽位、跨游戏、拖入导入或重建已删除的主档；不支持 Mod、网络位置或其他平台，非标准布局可用自定义游戏单独管理。
 - PowerShell 7 脚本 `ops/validation/check-hollow-knight.ps1` 和 `ops/validation/check-save-zip.ps1` 仅使用合成文件，不读取真实存档。已做离线验证，未在 Windows 游戏实机上测试。
 
 ## 星露谷物语（Stardew Valley）
