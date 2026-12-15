@@ -53,16 +53,19 @@ public partial class AppWindow {
         var titles=new[]{"新建备份","刷新存档列表","打开设置"};
         var labels=new TextBlock[titles.Length];
         var hint=new TextBlock{TextAlignment=TextAlignment.Center,FontSize=15,Margin=new Thickness(4,12,4,12)};
-        const string idle="点击一项修改快捷键，仅在本窗口生效";
-        hint.Text=idle;
+        hint.Visibility=Visibility.Collapsed;
+        Action<string> feedback=text=>{
+            hint.Text=text;
+            hint.Visibility=String.IsNullOrEmpty(text)?Visibility.Collapsed:Visibility.Visible;
+        };
         Action<string[],string> save=(keys,message)=>{
             try{
                 ShortcutBindings.Save(AppPaths.Shortcuts,keys);
                 shortcutKeys=keys;UpdateRefreshHint();
                 for(int i=0;i<keys.Length;i++)labels[i].Text=keys[i];
-                hint.Text=message;
-            }catch(IOException){hint.Text="无法保存快捷键，已保留原设置";}
-             catch(UnauthorizedAccessException){hint.Text="配置目录不可写，已保留原设置";}
+                feedback(message);
+            }catch(IOException){feedback("无法保存快捷键，已保留原设置");}
+             catch(UnauthorizedAccessException){feedback("配置目录不可写，已保留原设置");}
         };
         for(int i=0;i<titles.Length;i++){
             int index=i;
@@ -72,21 +75,21 @@ public partial class AppWindow {
             line.Children.Add(new TextBlock{Text=titles[i],FontWeight=FontWeights.SemiBold});
             Button button=null;
             Action cancel=()=>{
-                recordShortcut=null;label.Text=shortcutKeys[index];hint.Text=idle;
+                recordShortcut=null;label.Text=shortcutKeys[index];feedback("");
             };
             button=Choice(titles[i],()=>{
                 if(!button.IsKeyboardFocused&&!button.Focus())return;
                 label.Text="请按键…";
-                hint.Text="Ctrl 或 Ctrl+Shift 加字母、Ctrl+, 或功能键，Esc 取消";
+                feedback("Ctrl 或 Ctrl+Shift 加字母、Ctrl+, 或功能键，Esc 取消");
                 recordShortcut=e=>{
                     if(e.Key==Key.System||e.Key==Key.Tab||e.Key==Key.ImeProcessed)return;
                     e.Handled=true;
                     if(e.IsRepeat||e.Key==Key.LeftCtrl||e.Key==Key.RightCtrl||e.Key==Key.LeftShift||e.Key==Key.RightShift)return;
                     if(e.Key==Key.Escape){cancel();return;}
                     string key=ShortcutName(e.Key);
-                    if(!ShortcutBindings.Supported(key)){hint.Text="该按键不可用，请换一个或按 Esc 取消";return;}
+                    if(!ShortcutBindings.Supported(key)){feedback("该按键不可用，请换一个或按 Esc 取消");return;}
                     int other=Array.IndexOf(shortcutKeys,key);
-                    if(other>=0&&other!=index){hint.Text=key+" 已用于「"+titles[other]+"」，请换一个或按 Esc 取消";return;}
+                    if(other>=0&&other!=index){feedback(key+" 已用于「"+titles[other]+"」，请换一个或按 Esc 取消");return;}
                     cancel();
                     if(other==index)return;
                     var keys=(string[])shortcutKeys.Clone();keys[index]=key;

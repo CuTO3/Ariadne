@@ -95,7 +95,7 @@ public partial class AppWindow {
             item.Width=540;item.FontSize=21;item.Height=50;item.Margin=new Thickness(0,2,0,6);
         }
     }
-    Button SettingRow(string title,string hint,Func<string> value,Action<int> change,Func<bool> canCycle=null){
+    Button SettingRow(string title,string hint,Func<string> value,Action<int> change,Func<bool> canCycle=null,Func<string> description=null){
         var label=new TextBlock{FontSize=19,VerticalAlignment=VerticalAlignment.Center};
         var row=new DockPanel{Width=500};
         DockPanel.SetDock(label,Dock.Right);row.Children.Add(label);
@@ -122,7 +122,7 @@ public partial class AppWindow {
             label.Text=value();
             System.Windows.Automation.AutomationProperties.SetName(button,title+" "+label.Text);
             button.IsEnabled=canCycle==null||canCycle();
-            note.Text=button.IsEnabled?hint:"当前主题仅有这一张背景。";
+            note.Text=button.IsEnabled?(description==null?hint:description()):"当前主题仅有这一张背景。";
             System.Windows.Automation.AutomationProperties.SetHelpText(button,note.Text);
         };
         button.Tag=refresh;
@@ -141,8 +141,16 @@ public partial class AppWindow {
         gamePreferences.Margin=new Thickness(0,0,0,8);
         rows.Children.Add(gamePreferences);
         Section(rows,"备份规则");
-        bool compressed=g.Compress;
-        var format=SettingRow("备份格式","仅影响新备份，每份 ZIP 单独校验。",()=>compressed?"独立 ZIP":"原文件",d=>compressed=!compressed);
+        var selected=g.Format;
+        var names=new[]{"源文件","ZIP","高效压缩"};
+        var descriptions=new[]{
+            "直接复制存档，不压缩。可直接查看文件，占用空间通常较大。",
+            "每份独立压成 ZIP，优先保证速度。恢复前自动校验并解压。",
+            "每份独立压成 ZIP，优先节省空间，压缩较慢。恢复前自动校验。"
+        };
+        var format=SettingRow("备份格式","",()=>names[(int)selected],
+            d=>selected=(BackupFormat)(((int)selected+d+names.Length)%names.Length),
+            description:()=>descriptions[(int)selected]);
         rows.Children.Add(format);
         Func<string,string,int,TextBox> input=(name,tip,value)=>{
             var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
@@ -187,20 +195,19 @@ public partial class AppWindow {
         Func<bool> save=null;
         leaveOptionPage=()=>{
             int interval,count;
-            if(compressed==g.Compress&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
+            if(selected==g.Format&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
                 int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
             var response=MessageBox.Show(this,"是否保存当前游戏的储存设置？","未保存的设置",
                 MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if(response==MessageBoxResult.Cancel)return false;
             if(response==MessageBoxResult.Yes)return save();
             // The game editor can be cancelled without rebuilding this page.
-            compressed=g.Compress;((Action)format.Tag)();
+            selected=g.Format;((Action)format.Tag)();
             minutes.Text=g.Minutes.ToString();formatInterval();
             keep.Text=g.RecoveryKeep.ToString();
             return true;
         };
         string directory=Current==null?g.Vault:Current.Vault;
-        if(g.Preset=="silksong")rows.Children.Add(new TextBlock{Text="仅备份槽位主存档，不复制游戏自带的恢复点。",TextAlignment=TextAlignment.Center,FontSize=14,Opacity=.8});
         var actions=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,8,0,0)};
         var open=Choice("打开备份目录",()=>{
             try{Directory.CreateDirectory(directory);System.Diagnostics.Process.Start(directory);}
@@ -212,11 +219,11 @@ public partial class AppWindow {
             if(!int.TryParse(intervalText(),out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
                 MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return false;
             }
-            int oldM=g.Minutes,oldR=g.RecoveryKeep;bool oldC=g.Compress;
-            if(m==oldM&&r==oldR&&compressed==oldC)return true;
-            g.Minutes=m;g.RecoveryKeep=r;g.Compress=compressed;
+            int oldM=g.Minutes,oldR=g.RecoveryKeep;var oldC=g.Format;
+            if(m==oldM&&r==oldR&&selected==oldC)return true;
+            g.Minutes=m;g.RecoveryKeep=r;g.Format=selected;
             try{SaveConfig(games);}
-            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Compress=oldC;MessageBox.Show(this,ex.Message);return false;}
+            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Format=oldC;MessageBox.Show(this,ex.Message);return false;}
             if(m!=oldM){
                 if(m>0)Schedule(g);
                 else due.Remove(g);

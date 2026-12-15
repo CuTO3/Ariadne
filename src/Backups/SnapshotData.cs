@@ -7,13 +7,13 @@ internal static class SnapshotData {
     static string Hash(Stream input){
         using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(input));
     }
-    public static void Pack(string root){
+    public static void Pack(string root,bool fast){
         string data=Path.Combine(root,"data"),zip=Path.Combine(root,"data.zip");
         string staging=Path.Combine(root,"payload");
         Directory.CreateDirectory(staging);
         string file=Path.Combine(staging,"data");
         if(File.Exists(data))File.Move(data,file);else Directory.Move(data,file);
-        ZipFile.CreateFromDirectory(staging,zip,CompressionLevel.Optimal,false);
+        ZipFile.CreateFromDirectory(staging,zip,fast?CompressionLevel.Fastest:CompressionLevel.Optimal,false);
         using(var input=File.OpenRead(zip))File.WriteAllText(zip+".sha256",Hash(input));
         // Validate against the staged originals before publishing the snapshot.
         using(var archive=ZipFile.OpenRead(zip)){

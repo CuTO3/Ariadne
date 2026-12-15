@@ -132,7 +132,7 @@ public static class SaveImport {
             if(target.Preset=="silksong"&&!File.Exists(Path.Combine(stage,"user"+target.Number+".dat")))
                 throw new IOException("缺少所选槽位的 user*.dat 主存档。");
             var source=new Game{Source=target.Folder?stage:Path.Combine(stage,"data"),Folder=target.Folder,
-                Compress=target.Compress,Vault=target.Vault,Number=target.Number,Preset=target.Preset};
+                Format=target.Format,Vault=target.Vault,Number=target.Number,Preset=target.Preset};
             Saves.Backup(source,"导入备份",Path.GetFileName(input));
             return target;
         }finally{if(Directory.Exists(temp))Directory.Delete(temp,true);}

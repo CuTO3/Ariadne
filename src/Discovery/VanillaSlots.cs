@@ -32,7 +32,7 @@ internal static class VanillaSlots {
             string name=MainFile(game,i);
             var slot=new Game{Preset=game.Preset,Name=game.Name+" · "+name,SlotName=name,Live=true,
                 Source=Path.Combine(game.Source,name),Vault=Path.Combine(game.Vault,Key(game,i)),
-                Compress=game.Compress,Minutes=game.Minutes,RecoveryKeep=game.RecoveryKeep};
+                Format=game.Format,Minutes=game.Minutes,RecoveryKeep=game.RecoveryKeep};
             try{RequireSlot(slot);result.Add(slot);}
             catch(IOException){}catch(UnauthorizedAccessException){}catch(InvalidDataException){}
         }

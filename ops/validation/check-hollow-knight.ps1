@@ -66,7 +66,17 @@ try{
     Reject {[Saves]::Restore($first,$snap)} 'modified plain snapshot'
     [IO.File]::Delete((Join-Path $snap 'hollow-knight.sha256'))
     Reject {[Saves]::Restore($first,$snap)} 'missing receipt'
+    $first.Format=[BackupFormat]::Zip
+    Start-Sleep -Milliseconds 25
+    $fast=[Saves]::Backup($first)
+    Assert ($first.FastZip -and (Test-Path "$fast/data.zip.sha256")) 'fast ZIP includes checksum'
+    $first.Format=[BackupFormat]::Original
+    [IO.File]::WriteAllBytes($one,[byte[]](255..0))
+    Start-Sleep -Milliseconds 25
+    [Saves]::Restore($first,$fast)
+    Assert ((HashFile $one) -eq $before) 'fast ZIP restores after changing format'
     $first.Compress=$true
+    Assert ($first.Format -eq [BackupFormat]::OptimalZip) 'legacy compression keeps optimal level'
     Start-Sleep -Milliseconds 25
     $packed=[Saves]::Backup($first)
     $zip=Join-Path $packed 'data.zip'

@@ -72,7 +72,7 @@ public static class Saves {
 
             if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(data,g.SlotName);
             if(VanillaSlots.Supports(g))VanillaSlots.Seal(g,tmp);
-            if(g.Compress)SnapshotData.Pack(tmp);
+            if(g.Compress)SnapshotData.Pack(tmp,g.FastZip);
             if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
             File.WriteAllText(Path.Combine(tmp,"kind.txt"),kind);

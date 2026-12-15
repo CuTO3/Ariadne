@@ -5,6 +5,7 @@ using System.Xml.Serialization;
 public class FieldAlias {
     public string Id, Name;
 }
+public enum BackupFormat { Original, Zip, OptimalZip }
 public class Game {
     public VideoProfile Video;
     public bool Hidden;
@@ -27,6 +28,12 @@ public class Game {
 
     public string SlotState {get{return Live?"已有存档":"空槽位";}}
     public bool Folder, Compress;
+    // Older profiles only store Compress=true and used Optimal.
+    public bool FastZip;
+    [XmlIgnore] public BackupFormat Format {
+        get{return !Compress?BackupFormat.Original:FastZip?BackupFormat.Zip:BackupFormat.OptimalZip;}
+        set{Compress=value!=BackupFormat.Original;FastZip=value==BackupFormat.Zip;}
+    }
     public int RecoveryKeep=5, Minutes;
     public override string ToString(){ return Name; }
 }
