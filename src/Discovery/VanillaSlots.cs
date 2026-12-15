@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 
-// Original Windows saves only. No parsing, decryption, or directory restore.
+// Original Windows saves only. Backup and restore treat save bytes as opaque.
 internal static class VanillaSlots {
     internal const string HollowKnight="hollowknight", Celeste="celeste";
     internal static bool Supports(Game g){return g!=null&&(g.Preset==HollowKnight||g.Preset==Celeste);}

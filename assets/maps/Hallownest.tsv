@@ -1,0 +1,470 @@
+room	0	Crossroads_01	-111	-661	158	75
+room	0	Crossroads_02	35	-661	138	50
+egg	0	Crossroads_02	37	-702
+room	0	Crossroads_03	202	-495	59	146
+room	0	Crossroads_04	373	-345	241	66
+bench	0	Crossroads_04	495	-338
+room	0	Crossroads_04_b	373	-345	241	66
+room	0	Crossroads_05	-127	-588	125	41
+room	0	Crossroads_06	-150	-511	85	89
+bench	0	Crossroads_06	-169	-509
+room	0	Crossroads_07	-222	-584	68	157
+root	0	Crossroads_07	-236	-682
+room	0	Crossroads_08	-145	-423	96	69
+room	0	Crossroads_09	-313	-482	122	29
+room	0	Crossroads_10	-59	-510	119	88
+room	0	Crossroads_11_alt	-372	-577	234	43
+room	0	Crossroads_12	-315	-431	117	35
+room	0	Crossroads_13	-36	-406	125	35
+room	0	Crossroads_14	263	-619	70	103
+room	0	Crossroads_15	280	-490	109	29
+room	0	Crossroads_16	162	-592	138	52
+room	0	Crossroads_18_b	-220	-371	66	79
+room	0	Crossroads_18	-220	-371	66	79
+room	0	Crossroads_19	207	-386	95	79
+room	0	Crossroads_21	87	-489	184	50
+room	0	Crossroads_22	75	-537	149	53
+room	0	Crossroads_25	-313	-531	117	40
+room	0	Crossroads_27	355	-435	40	114
+room	0	Crossroads_30	-64	-444	70	37
+spring	0	Crossroads_30	-72	-439
+bench	0	Crossroads_30	-34	-441
+room	0	Crossroads_31	283	-444	103	33
+room	0	Crossroads_33	-223	-464	68	86
+room	0	Crossroads_35	-434	-394	116	90
+room	0	Crossroads_36	-399	-496	56	77
+room	0	Crossroads_37	-75	-370	106	29
+room	0	Crossroads_38	-310	-649	110	48
+room	0	Crossroads_39	167	-652	130	34
+room	0	Crossroads_40	15	-590	158	44
+room	0	Crossroads_42	94	-409	136	39
+room	0	Crossroads_43	95	-371	133	32
+room	0	Crossroads_45	346	-595	102	71
+room	0	Crossroads_46	474	-418	199	45
+tram	0	Crossroads_46	429	-420
+room	0	Crossroads_47	146	-446	65	31
+bench	0	Crossroads_47	162	-445
+stag	0	Crossroads_47	124	-445
+room	0	Crossroads_48	333	-653	89	38
+room	0	Crossroads_49	3	-296	51	172
+room	0	Crossroads_52	-167	-354	43	24
+room	0	Mines_33	309	-529	167	35
+room	0	Crossroads_35_b	-434	-394	116	90
+room	0	Crossroads_21_b	87	-488	187	43
+grub	0	Crossroads_03	196	-499
+grub	0	Crossroads_05	-108	-599
+grub	0	Crossroads_35	-472	-424
+grub	0	Crossroads_48	370	-654
+grub	0	Crossroads_31	251	-450
+room	0	Crossroads_ShamanTemple	-150	-511	32	32
+root	0	Crossroads_ShamanTemple	-152	-480
+cocoon	0	Crossroads_ShamanTemple	-132	-509
+room	1	Abyss_01	838	520	79	287
+root	1	Abyss_01	874	654
+room	1	Waterways_01	511	417	238	82
+room	1	Waterways_02	553	501	385	85
+room	1	Waterways_02_b	392	505	60	39
+bench	1	Waterways_02_b	390	500
+room	1	Waterways_03	708	392	163	29
+room	1	Waterways_04	269	448	255	86
+room	1	Waterways_04_part_b	387	472	20	31
+room	1	Waterways_04b	39	444	207	84
+room	1	Waterways_05	721	446	186	69
+room	1	Waterways_06	696	576	237	73
+room	1	Waterways_07	949	543	187	179
+room	1	Waterways_08	453	582	194	84
+room	1	Waterways_09	-108	450	90	55
+room	1	Waterways_12	290	594	184	63
+room	1	Waterways_13	1129	548	182	153
+room	1	Waterways_14	1087	445	440	94
+room	1	Waterways_15	771	481	65	38
+room	1	Abyss_02	655	666	287	69
+grub	1	Waterways_04	352	476
+grub	1	Waterways_13	1190	487
+grub	1	Waterways_14	1176	412
+room	1	GG_Pipeway	231	525	267	78
+room	1	GG_Waterways	-5	570	336	160
+room	2	Cliffs_01	-1134	-910	239	307
+root	2	Cliffs_01	-1130	-806
+room	2	Cliffs_01_b	-1038	-823	44	44
+room	2	Cliffs_02	-810	-933	411	341
+bench	2	Cliffs_02	-788	-962
+room	2	Cliffs_02_b	-809	-933	411	341
+stag	2	Cliffs_02_b	-1012	-1050
+room	2	Cliffs_04	-927	-875	176	93
+room	2	Cliffs_05	-783	-875	112	91
+room	2	Cliffs_06	-940	-816	196	37
+room	2	Cliffs_06_b	-884	-813	71	22
+room	2	Fungus1_28	-905	-726	223	115
+room	2	Fungus1_28_b	-905	-726	223	115
+grub	2	Fungus1_28	-898	-769
+room	3	Abyss_03_c	1088	721	480	47
+tram	3	Abyss_03_c	1131	720
+room	3	Deepnest_East_01	1288	617	107	169
+room	3	Deepnest_East_02	1361	503	224	65
+room	3	Deepnest_East_03	1533	400	135	250
+room	3	Deepnest_East_04	1637	166	72	327
+room	3	Deepnest_East_06	1859	490	547	67
+bench	3	Deepnest_East_06	2119	495
+room	3	Deepnest_East_07	1529	120	143	311
+root	3	Deepnest_East_07	1556	260
+room	3	Deepnest_East_08	1368	-29	192	61
+room	3	Deepnest_East_09	1325	-92	335	66
+room	3	Deepnest_East_10	1906	427	66	44
+room	3	Deepnest_East_11	1770	358	207	229
+room	3	Deepnest_East_12	1978	248	208	35
+room	3	Deepnest_East_13	1818	221	111	60
+bench	3	Deepnest_East_13	1818	222
+room	3	Deepnest_East_16	2167	491	81	38
+room	3	Deepnest_East_14b	1976	569	130	128
+room	3	Deepnest_East_14	2056	569	291	128
+room	3	Deepnest_East_15	1713	124	113	43
+cocoon	3	Deepnest_East_15	1751	117
+room	3	Deepnest_East_Hornet	2135	321	107	173
+room	3	Deepnest_East_Hornet_b	2135	321	107	173
+room	3	Hive_01	1442	736	285	114
+room	3	Hive_01_b	1442	736	285	114
+bench	3	Hive_01_b	1407	767
+room	3	Hive_02	1644	716	158	128
+root	3	Hive_02	1644	716
+room	3	Hive_03	1436	604	259	141
+room	3	Hive_03_c	1436	638	259	73
+room	3	Hive_05	1820	620	146	84
+room	3	Hive_04	1656	584	184	101
+room	3	Deepnest_East_02_b	1361	503	224	65
+room	3	Deepnest_East_09_b	1325	-92	335	66
+room	3	Hive_04_b	1658	584	294	101
+room	3	Hive_03_b	1375	560	43	55
+grub	3	Deepnest_East_11	1804	359
+grub	3	Hive_03	1363	558
+grub	3	Hive_04	1715	558
+grub	3	Deepnest_East_14	2188	587
+room	3	Deepnest_East_18	1777	437	194	71
+room	3	GG_Lurker	1814	-30	417	178
+room	4	Fungus1_01	-610	-583	244	67
+room	4	Fungus1_01b	-764	-595	67	75
+bench	4	Fungus1_01b	-766	-607
+room	4	Fungus1_02	-829	-521	67	122
+room	4	Fungus1_03	-1041	-568	117	55
+room	4	Fungus1_04	-1365	-614	141	102
+room	4	Fungus1_05	-1044	-475	51	143
+room	4	Fungus1_06	-681	-470	232	51
+room	4	Fungus1_08	-557	-423	93	38
+room	4	Fungus1_09	-1469	-385	401	55
+room	4	Fungus1_10	-968	-382	268	46
+room	4	Fungus1_11	-762	-301	93	115
+room	4	Fungus1_12	-946	-296	55	84
+room	4	Fungus1_13	-1150	-273	352	63
+root	4	Fungus1_13	-1290	-283
+room	4	Fungus1_14	-949	-416	140	31
+room	4	Fungus1_14_b	-949	-416	140	31
+room	4	Fungus1_15	-1721	-399	103	88
+bench	4	Fungus1_15	-1707	-409
+room	4	Fungus1_16_alt	-1298	-581	60	30
+stag	4	Fungus1_16_alt	-1320	-580
+bench	4	Fungus1_16_alt	-1282	-579
+room	4	Fungus1_17	-922	-569	123	44
+room	4	Fungus1_19	-767	-378	134	42
+room	4	Fungus1_20_v02	-1153	-702	277	42
+room	4	Fungus1_21	-1226	-641	138	82
+room	4	Fungus1_22	-1239	-503	57	197
+room	4	Fungus1_25	-1493	-585	112	25
+room	4	Fungus1_26	-1641	-604	218	88
+bench	4	Fungus1_26	-1614	-583
+room	4	Fungus1_29	-864	-303	110	43
+room	4	Fungus1_30	-1185	-383	165	48
+room	4	Fungus1_31	-1128	-509	59	213
+bench	4	Fungus1_31	-1126	-497
+room	4	Fungus1_32	-1090	-647	136	71
+cocoon	4	Fungus1_32	-1100	-662
+room	4	Fungus1_34	-618	-326	196	36
+room	4	Fungus1_37	-656	-360	123	68
+bench	4	Fungus1_37	-652	-345
+room	4	Fungus1_Slug	-1795	-507	142	183
+room	4	Fungus1_07	-652	-403	101	89
+room	4	Fungus1_09_b	-1469	-385	401	55
+grub	4	Fungus1_06	-586	-482
+grub	4	Fungus1_07	-644	-376
+grub	4	Fungus1_13	-1120	-281
+grub	4	Fungus1_21	-1186	-646
+room	5	Fungus3_01	-763	-175	63	139
+room	5	Fungus3_02	-709	-43	49	191
+room	5	Fungus3_03	-828	-68	189	41
+room	5	Fungus3_24	-887	-170	184	44
+room	5	Fungus3_25	-646	-212	172	50
+room	5	Fungus3_25b	-490	-215	141	39
+room	5	Fungus3_26	-392	-244	59	217
+room	5	Fungus3_27	-486	-160	134	42
+room	5	Fungus3_28	-476	-267	115	64
+room	5	Fungus3_30	-934	-215	73	47
+cocoon	5	Fungus3_30	-961	-223
+room	5	Fungus3_35	-787	36	107	29
+room	5	Fungus3_47	-618	-140	135	54
+room	5	Fungus3_44	-1067	-140	176	104
+grub	5	Fungus3_47	-649	-151
+room	6	Fungus2_01	-633	65	108	91
+room	6	Fungus2_02	-720	99	66	30
+stag	6	Fungus2_02	-744	92
+bench	6	Fungus2_02	-706	92
+room	6	Fungus2_34	-707	68	40	17
+room	6	Fungus2_03	-483	3	194	123
+room	6	Fungus2_04	-360	-3	60	124
+room	6	Fungus2_05	-306	-91	101	54
+room	6	Fungus2_06	-221	-200	68	269
+room	6	Fungus2_07	-131	-77	111	49
+room	6	Fungus2_08	-45	-38	61	114
+room	6	Fungus2_09	-131	8	111	39
+room	6	Fungus2_10	-246	51	124	125
+room	6	Fungus2_11	-281	170	53	119
+room	6	Fungus2_12	-123	204	266	51
+room	6	Fungus2_13	-103	321	68	183
+bench	6	Fungus2_13	-87	397
+room	6	Fungus2_14	-282	293	290	71
+room	6	Fungus2_14_b	-282	293	290	71
+room	6	Fungus2_14_c	-281	293	290	71
+room	6	Fungus2_15	-339	421	119	191
+cocoon	6	Fungus2_15	-391	458
+room	6	Fungus2_17	-340	227	75	66
+root	6	Fungus2_17	-336	242
+room	6	Fungus2_18	-434	114	258	108
+room	6	Fungus2_19	-583	187	102	45
+room	6	Fungus2_20	-686	177	103	55
+room	6	Fungus2_21	-68	55	239	106
+room	6	Fungus2_23	-185	447	96	103
+room	6	Fungus2_26	-129	-169	117	31
+bench	6	Fungus2_26	-142	-166
+room	6	Fungus2_28	-258	-40	150	44
+room	6	Fungus2_29	-441	216	158	112
+room	6	Fungus2_29_b	-441	216	158	112
+room	6	Fungus2_30	-481	369	94	217
+room	6	Fungus2_31	-234	360	110	52
+bench	6	Fungus2_31	-205	372
+room	6	Fungus2_32	36	2	117	33
+room	6	Fungus2_33	-310	-219	110	137
+root	6	Fungus2_33	-285	-169
+room	6	Deepnest_01	-786	170	106	75
+grub	6	Fungus2_20	-720	158
+grub	6	Fungus2_18	-331	81
+room	7	Fungus1_23	-1434	-91	253	41
+room	7	Fungus1_24	-1033	-17	144	57
+bench	7	Fungus1_24	-1072	-27
+room	7	Fungus3_04	-1227	-50	62	153
+room	7	Fungus3_05	-1149	31	105	107
+room	7	Fungus3_08	-1242	119	301	56
+room	7	Fungus3_10	-1296	63	183	70
+room	7	Fungus3_11	-1055	80	88	109
+root	7	Fungus3_11	-1030	116
+room	7	Fungus3_13	-1284	-36	50	130
+room	7	Fungus3_21	-1324	-124	130	43
+room	7	Fungus3_22	-1358	-246	65	200
+room	7	Fungus3_23	-1479	-193	176	90
+room	7	Fungus3_23_b	-1479	-193	176	90
+room	7	Fungus3_34	-1059	-69	276	39
+room	7	Fungus3_39	-927	143	176	106
+room	7	Fungus3_40	-1480	9	344	62
+stag	7	Fungus3_40	-1376	15
+bench	7	Fungus3_40	-1334	15
+room	7	Deepnest_43	-1431	216	78	225
+room	7	Fungus3_48_bot	-1646	-134	171	223
+room	7	Fungus3_48_top	-1646	-134	171	223
+room	7	Fungus3_48_left	-1704	-155	57	142
+room	7	Fungus3_48	-1646	-134	171	223
+room	7	Fungus3_49	-1353	-44	94	31
+room	7	Fungus3_22_b	-1358	-246	65	200
+room	7	Fungus3_50	-1505	114	70	87
+bench	7	Fungus3_50	-1505	119
+room	7	Deepnest_43_b	-1431	216	78	253
+grub	7	Fungus3_48	-1725	-225
+grub	7	Fungus3_22	-1351	-334
+grub	7	Fungus3_10	-1374	39
+room	8	Abyss_03_b	-178	722	626	45
+tram	8	Abyss_03_b	-437	720
+room	8	Deepnest_01b	-786	279	103	148
+room	8	Deepnest_02	-711	288	51	114
+room	8	Deepnest_03	-888	625	105	211
+room	8	Deepnest_09	-1753	453	84	30
+stag	8	Deepnest_09	-1723	456
+room	8	Deepnest_10	-1873	597	166	331
+room	8	Deepnest_14	-893	396	131	119
+bench	8	Deepnest_14	-871	365
+room	8	Deepnest_16	-681	411	184	117
+room	8	Deepnest_17	-799	408	59	110
+room	8	Deepnest_26	-1158	369	432	67
+cocoon	8	Deepnest_26	-1136	354
+room	8	Deepnest_26b	-1271	369	203	64
+room	8	Deepnest_30	-736	597	200	268
+room	8	Deepnest_30_b	-736	597	202	268
+spring	8	Deepnest_30_b	-787	716
+bench	8	Deepnest_30_b	-746	717
+room	8	Deepnest_31	-1043	743	210	101
+room	8	Deepnest_32	-786	771	303	44
+room	8	Deepnest_33	-902	487	129	65
+room	8	Deepnest_34	-1068	644	254	82
+room	8	Deepnest_35	-1016	502	97	201
+room	8	Deepnest_36	-630	281	132	35
+room	8	Deepnest_37	-563	705	145	54
+room	8	Deepnest_38	-458	645	299	67
+room	8	Deepnest_39	-1382	614	375	112
+root	8	Deepnest_39	-1510	632
+room	8	Deepnest_42	-1438	442	65	231
+room	8	Deepnest_40	-1184	477	241	78
+cocoon	8	Deepnest_40	-1200	449
+room	8	Deepnest_41	-1680	643	221	212
+room	8	Deepnest_41_b	-1680	643	221	212
+room	8	Deepnest_44	-500	784	241	104
+room	8	Deepnest_44_b	-472	784	186	104
+room	8	Fungus2_25	-520	491	266	55
+room	8	Room_Mask_Maker	-1534	350	127	44
+grub	8	Deepnest_03	-925	538
+grub	8	Deepnest_31	-957	736
+grub	8	Deepnest_36	-612	280
+grub	8	Deepnest_Spider_Town	-1888	469
+grub	8	Deepnest_39	-1368	602
+room	9	Tutorial_01	-544	-747	296	148
+cocoon	9	Tutorial_01	-621	-768
+room	9	Town	-192	-765	408	214
+stag	9	Town	-164	-775
+bench	9	Town	-204	-775
+room	10	Crossroads_46b	658	-418	196	58
+tram	10	Crossroads_46b	706	-420
+room	10	Crossroads_50	716	-359	447	64
+room	10	RestingGrounds_02	886	-419	262	66
+room	10	RestingGrounds_04	1110	-419	180	59
+room	10	RestingGrounds_05	1243	-476	87	180
+root	10	RestingGrounds_05	1237	-465
+room	10	RestingGrounds_06	1021	-366	164	44
+room	10	RestingGrounds_08	1377	-583	231	126
+root	10	RestingGrounds_08	1497	-629
+room	10	RestingGrounds_09	1317	-492	78	32
+stag	10	RestingGrounds_09	1344	-491
+bench	10	RestingGrounds_09	1308	-492
+room	10	RestingGrounds_10	1279	-367	291	50
+room	10	RestingGrounds_10_b	1279	-367	291	50
+room	10	RestingGrounds_10_c	1464	-363	140	45
+room	10	RestingGrounds_10_d	1380	-374	36	30
+room	10	RestingGrounds_12	1425	-418	162	58
+bench	10	RestingGrounds_12	1474	-405
+room	10	RestingGrounds_17	1152	-497	122	39
+room	10	Ruins2_10	1132	-292	58	181
+grub	10	RestingGrounds_10	1336	-370
+room	11	Mines_01	425	-587	62	98
+room	11	Mines_02	519	-510	255	59
+room	11	Mines_03	588	-604	67	128
+room	11	Mines_04	747	-562	63	153
+room	11	Mines_05	586	-728	65	116
+room	11	Mines_06	432	-701	248	64
+room	11	Mines_07	869	-584	184	40
+room	11	Mines_10	157	-769	293	78
+room	11	Mines_11	586	-838	63	101
+room	11	Mines_13	616	-927	172	94
+room	11	Mines_16	71	-726	68	65
+room	11	Mines_17	668	-606	96	40
+room	11	Mines_18	658	-831	87	34
+bench	11	Mines_18	655	-827
+room	11	Mines_19	659	-744	80	41
+room	11	Mines_20	756	-783	115	299
+room	11	Mines_20_b	756	-829	115	209
+room	11	Mines_23	961	-942	295	78
+root	11	Mines_23	979	-920
+room	11	Mines_24	1157	-919	98	28
+room	11	Mines_25	1170	-1037	124	191
+room	11	Mines_28	1052	-537	184	178
+room	11	Mines_28_b	1052	-537	184	178
+room	11	Mines_29	681	-532	70	95
+bench	11	Mines_29	692	-496
+room	11	Mines_30	425	-775	259	55
+room	11	Mines_31	1022	-744	427	112
+room	11	Mines_32	658	-868	81	39
+room	11	Mines_34	1040	-1216	370	215
+room	11	Mines_36	284	-703	48	51
+room	11	Mines_37	756	-681	112	85
+grub	11	Mines_03	597	-651
+grub	11	Mines_04	735	-630
+grub	11	Mines_16	114	-706
+grub	11	Mines_19	672	-758
+grub	11	Mines_24	1180	-917
+grub	11	Mines_31	855	-756
+grub	11	Mines_35	1102	-616
+room	12	Abyss_17	293	756	334	113
+room	12	Abyss_03	615	723	455	48
+tram	12	Abyss_03	557	722
+room	12	Abyss_04	540	824	162	168
+room	12	Abyss_05	780	835	331	169
+room	12	Abyss_06_Core	490	1148	176	491
+room	12	Abyss_06_Core_b	490	1148	176	491
+room	12	Abyss_08	311	1199	193	186
+room	12	Abyss_09	981	1314	446	183
+room	12	Abyss_10	1330	1358	252	61
+room	12	Abyss_12	267	1381	272	57
+room	12	Abyss_16	667	1372	180	41
+room	12	Abyss_18	286	890	363	44
+bench	12	Abyss_18	418	890
+room	12	Abyss_18_b	286	890	363	42
+room	12	Abyss_19	-19	864	246	153
+room	12	Abyss_20	-14	979	271	77
+room	12	Abyss_21	-263	905	242	75
+grub	12	Abyss_19	-11	799
+grub	12	Abyss_17	356	802
+room	12	Abyss_22	1006	862	123	34
+stag	12	Abyss_22	1022	864
+bench	12	Abyss_22	1060	865
+room	13	Crossroads_49b	4	-156	51	195
+room	13	Ruins1_01	168	82	240	39
+room	13	Ruins1_02	271	173	87	149
+bench	13	Ruins1_02	280	216
+room	13	Ruins1_03	321	311	254	132
+room	13	Ruins1_04	65	327	262	100
+smith	13	Ruins1_04	-20	323
+room	13	Ruins1_05b	505	342	114	61
+room	13	Ruins1_05	505	231	116	295
+room	13	Ruins1_05c	505	231	116	295
+room	13	Ruins1_06	369	48	163	30
+room	13	Ruins1_09	600	101	81	35
+room	13	Ruins1_17	212	2	158	121
+root	13	Ruins1_17	263	7
+room	13	Ruins1_18	645	189	164	44
+room	13	Ruins1_18_b	645	189	164	44
+bench	13	Ruins1_18_b	702	200
+room	13	Ruins1_23	600	9	85	151
+room	13	Ruins1_24	452	-105	131	116
+room	13	Ruins1_25	672	-46	58	178
+room	13	Ruins1_27	644	312	162	136
+room	13	Ruins1_29	253	-91	70	34
+stag	13	Ruins1_29	277	-91
+bench	13	Ruins1_29	238	-91
+room	13	Ruins1_28	125	-84	195	53
+room	13	Ruins1_30	580	-114	125	82
+room	13	Ruins1_31_top	503	27	109	127
+room	13	Ruins1_31_top_2	503	27	141	127
+room	13	Ruins1_31	503	27	113	127
+bench	13	Ruins1_31	493	53
+room	13	Ruins1_31b	479	-6	72	60
+room	13	Ruins1_32	344	-77	85	192
+room	13	Ruins2_01	796	278	142	183
+room	13	Ruins2_01_b	796	328	142	84
+room	13	Ruins2_03	797	76	140	221
+room	13	Ruins2_03b	797	76	140	221
+room	13	Ruins2_04	994	318	255	172
+room	13	Ruins2_05	1199	216	82	143
+room	13	Ruins2_06	1180	336	117	96
+room	13	Ruins2_07	1352	375	227	36
+room	13	Ruins2_07_left	1352	375	227	36
+room	13	Ruins2_07_right	1352	375	227	36
+room	13	Ruins2_09	1218	124	112	42
+room	13	Ruins2_08	1278	295	80	79
+stag	13	Ruins2_08	1305	320
+bench	13	Ruins2_08	1264	321
+room	13	Ruins2_10b	1131	-16	53	415
+room	13	Ruins2_11_b	1387	229	143	262
+room	13	Ruins2_11	1386	228	143	258
+room	13	Ruins2_Watcher_Room	808	-141	142	218
+room	13	Ruins_Elevator	995	160	17	192
+room	13	Ruins_Bathhouse	1046	29	126	88
+spring	13	Ruins_Bathhouse	1047	14
+bench	13	Ruins_Bathhouse	1079	14
+grub	13	Ruins_House_01	1051	318
+grub	13	Ruins1_05	540	132
+grub	13	Ruins1_32	317	-39
+grub	13	Ruins2_03	795	125
+grub	13	Ruins2_07	1393	384
+grub	13	Ruins2_11	1424	149

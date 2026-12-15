@@ -100,3 +100,21 @@ try{
         Reject {[Saves]::Backup($first)} 'stale linked slot blocked'
     }
 }finally{Remove-Item -LiteralPath $work -Recurse -Force}
+
+# Map coordinates are scene-relative. Reject pins copied from unrelated rooms.
+$sites=Import-Csv (Join-Path $PSScriptRoot '../../assets/maps/Hallownest.tsv') -Delimiter "`t" -Header kind,area,id,x,y,w,h
+$rooms=@{}
+foreach($site in $sites){
+    if([int]$site.area -notin 0..13){throw "Bad area $($site.id)"}
+    if($site.kind -eq 'room'){$rooms.Add($site.id,$site)}
+}
+if($rooms.Count -lt 345){throw 'Incomplete Hallownest atlas'}
+foreach($pin in $sites.Where({$_.kind -ne 'room'})){
+    $room=$rooms[$pin.id]
+    if(!$room){
+        if($pin.id -notin 'Deepnest_Spider_Town','Mines_35','Ruins_House_01'){throw "Missing room $($pin.id)"}
+        continue
+    }
+    if([math]::Abs([int]$pin.x-[int]$room.x) -gt ([int]$room.w/2+20) -or
+       [math]::Abs([int]$pin.y-[int]$room.y) -gt ([int]$room.h/2+20)){throw "Misplaced pin $($pin.id)"}
+}

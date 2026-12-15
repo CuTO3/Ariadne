@@ -34,7 +34,10 @@ public static class ProgressInfo {
         return minutes>=60?minutes/60+" 小时 "+minutes%60+" 分":minutes+" 分";
     }
     internal static Dictionary<string,object> SilkData(Game g,string root){
-        var bytes=Bytes(Path.Combine(root,"user"+g.Number+".dat"));
+        return TeamCherryData(Path.Combine(root,"user"+g.Number+".dat"));
+    }
+    internal static Dictionary<string,object> TeamCherryData(string path){
+        var bytes=Bytes(path);
         string json;
         if(bytes.Length>22&&bytes[0]==0&&bytes[17]==6){
             int offset=22;
@@ -146,6 +149,21 @@ public static class ProgressInfo {
         var rows=new List<Detail>();
         rows.Add(new Detail("游戏与槽位",g.Name));
         rows.Add(new Detail("读取位置",root));
+        if(g.Preset==VanillaSlots.HollowKnight){
+            try{
+                var world=new Hallownest(root);
+                Summary(rows,"游玩",Hours(world.Get("playTime")));
+                Summary(rows,"完成度",SilkCompletion(world.Player));
+                Summary(rows,"面具上限",world.Get("maxHealthBase"));
+                Summary(rows,"吉欧",world.Get("geo"));
+                Summary(rows,"重生点",world.Location());
+                Summary(rows,"幼虫",world.Get("grubsCollected"));
+                Summary(rows,"护符",world.Get("charmsOwned"));
+                Summary(rows,"精华",world.Get("dreamOrbs"));
+                Summary(rows,"骨钉伤害",world.Get("nailDamage"));
+                Flatten(rows,"",world.Data);
+            }catch(Exception ex){Summary(rows,"解析失败",ex.Message);}
+        }
         if(VanillaSlots.Supports(g))Summary(rows,"主档",g.SlotName);
         if(g.Preset==StardewFarms.Preset)Summary(rows,"存档目录",g.SlotName);
         if(g.Preset==null && (File.Exists(root)||Directory.Exists(root))){
