@@ -8,7 +8,7 @@
 public sealed class LastView {
     public Viewport SilkPosition,NoitaPosition;
     public string Game,Slot,Backup,Checklist,Version,Category,Query,Noita,NoitaBackup;
-    public bool Recovery,Map,Maximized;
+    public bool Recovery,Map,Maximized,Hallownest;
     public int Scope,Mode;
     public double Width,Height,Left,Top;
 }

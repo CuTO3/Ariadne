@@ -53,17 +53,19 @@ internal sealed class HallownestMap:Window {
         "M6,0 Q-3,9 6,12 Q15,9 6,0 Z M5,6 L6,9 7,6",
         "M6,0 C0,1 -1,12 6,12 C13,12 12,1 6,0 Z M3,6 H4 M6,3 V4 M8,6 H9",
         "M1,3 L4,0 11,7 8,10 Z M6,5 L0,11"};
+    static readonly string[] pinIcons={"","grub","hasPinBench","station","hasPinTram","hasPinSpa","root","cocoon","hasPinBlackEgg","smith"};
     static ImageSource Symbol(int index){
+        var image=HallownestIcons.Load(pinIcons[index]);
+        if(image!=null)return image;
         var pen=new Pen(Ink(index==1?"#FFCE70":"#DAEDFF"),1.2);
         var icon=new DrawingImage(new GeometryDrawing(null,pen,Geometry.Parse(Shapes[index])));
         icon.Freeze();return icon;
     }
 
-    internal HallownestMap(AppWindow owner,Game slot,BackupEntry entry){
+    internal HallownestMap(Window owner,Hallownest save,string version,int location,Viewport resume){
         MapChrome.Install(this);Icon=owner.Icon;
         Width=1100;Height=750;MinWidth=740;MinHeight=460;FontSize=16;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
-        string version=System.Text.RegularExpressions.Regex.Replace(slot.SlotName,@"^user([1-4])\.dat$","槽位 $1")+" · "+(entry==null?"当前存档":entry.Caption+" · "+entry.Details);
         Title="圣巢 · 交互地图   /   "+version;
         var pane=new DockPanel();Content=pane;
         var bar=MapChrome.Sidebar(pane,"圣巢地图",version);
@@ -145,12 +147,33 @@ internal sealed class HallownestMap:Window {
         };
         Loaded+=async (s,e)=>{
             try{
-                world=await Task.Run(()=>entry==null?new Hallownest(slot.Source):
-                    SnapshotData.Read(entry.Path,path=>new Hallownest(System.IO.Path.Combine(path,"data"))));
+                world=save;
                 status.Text="到访记录  "+world.Visited.Count+" 个场景\n幼虫救援  "+world.Get("grubsCollected")+" 只\n重生点  "+world.Location();
-                Refresh();Fit();await LoadTerrain();
+                Refresh();Fit();
+                if(resume!=null){
+                    region.SelectedItem=resume.Region??"全图";
+                    search.Text=resume.Search??"";
+                    mode.SelectedIndex=Math.Max(0,Math.Min(choices.Length-1,resume.Status));
+                    layers.Select(0,resume.Layers);
+                    areasOn.IsChecked=!resume.HideAreas;roomsOn.IsChecked=!resume.HideRooms;
+                    if(resume.Scale>0&&resume.Scale<=4){scale=resume.Scale;dx=resume.X;dy=resume.Y;autoFit=false;}
+                }
+                Navigate(location);
+                await LoadTerrain();
             }catch(Exception ex){status.Text="地图读取失败 · "+ex.Message;}
         };
+    }
+    internal Viewport CaptureView(){
+        return new Viewport{Scale=scale,X=dx,Y=dy,Search=search.Text,Region=region.SelectedItem as string,
+            Status=mode.SelectedIndex,Layers=layers.Mask,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true};
+    }
+    internal void Navigate(int location){
+        if(location<0||location>=Hallownest.Sites.Count)return;
+        var site=Hallownest.Sites[location];
+        search.Clear();mode.SelectedIndex=0;
+        int index=Array.IndexOf(keys,site.Type);
+        if(index>0)layers.Select(index);
+        Locate(site);
     }
     async Task LoadTerrain(){
         retry.Visibility=Visibility.Collapsed;
@@ -261,7 +284,8 @@ internal sealed class HallownestMap:Window {
             string color=grub?(rescued?"#93E7B2":"#FFD47E"):s.Type=="stag"?"#F0CAFF":"#BCE8FF";
             double size=scale<.32?15:21;
             string shape=rescued?"M1,6 L4,9 11,2":Shapes[Array.IndexOf(keys,s.Type)];
-            var glyph=new System.Windows.Shapes.Path{Data=Geometry.Parse(shape),Stretch=Stretch.Uniform,Stroke=Ink(color),StrokeThickness=1.4,Margin=new Thickness(size*.18)};
+            var art=rescued?null:HallownestIcons.Load(pinIcons[Array.IndexOf(keys,s.Type)]);
+            UIElement glyph=art!=null?(UIElement)new Image{Source=art,Stretch=Stretch.Uniform,Margin=new Thickness(1)}:new System.Windows.Shapes.Path{Data=Geometry.Parse(shape),Stretch=Stretch.Uniform,Stroke=Ink(color),StrokeThickness=1.4,Margin=new Thickness(size*.18)};
             glyph.IsHitTestVisible=false;
             var mark=new Border{Width=size,Height=size,CornerRadius=new CornerRadius(size/2),Background=Ink("#0A1020"),
                 BorderThickness=new Thickness(.7),BorderBrush=Ink(color),Child=glyph,ToolTip=Describe(s),Tag=s};

@@ -45,7 +45,7 @@ public partial class AppWindow {
         resumeWindows=()=>{
             try{
                 if(state.Checklist!=null){
-                    var game=games.FirstOrDefault(x=>x.Preset=="silksong"&&!x.Removed);
+                    var game=games.FirstOrDefault(x=>x.Preset==(state.Hallownest?VanillaSlots.HollowKnight:"silksong")&&!x.Removed);
                     if(game!=null){
                         var slots=Slots.Read(game);
                         var target=slots.FirstOrDefault(x=>x.Vault==state.Checklist);

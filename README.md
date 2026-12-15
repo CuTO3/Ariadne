@@ -74,3 +74,16 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 - `src/UI/Settings/BackgroundOptions.cs` 对应 `var/config/src/UI/Settings/BackgroundOptions_config.txt`，保存磨砂、模糊与亮度参数。
 
 双击备份选择「导出备份」，在目标目录生成独立 ZIP 或源文件文件夹。可在「设置 → 储存 → 导出格式」切换。导出只包含游戏文件。若需要保留备注、校验信息和库内恢复功能，可对去重备份使用「库内另存 ZIP」。
+
+## 空洞骑士探索清单
+
+从存档信息或备份菜单打开清单，可查看幼虫、完成度、全收集、猎人日志和交互地图。游戏记录与逐项核算分开展示，神居模式的预设进度可能与实际标记不同。猎人日志显示存档中的剩余研究次数，详情中可点击已匹配到地图的房间。计分规则和拾取标记参考 [Hollow Knight Save Completion Analyzer](https://github.com/ReznoRMichael/hollow-knight-completion-check)。
+
+图鉴插图、中英描述和护符图标按需从本机游戏导入。将路径换成游戏安装目录，在仓库根目录执行下列命令，然后重启程序。
+
+```powershell
+python -m pip install UnityPy==1.25.4 pycryptodome
+python ops/import-hallownest.py "F:\SteamLibrary\steamapps\common\Hollow Knight"
+```
+
+生成的 `var/cache/Hallownest` 仅保留在本机。没有缓存时仍可使用清单、进度和地图。

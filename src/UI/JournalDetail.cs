@@ -66,25 +66,25 @@ internal partial class SilkWindow {
         crest.SetResourceReference(VisibilityProperty,"NightOnly");
         top.Children.Add(crest);
         var line=new DockPanel();
-        var status=JournalText(row.Journal==4||row.Unseen?row.State:(row.Done?"已完成":"未完成")+"  "+row.State,14,row.Done?"Done":"Quiet",true);
+        var status=JournalText(hk||row.Journal==4||row.Unseen?row.State:(row.Done?"已完成":"未完成")+"  "+row.State,14,row.Done?"Done":"Quiet",true);
         DockPanel.SetDock(status,Dock.Right);line.Children.Add(status);
         line.Children.Add(JournalText(row.Name,23,"Accent",true));
         top.Children.Add(line);
         top.Children.Add(JournalText(row.English,16,"Quiet"));
-        var image=new Image{Source=Portrait(row.Index),Height=row.Journal==3?202:130,Margin=new Thickness(0,6,0,4),Stretch=System.Windows.Media.Stretch.Uniform};
+        var image=new Image{Source=hk?(HallownestIcons.Load(row.Key+"-full")??row.Icon):Portrait(row.Index),Height=row.Journal==3?202:130,Margin=new Thickness(0,6,0,4),Stretch=System.Windows.Media.Stretch.Uniform};
         System.Windows.Media.RenderOptions.SetBitmapScalingMode(image,System.Windows.Media.BitmapScalingMode.HighQuality);
         var portrait=new Border{Child=image,Margin=new Thickness(0,6,0,3)};
         portrait.SetResourceReference(Border.BackgroundProperty,"JournalPortrait");
         portrait.SetResourceReference(Border.CornerRadiusProperty,"JournalRadius");
-        top.Children.Add(portrait);
+        if(image.Source!=null)top.Children.Add(portrait);
         var text=Section(page);
         if(row.Journal==3)text.Children.Add(JournalText("怪物描述",13,"Accent",true));
         text.Children.Add(JournalText(row.Description,15,"Ink"));
         text.Children.Add(JournalRule());
         text.Children.Add(JournalText(row.Original,14,"Quiet"));
-        if(row.Journal==3){
+        if(row.Journal==3&&(!hk||!String.IsNullOrWhiteSpace(row.NoteChinese))){
             var notes=Section(page);
-            notes.Children.Add(JournalText("大黄蜂的观察笔记",13,"Accent",true));
+            notes.Children.Add(JournalText(hk?"猎人笔记":"大黄蜂的观察笔记",13,"Accent",true));
             notes.Children.Add(JournalText(row.NoteChinese,15,"Ink"));
             notes.Children.Add(JournalRule());
             notes.Children.Add(JournalText(row.NoteEnglish,14,"Quiet"));
@@ -94,10 +94,12 @@ internal partial class SilkWindow {
         where.Children.Add(JournalText(row.Area,14,"Quiet"));
         var links=new WrapPanel();
         where.Children.Add(links);
-        foreach(string id in row.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>SilkMap.RoomIndex(x)<0)){
+        foreach(string id in row.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>!hk&&SilkMap.RoomIndex(x)<0)){
             string room=id;
-            bool known=SilkMap.RoomIndex(room)>=0;
+            var site=hk?world.Find(room):null;
+            bool known=hk?site!=null:SilkMap.RoomIndex(room)>=0;
             var link=AppWindow.Button(room+(known?"  ↗":"  · 暂无坐标"),false,()=>{
+                if(hk){OpenMap(Hallownest.Sites.IndexOf(site));return;}
                 OpenMap(-1);
                 if(map!=null)map.ShowRooms(new SilkChecklist.Item{Name=row.Name,Rooms=room+" · "+row.Rooms});
             });

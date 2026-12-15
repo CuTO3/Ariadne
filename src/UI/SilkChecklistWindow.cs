@@ -11,7 +11,7 @@ public partial class AppWindow {
     Button silkButton;
     void ShowSilkChecklist(bool snapshot,Window parent=null){
         var entry=history.SelectedItem as BackupEntry;
-        if(Current==null||Current.Preset!="silksong"||(snapshot?entry==null:!Current.Live))return;
+        if(Current==null||(Current.Preset!="silksong"&&Current.Preset!=VanillaSlots.HollowKnight)||(snapshot?entry==null:!Current.Live))return;
         var checklist=new SilkWindow(this,slotList.Items.Cast<Game>().ToList(),Current,snapshot?entry.Path:null);
         Track(checklist);
     }
@@ -24,7 +24,8 @@ internal partial class SilkWindow : Window {
         var choice=versions.SelectedItem as VersionChoice;
         if(slot==null||choice==null)return;
         state.Checklist=slot.Vault;state.Version=choice.Path;
-        state.Scope=scope;state.Mode=mode;state.Query=search.Text;state.Map=map!=null;
+        state.Scope=scope;state.Mode=mode;state.Query=search.Text;state.Hallownest=hk;state.Map=map!=null||hkMap!=null;
+        if(hkMap!=null)state.SilkPosition=hkMap.CaptureView();
         if(map!=null)state.SilkPosition=map.CaptureView();
         var category=categories.SelectedItem as Category;
         if(category!=null)state.Category=category.Name;
@@ -37,6 +38,9 @@ internal partial class SilkWindow : Window {
             Name=name;Done=rows.Count(x=>x.Done);Total=rows.Count();
         }
     }
+    readonly bool hk;
+    Hallownest world;
+    HallownestMap hkMap;
     readonly Grid layout;
     readonly ListBox categories,items;
     class VersionChoice {
@@ -56,13 +60,16 @@ internal partial class SilkWindow : Window {
     T Part<T>(string name) where T:FrameworkElement{return (T)layout.FindName(name);}
     public SilkWindow(Window owner,List<Game> slots,Game selected,string initialPath){
         Icon=owner.Icon;FontFamily=owner.FontFamily;FontSize=16;Foreground=owner.Foreground;
-        Title="丝之歌 · 探索清单";Width=976;Height=Math.Min(766,SystemParameters.WorkArea.Height);
+        hk=selected.Preset==VanillaSlots.HollowKnight;
+        if(hk)Icon=GameIcons.Find(selected)??Icon;
+        Title=(hk?"空洞骑士":"丝之歌")+" · 探索清单";Width=976;Height=Math.Min(766,SystemParameters.WorkArea.Height);
         MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))layout=(Grid)XamlReader.Load(stream);
+        if(hk)Part<TextBlock>("GameHeading").Text="空洞骑士";
         JournalSkin.Bind(this);Content=layout;
         HollowFrame.Surround(Part<Border>("ChecklistRail"),-9,68);
         HollowFrame.Surround(Part<Border>("ChecklistFrame"),-12,88);
-        Closed+=(s,e)=>{if(map!=null)map.Close();};
+        Closed+=(s,e)=>{if(map!=null)map.Close();if(hkMap!=null)hkMap.Close();};
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
         profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
         var header=Part<Button>("FilterTitle");
@@ -73,7 +80,7 @@ internal partial class SilkWindow : Window {
             header.ContextMenu.IsOpen=true;
         };
         var bar=Part<WrapPanel>("Scopes");
-        foreach(string title in new[]{"跳蚤","完成度","全收集","猎人日志","钓鱼日志"}){
+        foreach(string title in hk?new[]{"幼虫","完成度","全收集","猎人日志"}:new[]{"跳蚤","完成度","全收集","猎人日志","钓鱼日志"}){
             int index=scopes.Count;
             var button=AppWindow.Button(title,false,()=>{
                 Transitions.Before(this);scope=index; search.Clear(); mode=0; ShowScope(null);
@@ -123,11 +130,22 @@ internal partial class SilkWindow : Window {
         Loaded+=(s,e)=>{profiles.SelectedItem=selected;search.Focus();};
     }
     SilkMap map;
-    void OpenMap(int location){
+    void OpenMap(int location,Viewport resume=null){
         var slot=profiles.SelectedItem as Game;
         var version=versions.SelectedItem as VersionChoice;
         if(slot==null||version==null||records.Count==0)return;
         try{
+            if(hk){
+                if(hkMap==null){
+                    hkMap=new HallownestMap(this,world,"槽位 "+slot.ChecklistSlot+" · "+version.Description,location,resume);
+                    hkMap.Closed+=(s,e)=>hkMap=null;
+                    hkMap.Show();
+                }else{
+                    if(hkMap.WindowState==WindowState.Minimized)hkMap.WindowState=WindowState.Normal;
+                    hkMap.Navigate(location);hkMap.Activate();
+                }
+                return;
+            }
             if(map!=null){
                 if(map.WindowState==WindowState.Minimized)map.WindowState=WindowState.Normal;
                 if(location>=0)map.Locate(location);
@@ -164,7 +182,7 @@ internal partial class SilkWindow : Window {
         }
     }
     List<SilkChecklist.Item> DisplayRows(List<SilkChecklist.Item> visible){
-        if(scope!=1)return visible;
+        if(hk||scope!=1)return visible;
         var result=visible.Where(x=>x.Group!="强化").ToList();
         foreach(var group in visible.Where(x=>x.Group=="强化").GroupBy(x=>x.Key.Split(' ')[0])){
             var first=group.First();
@@ -183,7 +201,7 @@ internal partial class SilkWindow : Window {
         if(journalDetail!=null)journalDetail.Close();
         Part<Button>("FilterTitle").ContextMenu=null;
         Part<TextBlock>("Result").Text="";
-        if(map!=null)map.Close();
+        if(map!=null)map.Close();if(hkMap!=null)hkMap.Close();
         var slot=profiles.SelectedItem as Game;
         var choice=versions.SelectedItem as VersionChoice;
         int version=++request;
@@ -191,27 +209,28 @@ internal partial class SilkWindow : Window {
         string previous=old==null?null:old.Name;
         records.Clear();categories.ItemsSource=null;items.ItemsSource=null;
         Part<TextBlock>("Total").Text="—";
-        Part<TextBlock>("VersionTitle").Text=choice==null?"":slot.SlotName+"  ·  "+choice.Label;
+        Part<TextBlock>("VersionTitle").Text=choice==null?"":(hk?"槽位 "+slot.ChecklistSlot:slot.SlotName)+"  ·  "+choice.Label;
         Part<TextBlock>("Result").Text="";
         Part<TextBlock>("Title").Text="探索记录";
         Part<Button>("FilterTitle").IsEnabled=choice!=null;
         var empty=Part<TextBlock>("Empty");empty.Visibility=Visibility.Visible;empty.Text="正在读取…";
         if(choice==null){empty.Text="此槽位没有可读取的存档或备份";return;}
         try{
-            var data=await Task.Run(()=>choice.Path==null?SilkChecklist.Read(slot,choice.Root):SnapshotData.Read(choice.Path,path=>SilkChecklist.Read(slot,System.IO.Path.Combine(path,"data"))));
+            Func<string,SilkChecklist.Report> read=root=>hk?HallownestChecklist.Read(root):SilkChecklist.Read(slot,root);
+            var data=await Task.Run(()=>choice.Path==null?read(choice.Root):SnapshotData.Read(choice.Path,path=>read(System.IO.Path.Combine(path,"data"))));
             if(version!=request||!IsVisible)return;
-            mapProgress=data.Map;
+            world=data.World;mapProgress=data.Map;
             records=data.Items.OrderBy(x=>x.Group=="其他标记").ToList();
             Part<TextBlock>("Total").Text=data.Completion;
-            LinkLocations();
+            if(!hk)LinkLocations();
             var resume=RestoreView;RestoreView=null;
             if(resume!=null){
-                scope=Math.Min(4,Math.Max(0,resume.Scope));mode=Math.Min(scope==3?3:2,Math.Max(0,resume.Mode));
+                scope=Math.Min(scopes.Count-1,Math.Max(0,resume.Scope));mode=Math.Min(scope==3?3:2,Math.Max(0,resume.Mode));
                 search.Text=resume.Query??"";previous=resume.Category;
             }
             ShowScope(previous);
             if(resume!=null&&resume.Map){
-                OpenMap(-1);
+                OpenMap(-1,resume.SilkPosition);
                 if(map!=null&&resume.SilkPosition!=null)map.RestorePosition(resume.SilkPosition);
             }
         }catch(Exception ex){if(version==request)empty.Text="读取失败 · "+ex.Message;}
@@ -226,7 +245,8 @@ internal partial class SilkWindow : Window {
             else frame.ClearValue(Border.BorderBrushProperty);
         }
         if(records.Count==0)return;
-        rows=records.Where(x=>scope>=3?x.Journal==scope:x.Journal==0&&(scope==2||(scope==0?x.Group=="跳蚤救援":x.Counts))).ToList();
+        rows=records.Where(x=>scope>=3?x.Journal==scope:x.Journal==0&&(scope==2||(scope==0?(hk?x.Grub:x.Group=="跳蚤救援"):x.Counts))).ToList();
+        if(hk)foreach(var item in rows.Where(r=>r.Grub))item.Group=scope==0?world.Find(item.Key).Region:"幼虫救援";
         Part<TextBlock>("Hint").Text=new[]{
             "按存档中的救援标记统计，房间编号可用于地图搜索。救援本身不直接加分。",
             "双击带「定位」的道具查看地图。展开强化查看等级和已知拾取点，拾取点不重复计分。",
@@ -234,9 +254,15 @@ internal partial class SilkWindow : Window {
             "击杀数 / 研究目标。双击查看立绘、双语描述及地图位置，部分敌人需满足剧情条件。",
             "按钓鱼板交付记录统计。双击查看鱼类详情及相关水域，实际鱼种受鱼饵和剧情影响。"
         }[scope];
-        var all=new Category(new[]{"跳蚤救援","计分项目","全部项目","全部怪物","全部鱼类"}[scope],rows);
+        if(hk)Part<TextBlock>("Hint").Text=new[]{
+            "已救援 "+world.Get("grubsCollected")+" / 46 只。按 44 个地点统计，爱之塔有 3 只。双击定位。",
+            world.Get("bossRushMode")=="True"?"神居模式使用预设进度。左侧显示存档记录，清单按可读取的实际标记展示。":"计分项合计 "+rows.Where(x=>x.Done).Sum(x=>x.Points)+" / 112%。每项能力占 2%，其余各占 1%。左侧显示存档记录。",
+            "包含计分项目和额外收集记录。双击带「定位」的条目查看对应房间。",
+            "游戏记录 "+world.Get("journalNotesCompleted")+" / "+world.Get("journalEntriesTotal")+"。清单含额外条目和不同形态，双击查看详情。"
+        }[scope];
+        var all=new Category(new[]{hk?"救援地点":"跳蚤救援","计分项目","全部项目","全部怪物","全部鱼类"}[scope],rows);
         var groups=new List<Category>{all};
-        if(scope!=0)groups.AddRange(rows.GroupBy(x=>x.Group).Select(x=>new Category(x.Key,x)));
+        if(hk||scope!=0)groups.AddRange(rows.GroupBy(x=>x.Group).Select(x=>new Category(x.Key,x)));
         categories.ItemsSource=groups;
         categories.SelectedItem=groups.FirstOrDefault(x=>x.Name==previous)??all;
     }

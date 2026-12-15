@@ -26,6 +26,7 @@ public class Game {
     [XmlIgnore] public bool Live;
     [XmlIgnore] public string SlotName {get;set;}
 
+    public string ChecklistSlot {get{return Preset=="hollowknight"&&SlotName!=null?System.Text.RegularExpressions.Regex.Replace(SlotName,@"^user([1-4])\.dat$","$1"):Number.ToString();}}
     public string SlotState {get{return Live?"已有存档":"空槽位";}}
     public bool Folder, Compress, ExportAsFiles;
     // Older profiles only store Compress=true and used Optimal.
