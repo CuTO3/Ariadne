@@ -28,7 +28,23 @@ internal static class FarmTheme {
     static readonly ImageSource sign=Sign();
     static readonly Brush sky=Landscape();
     static readonly Brush paper=new LinearGradientBrush(Color.FromRgb(255,236,177),Color.FromRgb(255,214,135),90);
-    internal static Brush LandscapeBrush {get{return sky;}}
+    internal static Brush LandscapeBrush {
+        get{
+            if(Appearance.Theme!="stardew")return sky;
+            ImageSource scene;
+            switch(Appearance.Scene){
+                case "乡间小路":scene=ValleyArt.Sprite("Intro",0,256,240,100);break;
+                case "春日小镇":scene=ValleyArt.SeasonMap("spring");break;
+                case "盛夏小镇":scene=ValleyArt.SeasonMap("summer");break;
+                case "金秋小镇":scene=ValleyArt.SeasonMap("fall");break;
+                case "冬雪小镇":scene=ValleyArt.SeasonMap("winter");break;
+                default:return sky;
+            }
+            if(scene==null)return sky;
+            var brush=new ImageBrush(scene){Stretch=Stretch.UniformToFill};
+            brush.Freeze();return brush;
+        }
+    }
     internal static void Apply(ResourceDictionary r){
         r["PanelFill"]=paper;
         r["PanelEdge"]=new Thickness(4);
