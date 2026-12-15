@@ -43,11 +43,6 @@ internal partial class SilkWindow : Window {
     HallownestMap hkMap;
     readonly Grid layout;
     readonly ListBox categories,items;
-    class VersionChoice {
-        public string Label {get;set;}
-        public string Root,Path;
-        public string Description {get;set;}
-    }
     readonly ListBox profiles;
     readonly ComboBox versions;
     readonly TextBox search;
@@ -113,15 +108,7 @@ internal partial class SilkWindow : Window {
         profiles.SelectionChanged+=(s,e)=>{
             var slot=profiles.SelectedItem as Game;
             if(slot==null)return;
-            var choices=new List<VersionChoice>();
-            if(slot.Live)choices.Add(new VersionChoice{Label="当前存档",Description="当前存档",Root=slot.Source});
-            try{
-                foreach(string path in Saves.History(slot)){
-                    var entry=BackupEntry.Read(path);
-                    choices.Add(new VersionChoice{Label=String.IsNullOrWhiteSpace(entry.Note)?entry.Kind+" #"+(choices.Count+(slot.Live?0:1)):entry.Note.Replace("\r"," ").Replace("\n"," "),Path=path,Root=System.IO.Path.Combine(path,"data"),
-                        Description=entry.Details+"  ·  "+entry.Caption});
-                }
-            }catch(Exception ex){MessageBox.Show(this,ex.Message);}
+            var choices=VersionChoice.For(slot,this);
             versions.ItemsSource=choices;
             versions.SelectedItem=choices.FirstOrDefault(x=>x.Path==initialPath)??choices.FirstOrDefault();
             initialPath=null;
