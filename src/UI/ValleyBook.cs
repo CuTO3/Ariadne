@@ -8,15 +8,17 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Threading.Tasks;
 
-internal sealed class ValleyBook:Window {
+internal sealed partial class ValleyBook:Window {
     static Brush Paint(string hex){var b=(SolidColorBrush)new BrushConverter().ConvertFromString("#"+hex);b.Freeze();return b;}
-    static readonly Brush ink=Paint("512811"),edge=Paint("703516"),paper=Paint("FFDE97"),light=Paint("FFF0B7"),wood=Paint("D88037"),grass=Paint("386423"),slot=Paint("ECC073");
+    static readonly Brush ink=Paint("512811"),edge=Paint("703516"),paper=Paint("FFDE97"),light=Paint("FFF0B7"),wood=Paint("D88037"),slot=Paint("ECC073");
     static readonly string[] groups={"鱼类","制作物品","作物","全物品","烹饪","村民","技能"};
     readonly List<Game> slots;
     readonly List<Button> tabs=new List<Button>();
     readonly Button profile,version,filter,season,prev,next,map;
     readonly TextBlock date=Text("",16),status=Text("",17),pageLabel=Text("",16);
     readonly TextBox search;
+    readonly Grid pages=new Grid();
+    readonly DockPanel catalog=new DockPanel();
     readonly UniformGrid cells=new UniformGrid{Columns=8,Rows=6};
     readonly StackPanel info=new StackPanel();
     readonly List<ValleyEntry> all=new List<ValleyEntry>();
@@ -85,6 +87,7 @@ internal sealed class ValleyBook:Window {
             var t=Text(groups[i],16);t.Margin=new Thickness(5,0,0,0);label.Children.Add(t);
             button.Height=49;button.Content=label;tabs.Add(button);bar.Children.Add(button);
         }
+        body.Children.Add(pages);pages.Children.Add(catalog);body=catalog;
         var tools=new DockPanel{Margin=new Thickness(1,1,1,10)};
         DockPanel.SetDock(tools,Dock.Top);body.Children.Add(tools);
         search=new TextBox{Width=182,Background=light,Foreground=ink,BorderBrush=edge,BorderThickness=new Thickness(2),Padding=new Thickness(6,2,6,2),VerticalContentAlignment=VerticalAlignment.Center};
@@ -101,7 +104,7 @@ internal sealed class ValleyBook:Window {
         pageLabel.Width=120;pageLabel.TextAlignment=TextAlignment.Center;nav.Children.Add(prev);nav.Children.Add(pageLabel);nav.Children.Add(next);
         DockPanel.SetDock(nav,Dock.Bottom);body.Children.Add(nav);
         body.Children.Add(cells);cells.MouseWheel+=(s,e)=>Flip(e.Delta>0?-1:1);
-        KeyDown+=(s,e)=>{if(e.Key==Key.PageDown)Flip(1);if(e.Key==Key.PageUp)Flip(-1);if(e.Key==Key.Escape)Close();};
+        KeyDown+=(s,e)=>{if(group!=6&&e.Key==Key.PageDown)Flip(1);if(group!=6&&e.Key==Key.PageUp)Flip(-1);if(e.Key==Key.Escape)Close();};
         Closed+=(s,e)=>{request++;if(atlas!=null)atlas.Close();};
         Loaded+=(s,e)=>LoadSlot(selected,initial);
     }
@@ -144,6 +147,9 @@ internal sealed class ValleyBook:Window {
         Choose(filter,options,x=>x,x=>{state=x;Filter();});
     }
     void Filter(){
+        catalog.Visibility=group==6&&farm!=null?Visibility.Collapsed:Visibility.Visible;
+        if(pages.Children.Count>1)pages.Children.RemoveAt(1);
+        if(group==6&&farm!=null){pages.Children.Add(SkillPage());return;}
         filter.Content=state+" ▾";season.Content=period+" ▾";
         string q=search.Text.Trim();
         results=all.Where(x=>group==3?x.Npc==null&&x.Group!="技能":group==1?x.Craft:x.Group==groups[group])
@@ -169,29 +175,84 @@ internal sealed class ValleyBook:Window {
             var icon=new Grid();
             if(art==null)icon.Children.Add(Text(row.Name,12));
             else icon.Children.Add(new Viewbox{Child=Picture(art,42),Stretch=Stretch.Uniform,MaxHeight=43,MaxWidth=43});
-            if(row.Done==true&&group!=3)icon.Children.Add(new TextBlock{Text="✓",Foreground=grass,Background=light,FontWeight=FontWeights.Bold,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Bottom});
+            if(row.Count.HasValue){
+                var count=Text(row.Count.Value.ToString(),15,Brushes.White);
+                count.FontWeight=FontWeights.Bold;
+                count.Effect=new System.Windows.Media.Effects.DropShadowEffect{Color=Colors.Black,ShadowDepth=1,BlurRadius=2,Opacity=1};
+                var badge=new Border{Child=count,Padding=new Thickness(3,0,3,0),Background=Paint("92532A"),CornerRadius=new CornerRadius(3),
+                    HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Bottom,Margin=new Thickness(0,0,-5,-3)};
+                icon.Children.Add(badge);
+            }
             Button b=null;
             Action select=()=>{
                 if(active!=null)active.Background=slot;
                 active=b;b.Background=Paint("FFFAAE");ShowInfo(row,art);
             };
-            b=ButtonFor("",false,()=>{
-                select();
-                if(row.Npc!=null)ValleyMap.Detail(this,farm,row.Npc,farm.Season,farm.Day,farm.Rain);
-            });
+            b=ButtonFor("",false,select);
+            if(row.Npc!=null)OnDoubleClick(b,()=>ValleyMap.Detail(this,farm,row.Npc,farm.Season,farm.Day,farm.Rain));
             b.MinHeight=0;b.Content=icon;b.ToolTip=row.Name+(row.Note==null?"":" · "+row.Note);b.Background=slot;
             b.GotKeyboardFocus+=(s,e)=>select();
             cells.Children.Add(b);
             if(active==null)select();
         }
     }
+    internal static void OnDoubleClick(Button button,Action open){
+        button.MouseDoubleClick+=(s,e)=>{if(e.ChangedButton==MouseButton.Left){e.Handled=true;open();}};
+        button.PreviewKeyDown+=(s,e)=>{if(e.Key==Key.Enter&&!e.IsRepeat){e.Handled=true;open();}};
+    }
+    internal static FrameworkElement HeartMeter(ValleyFarm farm,string npc){
+        int limit=farm.HeartLimit(npc),points;
+        farm.Hearts.TryGetValue(npc,out points);
+        var meter=new UniformGrid{Rows=1,Height=21,Width=limit==14?224:170,Margin=new Thickness(0,5,0,4),HorizontalAlignment=HorizontalAlignment.Center,
+            ToolTip=points+" 点"+(limit==8?" · 赠送花束后可解锁最后两颗心":"")};
+        for(int i=0;i<Math.Max(10,limit);i++){
+            var heart=ValleyArt.Sprite("Cursors",i<points/250&&i<limit?211:218,428,7,6);
+            bool full=i<points/250&&i<limit;
+            FrameworkElement cell=heart!=null?(FrameworkElement)Picture(heart,14):Text(full?"♥":"♡",14,Brushes.Firebrick);
+            if(i>=limit)cell=new Border{Width=14,Height=12,Background=Brushes.Gray,
+                OpacityMask=new ImageBrush(ValleyArt.Sprite("Cursors",211,428,7,6)),Opacity=.6};
+            meter.Children.Add(cell);
+        }
+        return meter;
+    }
+    void Villager(string id,ImageSource art){
+        var name=Text(ValleyArt.Name(id),21);name.FontWeight=FontWeights.Bold;name.TextAlignment=TextAlignment.Center;
+        info.Children.Add(Rim(name,Paint("FFCC74"),wood,1,4));
+        if(art!=null)info.Children.Add(Picture(art,102));
+        info.Children.Add(HeartMeter(farm,id));
+        Action<string,string> property=(label,value)=>{
+            var line=new DockPanel{Margin=new Thickness(4,5,2,5)};
+            var key=Text(label,15);key.Width=74;key.FontWeight=FontWeights.Bold;
+            line.Children.Add(key);line.Children.Add(Text(value,15));
+            info.Children.Add(new Border{Child=line,BorderBrush=wood,BorderThickness=new Thickness(0,0,0,1)});
+        };
+        string relation;
+        property("关系",farm.Relations.TryGetValue(id,out relation)?relation:"尚未结识");
+        property("生日",ValleyArt.Birthday(id));
+        if(farm.LivesHere(id))property("现居","农舍");
+        property(farm.LivesHere(id)?"原住处":"住处",ValleyArt.Home(id));
+        int gifts;farm.Gifts.TryGetValue(id,out gifts);
+        property("本周送礼",gifts+" 次");
+        var favorites=new WrapPanel();
+        foreach(var key in ValleyGifts.Favorites(id)){
+            var gift=all.FirstOrDefault(x=>x.Key=="(O)"+key);
+            if(gift==null)continue;
+            var sprite=Art(gift);
+            if(sprite==null)continue;
+            var icon=Picture(sprite,26);icon.ToolTip=gift.Name;icon.Margin=new Thickness(2);
+            favorites.Children.Add(icon);
+        }
+        if(favorites.Children.Count>0){
+            var heading=Text("最爱礼物",15);heading.Margin=new Thickness(4,7,0,4);heading.FontWeight=FontWeights.Bold;
+            info.Children.Add(heading);info.Children.Add(favorites);
+        }
+    }
     void ShowInfo(ValleyEntry row,ImageSource art){
         info.Children.Clear();
+        if(row.Npc!=null){Villager(row.Npc,art);info.BringIntoView(new Rect(0,0,1,1));return;}
         if(art!=null)info.Children.Add(Picture(art,76));
         var title=Text(row.Name,22);title.FontWeight=FontWeights.Bold;title.TextAlignment=TextAlignment.Center;
         title.Margin=new Thickness(0,6,0,4);info.Children.Add(title);
-        var tag=Text(row.Group+(row.Note==null?"":" · "+row.Note),15,row.Done==true?grass:ink);
-        tag.TextAlignment=TextAlignment.Center;info.Children.Add(tag);
         if(row.Price>0){
             var price=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,6,0,0)};
             var amount=Text(row.Price.ToString(),19);amount.FontWeight=FontWeights.Bold;
@@ -209,7 +270,7 @@ internal sealed class ValleyBook:Window {
         field("季节    ",row.Season);field("时段    ",row.Time);field("天气    ",row.Weather);
         field("",row.Growth);field(row.Group=="鱼类"?"水域    ":"",row.Location);
         field("材料    ",row.Materials);field("",row.Description);
-        if(row.Npc!=null)info.Children.Add(ButtonFor("礼物与日程",true,()=>ValleyMap.Detail(this,farm,row.Npc,farm.Season,farm.Day,farm.Rain)));
+        field("",row.Note);
         info.BringIntoView(new Rect(0,0,1,1));
     }
 }

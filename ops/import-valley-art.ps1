@@ -73,7 +73,7 @@ foreach($npc in Get-ChildItem "$d/Content/Portraits" -Filter '*.xnb'){
     }
 }
 $atlases=@(
-    'Minigames/treestrip','Minigames/Intro','Minigames/TitleButtons','LooseSprites/Cursors','LooseSprites/Cursors_1_6','Minigames/Clouds',
+    'Buildings/houses','Minigames/treestrip','Minigames/Intro','Minigames/TitleButtons','LooseSprites/Cursors','LooseSprites/Cursors_1_6','Minigames/Clouds',
     'Maps/springobjects','TileSheets/Objects_2','TileSheets/Craftables','TileSheets/weapons',
     'Characters/Farmer/hats','Characters/Farmer/shirts','Characters/Farmer/pants','TileSheets/tools',
     'TileSheets/FreeCactuses','TileSheets/furniture','TileSheets/furniture_2','TileSheets/furniture_3','TileSheets/joja_furniture',

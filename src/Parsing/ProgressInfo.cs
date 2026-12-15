@@ -167,7 +167,31 @@ public static class ProgressInfo {
             }catch(Exception ex){Summary(rows,"解析失败",ex.Message);}
         }
         if(VanillaSlots.Supports(g))Summary(rows,"主档",g.SlotName);
-        if(g.Preset==StardewFarms.Preset)Summary(rows,"存档目录",g.SlotName);
+        if(g.Preset==StardewFarms.Preset){
+            try{
+                var farm=new ValleyFarm(g,root);
+                Summary(rows,"农场",farm.Farm);
+                Summary(rows,"农场主",farm.Player);
+                Summary(rows,"农场日期",farm.Date);
+                Summary(rows,"游玩",farm.PlayTime);
+                Summary(rows,"持有金币",farm.Money);
+                Summary(rows,"累计收入",farm.Earnings);
+                Summary(rows,"矿井最深层数",farm.Mine);
+                if(farm.Spouse!=""&&farm.LivesHere(farm.Spouse))
+                    Summary(rows,"同住村民",ValleyArt.Name(farm.Spouse));
+                rows.Add(new Detail("农舍升级等级",farm.House));
+                foreach(var skill in farm.Skills)rows.Add(new Detail(skill.Key+"等级",skill.Value.ToString()));
+                rows.Add(new Detail("精通等级",farm.MasteryLevel+" / 5"));
+                rows.Add(new Detail("精通经验",farm.MasteryXp.ToString()));
+                rows.Add(new Detail("已领取精通",farm.Mastered.Count.ToString()));
+                rows.Add(new Detail("已学食谱",farm.Recipes.Count.ToString()));
+                rows.Add(new Detail("已烹饪种类",farm.Cooked.Count(k=>k.Value>0).ToString()));
+                rows.Add(new Detail("已学制作配方",farm.Crafted.Count.ToString()));
+                rows.Add(new Detail("已制作种类",farm.Crafted.Count(k=>k.Value>0).ToString()));
+                foreach(var friend in farm.Hearts)rows.Add(new Detail("好感点数 · "+ValleyArt.Name(friend.Key),friend.Value.ToString()));
+            }catch(Exception ex){Summary(rows,"解析失败",ex.Message);}
+            rows.Add(new Detail("存档目录",g.SlotName));
+        }
         if(g.Preset==null && (File.Exists(root)||Directory.Exists(root))){
             var file=new FileInfo(root);
             bool directory=Directory.Exists(root);

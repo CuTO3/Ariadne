@@ -18,6 +18,11 @@ internal static class ValleyGifts {
             while((line=reader.ReadLine())!=null)yield return line.Split('\t');
         }
     }
+    internal static IEnumerable<string> Favorites(string npc){
+        HashSet<string>[] tastes;
+        if(rules.TryGetValue(npc,out tastes))
+            foreach(var id in tastes[0])if(objects.ContainsKey(id))yield return id;
+    }
     public static string Item(string id){
         if(String.IsNullOrEmpty(id))return id;
         string[] data;

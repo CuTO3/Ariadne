@@ -104,7 +104,7 @@ internal sealed class ValleyMap:Window {
             if(portrait!=null)panel.Children.Add(Picture(portrait,40));
             var text=new StackPanel{Margin=new Thickness(9,0,0,0)};
             text.Children.Add(Label(name,17,"Accent"));text.Children.Add(Label(place+" · "+Clock(visit.Time),14,"Quiet"));panel.Children.Add(text);
-            var row=Clickable(panel,open);row.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+            var row=Clickable(panel,null);ValleyBook.OnDoubleClick(row,open);row.HorizontalContentAlignment=HorizontalAlignment.Stretch;
             string tip=name+" · "+place+"  "+Clock(visit.Time)+"  "+visit.Note;
             row.ToolTip=tip;people.Children.Add(row);
             var point=ValleyArt.Position(visit.Place,visit.X,visit.Y);
@@ -120,7 +120,7 @@ internal sealed class ValleyMap:Window {
             if((target-new Point(x,y)).Length>24)board.Children.Insert(1,new System.Windows.Shapes.Line{X1=x,Y1=y,X2=target.X,Y2=target.Y,Stroke=Brushes.DarkSlateGray,StrokeThickness=3,IsHitTestVisible=false});
             var badge=new Border{Width=46,Height=46,CornerRadius=new CornerRadius(9),BorderThickness=new Thickness(2),BorderBrush=Brushes.Wheat,Background=Brushes.DarkSlateGray};
             badge.Child=portrait==null?(UIElement)Label(name,12):Picture(portrait,40);
-            var pin=Clickable(badge,open);pin.ToolTip=tip;
+            var pin=Clickable(badge,null);ValleyBook.OnDoubleClick(pin,open);pin.ToolTip=tip;
             row.MouseEnter+=(s,e)=>badge.BorderBrush=Brushes.Cyan;
             row.MouseLeave+=(s,e)=>badge.BorderBrush=Brushes.Wheat;
             Canvas.SetLeft(pin,target.X-23);Canvas.SetTop(pin,target.Y-23);board.Children.Add(pin);
@@ -131,7 +131,7 @@ internal sealed class ValleyMap:Window {
         var b=new Button{Content=child,Cursor=Cursors.Hand,Padding=new Thickness(0),BorderThickness=new Thickness(0),Background=Brushes.Transparent};
         var factory=new FrameworkElementFactory(typeof(ContentPresenter));
         b.Template=new ControlTemplate(typeof(Button)){VisualTree=factory};
-        b.Click+=(s,e)=>action();
+        if(action!=null)b.Click+=(s,e)=>action();
         b.MouseEnter+=(s,e)=>b.Opacity=.8;b.MouseLeave+=(s,e)=>b.Opacity=1;
         return b;
     }
@@ -146,9 +146,10 @@ internal sealed class ValleyMap:Window {
         if(icon!=null)head.Children.Add(Picture(icon,92));
         var info=new StackPanel{Margin=new Thickness(14,0,0,0)};
         info.Children.Add(Label(ValleyArt.Name(id)+"  ·  "+id,22,"Accent"));
-        var bio=Label("生日  "+ValleyArt.Birthday(id)+"    住处  "+(farm.Spouse==id?"农舍":ValleyArt.Home(id)),16);
+        var bio=Label("生日  "+ValleyArt.Birthday(id)+"    住处  "+(farm.LivesHere(id)?"农舍":ValleyArt.Home(id)),16);
         bio.Margin=new Thickness(0,10,0,8);info.Children.Add(bio);
-        info.Children.Add(Label(farm.Friendship(id),15,"Done"));
+        info.Children.Add(ValleyBook.HeartMeter(farm,id));
+        if(farm.Gifts.ContainsKey(id))info.Children.Add(Label("本周送礼  "+farm.Gifts[id]+" 次",15,"Done"));
         head.Children.Add(info);content.Children.Add(head);
         if(farm.Social.ContainsKey(id)){
             var social=Label(farm.Social[id],15,"Quiet");social.LineHeight=23;
