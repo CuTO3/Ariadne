@@ -10,7 +10,7 @@ foreach($entry in $resources){
     }
 }
 $src=Join-Path $root 'src'
-$files=@(Get-ChildItem -LiteralPath $src -Recurse -Filter '*.cs' -File)
+$files=@(Get-ChildItem -LiteralPath $src -Recurse -File)
 if(!$files.Count){throw 'No C# source files found'}
 foreach($file in $files){
     $code=Get-Content -LiteralPath $file.FullName -Raw
@@ -19,4 +19,21 @@ foreach($file in $files){
         if($name -cnotin $resources.Name){throw "Undeclared resource ${name} in $($file.Name)"}
     }
 }
-Write-Host "Layout OK: $($files.Count) C# files, $($resources.Count) embedded resources."
+
+foreach($file in $files){
+    if($file.Extension -notin '.cs','.xaml'){throw "Move static resource to assets: $file"}
+}
+foreach($entry in $resources){
+    if($entry.Value -notmatch '^assets/' -and $entry.Value -notmatch '^src/UI/.*\.xaml$'){
+        throw "Unexpected resource path: $($entry.Value)"
+    }
+}
+$paths=Get-Content -LiteralPath (Join-Path $src 'Core/AppPaths.cs') -Raw
+foreach($mapping in [regex]::Matches($paths,'=Config\("([^"]+)","([^"]+)"\)')){
+    $module=$mapping.Groups[1].Value
+    $extension=[IO.Path]::GetExtension($mapping.Groups[2].Value)
+    foreach($relative in "src/$module.cs","var/config/src/${module}_config.example$extension"){
+        if(!(Test-Path -LiteralPath (Join-Path $root $relative) -PathType Leaf)){throw "Missing module or config template: $relative"}
+    }
+}
+Write-Host "Layout OK: $($files.Count) source files, $($resources.Count) embedded resources."

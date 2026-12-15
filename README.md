@@ -30,7 +30,7 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 ## 本机数据
 
 - `src/Core/AppPaths.cs` 统一定义路径。路径相对 EXE 所在目录，不依赖从哪个目录启动。
-- 更新时保留原有 `data/` 和 `var/`；它们不提交到 Git。旧版散落在 `var/` 下的设置按原规则兼容，已安装的 `var/SilksongArt/` 继续原地使用。
+- 更新时保留原有 `data/` 和 `var/`；只提交配置样例。旧版散落在 `var/` 下的设置按原规则兼容，已安装的 `var/SilksongArt/` 继续原地使用。
 - 旧地图笔记首次读取时从 `%LOCALAPPDATA%\SavingControllerMaps` 复制到 `var/data/map-marks/`；不删除旧文件，也不覆盖已有的新文件。
 - 恢复存档前请退出游戏。自动备份在管理器运行期间生效。
 
@@ -60,3 +60,15 @@ Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定
 在「添加游戏」里选择存档位置。单槽位模式保存选中的文件或整个文件夹。多槽位模式把所选目录的直接子文件或子目录分别作为槽位。输入名称规则（如 `*.sav` 或 `slot*`），点击预览，再勾选要管理的项目。可以多次预览不同规则，最后一起保存。后续新增的存档可以在「设置」里再次预览并勾选。
 
 每个已选项目独立保留历史和备注。已配置的文件被移走后，仍可从其备份恢复。自定义槽位显示路径、类型和修改时间，单文件还显示字节数。
+
+## 配置与资源
+
+静态图片、图标、图鉴和地图放在 `assets/`。WPF 布局与代码保留在 `src/UI/`。
+
+`var/config/src/` 镜像源码目录。每个配置模块的样例为 `<模块>_config.example.<扩展名>`，去掉 `.example` 即为本地配置。程序按需创建配置，不会加载样例。旧配置按 `var/config/`、`var/` 的顺序查找并复制，原文件保留。玩家存档和个性化设置不提交到 Git。
+
+- `src/Discovery/Game.cs` 对应 `var/config/src/Discovery/Game_config.xml`，保存游戏列表、备份规则及导出偏好。
+- `src/Core/ShortcutBindings.cs` 对应 `var/config/src/Core/ShortcutBindings_config.txt`，保存窗口快捷键。
+- `src/UI/Settings/BackgroundOptions.cs` 对应 `var/config/src/UI/Settings/BackgroundOptions_config.txt`，保存磨砂、模糊与亮度参数。
+
+双击备份选择「导出备份」，在目标目录生成独立 ZIP 或源文件文件夹。可在「设置 → 储存 → 导出格式」切换。导出只包含游戏文件。若需要保留备注、校验信息和库内恢复功能，可对去重备份使用「库内另存 ZIP」。

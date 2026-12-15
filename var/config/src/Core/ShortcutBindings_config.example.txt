@@ -1,0 +1,3 @@
+backup=Ctrl+B
+refresh=F5
+settings=Ctrl+,
