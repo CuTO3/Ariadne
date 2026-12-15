@@ -5,15 +5,29 @@ using System.Text.RegularExpressions;
 
 public static class SilkChecklist {
     public class Item {
-        public System.Windows.Media.ImageSource Icon {get{return SilkArt.Icon(this);}}
+        public System.Windows.Media.ImageSource Icon {get{return Journal==0?SilkArt.Icon(this):JournalData.Icon(Index);}}
+        public int Journal,Index;
+        public bool Unseen;
+        public bool Hunter {get{return Journal==3;}}
+        public System.Windows.Media.ImageSource Ring {get{return Hunter?JournalData.Ring:null;}}
+        public string NoteEnglish,NoteChinese;
+        public string English,Description,Original;
+        public string Area {get;set;}
+        public string Rooms {get;set;}
+        public int Location=-1;
+        public List<Item> Children {get;set;}
+        public bool Branch {get{return Children!=null;}}
+        public string GroupSummary {get;set;}
+        public string LocationHint {get{return Location>=0?"定位 ↗":"";}}
         public bool Counts {get;set;}
         public string Group {get;set;}
         public string Name {get;set;}
         public string Key {get;set;}
         public bool Done {get;set;}
         public string Mark {get{return Done?"✓":"○";}}
+        public System.Windows.Media.Brush StateInk {get{return Appearance.Ink(Tint);}}
         public string Tint {get{return Done?"#13765C":"#65748A";}}
-        public string State {get{return Done?"已达成":"未达成";}}
+        public string State {get{return GroupSummary??(Done?"已达成":"未达成");}}
     }
     static readonly Dictionary<string,string> labels=new Dictionary<string,string>{
         {"PinCocoon","茧标记"},{"PinSpa","温泉标记"},{"PinFleaPeaklands","山峰地区跳蚤标记"},
@@ -39,10 +53,12 @@ public static class SilkChecklist {
     }
     public class Report {
         public string Completion;
+        public SilkMapProgress Map;
         public List<Item> Items;
     }
     public static Report Read(Game slot,string root){
-        var data=ProgressInfo.SilkData(slot,root)["playerData"] as Dictionary<string,object>;
+        var save=ProgressInfo.SilkData(slot,root);
+        var data=save["playerData"] as Dictionary<string,object>;
         if(data==null)throw new FormatException("缺少 playerData");
         var items=new List<Item>();
         foreach(var pair in data){
@@ -66,7 +82,9 @@ public static class SilkChecklist {
         AddRecords(items,data,"ToolEquips","纹章与形态","IsUnlocked");
         AddRecords(items,data,"QuestCompletionData","任务记录","IsCompleted");
         SilkPoints.Add(items,data);
+        JournalData.Add(items,data);
         return new Report{
+            Map=new SilkMapProgress(save,data),
             Completion=ProgressInfo.SilkCompletion(data),
             Items=items.OrderBy(i=>i.Group).ThenBy(i=>i.Name).ToList()
         };

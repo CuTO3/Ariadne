@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 internal static class ArtDownload {
     const string revision="1bc0157ba007f84daa1178f9ec0a2d8475e57cc1";
     const string wiki="https://cdn.wikimg.net/en/hkwiki/images/";
-    static readonly string dir=Path.Combine(AppWindow.root,"var","SilksongArt");
+    static readonly string dir=AppPaths.Art;
     static string Fetch(string url,string expected){
         string tmp=Path.GetTempFileName();
         try{
@@ -51,14 +51,19 @@ internal static class ArtDownload {
                 "0F48B66653EC91239AC3156283C633C4DCF36E0E7EB961A5C128D7CA30F8555E");
             try{Extract(zip);}finally{File.Delete(zip);}
         }
+        var atlas=Path.Combine(dir,"pieces-hd.webp");
+        if(!File.Exists(atlas)){
+            var tmp=Fetch("https://raw.githubusercontent.com/betorzdev/pharloom-calculator/aad18023b2032249d4b61d228c71371fcb1f3eb3/assets/map/pieces-hd.webp","73AF6F21A6A658B7E6898B942571F905403C61201503ECD7903DE37E4C46C7E4");
+            try{File.Copy(tmp,atlas,true);}finally{File.Delete(tmp);}
+        }
         Icon("Flea Charm","a/a4/Egg_of_Flealia.png","6B7CA6C543C4728E446D8475A0806D945EDBFBD87DDA8FBFD087E45F326D345A");
         Icon("Linecaster","e/e4/Linecaster.png","BC944E3CA7DA96DDD71E9DF78A96AE35D1F096C3A3F3B8BF2D28EFA8A22365EA");
         Icon("Mosscreep Tool 1","1/13/Druid%27s_Eye.png","A4C07628B176B082D5D9C717BB749556583BB58364BFF82195F9F399F772064F");
     }
     internal static void AddButton(Window owner,Panel panel){
-        if(File.Exists(Path.Combine(dir,"complete"))&&File.Exists(Path.Combine(dir,"map.webp")))return;
+        if(File.Exists(Path.Combine(dir,"complete"))&&File.Exists(Path.Combine(dir,"pieces-hd.webp")))return;
         var button=AppWindow.Button("下载贴图",false,()=>{});
-        button.ToolTip="从 GitHub 和 Hollow Knight Wiki 获取地图与图标，约 6 MB。不会上传存档。";
+        button.ToolTip="从 GitHub 和 Hollow Knight Wiki 获取地图与图标，约 10 MB。不会上传存档。";
         panel.Children.Add(button);
         button.Click+=async(s,e)=>{
             button.IsEnabled=false;button.Content="下载中…";

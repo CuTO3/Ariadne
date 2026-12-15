@@ -6,10 +6,10 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 public static class SaveImport {
-    static void Extract(string archive,string root){
+    internal static void Extract(string archive,string root,bool own=false){
         using(var zip=ZipFile.OpenRead(archive)){
-            long remaining=2L*1024*1024*1024;
-            if(zip.Entries.Count>30000)throw new IOException("ZIP 文件数量超出上限。");
+            long remaining=own?long.MaxValue:2L*1024*1024*1024;
+            if(!own&&zip.Entries.Count>30000)throw new IOException("ZIP 文件数量超出上限。");
             foreach(var item in zip.Entries){
                 string name=item.FullName.Replace('/','\\');
                 if(name.Contains(":")||Path.IsPathRooted(name)||name.Split('\\').Contains(".."))
@@ -17,7 +17,7 @@ public static class SaveImport {
                 string path=Path.GetFullPath(Path.Combine(root,name));
                 if(!path.StartsWith(Saves.Full(root),StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("ZIP 路径越界。");
-                if(name.EndsWith("\\"))continue;
+                if(name.EndsWith("\\")){Directory.CreateDirectory(path);continue;}
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 using(var input=item.Open())
                 using(var output=new FileStream(path,FileMode.CreateNew)){
@@ -29,6 +29,7 @@ public static class SaveImport {
                         output.Write(buffer,0,count);
                     }
                 }
+                if(own)File.SetLastWriteTime(path,item.LastWriteTime.LocalDateTime);
             }
         }
     }
@@ -95,7 +96,7 @@ public static class SaveImport {
             if(target.Preset=="silksong"&&!File.Exists(Path.Combine(stage,"user"+target.Number+".dat")))
                 throw new IOException("缺少所选槽位的 user*.dat 主存档。");
             var source=new Game{Source=target.Folder?stage:Path.Combine(stage,"data"),Folder=target.Folder,
-                Vault=target.Vault,Number=target.Number,Preset=target.Preset};
+                Format=target.Format,Vault=target.Vault,Number=target.Number,Preset=target.Preset};
             Saves.Backup(source,"导入备份",Path.GetFileName(input));
             return target;
         }finally{if(Directory.Exists(temp))Directory.Delete(temp,true);}

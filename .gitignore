@@ -1,5 +1,12 @@
 /data/
-/var/
+/var/*
+!/var/config/
+/var/config/*
+!/var/config/src/
+/var/config/src/**/*
+!/var/config/src/**/
+!/var/config/src/**/*_config.example.txt
+!/var/config/src/**/*_config.example.xml
 /*.exe
 *.pdb
 *.user

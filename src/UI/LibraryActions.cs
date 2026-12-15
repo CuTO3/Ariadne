@@ -11,7 +11,7 @@ public partial class AppWindow {
     void SetupLibraryActions(){
         switchList=(Button)body.FindName("TimelineTitle");
         switchList.Click+=(s,e)=>{
-            recoveryMode=!recoveryMode;
+            Transitions.Before(this);recoveryMode=!recoveryMode;
             Refresh();
         };
         history.MouseDoubleClick+=(s,e)=>{
@@ -42,15 +42,15 @@ public partial class AppWindow {
         e.Handled=true;
         if(busy||LibraryGame==null)return;
         var files=e.Data.GetData(DataFormats.FileDrop) as string[];
-        if(files==null||files.Length!=1){status.Text="请每次拖入一个文件、文件夹或 ZIP。";return;}
+        if(files==null||files.Length!=1){Log("请每次拖入一个文件、文件夹或 ZIP。");return;}
         var slots=slotList.Items.Cast<Game>().ToArray();
         var selected=Current;
-        busy=true;body.IsEnabled=false;status.Text="正在识别存档…";
+        busy=true;body.IsEnabled=false;Log("正在识别存档…");
         try{
             var target=await Task.Run(()=>SaveImport.Import(slots,selected,files[0]));
             recoveryMode=false;slotList.SelectedItem=target;Refresh();
-            status.Text="已导入到 "+target.SlotName;
-        }catch(Exception ex){status.Text="导入失败 · "+ex.Message;}
+            Log("已导入到 "+target.SlotName);
+        }catch(Exception ex){Log("导入失败 · "+ex.Message);}
         finally{busy=false;body.IsEnabled=true;}
     }
 }

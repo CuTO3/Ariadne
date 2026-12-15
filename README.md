@@ -13,4 +13,25 @@
 
 在 Windows PowerShell 运行 .\opt\build.ps1，根目录生成 SilksongLite.exe。
 
-地图坐标来自 [SilksongCompletionMap](https://github.com/mrtinotano/SilksongCompletionMap/tree/1bc0157ba007f84daa1178f9ec0a2d8475e57cc1)，许可见 src/UI/Pharloom.LICENSE。计分参考 [Hollow Knight Wiki](https://hollowknight.wiki/w/Completion_(Silksong))。游戏美术归 Team Cherry 所有，未打包进 EXE。非官方工具。
+地图坐标来自 [SilksongCompletionMap](https://github.com/mrtinotano/SilksongCompletionMap/tree/1bc0157ba007f84daa1178f9ec0a2d8475e57cc1)，许可见 assets/maps/Pharloom.LICENSE。计分参考 [Hollow Knight Wiki](https://hollowknight.wiki/w/Completion_(Silksong))。游戏美术归 Team Cherry 所有，未打包进 EXE。非官方工具。
+
+## 源码与运行目录
+
+- `src/Core/` 存放路径和状态模型，`src/UI/Settings/` 管理选项与滑块，`src/UI/Themes/` 管理主题和过渡。
+
+- `src/Core/AppPaths.cs` 统一定义运行路径。完整版以程序所在目录为根，Lite 使用 `%LOCALAPPDATA%\SilksongLite`。
+- `var/config/` 保存游戏、外观和过渡设置，`var/data/` 保存上次窗口与地图状态。首次使用时从旧目录复制已有配置，新路径已有文件时优先使用新文件。
+- `var/cache/SilksongArt/` 缓存地图资源，已安装的 `var/SilksongArt/` 继续原地使用。
+- `data/` 是玩家备份，更新程序时保留原位。仅提交配置样例。
+
+## 配置与资源
+
+静态图片、图标、图鉴和地图放在 `assets/`。WPF 布局与代码保留在 `src/UI/`。
+
+`var/config/src/` 镜像源码目录。每个配置模块的样例为 `<模块>_config.example.<扩展名>`，去掉 `.example` 即为本地配置。程序按需创建配置，不会加载样例。旧配置按 `var/config/`、`var/` 的顺序查找并复制，原文件保留。玩家存档和个性化设置不提交到 Git。
+
+- `src/Discovery/Game.cs` 对应 `var/config/src/Discovery/Game_config.xml`，保存游戏列表、备份规则及导出偏好。
+- `src/Core/ShortcutBindings.cs` 对应 `var/config/src/Core/ShortcutBindings_config.txt`，保存窗口快捷键。
+- `src/UI/Settings/BackgroundOptions.cs` 对应 `var/config/src/UI/Settings/BackgroundOptions_config.txt`，保存磨砂、模糊与亮度参数。
+
+双击备份选择「导出备份」，在目标目录生成独立 ZIP 或源文件文件夹。可在「设置 → 储存 → 导出格式」切换。导出只包含游戏文件。若需要保留备注、校验信息和库内恢复功能，可对去重备份使用「库内另存 ZIP」。
