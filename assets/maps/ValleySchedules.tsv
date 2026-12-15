@@ -1,0 +1,412 @@
+Abigail	11	NOT friendship Sebastian 6/1000 SebastianRoom 5 4/1700 SeedShop 1 9
+Abigail	11_6	GOTO spring
+Abigail	16	GOTO 6
+Abigail	25	NOT friendship Sebastian 6/GOTO 11
+Abigail	25_6	GOTO spring
+Abigail	6	900 SeedShop 39 5/1030 SeedShop 2 20/1500 Mountain 46 23/2000 SeedShop 1 9
+Abigail	DesertFestival_1	610 SeedShop 39 5/830 Desert 23 64/2530 SeedShop 1 9
+Abigail	fall	900 SeedShop 39 5/1030 SeedShop 2 20/1300 BusStop 22 5/1700 SeedShop 3 6/1930 SeedShop 1 9
+Abigail	fall_Mon	900 SeedShop 10 5/1100 Beach 13 39/1800 SeedShop 1 9
+Abigail	Fri	900 SeedShop 34 5/1100 SeedShop 9 17/1500 Saloon 42 17/2100 SeedShop 1 9
+Abigail	GreenRain	610 SeedShop 23 14
+Abigail	marriage_DesertFestival_1	800 Desert 8 10/2530 bed
+Abigail	marriage_Fri	800 SeedShop 36 9/1100 Mountain 49 31/1500 Saloon 42 17/2030 bed
+Abigail	marriage_Mon	830 SeedShop 6 19/1300 Town 47 87/1700 Saloon 33 18/2030 bed
+Abigail	rain	900 SeedShop 9 5/1100 SeedShop 13 20/1300 SeedShop 39 5/1500 SeedShop 7 9/1900 SeedShop 6 4/2200 SeedShop 1 9
+Abigail	rain2	900 SeedShop 34 5/1100 SeedShop 9 17/1400 Saloon 42 17/2000 SeedShop 1 9
+Abigail	spring	900 SeedShop 39 5/1030 SeedShop 2 20/1300 Town 73 54/1630 SeedShop 3 6/1930 SeedShop 1 9
+Abigail	spring_4	900 SeedShop 11 5/1230 Hospital 13 14/1330 Hospital 4 6/1600 SeedShop 10 5/2000 SeedShop 1 9
+Abigail	summer	900 SeedShop 39 5/1030 Railroad 30 45/1400 Mountain 49 31/1740 SeedShop 3 6/1930 SeedShop 1 9
+Abigail	Sun	900 SeedShop 4 5/1030 SeedShop 20 5/1300 Forest 14 40/2000 SeedShop 1 9
+Abigail	Wed	1000 ArchaeologyHouse 11 9/1800 Town 47 87/2200 SeedShop 1 9
+Abigail	winter	900 SeedShop 39 5/1030 ScienceHouse 5 19/1430 SeedShop 3 6/1930 SeedShop 1 9
+Abigail	winter_15	900 SeedShop 39 5/1030 ScienceHouse 5 19/1430 Beach 30 34/2400 SeedShop 1 9
+Alex	DesertFestival_1	730 Town 64 64/900 Desert 13 23/2450 JoshHouse 21 4
+Alex	GreenRain	610 JoshHouse 6 18
+Alex	marriage_DesertFestival_1	800 Desert 13 23/2440 bed
+Alex	marriage_Mon	830 JoshHouse 6 18/1800 bed
+Alex	marriage_Sun	MAIL saloonSportsRoom/GOTO NO_SCHEDULE/800 Town 64 64/1100 Saloon 32 7/1500 Town 50 68/1830 JoshHouse 8 19/2000 JoshHouse 17 5/2200 bed
+Alex	rain	800 JoshHouse 8 19/1300 JoshHouse 14 5/1600 Town 50 68/1830 JoshHouse 8 19/2000 JoshHouse 17 5/2200 JoshHouse 21 4
+Alex	spring	800 Town 64 64/1300 JoshHouse 14 5/1600 Town 50 68/1830 JoshHouse 8 19/2000 JoshHouse 17 5/2200 JoshHouse 21 4
+Alex	summer	730 Beach 30 13/1200 Town 88 91/1700 JoshHouse 14 5/1900 JoshHouse 8 19/2000 JoshHouse 17 5/2200 JoshHouse 21 4
+Alex	summer_16	800 Town 64 64/1030 Hospital 15 15/1330 Hospital 4 6/1600 JoshHouse 15 4/2400 JoshHouse 21 4
+Alex	Sun	MAIL saloonSportsRoom/GOTO Sun_normal/800 Town 64 64/1100 Saloon 32 7/1500 Town 50 68/1830 JoshHouse 8 19/2000 JoshHouse 17 5/2200 JoshHouse 21 4
+Alex	Sun_normal	GOTO season
+Alex	Wed	NOT friendship Haley 6/800 Town 64 64/1200 HaleyHouse 7 23/1630 Town 50 68/1840 JoshHouse 8 19/2000 JoshHouse 17 5/2200 JoshHouse 21 4
+Alex	Wed_6	GOTO season
+Alex	winter	900 BathHouse_MensLocker 3 5/1500 JoshHouse 14 5/1800 Town 50 68/1930 JoshHouse 8 19/2100 JoshHouse 17 5/2240 JoshHouse 21 4
+Alex	winter_17	900 BathHouse_MensLocker 3 5/1500 Beach 27 24/2400 JoshHouse 21 4
+Caroline	DesertFestival_1	610 SeedShop 37 6/900 Desert 30 43/2450 bed
+Caroline	fall_25	800 SeedShop 37 6/1000 SeedShop 27 7/1200 Hospital 13 14/1330 Hospital 4 6/1600 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	Fri	800 SeedShop 37 6/1000 Sunroom 5 7/1200 ArchaeologyHouse 14 4/1700 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	GreenRain	610 SeedShop 22 14
+Caroline	rain	800 SeedShop 37 6/1200 SeedShop 15 23/1330 SeedShop 21 5/1600 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	Sat	800 SeedShop 37 6/1100 CommunityCenter 26 9/1700 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	spring	800 SeedShop 37 6/1000 Sunroom 5 7/1200 SeedShop 15 23/1330 Town 23 71/1600 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	Sun	900 SeedShop 22 5/1040 SeedShop 21 5/1330 SeedShop 15 23/1440 Town 48 33/1830 SeedShop 27 7/2100 SeedShop 25 4
+Caroline	Tue	800 SeedShop 22 14/1030 SeedShop 24 17/1300 SeedShop 24 21/1600 SeedShop 23 15/1810 SeedShop 34 5/2100 SeedShop 25 4
+Caroline	Wed	800 SeedShop 37 6/1000 Sunroom 5 7/1200 Town 23 27/1700 SeedShop 25 18/2100 SeedShop 25 4
+Caroline	winter_16	800 SeedShop 37 6/1200 SeedShop 15 23/1330 Town 23 71/1600 Beach 24 32/2330 SeedShop 25 4
+Clint	CommunityCenter_Replacement	JojaMart 27 5
+Clint	DesertFestival_2	650 Blacksmith 3 13/910 Desert 11 51/2510 bed
+Clint	Fri	850 CommunityCenter 62 14/1700 Saloon 19 23/2400 Blacksmith 10 4
+Clint	GreenRain	610 Saloon 23 21
+Clint	rain	GOTO spring
+Clint	spring	850 Blacksmith 3 13/1700 Blacksmith 8 12/1900 Saloon 19 23/2400 Blacksmith 10 4
+Clint	winter_15	850 Blacksmith 3 13/1700 Beach 37 33/2400 Blacksmith 10 4
+Clint	winter_16	900 Blacksmith 3 13/1030 Hospital 12 14/1330 Hospital 4 6/1600 Saloon 19 23/2400 Blacksmith 10 4
+Demetrius	DesertFestival_2	750 ScienceHouse 16 19/910 Desert 13 23/2520 bed
+Demetrius	fall	750 ScienceHouse 29 9/1100 Mountain 45 8/1900 ScienceHouse 27 9/2040 ScienceHouse 28 9/2100 ScienceHouse 15 4/2230 ScienceHouse 19 4
+Demetrius	Fri	750 ScienceHouse 22 20/1600 Saloon 23 22/1920 Saloon 24 22/2100 ScienceHouse 20 4
+Demetrius	GreenRain	610 Mountain 24 31
+Demetrius	rain	750 ScienceHouse 16 19/1100 ScienceHouse 22 20/1500 ScienceHouse 7 18/1540 ScienceHouse 22 20/1800 ScienceHouse 27 9/1920 ScienceHouse 28 9/2000 ScienceHouse 15 4/2200 ScienceHouse 19 4
+Demetrius	spring	750 ScienceHouse 29 9/1100 ScienceHouse 22 20/1430 Mountain 15 26/1530 Mountain 30 36/1900 ScienceHouse 27 9/2040 ScienceHouse 28 9/2100 ScienceHouse 15 4/2230 ScienceHouse 19 4
+Demetrius	summer	750 ScienceHouse 29 9/1100 Town 31 23/1900 ScienceHouse 27 9/2040 ScienceHouse 28 9/2100 ScienceHouse 15 4/2230 ScienceHouse 19 4
+Demetrius	summer_25	820 Hospital 12 14/1330 Hospital 4 6/1600 ScienceHouse 15 4/2200 ScienceHouse 19 4
+Demetrius	winter	GOTO rain
+Demetrius	winter_16	750 ScienceHouse 16 19/1100 ScienceHouse 22 20/1500 ScienceHouse 7 18/1540 Beach 11 32/2330 ScienceHouse 19 4
+Elliott	DesertFestival_1	610 ElliottHouse 1 5/900 Desert 40 55/2510 bed
+Elliott	fall	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1130 ArchaeologyHouse 21 11/1730 ElliottHouse 7 7/2100 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	Fri	NOT friendship Leah 6/800 ElliottHouse 1 5/1100 Beach 24 32/1700 Saloon 4 19/2340 ElliottHouse 13 4
+Elliott	Fri_6	GOTO Thu
+Elliott	GreenRain	0 Saloon 20 19
+Elliott	marriage_DesertFestival_1	830 Desert 10 39/2430 bed
+Elliott	marriage_Mon	830 Beach 46 11/1700 bed
+Elliott	rain	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1330 ElliottHouse 1 5/1800 ElliottHouse 7 7/2000 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	spring	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1200 Beach 49 19/1330 ElliottHouse 1 5/1500 Town 55 104/1800 ElliottHouse 7 7/2000 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	SquidFest	800 Beach 24 32/1700 Saloon 4 19/2400 ElliottHouse 13 4
+Elliott	summer	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1130 Forest 96 39/1800 ElliottHouse 7 7/2200 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	summer_9	900 ElliottHouse 1 5/1030 Hospital 12 14/1330 Hospital 4 6/1600 ElliottHouse 7 7/2100 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	Sun	GOTO Fri
+Elliott	Thu	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1130 SeedShop 10 20/1730 ElliottHouse 7 7/2100 ElliottHouse 1 5/2400 ElliottHouse 13 4
+Elliott	winter	GOTO fall
+Elliott	winter_17	800 ElliottHouse 1 5/1000 ElliottHouse 6 4/1100 ElliottHouse 1 5/1130 ArchaeologyHouse 21 11/1650 Beach 38 36/2500 ElliottHouse 13 4
+Emily	DesertFestival	610 HaleyHouse 16 5/800 Desert 25 52/2410 bed
+Emily	fall_15	MAIL ccVault/GOTO spring/900 HaleyHouse 16 5/a1200 SandyHouse 4 5/1300 Desert 1 51/1500 Desert 10 18/1700 Desert 5 33/1800 Desert 25 32/1900 35 25/2000 Desert 6 55/a2330 Desert 28 24/2400 HaleyHouse 21 4
+Emily	Fri	900 HaleyHouse 16 5/1000 CommunityCenter 10 25/1530 Saloon 15 17/2430 HaleyHouse 21 4
+Emily	GreenRain	0 Saloon 25 18
+Emily	marriage_DesertFestival_1	800 Desert 25 52/2410 bed
+Emily	marriage_DesertFestival_2	800 Desert 25 52/2410 bed
+Emily	marriage_DesertFestival_3	800 Desert 25 52/2410 bed
+Emily	marriage_fall_15	MAIL ccVault/GOTO marriage_Mon/a1200 SandyHouse 4 5/1300 Desert 1 51/1500 Desert 10 18/1700 Desert 5 33/1800 Desert 25 32/1900 35 25/2000 Desert 6 55/a2330 Desert 28 24/2400 bed
+Emily	marriage_Fri	830 Beach 10 37/1300 SeedShop 2 26/1500 Saloon 15 17/2200 bed
+Emily	marriage_Mon	830 HaleyHouse 12 17/1100 Town 82 15/1500 Saloon 15 17/2200 bed
+Emily	rain	GOTO spring
+Emily	spring	900 HaleyHouse 16 5/1200 HaleyHouse 3 16/1530 Saloon 15 17/2430 HaleyHouse 21 4
+Emily	Tue	900 HaleyHouse 16 5/1000 SeedShop 27 16/1300 SeedShop 26 19/1600 Saloon 15 17/2430 HaleyHouse 21 4
+Emily	winter_11	900 HaleyHouse 16 5/1030 Hospital 12 14/1330 Hospital 4 6/1600 Saloon 15 17/2430 HaleyHouse 21 4
+Emily	winter_15	900 HaleyHouse 16 5/1200 HaleyHouse 3 16/1430 Beach 25 36/2430 HaleyHouse 21 4
+Evelyn	2	800 JoshHouse 3 17/1030 Hospital 15 15/1330 Hospital 4 6/1600 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	23	800 JoshHouse 3 17/1040 Hospital 10 16/1330 Hospital 4 7/1610 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	DesertFestival_3	610 JoshHouse 3 17/a1000 Desert 27 31/2250 bed
+Evelyn	GreenRain	0 JoshHouse 4 18
+Evelyn	Mon	GOTO Thu
+Evelyn	rain	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 JoshHouse 3 19/1630 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	Sat	GOTO Thu
+Evelyn	spring	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 JoshHouse 3 19/1300 Town 36 78/1630 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	summer	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 JoshHouse 3 19/1300 Town 20 62/1630 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	Thu	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 CommunityCenter 18 25/1630 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	winter	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 JoshHouse 3 19/1300 JoshHouse 20 20/1630 JoshHouse 4 17/1900 JoshHouse 17 17/2130 JoshHouse 2 5
+Evelyn	winter_17	800 JoshHouse 3 17/1040 JoshHouse 17 22/1210 JoshHouse 3 19/1300 JoshHouse 20 20/1630 Beach 12 39/2340 JoshHouse 2 5
+George	23	630 JoshHouse 5 21/1030 Hospital 10 15/1330 Hospital 4 6/1600 JoshHouse 16 22/2000 JoshHouse 3 5
+George	DesertFestival_3	610 JoshHouse 16 22/a1000 Desert 28 31/2250 bed
+George	GreenRain	0 JoshHouse 3 18
+George	rain	630 JoshHouse 16 22/1200 JoshHouse 5 21/1500 JoshHouse 16 22/2000 JoshHouse 3 5
+George	spring	630 JoshHouse 16 22/1200 JoshHouse 5 21/1500 JoshHouse 16 22/2000 JoshHouse 3 5
+George	summer_Fri	630 JoshHouse 16 22/1200 Town 52 61/1500 JoshHouse 16 22/2000 JoshHouse 3 5
+George	Sun	MAIL saloonSportsRoom/GOTO Sun_normal/630 JoshHouse 16 22/1100 Saloon 36 7/1500 JoshHouse 16 22/2000 JoshHouse 3 5
+George	Sun_normal	630 JoshHouse 16 22/1000 SeedShop 36 22/1400 JoshHouse 16 22/2000 JoshHouse 3 5
+George	winter_17	630 JoshHouse 16 22/1200 JoshHouse 5 21/1620 Beach 11 39/2340 JoshHouse 3 5
+Gus	DesertFestival_1	700 Saloon 16 4/900 Desert 13 12/2440 bed
+Gus	fall_4	800 Saloon 16 4/1030 Hospital 12 14/1330 Hospital 4 6/1600 Saloon 10 18/1940 Saloon 12 18/1950 Saloon 10 18/2030 Saloon 12 18/2040 Saloon 10 18/2400 Saloon 23 4
+Gus	GreenRain	610 Saloon 17 20
+Gus	Mon	800 SeedShop 13 23/1100 Saloon 10 18/1830 Saloon 12 18/1850 Saloon 10 18/1940 Saloon 12 18/1950 Saloon 10 18/2030 Saloon 12 18/2040 Saloon 10 18/2400 Saloon 23 4
+Gus	rain	GOTO spring
+Gus	spring	800 Saloon 16 4/1200 Saloon 14 18/1830 Saloon 12 18/1850 Saloon 10 18/1940 Saloon 12 18/1950 Saloon 10 18/2030 Saloon 12 18/2040 Saloon 10 18/2400 Saloon 23 4
+Gus	Sun	MAIL saloonSportsRoom/GOTO spring/800 Saloon 16 4/1140 Saloon 34 8/1500 Saloon 12 18/1850 Saloon 10 18/1940 Saloon 12 18/1950 Saloon 10 18/2030 Saloon 12 18/2040 Saloon 10 18/2400 Saloon 23 4
+Gus	Tue	800 Saloon 16 4/830 CommunityCenter 5 5/1230 Saloon 10 18/1830 Saloon 12 18/1850 Saloon 10 18/1940 Saloon 12 18/1950 Saloon 10 18/2030 Saloon 12 18/2040 Saloon 10 18/2400 Saloon 23 4
+Haley	DesertFestival_1	700 HaleyHouse 2 5/900 Desert 17 53/2500 bed
+Haley	DesertFestival_2	700 HaleyHouse 2 5/900 Desert 13 62/2100 bed
+Haley	fall_Mon	GOTO spring_Mon
+Haley	GreenRain	0 Saloon 22 18
+Haley	marriage_DesertFestival_1	900 Desert 17 53/2400 bed
+Haley	marriage_DesertFestival_2	900 Desert 13 62/2100 bed
+Haley	marriage_Mon	930 HaleyHouse 4 15/1540 bed
+Haley	rain	830 HaleyHouse 2 5/1030 HaleyHouse 6 5/1130 HaleyHouse 8 7/1200 HaleyHouse 19 16/1600 HaleyHouse 5 7/1900 HaleyHouse 7 16/2200 HaleyHouse 1 5
+Haley	spring	900 HaleyHouse 6 5/950 HaleyHouse 8 7/1100 Town 23 22/1630 HaleyHouse 19 16/2000 HaleyHouse 5 7/2230 HaleyHouse 1 5
+Haley	spring_Mon	800 HaleyHouse 6 5/830 HaleyHouse 1 8/1000 HaleyHouse 19 16/1100 Forest 77 44/1630 HaleyHouse 19 16/2000 HaleyHouse 5 7/2300 HaleyHouse 1 5
+Haley	summer	840 HaleyHouse 6 5/930 HaleyHouse 8 7/1030 Beach 19 7/1330 Town 90 91/1700 HaleyHouse 19 16/2000 HaleyHouse 5 7/2300 HaleyHouse 1 5
+Haley	Wed	NOT friendship Alex 6/900 HaleyHouse 6 5/950 HaleyHouse 8 7/1200 HaleyHouse 5 20/1630 HaleyHouse 19 16/2000 HaleyHouse 5 7/2230 HaleyHouse 1 5
+Haley	Wed_6	GOTO season
+Haley	winter	830 HaleyHouse 2 5/1030 HaleyHouse 6 5/1130 HaleyHouse 8 7/1200 HaleyHouse 19 16/1600 HaleyHouse 5 7/1900 HaleyHouse 7 16/2200 HaleyHouse 1 5
+Haley	winter_16	830 HaleyHouse 2 5/1030 HaleyHouse 6 5/1130 HaleyHouse 8 7/1200 HaleyHouse 19 16/1630 Beach 27 34/2400 HaleyHouse 1 5
+Haley	winter_9	900 HaleyHouse 6 5/950 HaleyHouse 8 7/1030 Hospital 12 14/1330 Hospital 4 6/1600 HaleyHouse 19 16/2000 HaleyHouse 5 7/2230 HaleyHouse 1 5
+Harvey	DesertFestival	610 HarveyRoom 21 7/700 Desert 26 13
+Harvey	fall	700 HarveyRoom 21 7/830 Hospital 6 15/1200 Town 46 102/1700 HarveyRoom 4 5/2200 HarveyRoom 13 4
+Harvey	Fri	700 HarveyRoom 21 7/830 Hospital 6 15/1200 SeedShop 2 23/1500 HarveyRoom 21 7/1630 HarveyRoom 3 4/1900 HarveyRoom 8 5/2100 HarveyRoom 6 4/2200 HarveyRoom 13 4
+Harvey	GreenRain	0 Saloon 6 17
+Harvey	marriage_DesertFestival	900 Desert 26 13
+Harvey	marriage_Mon	830 SeedShop 2 26/1200 Town 23 27/1700 bed
+Harvey	marriageJob	630 Hospital 1 5/1250 Hospital 10 14/1330 Hospital 5 5/1410 Hospital 5 6/1550 Hospital 5 5/1610 Hospital 4 5/1630 Hospital 3 15/1800 bed
+Harvey	rain	GOTO winter
+Harvey	Sat	700 HarveyRoom 21 7/830 ArchaeologyHouse 16 9/1500 HarveyRoom 21 7/1630 HarveyRoom 3 4/1900 HarveyRoom 8 5/2100 HarveyRoom 6 4/2200 HarveyRoom 13 4
+Harvey	spring	700 HarveyRoom 21 7/830 Hospital 6 15/1200 Town 10 64/1730 Hospital 9 15/1840 HarveyRoom 11 5/2200 HarveyRoom 13 4
+Harvey	summer	700 HarveyRoom 21 7/830 Hospital 6 15/1200 Town 23 36/1730 Hospital 9 15/1840 HarveyRoom 11 5/2200 HarveyRoom 13 4
+Harvey	Thu	GOTO Tue
+Harvey	Tue	730 Hospital 1 5/1250 Hospital 10 14/1330 Hospital 5 5/1410 Hospital 5 6/1550 Hospital 5 5/1610 Hospital 4 5/1630 Hospital 3 15/1800 HarveyRoom 9 5/2300 HarveyRoom 13 4
+Harvey	winter	800 HarveyRoom 19 7/840 Hospital 6 15/1200 HarveyRoom 4 5/1600 HarveyRoom 11 5/1730 Saloon 18 20/2200 HarveyRoom 13 4
+Harvey	winter_15	800 HarveyRoom 19 7/840 Hospital 6 15/1200 HarveyRoom 4 5/1600 HarveyRoom 11 5/1700 Beach 37 31/2400 HarveyRoom 13 4
+Jas	23	NOT friendship Sam 6 Penny 6/GOTO spring
+Jas	9	NOT friendship Sam 6 Penny 6/GOTO spring
+Jas	DesertFestival_3	700 AnimalShop 7 5/900 Desert 19 47/1130 Desert 30 55/2250 Desert 19 47/2330 bed
+Jas	Fri	GOTO Tue
+Jas	GreenRain	610 AnimalShop 23 14
+Jas	rain	900 AnimalShop 7 5/1100 AnimalShop 16 16/1500 AnimalShop 8 17/1900 AnimalShop 4 7/2100 AnimalShop 1 7
+Jas	Sat	1000 Town 31 89/1200 Town 24 12/1700 Town 28 90/2000 AnimalShop 1 7
+Jas	spring	900 AnimalShop 7 5/1100 Forest 38 10/1500 AnimalShop 17 15/1900 AnimalShop 4 7/2100 AnimalShop 1 7
+Jas	summer	900 AnimalShop 7 5/1100 Forest 92 20/1320 Beach 40 23/1600 AnimalShop 17 15/1900 AnimalShop 4 7/2100 AnimalShop 1 7
+Jas	Tue	900 ArchaeologyHouse 19 10/1400 Town 85 103/1620 Town 16 91/1750 AnimalShop 1 7
+Jas	Wed	GOTO Tue
+Jas	winter_15	900 AnimalShop 7 5/1100 Forest 38 10/1450 Beach 19 24/2300 AnimalShop 1 7
+Jas	winter_18	900 AnimalShop 7 5/1030 Hospital 12 14/1330 Hospital 4 6/1600 AnimalShop 17 5/2000 AnimalShop 1 7
+Jodi	DesertFestival_3	700 SamHouse 6 5/900 Desert 22 39/2400 bed
+Jodi	Fri	GOTO Wed
+Jodi	GreenRain	610 SamHouse 3 14
+Jodi	JojaMart_Replacement	SeedShop 2 22
+Jodi	rain	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1130 SamHouse 4 12/1600 SamHouse 5 5/1900 SamHouse 6 5/1930 SamHouse 8 13/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	Sat	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1100 CommunityCenter 24 8/1700 SamHouse 6 13/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	spring	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1130 SamHouse 4 12/1330 Town 22 72/1600 SamHouse 5 5/1900 SamHouse 6 5/1930 SamHouse 8 13/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	spring_11	900 SamHouse 3 5/1130 Hospital 13 14/1330 Hospital 2 7/1600 SamHouse 12 22/2000 SamHouse 4 12/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	spring_18	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1130 Hospital 12 14/1330 Hospital 4 6/1600 SamHouse 5 5/1900 SamHouse 6 5/1930 SamHouse 8 13/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	Sun	800 SamHouse 6 5/900 SamHouse 5 5/1000 SeedShop 38 20/1400 SeedShop 2 20/1600 SamHouse 4 12/1900 SamHouse 2 17/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	Tue	800 SamHouse 6 5/940 SamHouse 5 5/1000 SeedShop 22 17/1300 SeedShop 21 17/1600 SeedShop 24 14/1800 SamHouse 2 17/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	Wed	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1100 JojaMart 14 21/1330 JojaMart 9 14/1400 JojaMart 5 7/1440 JojaMart 20 5/1530 JojaMart 27 13/1600 JojaMart 11 25/1700 SamHouse 7 5/1930 SamHouse 5 7/2100 SamHouse 10 22/2200 SamHouse 22 5
+Jodi	winter_17	800 SamHouse 6 5/940 SamHouse 5 5/1000 SamHouse 7 5/1020 SamHouse 4 5/1040 SamHouse 6 5/1130 SamHouse 4 12/1330 Town 22 72/1630 Beach 20 24/2330 SamHouse 22 5
+Kent	DesertFestival_3	630 SamHouse 8 12/900 Desert 25 42/2400 bed
+Kent	Fri	700 Town 42 102/1030 SamHouse 8 12/1400 Town 6 72/1700 Saloon 3 23/2350 SamHouse 21 5
+Kent	rain	830 SamHouse 8 12/1400 Town 6 72/1700 SamHouse 2 21/1900 SamHouse 8 5/2100 Town 6 89/2300 SamHouse 21 5
+Kent	Sat	GOTO Fri
+Kent	spring	700 Town 42 102/1030 SamHouse 8 12/1400 Town 6 72/1700 SamHouse 2 21/1900 SamHouse 8 5/2100 Town 6 89/2300 SamHouse 21 5
+Kent	Sun	MAIL saloonSportsRoom/GOTO Sun_normal/800 SamHouse 8 5/830 SeedShop 36 20/1110 Saloon 35 8/1500 SamHouse 2 21/1900 SamHouse 8 5/2100 Town 6 89/2300 SamHouse 21 5
+Kent	Sun_normal	800 SamHouse 8 5/1010 SeedShop 36 20/1400 SeedShop 5 19/1600 SamHouse 2 21/1900 SamHouse 8 5/2100 Town 6 89/2300 SamHouse 21 5
+Leah	DesertFestival_1	700 LeahHouse 3 7/900 Desert 43 50/2530 bed
+Leah	fall	900 LeahHouse 3 7/1200 Town 86 66/1900 LeahHouse 8 5/2200 LeahHouse 13 10/2400 LeahHouse 2 4
+Leah	Fri	900 LeahHouse 3 7/1200 LeahHouse 6 5/1400 LeahHouse 9 5/1600 Saloon 2 20/2340 LeahHouse 2 4
+Leah	GreenRain	610 Forest 105 33/1300 LeahHouse 5 4/2200 bed
+Leah	marriage_DesertFestival_1	900 Desert 3 17/2520 bed
+Leah	marriage_Mon	830 Forest 63 50/1500 Forest 106 34/1730 bed
+Leah	Mon	900 LeahHouse 3 7/1100 SeedShop 11 23/1700 LeahHouse 8 5/2200 LeahHouse 13 10/2400 LeahHouse 2 4
+Leah	rain	GOTO Fri
+Leah	Sat	GOTO Fri
+Leah	spring	900 LeahHouse 3 7/1200 Forest 68 50/1500 Forest 33 25/1830 Forest 21 29/1930 LeahHouse 8 5/2200 LeahHouse 13 10/2400 LeahHouse 2 4
+Leah	spring_16	900 LeahHouse 3 7/1030 Hospital 12 14/1330 Hospital 4 6/1600 Saloon 2 20/2340 LeahHouse 2 4
+Leah	summer	MAIL beachBridgeFixed/GOTO summer_noBridge/900 LeahHouse 3 7/1200 Beach 72 18/1900 LeahHouse 8 5/2200 LeahHouse 13 10/2400 LeahHouse 2 4
+Leah	summer_noBridge	900 LeahHouse 3 7/1200 Beach 38 24/1900 LeahHouse 8 5/2200 LeahHouse 13 10/2400 LeahHouse 2 4
+Leah	winter	GOTO rain
+Leah	winter_15	900 LeahHouse 3 7/1200 LeahHouse 6 5/1400 LeahHouse 9 5/1600 Beach 41 35/2340 LeahHouse 2 4
+Leo	rain	900 IslandHut 7 7/1100 IslandEast 21 11/1400 IslandHut 7 9/1700 IslandHut 6 6/1900 IslandHut 4 8/2100 IslandHut 11 10
+Leo	spring	900 IslandHut 7 7/1030 IslandEast 21 11/1200 IslandSouth 7 9/1500 IslandNorth 14 15/2000 IslandHut 11 10
+Leo	Sun	900 IslandHut 7 7/930 IslandShrine 21 23/1400 IslandEast 21 11/1700 IslandHut 6 6/2100 IslandHut 11 10
+Leo	Tue	900 IslandHut 7 7/1030 IslandSouth 38 31/1330 IslandEast 7 44/1700 IslandNorth 53 71/2000 IslandHut 11 10
+LeoMainland	23	NOT friendship Sam 6 Penny 6/GOTO spring
+LeoMainland	9	NOT friendship Sam 6 Penny 6/GOTO spring
+LeoMainland	DesertFestival_2	700 LeoTreeHouse 2 2/900 Desert 34 62/2400 bed
+LeoMainland	fall	700 LeoTreeHouse 2 2/740 Mountain 30 9/900 Town 65 48/1400 Mountain 43 17/2000 LeoTreeHouse 4 2/2200 LeoTreeHouse 5 4
+LeoMainland	Mon	0 IslandHut 7 7/930 IslandSouth 7 9/1400 IslandEast 21 11/1700 IslandHut 6 6/2100 IslandHut 11 10
+LeoMainland	rain	700 LeoTreeHouse 2 2/1000 Tent 1 3/1500 Mountain 18 7/1900 LeoTreeHouse 2 5/2200 LeoTreeHouse 5 4
+LeoMainland	Sat	940 Town 34 90/1200 Town 19 14/1700 Mountain 30 9/1900 LeoTreeHouse 2 5/2200 LeoTreeHouse 5 4
+LeoMainland	spring	630 LeoTreeHouse 2 2/700 Mountain 30 9/930 Mountain 44 18/1400 Mountain 30 9/1900 LeoTreeHouse 2 5/2200 LeoTreeHouse 5 4
+LeoMainland	summer	630 Mountain 35 15/940 Mountain 48 24/1300 Mountain 49 31/1600 Mountain 30 9/2000 LeoTreeHouse 2 5/2200 LeoTreeHouse 5 4
+LeoMainland	Sun	610 IslandHut 7 7/1030 IslandSouth 38 31/1330 IslandEast 7 44/1700 IslandNorth 53 71/2000 IslandHut 11 10
+LeoMainland	Tue	0 LeoTreeHouse 2 2/900 ArchaeologyHouse 18 12/1400 Town 91 104/1620 Mountain 30 9/2000 LeoTreeHouse 2 5/2200 LeoTreeHouse 5 4
+LeoMainland	Wed	GOTO Tue
+LeoMainland	winter	1100 Mountain 30 9/1400 ArchaeologyHouse 12 9/2000 LeoTreeHouse 2 2/2200 LeoTreeHouse 5 4
+LeoMainland	winter_15	1100 Mountain 30 9/1600 Beach 21 4/2330 LeoTreeHouse 5 4
+Lewis	1	800 ManorHouse 8 5/1000 FishShop 4 6/1600 ManorHouse 7 5/2100 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	15	800 ManorHouse 8 5/1000 ScienceHouse 7 20/1600 ManorHouse 7 5/2100 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	20	GOTO 6
+Lewis	24	GOTO 3
+Lewis	3	800 ManorHouse 8 5/1000 AnimalShop 11 16/1600 ManorHouse 7 5/2100 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	6	800 ManorHouse 8 5/1000 Blacksmith 4 15/1300 ArchaeologyHouse 2 10/1600 ManorHouse 7 5/2100 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	default	800 ManorHouse 8 5/1000 Town 62 88/1040 Town 65 86/1140 Town 30 56/1400 Town 41 57/1600 ManorHouse 7 5/2000 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	DesertFestival_1	610 ManorHouse 8 5/800 Desert 22 32/2500 bed
+Lewis	DesertFestival_2	610 ManorHouse 8 5/800 Desert 19 40/2400 bed
+Lewis	DesertFestival_3	610 ManorHouse 8 5/800 Desert 27 23/2500 bed
+Lewis	fall_9	800 ManorHouse 8 5/1030 Hospital 12 14/1330 Hospital 4 6/1700 Saloon 9 22/2100 AnimalShop 13 5
+Lewis	fall_Sun	800 ManorHouse 8 5/930 Town 62 88/1020 Town 65 86/1110 Forest 84 40/1600 ManorHouse 7 5/2000 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	Fri	800 ManorHouse 8 5/1000 Town 62 88/1040 Town 65 86/1140 Town 30 56/1400 Town 29 27/1700 Saloon 9 22/2300 ManorHouse 22 4
+Lewis	GreenRain	0 Saloon 12 20
+Lewis	rain	800 ManorHouse 8 5/1000 ManorHouse 7 5/1400 Saloon 12 20/1950 ManorHouse 7 5/2200 ManorHouse 22 4
+Lewis	spring	800 ManorHouse 8 5/900 Town 62 88/940 Town 65 86/1040 CommunityCenter 55 6/1400 CommunityCenter 47 5/1440 CommunityCenter 51 4/1600 CommunityCenter 47 13/1700 CommunityCenter 33 9/1830 ManorHouse 3 6/2300 ManorHouse 22 4
+Lewis	summer_Sun	800 ManorHouse 8 5/1000 Town 62 88/1040 Town 65 86/1140 Beach 19 24/1600 ManorHouse 7 5/2000 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	Tue	800 ManorHouse 8 5/1000 Town 62 88/1040 Town 65 86/1140 SeedShop 6 19/1600 ManorHouse 7 5/2100 ManorHouse 3 6/2200 ManorHouse 22 4
+Lewis	winter_16	800 ManorHouse 8 5/1000 Town 62 88/1040 Town 65 86/1140 Town 30 56/1400 Town 41 57/1620 Beach 40 34/2300 ManorHouse 22 4
+Lewis	winter_Sun	800 ManorHouse 8 5/900 ManorHouse 7 5/1100 ArchaeologyHouse 22 9/1600 ManorHouse 7 5/2000 ManorHouse 3 6/2200 ManorHouse 22 4
+Linus	DesertFestival_2	610 Tent 2 2/700 Desert 32 8/2540 bed
+Linus	fall	700 Mountain 25 5/740 Mountain 28 9/900 Railroad 20 57/1400 Mountain 44 18/1800 Tent 2 2
+Linus	GreenRain	610 Mountain 34 15/1200 Mountain 39 5/1700 Mountain 30 9/2200 bed
+Linus	rain	700 Tent 2 2/930 Mountain 25 5/1010 Tent 3 2/1500 Mountain 17 8/1900 Tent 2 2
+Linus	spring	630 Mountain 25 5/700 Mountain 28 9/930 Mountain 45 19/1400 Mountain 28 9/1900 Tent 3 2/2100 Tent 1 3/2300 Tent 4 4
+Linus	summer	630 Mountain 39 5/940 Mountain 44 27/1300 Mountain 48 35/1600 Mountain 28 9/2000 Mountain 25 5/2020 Tent 2 2
+Linus	winter	1100 Mountain 28 9/1400 BathHouse_Entry 8 6/1800 Tent 2 2
+Linus	winter_15	1100 Mountain 28 9/1600 Beach 19 4/2330 Tent 4 4
+Marnie	DesertFestival_3	700 AnimalShop 17 5/900 Desert 30 23/2330 bed
+Marnie	fall_18	900 AnimalShop 17 5/1030 Hospital 12 14/1330 Hospital 4 6/1600 AnimalShop 24 15/2100 AnimalShop 12 5
+Marnie	Fri	830 AnimalShop 17 5/850 AnimalShop 12 14/1600 AnimalShop 17 8/1700 Saloon 8 22/2300 AnimalShop 12 5
+Marnie	GreenRain	610 AnimalShop 22 14
+Marnie	Mon	810 SeedShop 11 20/1200 AnimalShop 24 15/2100 AnimalShop 12 5
+Marnie	rain	GOTO spring
+Marnie	Sat	830 AnimalShop 17 5/850 AnimalShop 12 14/1600 AnimalShop 17 8/1700 Saloon 9 22/2300 AnimalShop 12 5
+Marnie	spring	830 AnimalShop 17 5/850 AnimalShop 12 14/1600 AnimalShop 24 15/1800 AnimalShop 17 8/2100 AnimalShop 12 5
+Marnie	Sun	GOTO Sat
+Marnie	Tue	900 AnimalShop 17 5/1000 SeedShop 23 16/1300 SeedShop 28 17/1600 SeedShop 25 15/1810 AnimalShop 24 15/2100 AnimalShop 12 5
+Marnie	Wed	GOTO Sat
+Marnie	winter_16	830 AnimalShop 17 5/850 AnimalShop 12 14/1600 Beach 37 31/2340 AnimalShop 12 5
+Marnie	winter_18	900 AnimalShop 17 5/1040 Hospital 13 14/1330 Hospital 2 7/1610 AnimalShop 24 15/2100 AnimalShop 12 5
+Maru	CommunityCenter_Replacement	ScienceHouse 5 19
+Maru	DesertFestival_2	610 ScienceHouse 6 4/a1000 Desert 40 41/2350 bed
+Maru	GreenRain	610 SebastianRoom 3 5
+Maru	marriage_DesertFestival_2	a1000 Desert 40 41/2340 bed
+Maru	marriage_Mon	800 ScienceHouse 6 20/1200 ScienceHouse 16 18/1400 Town 64 15/1800 bed
+Maru	marriageJob	730 Hospital 6 15/1400 Hospital 9 15/1600 Hospital 8 17/1640 bed
+Maru	Mon	800 ScienceHouse 5 6/1000 ScienceHouse 19 18/1330 Town 43 77/1830 ScienceHouse 5 6/2300 ScienceHouse 2 4
+Maru	rain	800 ScienceHouse 6 4/1000 ScienceHouse 9 6/1230 ScienceHouse 2 21/1430 ScienceHouse 19 18/1630 ScienceHouse 5 6/1800 ScienceHouse 2 6/2000 ScienceHouse 9 6/2300 ScienceHouse 2 4
+Maru	spring	800 ScienceHouse 5 6/1000 ScienceHouse 19 18/1400 Town 63 15/1800 ScienceHouse 5 6/2200 ScienceHouse 2 4
+Maru	summer	800 ScienceHouse 5 6/1000 ScienceHouse 19 18/1400 Mountain 55 31/1900 Mountain 8 23/2400 ScienceHouse 2 4
+Maru	summer_Mon	800 ScienceHouse 5 6/1000 ScienceHouse 19 18/1310 Town 64 16/1830 ScienceHouse 5 6/2300 ScienceHouse 2 4
+Maru	summer_Sun	800 ScienceHouse 5 6/1000 ScienceHouse 19 18/1230 ScienceHouse 7 6/1810 ScienceHouse 5 6/2300 ScienceHouse 2 4
+Maru	Sun	GOTO Mon
+Maru	Thu	GOTO Tue
+Maru	Tue	730 Hospital 6 15/1400 Hospital 9 15/1600 Hospital 8 17/1640 ScienceHouse 26 13/2200 ScienceHouse 9 6/2400 ScienceHouse 2 4
+Maru	winter	800 ScienceHouse 5 6/900 ScienceHouse 19 18/1100 CommunityCenter 15 27/1600 ScienceHouse 5 6/2200 ScienceHouse 2 4
+Maru	winter_16	800 ScienceHouse 5 6/900 ScienceHouse 19 18/1100 ScienceHouse 5 6/1540 Beach 11 33/2330 ScienceHouse 2 4
+Pam	bus	800 Trailer 15 4/830 BusStop 21 10/1700 Saloon 7 18/2400 Trailer 15 4
+Pam	DesertFestival	610 Trailer 15 4/720 BusStop 21 10/2450 Trailer 15 4
+Pam	DesertFestival_2	610 Trailer 15 4/900 Desert 16 42/2430 bed
+Pam	GreenRain	0 Saloon 6 23
+Pam	JojaMart_Replacement	SeedShop 2 24
+Pam	rain	GOTO spring
+Pam	spring	800 Trailer 15 4/1200 JojaMart 6 19/1600 Saloon 7 18/2400 Trailer 15 4
+Pam	spring_25	800 Trailer 15 4/1130 Hospital 4 17/1330 Hospital 4 6/1600 Saloon 7 18/2400 Trailer 15 4
+Pam	SquidFest	800 Trailer 15 4/1100 Beach 20 24/2200 bed
+Penny	23	NOT friendship Sam 6/GOTO 9
+Penny	23_6	GOTO spring
+Penny	9	NOT friendship Sam 6/900 Trailer 1 8/1100 Town 78 93/1600 Trailer 12 6/1840 Trailer 4 9
+Penny	9_6	GOTO spring
+Penny	CommunityCenter_Replacement	ArchaeologyHouse 16 10
+Penny	DesertFestival_2	700 Trailer 5 5/a1000 Desert 38 42/2440 bed
+Penny	Fri	GOTO Tue
+Penny	GreenRain	0 Saloon 5 21
+Penny	marriage_DesertFestival_2	a1000 Desert 38 42/2440 bed
+Penny	marriage_Mon	830 SeedShop 2 26/1100 SeedShop 5 19/1130 Town 35 89/1600 Town 44 77/1810 bed
+Penny	marriageJob	830 ArchaeologyHouse 17 9/1400 Town 88 100/1620 Town 17 90/1750 Forest 92 20/1830 bed
+Penny	rain	900 Trailer 5 5/1100 Trailer 9 7/1300 Trailer 12 6/1500 Trailer 14 4/1800 Trailer 4 4/2100 Trailer 4 9
+Penny	rain2	810 Town 104 89/1200 ArchaeologyHouse 20 5/1600 Trailer 14 4/1900 Trailer 12 6/2100 Trailer 4 9
+Penny	Sat	1000 Town 32 89/1200 Town 12 13/1700 Town 29 91/2000 Trailer 4 9
+Penny	spring	800 Town 35 89/1230 Trailer 12 6/1600 Town 44 77/1840 Trailer 4 9
+Penny	summer	810 Town 96 18/1300 Town 63 15/1800 Trailer 12 6/2100 Trailer 4 9
+Penny	summer_Sun	800 Town 96 18/1200 ScienceHouse 8 5/1800 Trailer 12 6/2100 Trailer 4 9
+Penny	Tue	830 Trailer 6 5/900 ArchaeologyHouse 17 9/1400 Town 88 100/1620 Town 17 90/1750 Forest 92 20/1830 Trailer 4 9
+Penny	Wed	GOTO Tue
+Penny	winter	900 Trailer 1 8/1030 CommunityCenter 23 17/1500 CommunityCenter 46 13/1800 Trailer 12 6/2100 Trailer 4 9
+Penny	winter_15	900 Trailer 5 5/1100 Trailer 9 7/1300 Trailer 12 6/1500 Trailer 14 4/1600 Beach 35 36/2350 Trailer 4 9
+Penny	winter_4	900 Trailer 1 8/1130 Hospital 4 17/1330 Hospital 4 6/1600 Town 75 52/1900 Trailer 12 6/2100 Trailer 4 9
+Pierre	DesertFestival_1	700 SeedShop 10 20/830 SeedShop 4 17/1700 Desert 3 54/2510 bed
+Pierre	Fri	700 SeedShop 10 20/830 SeedShop 4 17/1700 Saloon 16 20/2250 SeedShop 24 4
+Pierre	GreenRain	610 SeedShop 25 18
+Pierre	rain	GOTO spring
+Pierre	spring	700 SeedShop 10 20/830 SeedShop 4 17/1700 SeedShop 11 20/1900 SeedShop 37 5/2100 SeedShop 20 5/2300 SeedShop 24 4
+Robin	DesertFestival_2	700 ScienceHouse 8 18/900 Desert 18 8/2410 bed
+Robin	Fri	800 ScienceHouse 8 18/1600 Saloon 22 22/1920 Saloon 23 22/2100 ScienceHouse 21 4
+Robin	GreenRain	610 SebastianRoom 7 8
+Robin	Mon	800 ScienceHouse 8 18/1700 CommunityCenter 9 19/1940 ScienceHouse 16 5/2200 ScienceHouse 21 4
+Robin	rain	800 ScienceHouse 8 18/1700 ScienceHouse 29 9/1930 ScienceHouse 16 5/2100 ScienceHouse 21 4
+Robin	spring	800 ScienceHouse 8 18/1700 Mountain 29 36/1930 ScienceHouse 16 5/2100 ScienceHouse 21 4
+Robin	summer_18	700 ScienceHouse 8 18/800 Hospital 12 14/1330 Hospital 4 6/1600 ScienceHouse 16 5/2100 ScienceHouse 21 4
+Robin	Tue	930 SeedShop 27 18/1300 SeedShop 27 22/1600 SeedShop 24 16/1800 ScienceHouse 16 5/2100 ScienceHouse 21 4
+Robin	winter_16	800 ScienceHouse 8 18/1700 Beach 13 31/2330 ScienceHouse 21 4
+Sam	23	NOT friendship Penny 6/GOTO 9
+Sam	23_6	GOTO spring
+Sam	9	NOT friendship Penny 6/900 SamHouse 15 13/1100 Town 79 95/1600 Town 24 97/1900 SamHouse 17 13/2130 SamHouse 22 13
+Sam	9_6	GOTO spring
+Sam	DesertFestival_1	700 SamHouse 15 13/830 Desert 21 59/2410 SamHouse 22 13
+Sam	fall	1000 SamHouse 15 13/1040 SamHouse 17 15/1320 Forest 66 50/1900 SamHouse 22 16/2100 SamHouse 22 13
+Sam	fall_11	1000 SamHouse 15 13/1130 Hospital 14 15/1330 Hospital 4 6/1600 Town 11 94/2100 SamHouse 22 13
+Sam	Fri	1000 SamHouse 17 15/1100 Town 14 90/1500 Saloon 36 21/2120 SamHouse 22 13
+Sam	GreenRain	610 SamHouse 6 13
+Sam	JojaMart_Replacement	ArchaeologyHouse 40 4
+Sam	marriage_DesertFestival_1	1020 Desert 21 59/2500 bed
+Sam	marriage_Fri	800 SamHouse 8 5/1100 Town 43 79/1500 Saloon 36 21/2100 bed
+Sam	marriage_Mon	800 SamHouse 8 5/1100 SamHouse 3 13/1500 bed
+Sam	Mon	1000 SamHouse 17 15/1100 JojaMart 16 5/1600 SamHouse 17 13/2130 SamHouse 22 13
+Sam	rain	1000 SamHouse 15 13/1100 SamHouse 17 15/1500 SamHouse 8 6/1700 SamHouse 17 13/1830 SamHouse 22 16/2000 SamHouse 22 13
+Sam	rain2	1000 SamHouse 15 13/1100 SamHouse 6 13/1400 Saloon 38 18/1940 SamHouse 22 13
+Sam	Sat	800 Town 25 98/1100 Town 18 94/1230 SamHouse 17 15/1500 SamHouse 19 13/1800 Town 12 94/1940 SamHouse 22 13
+Sam	spring	1000 SamHouse 15 13/1040 SamHouse 17 15/1340 Town 71 99/1830 SamHouse 22 16/2100 SamHouse 22 13
+Sam	summer	1000 SamHouse 15 13/1040 SamHouse 17 15/1340 Beach 46 24/1900 SamHouse 22 16/2100 SamHouse 22 13
+Sam	Wed	GOTO Mon
+Sam	winter	1000 SamHouse 15 13/1040 SamHouse 17 15/1320 Saloon 20 19/1900 SamHouse 22 16/2100 SamHouse 22 13
+Sam	winter_17	1000 SamHouse 15 13/1040 SamHouse 17 15/1700 Beach 11 34/2400 SamHouse 22 13
+Sandy	DesertFestival	630 SandyHouse 2 5/830 Desert 22 52/2400 bed
+Sandy	fall_15	MAIL ccVault/GOTO spring/630 SandyHouse 2 5/a1200 SandyHouse 3 5/1300 Desert 2 51/1500 Desert 11 18/1700 Desert 7 33/1800 Desert 25 30/1900 37 25/2000 Desert 7 55/a2330 Desert 29 24/2400 Desert 29 24/2410 SandyHouse 2 5
+Sandy	spring	630 SandyHouse 2 5
+Sebastian	11	1000 SebastianRoom 9 4/1200 SebastianRoom 6 5/1710 ScienceHouse 27 9/1800 SebastianRoom 9 4/2130 SebastianRoom 11 9
+Sebastian	11_6	GOTO spring
+Sebastian	15	GOTO 11
+Sebastian	25_6	GOTO spring
+Sebastian	default	GOTO spring
+Sebastian	DesertFestival_1	730 SebastianRoom 9 4/830 Desert 26 61/2500 SebastianRoom 11 9
+Sebastian	fall	1030 SebastianRoom 9 4/1200 Mountain 57 33/1400 Mountain 64 14/1500 Mountain 42 13/1600 ScienceHouse 27 9/1730 SebastianRoom 9 4/2130 SebastianRoom 11 9
+Sebastian	Fri	1030 SebastianRoom 9 4/1500 Saloon 42 21/2110 SebastianRoom 11 9
+Sebastian	GreenRain	610 SebastianRoom 6 6
+Sebastian	marriage_DesertFestival_1	830 Desert 38 59/2520 bed
+Sebastian	marriage_Fri	830 Beach 12 39/1500 Saloon 42 21/2110 bed
+Sebastian	marriage_Mon	830 Mountain 58 35/1300 ScienceHouse 6 20/1700 bed
+Sebastian	rain	1030 Beach 12 39/1700 SebastianRoom 11 9
+Sebastian	rain2	1030 SebastianRoom 9 4/1500 Saloon 43 20/2110 SebastianRoom 11 9
+Sebastian	Sat	900 Town 18 95/1230 SamHouse 19 18/1500 SamHouse 17 14/1800 Town 10 94/1930 SebastianRoom 11 9
+Sebastian	spring	1030 SebastianRoom 9 4/1500 ScienceHouse 27 9/1530 SebastianRoom 9 4/1830 Mountain 58 35/2130 SebastianRoom 11 9
+Sebastian	summer_4	900 SebastianRoom 10 7/1000 Hospital 15 16/1330 Hospital 4 6/1600 SebastianRoom 11 9
+Sebastian	Thu	1030 SebastianRoom 9 4/1400 Railroad 32 47/1800 Railroad 64 45/1930 Railroad 5 45/2130 SebastianRoom 11 9
+Sebastian	winter_16	1030 SebastianRoom 9 4/1500 ScienceHouse 27 9/1530 SebastianRoom 9 4/1650 Beach 10 39/2340 SebastianRoom 11 9
+Shane	default	900 AnimalShop 24 17/1000 AnimalShop 24 15/1100 AnimalShop 24 5/1200 AnimalShop 5 14/1400 Saloon 11 20/1630 Saloon 21 17/1900 Saloon 27 23/2100 Saloon 24 17/2300 AnimalShop 27 4
+Shane	DesertFestival_3	600 AnimalShop 24 15/900 Desert 13 23/2430 bed
+Shane	GreenRain	610 AnimalShop 24 15
+Shane	marriage_DesertFestival_3	800 Desert 13 23/2430 bed
+Shane	marriage_Fri	MAIL shanePK/GOTO marriage_Fri_normal/830 Town 33 101/1300 SeedShop 2 26/1700 Saloon 33 18/2200 bed
+Shane	marriage_Fri_normal	830 Town 33 101/1300 SeedShop 2 26/1700 Saloon 21 17/2200 bed
+Shane	marriage_Mon	830 AnimalShop 16 13/1100 Forest 37 10/1700 bed
+Shane	marriage_Sun	MAIL saloonSportsRoom/GOTO NO_SCHEDULE/830 Town 33 101/1000 Saloon 33 8/1500 Saloon 38 18/2000 bed
+Shane	rain	GOTO spring
+Shane	Sat	700 AnimalShop 24 15/1200 SeedShop 16 29/1700 Saloon 21 17/2300 AnimalShop 27 4
+Shane	spring	700 JojaMart 9 17/1230 JojaMart 5 13/1330 JojaMart 21 16/1430 JojaMart 25 12/1530 JojaMart 17 12/1630 JojaMart 7 25/1700 Saloon 21 17/2300 AnimalShop 27 4
+Shane	summer_Sun	700 AnimalShop 24 15/1100 AnimalShop 24 5/1450 AnimalShop 16 13/1800 Saloon 21 17/2400 AnimalShop 27 4
+Shane	Sun	MAIL saloonSportsRoom/GOTO Sun_normal/700 AnimalShop 24 15/1000 Saloon 33 8/1500 Saloon 21 17/2400 AnimalShop 27 4
+Shane	Sun_normal	700 AnimalShop 24 15/1100 AnimalShop 24 5/1450 AnimalShop 16 13/1800 Saloon 21 17/2400 AnimalShop 27 4
+Shane	winter_15	700 AnimalShop 24 15/1100 AnimalShop 24 5/1500 Beach 20 24/2300 AnimalShop 27 4
+Vincent	23	NOT friendship Sam 6 Penny 6/GOTO spring
+Vincent	9	NOT friendship Sam 6 Penny 6/GOTO spring
+Vincent	DesertFestival_3	700 SamHouse 4 8/900 Desert 22 41/2350 bed
+Vincent	Fri	GOTO Tue
+Vincent	GreenRain	610 SamHouse 4 14
+Vincent	rain	900 SamHouse 4 8/1100 SamHouse 2 15/1400 SamHouse 4 14/1700 SamHouse 5 7/1900 SamHouse 11 22/2000 SamHouse 8 22
+Vincent	Sat	1010 Town 31 90/1200 Town 16 11/1700 Town 28 91/2000 SamHouse 8 22
+Vincent	spring	900 SamHouse 4 8/1100 SamHouse 2 15/1400 Town 12 72/1700 SamHouse 5 7/1900 SamHouse 11 22/2000 SamHouse 8 22
+Vincent	spring_11	900 SamHouse 4 8/1130 Hospital 12 14/1330 Hospital 4 6/1600 SamHouse 11 22/2000 SamHouse 8 22
+Vincent	summer	900 SamHouse 4 8/1100 SamHouse 2 15/1340 Beach 43 24/1900 SamHouse 4 8/2100 SamHouse 8 22
+Vincent	Tue	900 ArchaeologyHouse 16 10/1400 Town 83 100/1620 Town 15 90/1740 SamHouse 4 8/2000 SamHouse 8 22
+Vincent	Wed	GOTO Tue
+Vincent	winter_16	900 SamHouse 4 8/1100 SamHouse 2 15/1400 Town 12 72/1630 Beach 19 24/2330 SamHouse 8 22
+Willy	DesertFestival	610 Beach 29 36/640 Desert 14 15
+Willy	Fri	610 Beach 38 36/850 FishShop 5 4/1700 Saloon 17 22/2320 FishShop 5 4
+Willy	GreenRain	0 Saloon 9 22
+Willy	rain	GOTO winter
+Willy	Sat	610 Forest 91 40/1400 Town 59 100/1900 Saloon 17 22/2300 FishShop 5 4
+Willy	spring	610 Beach 38 36/850 FishShop 5 4/1700 Beach 25 36/2200 FishShop 5 4
+Willy	spring_9	610 Beach 38 36/850 FishShop 5 4/1010 Hospital 12 14/1330 Hospital 4 6/1600 Saloon 17 22/2320 FishShop 5 4
+Willy	SquidFest	610 Beach 38 36/850 FishShop 5 4/1200 Beach 25 36/2320 FishShop 5 4
+Willy	TroutDerby	610 Beach 38 36/850 FishShop 5 4/1000 Forest 91 40/2320 FishShop 5 4
+Willy	winter	610 Beach 38 36/850 FishShop 5 4/1700 Saloon 17 22/2320 FishShop 5 4
+Willy	winter_15	1630 Saloon 17 22/2420 FishShop 5 4
+Willy	winter_16	1630 Saloon 17 22/2420 FishShop 5 4
+Willy	winter_17	1630 Saloon 17 22/2420 FishShop 5 4

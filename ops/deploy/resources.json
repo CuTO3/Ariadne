@@ -1,4 +1,7 @@
 {
+  "ValleySchedules": "assets/maps/ValleySchedules.tsv",
+  "ValleyGifts": "assets/maps/ValleyGifts.tsv",
+  "ValleyObjects": "assets/maps/ValleyObjects.tsv",
   "AppIcon": "assets/icons/SavingController.ico",
   "HollowCity": "assets/images/HollowCity.png",
   "HollowTop": "assets/images/HollowTop.png",

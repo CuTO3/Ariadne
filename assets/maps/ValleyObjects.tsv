@@ -1,0 +1,815 @@
+0	杂草	-999	-300	0	0
+2	Diamond Stone	-999	-300	0	0
+4	Ruby Stone	-999	-300	0	0
+6	Jade Stone	-999	-300	0	0
+8	Amethyst Stone	-999	-300	0	0
+10	Topaz Stone	-999	-300	0	0
+12	Emerald Stone	-999	-300	0	0
+14	Aquamarine Stone	-999	-300	0	0
+16	野山葵	-81	5	50	1	color_brown forage_item season_spring
+18	黄水仙	-81	0	30	1	color_yellow forage_item season_spring
+20	韭葱	-81	16	60	1	color_white forage_item season_spring
+22	蒲公英	-81	10	40	1	color_yellow forage_item season_spring
+24	防风草	-75	10	35	1	color_yellow dye_medium season_spring
+30	木材	0	10	2	1	color_brown wood_item
+32	石头	-999	-300	0	0
+34	石头	-999	-300	0	0
+36	石头	-999	-300	0	0
+38	石头	-999	-300	0	0
+40	石头	-999	-300	0	0
+42	石头	-999	-300	0	0
+44	Gem Stone	-999	-300	0	0
+46	Mystic Stone	-999	-300	0	0
+48	Snowy Stone	-999	-300	0	0
+50	Snowy Stone	-999	-300	0	0
+52	Snowy Stone	-999	-300	0	0
+54	Snowy Stone	-999	-300	0	0
+56	Snowy Stone	-999	-300	0	0
+58	Snowy Stone	-999	-300	0	0
+60	绿宝石	-2	-300	250	1	color_green
+62	海蓝宝石	-2	-300	180	1	color_aquamarine
+64	红宝石	-2	-300	250	1	color_red
+66	紫水晶	-2	-300	100	1	color_purple
+68	黄水晶	-2	-300	80	1	color_gold
+70	翡翠	-2	-300	200	1	color_jade
+71	镶边幸运紫色短裤	0	-300	0	0
+72	钻石	-2	-300	750	1	color_white
+74	五彩碎片	-2	-300	2000	1	color_prismatic crystalarium_banned
+75	Geode Stone	-999	-300	0	0
+76	Frozen Geode Stone	-999	-300	0	0
+77	Magma Geode Stone	-999	-300	0	0
+78	山洞萝卜	-81	12	25	1	color_brown forage_item forage_item_mines season_all
+79	秘密纸条	0	-300	1	0
+80	石英	-2	-300	25	1	color_white
+82	火水晶	-2	-300	100	1	color_red
+84	泪晶	-2	-300	75	1	color_cyan
+86	地晶	-2	-300	50	1	color_copper
+88	椰子	-79	-300	100	1	color_dark_brown forage_item forage_item_desert season_all
+90	仙人掌果子	-79	30	75	1	color_green forage_item forage_item_desert
+92	树液	-81	-1	2	1	color_yellow
+93	火把	0	-300	5	1	color_yellow light_source torch_item
+94	精灵火把	0	-300	5	1	color_light_cyan light_source torch_item
+95	Radioactive Stone	-999	-300	0	0
+96	矮人卷轴 I	0	-300	1	1	color_red dye_strong scroll_item
+97	矮人卷轴 II	0	-300	1	1	color_green dye_strong scroll_item
+98	矮人卷轴 III	0	-300	1	1	color_blue dye_strong scroll_item
+99	矮人卷轴 IV	0	-300	1	1	color_yellow dye_strong scroll_item
+100	有缺口的土罐	0	-300	40	1	ancient_item ceramic_item color_brown dye_strong
+101	箭头	0	-300	40	1	color_gray dye_strong hunting_item
+102	遗失之书	0	-300	0	1	book_item
+103	古代玩偶	0	-300	60	1	color_blue doll_item dye_strong toy_item
+104	精灵珠宝	0	-300	200	1	color_yellow dye_strong elvish_item
+105	咀嚼洁齿棒	0	-300	50	1	ancient_item color_brown dye_strong
+106	装饰用扇子	0	-300	300	1	color_white dye_strong noble_item
+107	恐龙蛋	0	-300	350	1	color_green dinosaur_item dye_strong egg_item
+108	稀有圆盘	0	-300	300	1	color_dark_gray dye_strong
+109	古剑	0	-300	100	1	ancient_item color_gray dye_strong
+110	生锈的汤匙	0	-300	25	1	color_gray cooking_item dye_strong
+111	生锈的靴刺	0	-300	25	1	color_brown cowboy_item dye_strong
+112	生锈的齿轮	0	-300	25	1	color_brown dye_strong machine_item
+113	鸡雕像	0	-300	50	1	chicken_item color_sand dye_strong statue_item
+114	古代种子	0	-300	5	1
+115	史前工具	0	-300	50	1	color_gray dye_strong prehistoric_item
+116	干海星	0	-300	40	1	color_yellow dye_strong marine_item
+117	锚	0	-300	100	1	color_gray dye_strong marine_item
+118	玻璃碎片	0	-300	20	1	color_cyan dye_strong
+119	骨笛	0	-300	100	1	bone_item color_sand dye_strong instrument_item prehistoric_item
+120	史前手斧	0	-300	50	1	color_gray dye_strong prehistoric_item
+121	矮人头盔	0	-300	100	1	color_brown dwarvish_item dye_strong
+122	矮人小工具	0	-300	200	1	color_gray dwarvish_item dye_strong machine_item
+123	古代鼓	0	-300	100	1	ancient_item color_purple dye_strong instrument_item
+124	黄金面具	0	-300	500	1	color_gold dye_strong golden_relic_item
+125	黄金遗物	0	-300	250	1	color_gold dye_strong golden_relic_item
+126	诡异玩偶	0	-300	1000	1	color_green doll_item dye_strong strange_doll_1
+127	诡异玩偶	0	-300	1000	1	color_yellow doll_item dye_strong strange_doll_2
+128	河豚	-4	-40	200	1	color_yellow fish_has_roe fish_ocean fish_upright season_summer
+129	鳀鱼	-4	5	30	1	color_blue fish_has_roe fish_ocean fish_talk_demanding season_fall season_spring
+130	金枪鱼	-4	15	100	1	color_blue fish_has_roe fish_ocean season_summer season_winter
+131	沙丁鱼	-4	5	40	1	color_blue fish_has_roe fish_ocean fish_talk_demanding season_fall season_spring season_winter
+132	鲷鱼	-4	5	45	1	color_blue fish_has_roe fish_river season_all
+136	大嘴鲈鱼	-4	15	100	1	color_green fish_has_roe fish_lake season_all
+137	小嘴鲈鱼	-4	10	50	1	color_brown fish_has_roe fish_pond fish_river season_fall season_spring
+138	虹鳟鱼	-4	10	65	1	color_orange fish_has_roe fish_river season_summer
+139	鲑鱼	-4	15	75	1	color_salmon fish_has_roe fish_river season_fall
+140	大眼鱼	-4	12	105	1	color_yellow fish_has_roe fish_lake fish_pond fish_river season_fall season_winter
+141	河鲈	-4	10	55	1	color_yellow fish_has_roe fish_lake fish_pond fish_river season_winter
+142	鲤鱼	-4	5	30	1	color_yellow fish_has_roe fish_lake fish_secret_pond fish_sewers season_fall season_spring season_winter
+143	鲶鱼	-4	20	200	1	color_gray fish_has_roe fish_river fish_secret_pond fish_swamp season_fall season_spring season_summer
+144	狗鱼	-4	15	100	1	color_yellow fish_carnivorous fish_has_roe fish_pond fish_river season_summer season_winter
+145	太阳鱼	-4	5	30	1	color_orange fish_has_roe fish_river season_spring season_summer
+146	红鲻鱼	-4	10	75	1	color_red fish_has_roe fish_ocean season_summer season_winter
+147	鲱鱼	-4	5	30	1	color_blue fish_has_roe fish_ocean fish_talk_demanding season_spring season_winter
+148	鳗鱼	-4	12	85	1	color_copper fish_has_roe fish_ocean fish_talk_rude fish_upright season_fall season_spring
+149	章鱼	-4	-300	150	1	color_orange fish_has_roe fish_ocean fish_upright season_summer
+150	红鲷鱼	-4	10	50	1	color_red fish_has_roe fish_ocean season_fall season_summer season_winter
+151	鱿鱼	-4	10	80	1	color_white fish_has_roe fish_ocean fish_upright season_winter
+152	海草	0	5	20	1	color_green fish_nonfish
+153	绿藻	0	5	15	1	algae_item color_dark_green fish_nonfish use_reverse_name_for_sorting
+154	海参	-4	-10	75	1	color_yellow fish_has_roe fish_ocean fish_upright season_fall season_winter
+155	大海参	-4	50	250	1	color_purple fish_has_roe fish_ocean fish_upright season_fall season_summer
+156	鬼鱼	-4	15	45	1	color_white fish_has_roe fish_mines season_all
+157	白藻	0	8	25	1	algae_item color_white fish_nonfish use_reverse_name_for_sorting
+158	石鱼	-4	-300	300	1	color_brown fish_has_roe fish_mines fish_semi_rare fish_upright season_all
+159	绯红鱼	-4	15	1500	1	color_red fish_has_roe fish_legendary
+160	鮟鱇鱼	-4	10	900	1	color_yellow fish_has_roe fish_legendary fish_upright
+161	冰柱鱼	-4	15	500	1	color_blue fish_has_roe fish_mines fish_semi_rare fish_talk_demanding season_all
+162	岩浆鳗鱼	-4	20	700	1	color_red fish_has_roe fish_mines fish_semi_rare fish_upright season_all
+163	传说之鱼	-4	200	5000	1	color_green fish_has_roe fish_legendary
+164	沙鱼	-4	5	75	1	color_yellow fish_desert fish_has_roe season_all
+165	蝎鲤鱼	-4	-50	150	1	color_brown fish_desert fish_has_roe fish_semi_rare season_all
+166	财宝箱	0	-300	5000	1	color_yellow
+167	Joja 可乐	-20	5	25	1	color_blue drink_item
+168	垃圾	-20	-300	0	1	color_black trash_item
+169	浮木	-20	-300	0	1	color_brown trash_item wood_item
+170	破损的眼镜	-20	-300	0	1	color_cyan trash_item
+171	破损的 CD	-20	-300	0	1	color_cyan trash_item
+172	湿透的报纸	-20	-300	0	1	color_gray trash_item
+176	蛋	-5	10	50	1	color_white egg_item
+174	大鸡蛋	-5	15	95	1	color_white egg_item large_egg_item
+178	干草	0	-300	0	1	color_yellow
+180	蛋	-5	10	50	1	color_white egg_item
+182	大鸡蛋	-5	15	95	1	color_white egg_item large_egg_item
+184	牛奶	-6	15	125	1	color_white cow_milk_item drink_item milk_item
+186	大壶牛奶	-6	20	190	1	color_white cow_milk_item drink_item large_milk_item milk_item
+188	青豆	-75	10	40	1	color_green dye_medium season_spring
+190	花椰菜	-75	30	175	1	color_white dye_medium season_spring
+191	华丽的项链	0	-300	0	0
+192	土豆	-75	10	80	1	color_brown dye_medium season_spring
+194	煎鸡蛋	-7	20	35	1	color_white food_breakfast
+195	煎蛋卷	-7	40	125	1	color_white food_breakfast
+196	沙拉	-7	45	110	1	color_green food_salad
+197	乳酪花椰菜	-7	55	300	1	color_white
+198	烤鱼	-7	30	100	1	color_yellow
+199	防风草汤	-7	34	120	1	color_yellow
+200	蔬菜杂烩	-7	66	120	1	color_green
+201	完美早餐	-7	80	350	1	color_yellow food_breakfast
+202	炸鱿鱼	-7	32	150	1	color_yellow
+203	奇怪的小面包	-7	40	225	1	color_pink
+204	幸运午餐	-7	40	250	1	color_yellow
+205	炒蘑菇	-7	54	200	1	color_brown
+206	披萨	-7	60	300	1	color_red food_party
+207	豆类火锅	-7	50	100	1	color_green
+208	琉璃山药	-7	80	200	1	color_brown
+209	惊喜鲤鱼	-7	36	150	1	color_brown food_seafood
+210	薯饼	-7	36	120	1	color_brown food_breakfast
+211	薄煎饼	-7	36	80	1	color_brown food_breakfast
+212	鲑鱼晚餐	-7	50	300	1	color_pink food_seafood
+213	鱼肉卷	-7	66	500	1	color_yellow food_party food_seafood
+214	香酥鲈鱼	-7	36	150	1	color_brown food_seafood
+215	爆炒青椒	-7	52	200	1	color_brown food_spicy
+216	面包	-7	20	60	1	color_brown food_bakery
+218	椰汁汤	-7	70	250	1	color_white food_soup
+219	鳟鱼汤	-7	40	100	1	color_brown food_seafood food_soup
+220	巧克力蛋糕	-7	60	200	1	color_brown food_bakery food_cake food_sweet
+221	粉红蛋糕	-7	100	480	1	color_pink food_bakery food_sweet
+222	大黄派	-7	86	400	1	color_red food_bakery food_sweet
+223	饼干	-7	36	140	1	color_brown food_bakery food_sweet
+224	意大利面	-7	30	120	1	color_red dye_medium food_pasta
+225	炒鳗鱼	-7	30	120	1	color_yellow food_seafood
+226	香辣鳗鱼	-7	46	175	1	color_red food_seafood food_spicy
+227	生鱼片	-7	30	75	1	color_pink food_seafood food_sushi
+228	生鱼寿司	-7	40	220	1	color_black food_seafood food_sushi
+229	墨西哥薄饼	-7	20	50	1	color_brown
+230	红之盛宴	-7	96	400	1	color_red
+231	帕尔玛奶酪茄子	-7	70	200	1	color_red dye_medium food_pasta
+232	大米布丁	-7	46	260	1	color_white food_sweet
+233	冰淇淋	-7	40	120	1	color_white food_sweet
+234	蓝莓千层酥	-7	50	150	1	color_blue food_bakery food_sweet
+235	秋日恩赐	-7	88	350	1	color_brown
+236	南瓜汤	-7	80	300	1	color_orange food_soup
+237	巨无霸餐	-7	64	220	1	color_green
+238	红莓酱	-7	50	120	1	color_red dye_strong food_sauce
+239	塞料面包	-7	68	165	1	color_brown food_sauce
+240	农夫午餐	-7	80	150	1	color_brown
+241	救生汉堡	-7	50	180	1	color_brown food_party
+242	海之菜肴	-7	60	220	1	color_yellow food_seafood
+243	矿工特供	-7	50	200	1	color_red food_sweet
+244	块茎拼盘	-7	50	100	1	color_brown
+245	糖	0	10	50	1	color_white food_sweet
+246	大麦粉	0	5	50	1	color_white
+247	油	0	5	100	1	color_yellow
+248	蒜	-75	8	60	1	color_white crop_year_2 dye_medium season_spring
+250	甘蓝菜	-75	20	110	1	color_green dye_strong season_spring
+251	茶苗	-74	-300	250	1
+252	大黄	-79	-300	220	1	color_red dye_medium season_spring
+253	三倍浓缩咖啡	-7	3	450	1	color_dark_brown dye_strong coffee_item
+254	甜瓜	-79	45	250	1	color_pink dye_medium season_summer
+256	西红柿	-75	8	60	1	color_red dye_medium season_summer
+257	羊肚菌	-81	8	150	1	color_brown edible_mushroom forage_item forage_item_cave forage_item_secret season_spring
+258	蓝莓	-79	10	50	1	color_blue dye_strong season_summer
+259	蕨菜	-75	10	90	1	color_green dye_strong forage_item forage_item_secret season_summer
+260	辣椒	-79	5	40	1	color_red dye_medium season_summer
+261	传送图腾：沙漠	0	-300	20	1	color_brown not_placeable totem_item
+262	小麦	-75	-300	25	1	color_yellow
+264	萝卜	-75	18	90	1	color_red dye_medium season_summer
+266	红叶卷心菜	-75	30	260	1	color_purple crop_year_2 dye_medium season_summer
+268	杨桃	-79	50	750	1	color_yellow
+270	玉米	-75	10	50	1	color_yellow dye_medium season_fall season_summer
+271	未碾米	-75	1	30	1	color_brown crop_year_2 season_spring
+272	茄子	-75	8	60	1	color_purple dye_medium season_fall
+273	稻苗	-74	-300	20	1
+274	洋蓟	-75	12	160	1	color_green crop_year_2 dye_medium season_fall
+275	古物宝藏	0	-300	0	1	geode_crusher_ignored
+276	南瓜	-75	-300	320	1	color_orange dye_medium season_fall
+277	枯萎的花束	0	-300	100	1
+278	小白菜	-75	10	80	1	color_green dye_medium season_fall
+279	魔法糖冰棍	-7	200	5000	1
+280	山药	-75	18	160	1	color_brown dye_medium season_fall
+281	鸡油菌	-81	30	160	1	color_orange edible_mushroom forage_item forage_item_cave forage_item_secret season_fall
+282	蔓越莓	-79	15	75	1	color_red dye_strong season_fall
+283	冬青树	-81	-15	80	1	color_red forage_item season_winter
+284	甜菜	-75	12	100	1	color_dark_purple dye_strong season_fall
+286	樱桃炸弹	-8	-300	50	1	bomb_item color_red
+287	炸弹	-8	-300	50	1	bomb_item color_black
+288	超级炸弹	-8	-300	50	1	bomb_item color_red
+290	Iron Stone	-999	-300	0	0
+293	红砖地板	-24	-300	1	1
+294	嫩枝	-999	-300	0	0
+295	嫩枝	-999	-300	0	0
+296	美洲大树莓	-79	10	5	1	color_red
+297	草籽	0	-300	50	1	use_reverse_name_for_sorting
+298	硬木围栏	-8	-300	10	1
+299	苋菜种子	-74	-300	35	1
+300	苋菜	-75	20	150	1	color_pale_violet_red dye_medium season_fall
+301	葡萄种子	-74	-300	30	1
+302	啤酒花种子	-74	-300	30	1
+303	淡啤酒	-26	20	300	1	alcohol_item color_gold
+304	啤酒花	-75	18	25	1	color_green
+305	虚空蛋	-5	-15	65	1	color_black egg_item
+306	蛋黄酱	-26	20	190	1	color_white mayo_item
+307	鸭蛋黄酱	-26	30	375	1	color_white mayo_item use_reverse_name_for_sorting
+308	虚空蛋黄酱	-26	-30	275	1	color_red mayo_item use_reverse_name_for_sorting
+309	橡子	-74	-300	20	1	color_brown tree_seed_item
+310	枫树种子	-74	-300	5	1	color_brown tree_seed_item
+311	松果	-74	-300	5	1	color_brown tree_seed_item
+313	杂草	-999	-300	0	0
+314	杂草	-999	-300	0	0
+315	杂草	-999	-300	0	0
+316	杂草	-999	-300	0	0
+317	杂草	-999	-300	0	0
+318	杂草	-999	-300	0	0
+319	Ice Crystal	-999	-300	0	0
+320	Ice Crystal	-999	-300	0	0
+321	Ice Crystal	-999	-300	0	0
+322	木围栏	-8	-300	1	1
+323	石围栏	-8	-300	2	1
+324	铁围栏	-8	-300	6	1
+325	大门	-8	-300	4	1
+326	矮人语教程	-8	-300	50	1
+328	木地板	-24	-300	1	1
+329	石头地板	-24	-300	1	1
+330	粘土	-16	-300	20	1	color_brown
+331	风化地板	-24	-300	1	1
+333	水晶地板	-24	-300	1	1
+334	铜锭	-15	-300	60	1	color_copper furnace_item use_reverse_name_for_sorting
+335	铁锭	-15	-300	120	1	color_iron furnace_item use_reverse_name_for_sorting
+336	金锭	-15	-300	250	1	color_gold furnace_item use_reverse_name_for_sorting
+337	铱锭	-15	-300	1000	1	color_iridium furnace_item use_reverse_name_for_sorting
+338	精炼石英	-15	-300	50	1	color_iridium furnace_item
+340	蜂蜜	-26	-300	100	1	color_yellow honey_item use_reverse_name_for_sorting
+341	茶具	-24	-300	200	1
+342	腌菜	-26	-300	100	1	color_green pickle_item
+343	石头	-999	-300	0	0
+344	果酱	-26	-300	160	1	color_dark_red jelly_item use_reverse_name_for_sorting
+346	啤酒	-26	20	200	1	alcohol_item color_yellow
+347	稀有种子	-74	-300	200	1
+348	果酒	-26	20	400	1	alcohol_item color_dark_purple drink_item use_reverse_name_for_sorting
+349	能量滋补水	0	200	500	1	color_red medicine_item
+350	果汁	-26	30	150	1	color_green drink_item juice_item use_reverse_name_for_sorting
+351	肌肉回复药	0	20	500	1	color_dark_yellow medicine_item
+368	初级肥料	-19	-300	2	1	color_brown fertilizer_item use_reverse_name_for_sorting
+369	高级肥料	-19	-300	10	1	color_brown quality_fertilizer_item use_reverse_name_for_sorting
+370	初级保湿土壤	-19	-300	4	1	color_brown fertilizer_item use_reverse_name_for_sorting
+371	高级保湿土壤	-19	-300	5	1	color_brown quality_fertilizer_item use_reverse_name_for_sorting
+372	蛤	-4	-300	50	1	beach_item color_light_cyan fish_crab_pot fish_has_roe fish_ocean fish_upright forage_item forage_item_beach
+373	黄金南瓜	0	-300	2500	1	color_gold
+378	铜矿石	-15	-300	5	1	color_copper ore_item use_reverse_name_for_sorting
+380	铁矿石	-15	-300	10	1	color_iron ore_item use_reverse_name_for_sorting
+382	煤炭	-15	-300	15	1	color_black
+384	黄金矿石	-15	-300	25	1	color_gold ore_item use_reverse_name_for_sorting
+386	铱矿石	-15	-300	100	1	color_iridium ore_item use_reverse_name_for_sorting
+388	木材	-16	-300	2	1	color_brown wood_item
+390	石头	-16	-300	2	1	color_gray
+392	鹦鹉螺	-23	-300	120	1	color_orange forage_item forage_item_beach marine_item season_winter
+393	珊瑚	-23	-300	80	1	color_red forage_item forage_item_beach
+394	彩虹贝壳	-23	-300	300	1	color_prismatic forage_item forage_item_beach season_summer
+395	咖啡	0	1	150	1	color_dark_brown coffee_item
+396	香味浆果	-79	10	80	1	color_orange forage_item season_summer
+397	海胆	-23	-300	160	1	color_purple forage_item forage_item_beach
+398	葡萄	-79	15	80	1	color_purple forage_item season_summer
+399	大葱	-81	5	8	1	color_white forage_item season_spring
+400	草莓	-79	20	120	1	color_red dye_medium season_spring
+401	稻草地板	-24	-300	1	1
+402	甜豌豆	-80	0	50	1	color_purple dye_medium flower_item forage_item season_summer
+403	工作小食	0	18	20	1	color_brown
+404	普通蘑菇	-81	15	40	1	color_dark_brown edible_mushroom forage_item season_fall season_spring
+405	木头小径	-24	-300	1	1
+406	野梅	-79	10	80	1	color_dark_purple forage_item season_fall
+407	砾石小径	-24	-300	1	1
+408	榛子	-81	12	90	1	color_brown forage_item season_fall
+409	水晶小径	-24	-300	1	1
+410	黑莓	-79	10	20	1	color_dark_blue forage_item season_fall
+411	鹅卵石小径	-24	-300	1	1
+412	冬根	-81	10	70	1	color_orange forage_item forage_item_mines season_winter
+413	蓝色史莱姆蛋	0	-300	1750	1	color_blue slime_egg_item slime_item use_reverse_name_for_sorting
+414	水晶果	-79	25	150	1	color_blue forage_item season_winter
+415	垫脚石小径	-24	-300	1	1
+416	雪山药	-81	12	100	1	color_white
+417	宝石甜莓	-17	-300	3000	1	color_red
+418	番红花	-80	0	60	1	color_purple dye_medium flower_item forage_item season_winter
+419	醋	0	5	100	1	color_white placeable
+420	红蘑菇	-81	-20	75	1	color_red forage_item forage_item_mines forage_item_secret season_fall season_summer
+421	向日葵	-80	18	80	1	color_yellow dye_medium flower_item season_fall season_summer
+422	紫蘑菇	-81	50	250	1	color_purple edible_mushroom forage_item forage_item_mines
+423	大米	0	5	100	1	color_white
+424	奶酪	-26	50	230	1	color_yellow
+426	山羊奶酪	-26	50	400	1	color_yellow
+428	布料	-26	-300	470	1	color_white
+430	松露	-17	5	625	1	color_brown
+432	松露油	-26	15	1065	1	color_yellow
+433	咖啡豆	-74	-300	15	1	color_brown seedmaker_banned
+434	星之果实	0	100	7777	1
+436	羊奶	-6	25	225	1	color_white goat_milk_item milk_item
+437	红色史莱姆蛋	0	-300	2500	1	color_red slime_egg_item slime_item use_reverse_name_for_sorting
+438	大瓶羊奶	-6	35	345	1	color_white goat_milk_item large_milk_item milk_item
+439	紫色史莱姆蛋	0	-300	5000	1	color_purple slime_egg_item slime_item use_reverse_name_for_sorting
+440	动物毛	-18	-300	340	1	color_white
+441	爆炸弹丸	0	-300	20	1	color_red
+442	鸭蛋	-5	15	95	1	color_white egg_item
+444	鸭毛	-18	-300	250	1	color_green
+446	兔子的脚	-18	-300	565	1	color_yellow
+447	腌鱼籽	-26	40	100	1	color_orange use_reverse_name_for_sorting
+449	石基	0	-300	0	0
+450	石头	-999	-300	0	0
+452	杂草	-999	-300	0	0
+454	上古水果	-79	-300	550	1	color_cyan
+456	海藻汤	-7	30	100	1	color_dark_green
+457	清汤	-7	50	150	1	color_white
+458	花束	0	-300	100	1	color_pink
+459	蜜蜂酒	-26	30	300	1	alcohol_item color_gold
+460	美人鱼吊坠	0	-300	2500	1
+461	装饰壶	0	-300	200	1
+463	鼓块	0	-300	100	1
+464	长笛块	0	-300	100	1
+465	生长激素	-19	-300	20	1	color_brown fertilizer_item use_reverse_name_for_sorting
+466	高级生长激素	-19	-300	40	1	color_brown quality_fertilizer_item use_reverse_name_for_sorting
+472	防风草种子	-74	-300	10	1
+473	青豆种子	-74	-300	30	1
+474	花椰菜种子	-74	-300	40	1
+475	土豆种子	-74	-300	25	1
+476	大蒜种子	-74	-300	20	1
+477	甘蓝种子	-74	-300	35	1
+478	大黄种子	-74	-300	50	1
+479	甜瓜种子	-74	-300	40	1
+480	西红柿种子	-74	-300	25	1
+481	蓝莓种子	-74	-300	40	1
+482	辣椒种子	-74	-300	20	1
+483	小麦种子	-74	-300	5	1
+484	萝卜种子	-74	-300	20	1
+485	红叶卷心菜种子	-74	-300	50	1
+486	杨桃种子	-74	-300	200	1
+487	玉米种子	-74	-300	75	1
+488	茄子种子	-74	-300	10	1
+489	洋蓟种子	-74	-300	15	1
+490	南瓜种子	-74	-300	50	1
+491	小白菜种子	-74	-300	25	1
+492	山药种子	-74	-300	30	1
+493	蔓越莓种子	-74	-300	120	1
+494	甜菜种子	-74	-300	10	1
+495	春季种子	-74	-300	35	1
+496	夏季种子	-74	-300	55	1
+497	秋季种子	-74	-300	45	1
+498	冬季种子	-74	-300	30	1
+499	上古种子	-74	-300	30	1
+427	郁金香球茎	-74	-300	10	1
+429	蓝爵士种子	-74	-300	15	1
+453	虞美人种子	-74	-300	50	1
+455	夏季亮片种子	-74	-300	25	1
+431	向日葵种子	-74	-300	20	1
+425	玫瑰仙子种子	-74	-300	100	1
+516	小型光辉戒指	0	-300	100	0	color_yellow ring_item
+517	光辉戒指	0	-300	200	0	color_yellow ring_item
+518	小型磁铁戒指	0	-300	100	0	color_gray ring_item
+519	磁铁戒指	0	-300	200	0	color_gray ring_item
+520	史莱姆克星戒指	0	-300	700	0	color_green ring_item
+521	战士戒指	0	-300	1500	0	color_sand ring_item
+522	吸血戒指	0	-300	1500	0	color_red ring_item
+523	野蛮人戒指	0	-300	1500	0	color_sand ring_item
+524	由巴的戒指	0	-300	1500	0	color_gold ring_item
+525	结实戒指	0	-300	1500	0	color_cyan ring_item
+526	窃贼戒指	0	-300	1500	0	color_jade ring_item
+527	铱环	0	-300	2000	0	color_iridium ring_item
+528	点唱机戒指	0	-300	200	0	color_black ring_item
+529	紫水晶戒指	0	-300	200	0	color_purple ring_item
+530	黄水晶戒指	0	-300	200	0	color_orange ring_item
+531	海蓝宝石戒指	0	-300	400	0	color_cyan ring_item
+532	翡翠戒指	0	-300	400	0	color_jade ring_item
+533	绿宝石戒指	0	-300	600	0	color_green ring_item
+534	红宝石戒指	0	-300	600	0	color_red ring_item
+535	晶球	0	-300	50	1	color_brown
+536	冰封晶球	0	-300	100	1	color_cyan
+537	岩浆晶球	0	-300	150	1	color_red
+538	透闪石	-12	-300	150	1	color_gray
+539	黑方石	-12	-300	300	1	color_black
+540	重晶石	-12	-300	50	1	color_red
+541	青泥石	-12	-300	125	1	color_cyan
+542	方解石	-12	-300	75	1	color_yellow
+543	白云石	-12	-300	300	1	color_pink
+544	硅钙石	-12	-300	100	1	color_green
+545	氟磷灰石	-12	-300	200	1	color_purple
+546	杰明石	-12	-300	150	1	color_gray
+547	日光榴石	-12	-300	450	1	color_red
+548	绿水镍矿	-12	-300	150	1	color_lime
+549	铁铅矿	-12	-300	115	1	color_gold
+550	蓝晶石	-12	-300	250	1	color_dark_blue
+551	酸性月岩	-12	-300	200	1	color_white dye_strong
+552	孔雀石	-12	-300	100	1	color_green
+553	柱星叶石	-12	-300	400	1	color_black
+554	柠檬石	-12	-300	200	1	color_orange
+555	新硅钙石	-12	-300	80	1	color_pink
+556	雌黄	-12	-300	80	1	color_orange
+557	石化史莱姆	-12	-300	120	1	color_green slime_item
+558	雷公蛋	-12	-300	100	1	color_dark_purple
+559	黄铁矿	-12	-300	120	1	color_gold
+560	海洋石	-12	-300	220	1	color_green
+561	幽灵水晶	-12	-300	200	1	color_gray
+562	虎眼石	-12	-300	275	1	color_orange
+563	碧玉	-12	-300	150	1	color_red
+564	猫眼石	-12	-300	150	1	color_light_cyan
+565	赤红猫眼石	-12	-300	350	1	color_dark_purple
+566	天青石	-12	-300	125	1	color_iron
+567	大理石	-12	-300	110	1	color_gray
+568	沙岩	-12	-300	60	1	color_sand
+569	花岗岩	-12	-300	75	1	color_gray
+570	玄武岩	-12	-300	175	1	color_gray
+571	石灰石	-12	-300	15	1	color_gray
+572	皂石	-12	-300	120	1	color_white
+573	赤铁矿	-12	-300	150	1	color_copper
+574	泥石	-12	-300	25	1	color_brown
+575	黑曜石	-12	-300	200	1	color_black
+576	板岩	-12	-300	85	1	color_gray
+577	精灵石	-12	-300	250	1	color_purple
+578	陶瓷碎片	-12	-300	500	1	color_pink
+579	史前肩胛骨	0	-300	100	1	bone_item color_white prehistoric_item
+580	史前胫骨	0	-300	100	1	bone_item color_white prehistoric_item
+581	史前头骨	0	-300	100	1	bone_item color_white prehistoric_item
+582	手部骨骼	0	-300	100	1	bone_item color_white prehistoric_item
+583	史前肋骨	0	-300	100	1	bone_item color_white prehistoric_item
+584	史前脊骨	0	-300	100	1	bone_item color_white prehistoric_item
+585	尾部骨骼	0	-300	100	1	bone_item color_white prehistoric_item
+586	鹦鹉螺化石	0	-300	80	1	bone_item color_white fossil_item marine_item prehistoric_item
+587	两栖动物化石	0	-300	150	1	bone_item color_white fossil_item marine_item prehistoric_item
+588	棕榈化石	0	-300	100	1	bone_item color_white fossil_item
+589	三叶虫	0	-300	50	1	bone_item color_white fossil_item
+590	远古斑点	0	-300	0	0
+591	郁金香	-80	18	30	1	color_red dye_medium flower_item season_spring
+593	夏季亮片	-80	18	90	1	color_yellow dye_medium flower_item season_summer
+595	玫瑰仙子	-80	18	290	1	color_pink dye_medium flower_item season_fall
+597	蓝爵	-80	18	50	1	color_blue dye_medium flower_item season_spring
+599	洒水器	-8	-300	100	1
+376	虞美人花	-80	18	140	1	color_orange dye_medium flower_item season_summer
+604	葡萄干布丁	-7	70	260	1	color_brown food_sweet
+605	水煮洋蓟	-7	40	210	1	color_white
+606	蔬菜什锦盖饭	-7	80	335	1	color_brown
+607	烤榛子	-7	70	270	1	color_dark_brown
+608	南瓜派	-7	90	385	1	color_orange food_bakery food_sweet
+609	萝卜沙拉	-7	80	300	1	color_red food_salad
+610	水果沙拉	-7	105	450	1	color_yellow food_salad
+611	黑莓脆皮饼	-7	70	260	1	color_dark_blue food_bakery food_sweet
+612	蔓越莓糖果	-7	50	175	1	color_red dye_strong food_sweet
+613	苹果	-79	15	100	1	color_red fruit_item fruit_tree_item
+614	绿茶	-26	5	100	1	color_green
+618	意式烤面包	-7	45	210	1	color_red food_pasta
+621	优质洒水器	-8	-300	450	1
+645	铱制洒水器	-8	-300	1000	1
+648	卷心菜沙拉	-7	85	345	1	color_green
+649	意式蕨菜炖饭	-7	90	350	1	color_green food_pasta
+651	虞美人籽松糕	-7	60	250	1	color_poppyseed food_bakery food_sweet
+628	樱桃树苗	-74	-300	850	1
+629	杏子树苗	-74	-300	500	1
+630	橙子树苗	-74	-300	1000	1
+631	桃子树苗	-74	-300	1500	1
+632	石榴树苗	-74	-300	1500	1
+633	苹果树苗	-74	-300	1000	1
+634	杏子	-79	15	50	1	color_orange fruit_item fruit_tree_item season_spring
+635	橙子	-79	15	100	1	color_orange fruit_item fruit_tree_item season_summer
+636	桃子	-79	15	140	1	color_pink fruit_item fruit_tree_item season_summer
+637	石榴	-79	15	140	1	color_dark_pink fruit_item fruit_tree_item season_fall
+638	樱桃	-79	15	80	1	color_red fruit_item fruit_tree_item season_spring
+668	石头	-999	-300	0	0
+670	石头	-999	-300	0	0
+674	杂草	-999	-300	0	0
+675	杂草	-999	-300	0	0
+676	杂草	-999	-300	0	0
+677	杂草	-999	-300	0	0
+678	杂草	-999	-300	0	0
+679	杂草	-999	-300	0	0
+680	绿色史莱姆蛋	0	-300	1000	1	color_green slime_egg_item slime_item use_reverse_name_for_sorting
+681	雨水图腾	0	-300	20	1	color_brown not_placeable totem_item
+682	变种鲤鱼	-4	10	1000	1	color_green fish_has_roe fish_legendary
+684	虫肉	-28	-300	8	1	color_dark_pink
+685	鱼饵	-21	-300	1	1	color_pink
+686	旋式鱼饵	-22	-300	250	1
+687	精装旋式鱼饵	-22	-300	500	1
+688	传送图腾：农场	0	-300	20	1	color_brown not_placeable totem_item
+689	传送图腾：山岭	0	-300	20	1	color_brown not_placeable totem_item
+690	传送图腾：海滩	0	-300	20	1	color_brown not_placeable totem_item
+691	倒刺钩	-22	-300	500	1
+692	铅制浮标	-22	-300	150	1
+693	寻宝者	-22	-300	250	1
+694	陷阱浮标	-22	-300	200	1
+695	软木塞浮标	-22	-300	250	1
+698	鲟鱼	-4	10	200	1	color_cyan fish_has_roe fish_lake season_summer season_winter
+699	虎纹鳟鱼	-4	10	150	1	color_brown fish_has_roe fish_river season_fall season_winter
+700	大头鱼	-4	10	75	1	color_brown fish_has_roe fish_lake season_all
+701	罗非鱼	-4	10	75	1	color_gray fish_has_roe fish_ocean season_fall season_summer
+702	鲢鱼	-4	10	50	1	color_gray fish_has_roe fish_lake fish_river season_all
+703	磁铁	-21	-300	15	1
+704	麻哈脂鲤	-4	10	100	1	color_orange fish_carnivorous fish_has_roe fish_river season_summer
+705	青花鱼	-4	10	75	1	color_blue fish_has_roe fish_ocean season_fall season_winter
+706	西鲱	-4	10	60	1	color_green fish_has_roe fish_river season_fall season_spring season_summer
+707	蛇齿单线鱼	-4	10	120	1	color_brown fish_carnivorous fish_has_roe fish_lake fish_river season_winter
+708	大比目鱼	-4	10	80	1	color_dark_gray fish_has_roe fish_ocean season_spring season_summer season_winter
+709	硬木	-16	-300	15	1	color_brown wood_item
+710	蟹笼	0	-300	50	1	color_brown
+715	龙虾	-4	-300	120	1	color_red fish_crab_pot fish_has_roe fish_ocean
+716	小龙虾	-4	-300	75	1	color_dark_gray fish_crab_pot fish_freshwater fish_has_roe
+717	螃蟹	-4	-300	100	1	color_red fish_crab_pot fish_has_roe fish_ocean fish_upright
+718	鸟蛤	-4	-300	50	1	color_dark_gray fish_crab_pot fish_has_roe fish_ocean forage_item forage_item_beach
+719	蚌	-4	-300	30	1	color_gray fish_crab_pot fish_has_roe fish_ocean forage_item forage_item_beach
+720	虾	-4	-300	60	1	color_pink fish_crab_pot fish_has_roe fish_ocean fish_upright
+721	蜗牛	-4	-300	65	1	color_yellow fish_crab_pot fish_freshwater fish_has_roe fish_upright
+722	玉黍螺	-4	-300	20	1	color_cyan fish_crab_pot fish_freshwater fish_has_roe fish_upright
+723	牡蛎	-4	-300	40	1	color_gray fish_crab_pot fish_has_roe fish_ocean fish_upright forage_item forage_item_beach
+724	枫糖浆	-27	20	200	1	color_brown syrup_item
+725	橡树树脂	-27	-300	150	1	color_green syrup_item
+726	松焦油	-27	-300	100	1	color_brown syrup_item
+727	海鲜杂烩汤	-7	90	135	1	color_white food_soup
+730	龙虾浓汤	-7	90	205	1	color_white food_seafood food_soup
+728	烩鱼汤	-7	90	175	1	color_gray food_seafood food_soup
+729	法式田螺	-7	90	125	1	color_gray
+731	枫糖棒	-7	90	300	1	color_brown food_bakery food_sweet
+732	蟹黄糕	-7	90	275	1	color_brown food_seafood
+733	虾鸡尾酒	-7	90	160	1	color_pink food_seafood
+734	木跃鱼	-4	10	75	1	color_orange fish_has_roe fish_pond fish_secret_pond season_all
+742	Haley's Lost Bracelet	0	-300	0	0
+745	草莓种子	-74	-300	0	1
+746	南瓜灯	-8	-300	0	1	color_orange
+747	腐烂的植物	-20	-300	0	1	color_copper
+748	腐烂的植物	-20	-300	0	1	color_copper
+749	万象晶球	0	-300	0	1	color_gray
+750	杂草	-999	-300	0	0
+751	Copper Stone	-999	-300	0	0
+760	石头	-999	-300	0	0
+762	石头	-999	-300	0	0
+764	Gold Stone	-999	-300	0	0
+765	Iridium Stone	-999	-300	0	0
+766	史莱姆泥	-28	-300	5	1	color_gray slime_item
+767	蝙蝠翅膀	-28	-300	15	1	color_black
+768	太阳精华	-28	-300	40	1	color_yellow
+769	虚空精华	-28	-300	50	1	color_purple
+770	混合种子	-74	-300	0	1
+771	纤维	-16	-300	1	1	color_green seedmaker_banned
+772	蒜油	-7	80	1000	1	color_yellow_green potion_item
+773	生命药水	-7	80	250	1	color_dark_pink potion_item
+774	万能鱼饵	-21	-300	15	1
+775	冰川鱼	-4	10	1000	1	color_blue fish_has_roe fish_legendary fish_upright
+784	杂草	-999	-300	0	0
+785	杂草	-999	-300	0	0
+786	杂草	-999	-300	0	0
+787	电池组	-16	-300	500	1	color_cyan
+788	丢失的斧子	0	-300	0	0
+789	幸运紫色短裤	0	-300	0	0
+790	浆果篮	0	-300	0	0
+792	杂草	-999	-300	0	0
+793	杂草	-999	-300	0	0
+794	杂草	-999	-300	0	0
+795	虚空鲑鱼	-4	25	150	1	color_dark_purple fish_has_roe fish_semi_rare fish_swamp fish_talk_stiff season_all
+796	史莱姆鱼	-4	15	100	1	color_green fish_bug_lair fish_has_roe fish_semi_rare season_all
+797	珍珠	0	-300	2500	1	color_white
+798	午夜鱿鱼	-4	15	100	1	color_blue fish_has_roe fish_night_market fish_semi_rare fish_talk_stiff fish_upright
+799	幽灵鱼	-4	15	220	1	color_blue fish_has_roe fish_night_market fish_semi_rare
+800	水滴鱼	-4	15	500	1	color_sand fish_has_roe fish_night_market fish_upright
+801	结婚戒指	0	-300	2000	0	color_iridium
+802	仙人掌种子	-74	-300	0	1
+803	铱奶	0	-2	0	1	color_iridium
+805	树肥	-19	-300	10	1	color_brown fertilizer_item
+807	恐龙蛋黄酱	-26	50	800	1	color_white dinosaur_item mayo_item use_reverse_name_for_sorting
+808	虚空幽灵吊坠	0	-300	4500	1	propose_roommate_krobus
+809	电影票	0	-300	500	1
+810	蟹壳戒指	0	-300	2000	0	color_brown ring_item
+811	燃烧弹戒指	0	-300	2000	0	color_orange ring_item
+812	鱼籽	-23	20	30	1	color_orange use_reverse_name_for_sorting
+445	鱼籽酱	-26	70	500	1	color_black
+814	鱿鱼墨汁	-23	-300	110	1	color_black
+815	茶叶	-75	-300	50	1	color_green
+267	比目鱼	-4	15	100	1	color_brown fish_has_roe fish_ocean season_spring season_summer
+265	海泡布丁	-7	70	300	1	color_blue food_seafood
+269	午夜鲤鱼	-4	20	150	1	color_iridium fish_has_roe fish_lake season_fall season_winter
+292	桃花心木种子	-74	-300	100	1	color_brown tree_seed_item
+289	鸵鸟蛋	-5	15	600	1	color_white egg_item large_egg_item
+25	Mussel Stone	-999	-300	0	0
+73	金色核桃	0	-300	250	1
+69	香蕉树苗	-74	-300	850	1
+91	香蕉	-79	30	150	1	color_yellow fruit_item fruit_tree_item
+791	金色椰子	0	-300	0	0	color_yellow geode_crusher_ignored
+816	Fossil Stone	-999	-300	0	0
+817	Fossil Stone	-999	-300	0	0
+818	Clay Stone	-999	-300	0	0
+819	Omni Geode Stone	-999	-300	0	0
+820	颅骨化石	0	-300	100	1	bone_item color_sand prehistoric_item
+821	脊柱化石	0	-300	100	1	bone_item color_sand prehistoric_item
+822	尾巴化石	0	-300	100	1	bone_item color_sand prehistoric_item
+823	腿骨化石	0	-300	100	1	bone_item color_sand prehistoric_item
+824	肋骨化石	0	-300	100	1	bone_item color_sand prehistoric_item
+825	蛇头骨	0	-300	100	1	bone_item color_sand prehistoric_item
+826	蛇脊椎骨	0	-300	100	1	bone_item color_sand prehistoric_item
+827	蝙蝠木乃伊	0	-300	100	1	bone_item color_sand prehistoric_item
+828	青蛙木乃伊	0	-300	100	1	bone_item color_sand prehistoric_item
+829	姜	-81	10	60	1	color_yellow forage_item ginger_item preserves_pickle
+830	芋头	-75	15	100	1	color_brown
+831	芋头块茎	-74	-300	20	1
+832	菠萝	-79	55	300	1	color_yellow fruit_item
+833	菠萝种子	-74	-300	240	1
+834	芒果	-79	40	130	1	color_yellow fruit_item fruit_tree_item
+835	芒果幼苗	-74	-300	850	1
+836	黄貂鱼	-4	15	180	1	color_brown fish_has_roe fish_ocean fish_talk_stiff season_all
+837	狮子鱼	-4	15	100	1	color_orange fish_has_roe fish_ocean fish_talk_demanding season_all
+838	蓝铁饼鱼	-4	15	120	1	color_cyan fish_has_roe fish_ocean season_all
+839	荆棘戒指	0	-300	200	0	color_sand ring_item
+840	乡村木地板	-24	-300	1	1
+841	石制走道地板	-24	-300	1	1
+842	日记残页	0	-300	1	0
+843	Cinder Shard Stone	-999	-300	0	0
+844	Cinder Shard Stone	-999	-300	0	0
+845	石头	-999	-300	0	0
+846	石头	-999	-300	0	0
+847	石头	-999	-300	0	0
+848	火山晶石	-15	-300	50	1	color_orange
+849	Copper Stone	-999	-300	0	0
+850	Iron Stone	-999	-300	0	0
+851	熔岩菇	-81	70	400	1	color_dark_pink edible_mushroom
+852	龙牙	0	-300	500	1	color_orange
+856	珍稀诱钩	-22	-300	500	1
+857	老虎史莱姆蛋	0	-300	8000	1	color_orange slime_egg_item slime_item use_reverse_name_for_sorting
+858	齐钻	0	-300	250	1
+859	幸运戒指	0	-300	200	0	color_gold ring_item
+860	热咖啡戒指	0	-300	200	0	color_sand ring_item
+861	保护戒指	0	-300	200	0	color_gray ring_item
+862	吸魂戒指	0	-300	200	0	color_yellow_green ring_item
+863	凤凰戒指	0	-300	200	0	color_gold ring_item
+864	战争纪念物	0	-300	0	0
+865	美食家番茄盐	0	-300	0	0
+866	星露谷玫瑰	0	-300	0	0
+867	高级电视遥控器	0	-300	0	0
+868	极寒碎片	0	-300	0	0
+869	蠕动蚯蚓	0	-300	0	0
+870	海盗项链	0	-300	0	0
+872	仙尘	0	-300	300	1
+873	椰林飘香	-7	30	300	1	alcohol_item color_white
+874	虫肉块	0	18	50	1	color_pink
+875	灵外质	0	-300	0	0
+876	五彩胶冻	0	-300	0	0
+877	优质浮标	-22	-300	300	1
+879	怪兽香水	0	-300	50	1	color_purple not_placeable potion_item
+880	组合戒指	0	-300	100	0	ring_item
+881	骨头碎片	-15	-300	12	1	bone_item color_sand prehistoric_item
+882	杂草	-999	-300	0	0
+883	杂草	-999	-300	0	0
+884	杂草	-999	-300	0	0
+885	纤维种子	-74	-300	5	1
+886	传送图腾：姜岛	0	-300	20	1	color_brown not_placeable totem_item
+887	免疫指环	0	-300	500	0	color_iridium ring_item
+888	辉石戒指	0	-300	200	0	color_gold ring_item
+889	齐瓜	-79	1	1	1	color_blue
+890	齐豆	-74	-300	1	1	color_blue
+891	蘑菇树种子	-74	-300	100	1	color_red
+892	传送图腾：齐先生的场地	0	-300	20	1	not_placeable totem_item
+893	烟花（红色）	-8	-300	50	1	color_red
+894	烟花（紫色）	-8	-300	50	1	color_purple
+895	烟花（绿色）	-8	-300	50	1	color_green
+896	银河之魂	0	-300	5000	1	not_placeable
+897	皮埃尔丢失的存货单	0	-300	0	0
+898	绯红鱼之子	-4	15	1500	1	color_red fish_has_roe fish_legendary fish_legendary_family
+899	雌鮟鱇鱼	-4	10	900	1	color_pink fish_has_roe fish_legendary fish_legendary_family fish_upright
+900	传说之鱼二代	-4	200	5000	1	color_green fish_has_roe fish_legendary fish_legendary_family
+901	放射性鲤鱼	-4	10	1000	1	color_green fish_has_roe fish_legendary fish_legendary_family
+902	小冰川鱼	-4	10	1000	1	color_blue fish_has_roe fish_legendary fish_legendary_family
+903	姜汁汽水	-7	25	200	1	color_green food_sweet ginger_item
+904	香蕉布丁	-7	50	260	1	color_yellow food_sweet
+905	芒果糯米饭	-7	45	250	1	color_yellow food_sweet
+906	夏威夷芋泥	-7	30	400	1	color_pink
+907	热带咖喱	-7	60	500	1	color_orange
+908	魔法鱼饵	-21	-300	1	1
+909	放射性矿石	-15	-300	300	1	color_lime ore_item use_reverse_name_for_sorting
+910	放射性矿锭	-15	-300	3000	1	color_lime furnace_item use_reverse_name_for_sorting
+911	马笛	0	-300	3000	0	not_placeable
+913	施肥器	0	-300	200	1
+915	加压喷头	0	-300	200	1
+917	齐氏调味料	0	-300	200	1
+918	顶级生长激素	-19	-300	70	1	fertilizer_item use_reverse_name_for_sorting
+919	顶级肥料	-19	-300	70	1	fertilizer_item use_reverse_name_for_sorting
+920	顶级保湿土壤	-19	-300	30	1	fertilizer_item use_reverse_name_for_sorting
+921	墨汁意大利饺	-7	50	150	1
+922	补给箱	0	-300	1	1
+923	补给箱	0	-300	1	1
+924	补给箱	0	-300	1	1
+925	史莱姆箱	0	-300	3000	1
+926	野炊工具	0	-300	80	1
+927	野营灶	0	-300	1	1
+928	金蛋	-5	10	500	1	egg_item
+929	树篱	-8	-300	10	1
+930	???	0	-300	0	1
+FarAwayStone	异界晶石	0	-300	500	0
+CalicoEgg	卡利科三花蛋	0	-300	0	0
+MixedFlowerSeeds	混合花卉种子	-74	-300	0	1
+GoldenBobber	黄金浮漂	0	-300	0	0
+CalicoEggStone_0	卡利科三花石头	-999	-300	0	0
+CalicoEggStone_1	卡利科三花石头	-999	-300	0	0
+CalicoEggStone_2	卡利科三花石头	-999	-300	0	0
+MysteryBox	谜之盒	0	-300	0	1	geode geode_crusher_ignored color_dark_cyan use_reverse_name_for_sorting
+TroutDerbyTag	黄金标签	0	-300	0	1
+DeluxeBait	高级鱼饵	-21	-300	1	1
+Moss	苔藓	-16	-300	5	1	color_green
+MossySeed	长满苔藓的种子	-74	-300	100	1
+GreenRainWeeds0	绿雨杂草	-999	-300	0	0
+GreenRainWeeds1	绿雨杂草	-999	-300	0	0
+GreenRainWeeds2	绿雨杂草	-999	-300	0	0
+GreenRainWeeds3	绿雨杂草	-999	-300	0	0
+GreenRainWeeds4	绿雨杂草	-999	-300	0	0
+GreenRainWeeds5	绿雨杂草	-999	-300	0	0
+GreenRainWeeds6	绿雨杂草	-999	-300	0	0
+GreenRainWeeds7	绿雨杂草	-999	-300	0	0
+SonarBobber	声纳浮漂	-22	-300	250	1	color_gray
+SpecificBait	鱼饵	-21	-300	5	1	use_reverse_name_for_sorting
+TentKit	便携帐篷	0	-300	200	1	color_brown
+VolcanoGoldNode	金矿原石	-999	-300	0	0
+MysticTreeSeed	神秘树种	-74	-300	100	1
+MysticSyrup	神秘糖浆	-27	200	1000	1	color_cyan
+Raisins	葡萄干	-26	50	600	1	color_purple
+DriedFruit	Dried	-26	-300	25	1
+DriedMushrooms	Dried	-26	-300	25	1
+StardropTea	星之果茶	0	-300	77	1	color_iridium
+PrizeTicket	兑奖券	0	-300	1	0	color_red
+GoldCoin	金币	0	-300	1	1
+TreasureTotem	宝藏图腾	0	-300	20	1	color_brown not_placeable totem_item
+ChallengeBait	挑战鱼饵	-21	-300	1	1
+CarrotSeeds	胡萝卜种子	-74	-300	15	1	color_brown
+Carrot	胡萝卜	-75	30	35	1	color_orange dye_medium season_spring
+SummerSquashSeeds	金皮西葫芦种子	-74	-300	20	1	color_brown
+SummerSquash	金皮西葫芦	-75	25	45	1	color_yellow dye_medium season_summer
+BroccoliSeeds	西蓝花种子	-74	-300	40	1	color_brown
+Broccoli	西蓝花	-75	25	70	1	color_green dye_medium season_fall
+PowdermelonSeeds	霜瓜种子	-74	-300	20	1	color_brown
+Powdermelon	霜瓜	-79	25	60	1	color_white dye_medium season_winter
+SeedSpot	远古斑点	0	-300	0	0
+SmokedFish	Smoked	-26	-300	25	1
+PurpleBook	星之书	-103	-300	2500	1	color_iridium book_item
+SkillBook_0	星露谷年历	-103	-300	500	1	color_gold book_item
+SkillBook_2	樵夫周刊	-103	-300	500	1	color_green book_item
+SkillBook_1	鱼饵和浮漂	-103	-300	500	1	color_blue book_item
+SkillBook_3	采矿月刊	-103	-300	500	1	color_brown book_item
+SkillBook_4	战斗季刊	-103	-300	500	1	color_red book_item
+Book_Trash	小巷自助餐	-102	-300	3000	1	color_dark_gray book_item book_xp_foraging
+Book_Crabbing	捕蟹秘籍	-102	-300	1000	1	color_black book_item book_xp_fishing
+Book_Bombs	矮人安全手册	-102	-300	1000	1	color_red book_item book_xp_mining
+Book_Roe	海之宝石	-102	-300	800	1	color_orange book_item book_xp_fishing fish_has_roe
+Book_WildSeeds	浣熊日记	-102	-300	1000	1	color_green book_item book_xp_foraging
+Book_Woodcutting	伐木秘事	-102	-300	500	1	color_brown book_item book_xp_foraging
+Book_Defense	铜墙铁壁	-102	-300	500	1	color_brown book_item book_xp_combat
+Book_Friendship	交友导论	-102	-300	3000	1	color_pink book_item
+Book_Void	怪物图鉴	-102	-300	2000	1	color_black book_item book_xp_combat
+Book_Speed	风之道 第一部分	-102	-300	5000	1	color_iron book_item
+Book_Marlon	洞穴地图绘制法	-102	-300	4000	1	color_dark_gray book_item book_xp_combat
+Book_PriceCatalogue	价格目录	-102	-300	1000	1	color_gold book_item
+Book_QueenOfSauce	酱料女皇烹饪秘籍	-102	-300	10000	1	color_blue book_item
+Book_Diamonds	钻石猎人	-102	-300	1000	1	color_cyan book_item book_xp_mining
+Book_Mystery	谜之书	-102	-300	3000	1	color_blue book_item
+Book_AnimalCatalogue	动物目录	-102	-300	2000	1	color_dark_pink book_item
+Book_Speed2	风之道 第二部分	-102	-300	10000	1	color_cyan book_item
+GoldenAnimalCracker	金色动物饼干	0	-300	1000	0	color_gold
+GoldenMysteryBox	金色谜之盒	0	-300	0	1	geode geode_crusher_ignored color_gold use_reverse_name_for_sorting
+SeaJelly	海凝胶	0	35	200	1	color_cyan fish_nonfish counts_as_fish_catch use_reverse_name_for_sorting
+CaveJelly	洞穴凝胶	0	30	180	1	color_red fish_nonfish counts_as_fish_catch use_reverse_name_for_sorting
+RiverJelly	河凝胶	0	30	125	1	color_green fish_nonfish counts_as_fish_catch use_reverse_name_for_sorting
+Goby	虾虎鱼	-4	-25	150	1	color_brown fish_has_roe fish_river season_spring season_summer season_fall
+VolcanoCoalNode0	石头	-999	-300	0	0
+VolcanoCoalNode1	石头	-999	-300	0	0
+PotOfGold	石头	-999	-300	0	0
+Book_Artifact	古代珍宝鉴定指南	-102	-300	500	1	color_brown book_item
+Book_Horse	马术秘籍	-102	-300	1000	1	color_brown book_item
+ButterflyPowder	蝴蝶粉	0	-300	0	1	color_blue
+PetLicense	宠物饲养证	0	-300	0	1
+BlueGrassStarter	蓝色草籽	0	-300	50	1	color_blue use_reverse_name_for_sorting
+MossSoup	苔藓汤	-7	28	80	1	color_green
+Book_Grass	草中窜	-102	-300	1000	1	color_green book_item
+BasicCoalNode0	石头	-999	-300	0	0
+BasicCoalNode1	石头	-999	-300	0	0
+MagicHairDye	魔法发胶	-100	-300	0	1	category_trinket
+FrogEgg	青蛙蛋	-100	-300	0	1	category_trinket
+MagicQuiver	魔法箭筒	-100	-300	0	1	category_trinket
+FairyBox	仙女盒	-100	-300	0	1	category_trinket
+ParrotEgg	鹦鹉蛋	-100	-300	0	1	category_trinket
+IceRod	寒冰法杖	-100	-300	0	1	category_trinket
+IridiumSpur	黄金马刺	-100	-300	0	1	category_trinket
+BasiliskPaw	蜥怪的爪子	-100	-300	0	1	category_trinket
