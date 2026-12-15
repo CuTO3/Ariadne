@@ -1,0 +1,103 @@
+maskShards	maskShardCrossroadsSprings	Crossroads_13	Heart Piece
+maskShards	maskShardCrossroadsMawlek	Crossroads_09	Heart Piece
+maskShards	maskShardGrubfather	Crossroads_38	Heart Piece
+maskShards	maskShardBretta	Room_Bretta	Heart Piece
+maskShards	maskShardQueensStation	Fungus2_01	Heart Piece
+maskShards	maskShardWaterways	Waterways_04b	Heart Piece
+maskShards	maskShardStoneSanctuary	Fungus1_36	Heart Piece
+maskShards	maskShardCrystalPeak	Mines_32	Heart Piece
+maskShards	maskShardDeepnest	Fungus2_25	Heart Piece
+maskShards	maskShardHive	Hive_04	Heart Piece
+maskShards	maskShardDelicateFlower	Room_Mansion	Heart Piece
+vesselFragments	vesselFragmentGreenpath	Fungus1_13	Vessel Fragment
+vesselFragments	vesselFragmentCrossroads	Crossroads_37	Vessel Fragment
+vesselFragments	vesselFragmentCityOfTears	Ruins2_09	Vessel Fragment
+vesselFragments	vesselFragmentDeepnest	Deepnest_38	Vessel Fragment
+vesselFragments	vesselFragmentFountain	Abyss_04	Vessel Fragment
+essentialsCollectibles	simpleKeyCityOfTears	Ruins1_17	Shiny Item
+essentialsCollectibles	simpleKeyAncientBasin	Abyss_20	Shiny Item Stand
+essentialsCollectibles	paleOreAncientBasin	Abyss_17	Battle Scene Ore
+essentialsCollectibles	paleOreCrystalPeak	Mines_34	Shiny Item Stand
+essentialsCollectibles	paleOreDeepnest	Deepnest_32	Shiny Item Stand
+essentialsCollectibles	paleOreGrubfather	Crossroads_38	Shiny Item Ore
+essentialsCollectibles	paleOreColosseum	Room_Colosseum_Silver	Shiny Item
+relicsWanderersJournal	wanderersJournal1	Fungus1_11	Shiny Item
+relicsWanderersJournal	wanderersJournal2	Fungus1_22	Shiny Item
+relicsWanderersJournal	wanderersJournal3	Fungus2_04	Shiny Item
+relicsWanderersJournal	wanderersJournal4	Fungus2_17	Shiny Item
+relicsWanderersJournal	wanderersJournal5	Ruins1_28	Shiny Item
+relicsWanderersJournal	wanderersJournal6	Cliffs_01	Shiny Item (1)
+relicsWanderersJournal	wanderersJournal7	Mines_20	Shiny Item (1)
+relicsWanderersJournal	wanderersJournal8	RestingGrounds_10	Shiny Item
+relicsWanderersJournal	wanderersJournal9	Ruins2_05	Shiny Item
+relicsWanderersJournal	wanderersJournal10	Abyss_02	Shiny Item
+relicsWanderersJournal	wanderersJournal11	Ruins_Elevator	Shiny Item (1)
+relicsWanderersJournal	wanderersJournal12	Deepnest_East_07	Shiny Item
+relicsWanderersJournal	wanderersJournal13	Deepnest_East_13	Shiny Item
+relicsWanderersJournal	wanderersJournal14	Deepnest_East_18	Shiny Item
+relicsHallownestSeal	hallownestSeal1	Crossroads_01	Shiny Item
+relicsHallownestSeal	hallownestSeal2	Fungus2_34	Shiny Item
+relicsHallownestSeal	hallownestSeal3	Fungus1_10	Shiny Item
+relicsHallownestSeal	hallownestSeal4	Fungus2_03	Shiny Item
+relicsHallownestSeal	hallownestSeal5	Ruins1_03	Shiny Item
+relicsHallownestSeal	hallownestSeal6	Ruins1_32	Shiny Item
+relicsHallownestSeal	hallownestSeal7	RestingGrounds_10	Shiny Item (1)
+relicsHallownestSeal	hallownestSeal8	Ruins2_08	Shiny Item
+relicsHallownestSeal	hallownestSeal9	Crossroads_38	Shiny Item Relic2
+relicsHallownestSeal	hallownestSeal10	Fungus3_26	Shiny Item
+relicsHallownestSeal	hallownestSeal11	Fungus3_30	Shiny Item
+relicsHallownestSeal	hallownestSeal12	Fungus3_48	Shiny Item
+relicsHallownestSeal	hallownestSeal13	Fungus2_31	Shiny Item
+relicsHallownestSeal	hallownestSeal14	Ruins2_03	Shiny Item
+relicsHallownestSeal	hallownestSeal15	Deepnest_16	Shiny Item
+relicsHallownestSeal	hallownestSeal16	Deepnest_Spider_Town	Shiny Item
+relicsHallownestSeal	hallownestSeal17		dreamReward1
+relicsKingsIdol	kingsIdol1	Cliffs_01	Shiny Item
+relicsKingsIdol	kingsIdol2	Mines_30	Shiny Item Stand
+relicsKingsIdol	kingsIdol3	RestingGrounds_08	Shiny Item
+relicsKingsIdol	kingsIdol4	Waterways_15	Shiny Item Stand
+relicsKingsIdol	kingsIdol5	Deepnest_East_08	Shiny Item
+relicsKingsIdol	kingsIdol6	Deepnest_33	Shiny Item
+relicsKingsIdol	kingsIdol7	Crossroads_38	Shiny Item Relic3
+relicsKingsIdol	kingsIdol8	GG_Lurker	Shiny Item
+relicsArcaneEgg	arcaneEgg1	Abyss_10	Shiny Item
+relicsArcaneEgg	arcaneEgg2		dreamReward6
+relicsArcaneEgg	arcaneEgg3	Abyss_15	Shiny Item
+relicsArcaneEgg	arcaneEgg4	Abyss_08	Shiny Item (1)
+rancidEggs	rancidEgg1	Fungus2_29	Shiny Item
+rancidEggs	rancidEgg2	Ruins1_05	Shiny Item
+rancidEggs	rancidEgg3	Mines_29	Shiny Item
+rancidEggs	rancidEgg4	Crossroads_50	Shiny Item(Clone)
+rancidEggs	rancidEgg5	Mines_01	Shiny Item(Clone)
+rancidEggs	rancidEgg6	Waterways_04b	Shiny Item
+rancidEggs	rancidEgg7	Waterways_04	Shiny Item(Clone)
+rancidEggs	rancidEgg8	Waterways_07	Shiny Item(Clone)
+rancidEggs	rancidEgg9	Fungus1_15	Shiny Item
+rancidEggs	rancidEgg10	Crossroads_38	Shiny Item Rancid Egg
+rancidEggs	rancidEgg11	Fungus3_34	Shiny Item(Clone)
+rancidEggs	rancidEgg12	Ruins_Elevator	Shiny Item
+rancidEggs	rancidEgg13	Deepnest_East_07	Shiny Item (1)
+rancidEggs	rancidEgg14	Deepnest_45_v02	Shiny Item
+rancidEggs	rancidEgg15	Deepnest_39	Shiny Item(Clone)
+rancidEggs	rancidEgg16	Deepnest_Spider_Town	Shiny Item(Clone)
+rancidEggs	rancidEgg17	Mines_20	Shiny Item(Clone)
+rancidEggs	rancidEgg18	Waterways_02	Shiny Item(Clone)
+rancidEggs	rancidEgg19	Deepnest_East_14	Shiny Item(Clone)
+rancidEggs	rancidEgg20		slyRancidEgg
+rancidEggs	rancidEgg21	Waterways_03	Shiny Item
+items	cityCrest	Crossroads_10	Shiny Item
+whisperingRoots	whisperingRoot1	Crossroads_07	Dream Plant
+whisperingRoots	whisperingRoot2	Crossroads_ShamanTemple	Dream Plant
+whisperingRoots	whisperingRoot3	Fungus2_17	Dream Plant
+whisperingRoots	whisperingRoot4	Ruins1_17	Dream Plant
+whisperingRoots	whisperingRoot5	Cliffs_01	Dream Plant
+whisperingRoots	whisperingRoot6	Mines_23	Dream Plant
+whisperingRoots	whisperingRoot7	RestingGrounds_05	Dream Plant
+whisperingRoots	whisperingRoot8	RestingGrounds_08	Dream Plant
+whisperingRoots	whisperingRoot9	Abyss_01	Dream Plant
+whisperingRoots	whisperingRoot10	Fungus1_13	Dream Plant
+whisperingRoots	whisperingRoot11	Fungus2_33	Dream Plant
+whisperingRoots	whisperingRoot12	Fungus3_11	Dream Plant
+whisperingRoots	whisperingRoot13	Deepnest_East_07	Dream Plant
+whisperingRoots	whisperingRoot14	Deepnest_39	Dream Plant
+whisperingRoots	whisperingRoot15	Hive_02	Dream Plant

@@ -5,7 +5,10 @@ using System.Text.RegularExpressions;
 
 public static class SilkChecklist {
     public class Item {
-        public System.Windows.Media.ImageSource Icon {get{return Journal==0?SilkArt.Icon(this):JournalData.Icon(Index);}}
+        public System.Windows.Media.ImageSource Icon {get{return HKIcon!=null?HallownestIcons.Load(HKIcon):Journal==0?SilkArt.Icon(this):JournalData.Icon(Index);}}
+        internal string HKIcon;
+        internal bool Grub;
+        internal int Points;
         public int Journal,Index;
         public bool Unseen;
         public bool Hunter {get{return Journal==3;}}
@@ -53,6 +56,7 @@ public static class SilkChecklist {
     }
     public class Report {
         public string Completion;
+        internal Hallownest World;
         public SilkMapProgress Map;
         public List<Item> Items;
     }

@@ -1,0 +1,170 @@
+PrayerSlug	PRAYER_SLUG	蛆虫	Maggot	bestiary_prayer_slug_s	bestiary_prayer_slug_f
+OrangeScuttler	PARASITE_BLOB	光籽	Lightseed	bestiary__0012_orange-blob_s	bestiary__0013_orange-blob
+Pigeon	PIGEON	面具鸟	Maskfly	bestiary_fung_pigeon_flyer_s	bestiary_fung_pigeon_flyer_f	Fungus1_01 · Fungus1_01b · Fungus1_03 · Fungus1_12 · Fungus1_23 · Fungus1_24 · Fungus1_26
+LazyFlyer	LAZY_FLYER	阿鲁巴	Aluba	bestiary_fung_lazy_flyer_s	bestiary_fung_lazy_flyer_f	Fungus1_26 · Fungus3_48
+AcidFlyer	ACID_FLYER	杜兰达	Duranda	bestiary__0038_acid-flyer_s	bestiary__0039_acid-flyer	Fungus1_09
+AcidWalker	ACID_WALKER	杜兰多	Durandoo	bestiary__0036_acid-walker_s	bestiary__0037_acid-walker	Fungus1_11 · Fungus1_12 · Fungus1_13 · Fungus3_39
+PlantShooter	PLANT_SHOOTER	古尔卡	Gulka	bestiary_spit_turret_s	bestiary_spit_turret_f	Fungus1_11 · Fungus1_12 · Fungus1_29
+MushroomTurret	MUSH_TURRET	斯孢格	Sporg	bestiary_mushroom_turret_s	bestiary_mushroom_turret_f	Fungus2_03 · Fungus2_04 · Fungus2_08 · Fungus2_11 · Fungus2_20 · Fungus2_23 · Fungus2_29 · Fungus2_30
+ZapBug	ZAP_BUG	带电光蝇	Charged Lumafly	bestiary_zap_bugs_s	bestiary_zap_bugs_f
+LaserBug	CRYS_LAZER_BUG	水晶爬虫	Crystal Crawler	bestiary_mines_climber_s	bestiary_mines_climber_f	Mines_05 · Mines_11 · Mines_20 · Mines_37
+GorgeousHusk	GORGEOUS_HUSK	华丽躯壳	Gorgeous Husk	bestiary_gold_royal_s	bestiary_gold_royal_f
+Worm	WORM	戈姆	Goam	bestiary_armoured-worm_s	bestiary_armoured-worm_f
+BigCentipede	BIG_CENTIPEDE	加皮德	Garpede	bestiary_big_centipede_s	bestiary_big_centipede_f
+AbyssTendril	ABYSS_TENDRIL	虚空卷须	Void Tendrils	bestiary_abyss_tendrils_s	bestiary_abyss_tendrils_f
+LobsterLancer	LOBSTER_LANCER	神之驯服者	God Tamer	bestiary__0066_lobster-lancer_s	bestiary__0067_lobster-lancer
+FatFluke	FAT_FLUKE	贪食吸虫	Flukemunga	bestiary_fat_fluke	bestiary_fat_fluke_full
+PaleLurker	PALE_LURKER	苍白潜伏者	Pale Lurker	bestiary_gg__0000_icon_pale_runaway	bestiary_gg__0009_pale_runaway
+Crawler	CRAWLER	小爬虫	Crawlid	bestiary_crawler_s	bestiary_crawler_f	Cliffs_01 · Cliffs_02 · Crossroads_01 · Crossroads_03 · Crossroads_05 · Crossroads_07 · Crossroads_50 · Fungus1_20_v02 · Fungus1_28 · Tutorial_01 · Waterways_08
+Buzzer	BUZZER	反击蝇	Vengefly	bestiary_buzzer_s	bestiary_buzzer_f	Cliffs_01 · Cliffs_02 · Cliffs_04 · Crossroads_03 · Crossroads_05 · Crossroads_13 · Crossroads_16 · Crossroads_42 · Crossroads_50 · Crossroads_ShamanTemple · Fungus1_20_v02 · Fungus1_28 · Ruins1_03 · Ruins1_04 · Ruins1_05c · Ruins1_17 · Ruins2_07 · Ruins2_11 · Tutorial_01
+Bouncer	BOUNCER	格鲁兹	Gruzzer	bestiary_bouncer_s	bestiary_bouncer_f	Crossroads_04 · Crossroads_07 · Crossroads_25 · Crossroads_40
+Climber	CLIMBER	提克提克	Tiktik	bestiary_climber_s	bestiary_climber_f	Cliffs_01 · Cliffs_02 · Crossroads_01 · Crossroads_03 · Crossroads_05 · Crossroads_07 · Crossroads_50 · Crossroads_ShamanTemple · Fungus1_20_v02 · Fungus1_28
+Hopper	HOPPER	跳虫	Hopper	bestiary_hopper_s	bestiary_hopper_f	Deepnest_East_06 · Deepnest_East_07 · Deepnest_East_08 · Deepnest_East_11 · Deepnest_East_14 · Deepnest_East_14b · Deepnest_East_18
+Spitter	SPITTER	阿司匹德猎人	Aspid Hunter	bestiary__0008_spitter_s	bestiary__0009_spitter	Abyss_17 · Crossroads_03 · Crossroads_08 · Crossroads_19 · Crossroads_22 · Crossroads_43
+Hatcher	HATCHER	阿司匹德之母	Aspid Mother	bestiary_hatcher_s	bestiary_hatcher_f	Crossroads_19 · Crossroads_22 · Crossroads_27 · Crossroads_35
+Hatchling	HATCHLING	阿司匹德幼体	Aspid Hatchling	bestiary_hatcher_baby_s	bestiary_hatcher_baby_f	Crossroads_19 · Crossroads_22 · Crossroads_27 · Crossroads_35
+ZombieRunner	ZOM_RUNNER	游荡躯壳	Wandering Husk	bestiary_bug_s	bestiary_bug_f	Crossroads_01 · Crossroads_04 · Crossroads_05 · Crossroads_10 · Crossroads_19 · Crossroads_21 · Crossroads_37 · Crossroads_39 · Crossroads_40 · Crossroads_ShamanTemple · Deepnest_03 · Deepnest_33 · Deepnest_34 · Deepnest_35 · Fungus1_03 · Fungus1_34 · Ruins1_04 · Ruins1_28
+ZombieHornhead	ZOM_HORNHEAD	有角躯壳	Husk Hornhead	bestiary_hornhead_s	bestiary_hornhead_f	Abyss_02 · Cliffs_02 · Cliffs_04 · Crossroads_04 · Crossroads_10 · Crossroads_16 · Crossroads_37 · Crossroads_39 · Crossroads_40 · Deepnest_03 · Deepnest_33 · Deepnest_34 · Deepnest_35 · Fungus1_03 · Fungus1_34 · Fungus2_03 · Ruins1_01 · Ruins1_03 · Ruins1_05 · Ruins1_17 · Ruins2_06
+ZombieLeaper	ZOM_LEAPER	跳跃躯壳	Leaping Husk	bestiary_leaper_s	bestiary_leaper_f	Cliffs_04 · Crossroads_19 · Crossroads_21 · Crossroads_37 · Crossroads_40 · Fungus1_34 · Ruins1_01 · Ruins1_03 · Ruins1_17
+ZombieBarger	ZOM_BARGER	躯壳恶霸	Husk Bully	bestiary_barger_s	bestiary_barger_f	Abyss_02 · Cliffs_02 · Cliffs_04 · Crossroads_04 · Crossroads_10 · Crossroads_13 · Crossroads_21 · Crossroads_37 · Fungus1_03 · Ruins1_01 · Ruins1_04 · Ruins1_05c · Ruins1_28
+ZombieShield	ZOM_SHIELD	躯壳战士	Husk Warrior	bestiary_shell-shielder_s	bestiary_shell-shielder_f	Crossroads_15 · Crossroads_43
+ZombieGuard	ZOM_GUARD	躯壳守卫	Husk Guard	bestiary_crossroads-guard_s	bestiary_crossroads-guard_f	Crossroads_21 · Crossroads_48
+BigBuzzer	BIGBUZZER	反击蝇之王	Vengefly King	bestiary_big-buzzer_s	bestiary_big-buzzer_f	Fungus1_20_v02
+BigFly	BIGFLY	格鲁兹之母	Gruz Mother	bestiary_big-bouncer_s	bestiary_big-bouncer_f	Crossroads_04
+Mawlek	MAWLEK	躁郁的毛里克	Brooding Mawlek	bestiary_mawlek_s	bestiary_mawlek_f	Crossroads_09
+FalseKnight	FALSEKNIGHT	假骑士	False Knight	bestiary_false-knight_s	bestiary_false-knight_f	Crossroads_10
+Roller	ROLLER	巴德尔	Baldur	bestiary_roller_s	bestiary_roller_f	Crossroads_ShamanTemple · Mines_35
+Blocker	BLOCKER	巴德尔长者	Elder Baldur	bestiary_blocker_s	bestiary_blocker_f	Crossroads_11_alt · Crossroads_ShamanTemple · Fungus1_28
+MossmanRunner	MOSSMAN_RUNNER	苔藓怪	Mosskin	bestiary_mossman_runner_s	bestiary_mossman_runner_f	Fungus1_01 · Fungus1_05 · Fungus1_06 · Fungus1_07 · Fungus1_31
+MossmanShaker	MOSSMAN_SHAKER	不稳定苔藓 	Volatile Mosskin 	bestiary_mossman_shaker_s	bestiary_mossman_shaker_f	Fungus1_01 · Fungus1_02 · Fungus1_05 · Fungus1_06 · Fungus1_19 · Fungus1_22 · Fungus1_31
+Mosquito	MOSQUITO	斯奎特	Squit	bestiary_mosquito_s	bestiary_mosquito_f	Fungus1_02 · Fungus1_05 · Fungus1_06 · Fungus1_07 · Fungus1_17 · Fungus1_22
+BlobFlyer	BLOB_FLYER	奥波	Obble	bestiary_blob_fly_s	bestiary_blob_fly_f	Fungus1_19 · Fungus1_31
+FungifiedZombie	FUNG_ZOMBIE	真菌躯壳	Fungified Husk	bestiary_fungus_zombie_02_s	bestiary_fungus_zombie_02_f	Fungus2_03 · Fungus2_10 · Fungus2_18
+MossCharger	MOSS_CHARGER	苔藓冲锋者	Moss Charger	bestiary_mega_moss_charger_s	bestiary_moss_charger_f	Fungus1_10 · Fungus1_17 · Fungus1_21
+MegaMossCharger	MEGA_MOSS_CHARGER	大型苔藓冲锋者	Massive Moss Charger	bestiary_mega_moss_charger_s	bestiary_mega_moss_charger_f	Fungus1_29
+SnapperTrap	SNAPPER_TRAP	愚人吞食者	Fool Eater	bestiary_snap_turret_s	bestiary_snap_turret_f	Fungus1_01 · Fungus1_03 · Fungus1_19 · Fungus1_22 · Fungus1_34 · Fungus3_05 · Fungus3_48
+MossKnight	MOSS_KNIGHT	苔藓骑士	Moss Knight	bestiary_moss_knight_s	bestiary_moss_knight_f	Fungus1_21 · Fungus1_26 · Fungus1_32
+GrassHopper	GRASS_HOPPER	鲁多	Loodle	bestiary__0028_crazy-hopper_s	bestiary__0029_crazy-hopper	Fungus1_23 · Fungus3_48
+MossFlyer	MOSS_FLYER	苔藓蝶	Mossfly	bestiary__0016_green-flyer_s	bestiary__0017_green-flyer	Deepnest_43 · Fungus3_04 · Fungus3_08 · Fungus3_10 · Fungus3_11 · Fungus3_13 · Fungus3_22 · Fungus3_34 · Fungus3_39 · Fungus3_40 · Fungus3_44 · Fungus3_48
+MossKnightFat	MOSS_KNIGHT_FAT	苔藓游荡者	Mossy Vagabond	bestiary_moss_knight_fat_s	bestiary_moss_knight_fat_f	Fungus3_39
+MossWalker	MOSS_WALKER	苔藓爬虫	Mosscreep	bestiary__0040_moss-crawler_s	bestiary__0041_moss-crawler	Deepnest_43 · Fungus1_01 · Fungus1_03 · Fungus1_05 · Fungus1_07 · Fungus1_10 · Fungus1_11 · Fungus1_13 · Fungus1_19 · Fungus1_21 · Fungus1_22 · Fungus1_29 · Fungus1_31 · Fungus1_32 · Fungus1_34 · Fungus3_40
+InfectedKnight	INFECTED_KNIGHT	残破容器	Broken Vessel	bestiary_infected_knight_s	bestiary_infected_knight_f	Abyss_19
+Jellyfish	JELLYFISH	欧玛	Ooma	bestiary_jellyfish_s	bestiary_jellyfish_f	Fungus3_01 · Fungus3_02 · Fungus3_25 · Fungus3_25b · Fungus3_26 · Fungus3_27 · Fungus3_28 · Fungus3_47
+JellyCrawler	JELLY_CRAWLER	乌玛	Uoma	bestiary__0024_jelly-mini_s	bestiary__0025_jelly-mini	Fungus3_01 · Fungus3_02 · Fungus3_25 · Fungus3_25b · Fungus3_26 · Fungus3_27 · Fungus3_28
+MegaJellyfish	MEGA_JELLYFISH	乌姆	Uumuu	bestiary__0072_giant-jellyfish_s	bestiary__0073_giant-jellyfish
+FungoonBaby	FUNGOON_BABY	小真菌球	Fungling	bestiary__0032_fungoon-mini_s	bestiary__0033_fungoon-mini	Fungus2_03 · Fungus2_17 · Fungus2_18 · Fungus2_19 · Fungus2_29 · Fungus2_30 · Fungus2_33
+Mantis	MANTIS	螳螂战士	Mantis Warrior	bestiary_mantis_s	bestiary_mantis_f	Fungus2_12 · Fungus2_13 · Fungus2_14 · Fungus2_15 · Fungus2_31
+MushroomRoller	MUSH_ROLLER	蘑菇战士	Shrumal Warrior	bestiary_mushroom_roller_s	bestiary_mushroom_roller_f	Fungus2_07 · Fungus2_23 · Fungus2_28 · Fungus2_29 · Fungus2_30
+MushroomBrawler	MUSH_BRAWLER	蘑菇巨人	Shrumal Ogre	bestiary_mushroom_brawler_s	bestiary_mushroom_brawler_f	Fungus2_05 · Fungus2_29 · Fungus2_30
+MushroomBaby	MUSH_BABY	小蘑菇	Shrumeling	bestiary_mushroom_mini_s	bestiary_mushroom_mini_f	Fungus2_05 · Fungus2_07 · Fungus2_23 · Fungus2_28 · Fungus2_29 · Fungus2_30
+MantisFlyerChild	MANTIS_FLYER_CHILD	螳螂青年	Mantis Youth	bestiary_mantis_flyer_s	bestiary_mantis_flyer_f	Fungus2_12 · Fungus2_13 · Fungus2_14 · Fungus2_15
+FungusFlyer	FUNGOON	真菌球	Fungoon	bestiary__0030_fungoon_s	bestiary__0031_fungoon	Fungus2_03 · Fungus2_06 · Fungus2_08 · Fungus2_11 · Fungus2_18 · Fungus2_29 · Fungus2_30 · Fungus2_33
+FungCrawler	FUNG_CRAWLER	安布鲁	Ambloom	bestiary__0014_fung-crawler_s	bestiary__0015_fung-crawler	Fungus2_04 · Fungus2_06 · Fungus2_11 · Fungus2_17 · Fungus2_18 · Fungus2_21 · Fungus2_28 · Fungus2_30
+MantisLord	MANTIS_LORD	螳螂领主	Mantis Lords	bestiary_mantis_lords_s	bestiary_mantis_lords_f
+BlackKnight	BLACK_KNIGHT	守望者骑士	Watcher Knight	bestiary_black_knight_s	bestiary_black_knight_f
+ElectricMage	ELEC_MAGE	闪电扭曲者	Volt Twister	bestiary_electric_mage_s	bestiary_electric_mage_f
+Mage	MAGE	灵魂扭曲者	Soul Twister	bestiary_mage_s	bestiary_mage_f	Ruins1_09 · Ruins1_23 · Ruins1_25 · Ruins1_30
+MageKnight	MAGE_KNIGHT	灵魂战士	Soul Warrior	bestiary_mage_knight_s	bestiary_mage_knight_f	Ruins1_23 · Ruins1_31b
+RoyalDandy	ZOM_ROYAL_1	躯壳公子	Husk Dandy	bestiary_royal_zombie_point_s	bestiary_royal_zombie_point_f	Ruins1_27 · Ruins2_01 · Ruins2_01_b · Ruins2_03b · Ruins2_04 · Ruins2_05 · Ruins2_06 · Ruins2_09
+RoyalCoward	ZOM_ROYAL_2	怯懦躯壳	Cowardly Husk	bestiary_royal_zombie_flat_s	bestiary_royal_zombie_flat_f	Ruins1_27 · Ruins2_01 · Ruins2_01_b · Ruins2_03b · Ruins2_04 · Ruins2_05 · Ruins2_09 · Ruins2_Watcher_Room
+RoyalPlumper	ZOM_ROYAL_FAT	暴食躯壳	Gluttonous Husk	bestiary_royal_zombie_fat_s	bestiary_royal_zombie_fat_f	Ruins2_01 · Ruins2_01_b · Ruins2_03b · Ruins2_04 · Ruins2_05 · Ruins2_06 · Ruins2_09
+FlyingSentrySword	SENTRY_FLYING	有翼哨兵	Winged Sentry	bestiary_ruins_zombie_flier_s	bestiary_ruins_zombie_flier_f	Abyss_01 · Abyss_02 · RestingGrounds_06 · Ruins1_03 · Ruins1_05 · Ruins1_17 · Ruins1_28 · Ruins2_01 · Ruins2_03b · Ruins2_05 · Ruins2_09 · Waterways_13
+FlyingSentryJavelin	SENTRY_FLYING_JAVELIN	长矛哨兵	Lance Sentry	bestiary_ruins_zombie_lance_s	bestiary_ruins_zombie_lance_f	Abyss_02 · Ruins1_05 · Ruins1_05c · Ruins1_17 · Ruins2_01 · Ruins2_03 · Ruins2_06 · Ruins2_09 · Waterways_13
+Sentry	SENTRY_1	躯壳哨兵	Husk Sentry	bestiary_ruins_zombie_s	bestiary_ruins_zombie_f	Abyss_02 · RestingGrounds_08 · Ruins1_01 · Ruins1_02 · Ruins1_03 · Ruins1_04 · Ruins1_05 · Ruins1_05c · Ruins1_17 · Ruins2_01 · Ruins2_05 · Ruins2_09 · Waterways_07 · Waterways_13
+SentryFat	SENTRY_FAT	重型哨兵	Heavy Sentry	bestiary_ruins_zombie_big_s	bestiary_ruins_zombie_big_f	Ruins1_05 · Ruins1_05c · Ruins2_01 · Ruins2_05 · Ruins2_09 · Waterways_07 · Waterways_13
+MageBlob	MAGEBLOB	错误	Mistake	bestiary__0022_mage-blob_s	bestiary__0023_mage-blob	Ruins1_23 · Ruins1_25 · Ruins1_30 · Ruins1_32
+GreatShieldZombie	GREAT_SHIELD_ZOMBIE	大型躯壳哨兵	Great Husk Sentry	bestiary_shield_guard_s	bestiary__ruin_shield_guard_f	RestingGrounds_06 · Ruins2_01 · Ruins2_03 · Ruins2_03b · Ruins2_04 · Ruins_House_01
+JarCollector	JAR_COLLECTOR	收藏家	The Collector	bestiary__0068_collector-_s	bestiary__0069_collector	Ruins2_11
+MageBalloon	MAGE_BALLOON	愚蠢	Folly	bestiary__0020_mage-balloon_s	bestiary__0021_mage-balloon	Ruins1_30 · Ruins1_31b · Ruins1_32
+MageLord	MAGE_LORD	灵魂大师	Soul Master	bestiary_mage_lord_s	bestiary_mage_lord_f	Ruins1_24
+FlipHopper	FLIP_HOPPER	翻身怪	Pilflip	bestiary_flipper_s	bestiary_flipper_f	Waterways_01 · Waterways_02 · Waterways_06 · Waterways_07
+Flukeman	FLUKEMAN	吸虫怪	Flukemon	bestiary_flukeman_s	bestiary_flukeman_f	Waterways_02 · Waterways_04 · Waterways_04b · Waterways_08
+Inflater	INFLATOR	呼噗	Hwurmp	bestiary_inflater_s	bestiary_inflater_f	Waterways_01 · Waterways_04 · Waterways_04b · Waterways_07 · Waterways_09 · Waterways_13 · Waterways_14
+Flukefly	FLUKEFLY	吸虫幼雏	Flukefey	bestiary__0054_fluke-fairy_s	bestiary__0055_fluke-fairy	Waterways_02 · Waterways_04b · Waterways_06 · Waterways_08 · Waterways_12
+FlukeMother	FLUKE_MOTHER	吸虫之母	Flukemarm	bestiary__0056_fluke-mother_s	bestiary__0057_fluke-mother	Waterways_12
+DungDefender	DUNG_DEFENDER	粪虫防御者	Dung Defender	bestiary__0004_dung-defender_s	bestiary__0005_dung-defender	Waterways_05
+CrystalCrawler	CRYS_CRAWLER	亮背虫	Glimback	bestiary_mines_goomba_s	bestiary_mines_goomba_f	Mines_02 · Mines_03 · Mines_07 · Mines_11 · Mines_20 · Mines_30 · Mines_33 · Mines_34
+CrystalFlyer	CRYS_FLYER	水晶猎人	Crystal Hunter	bestiary_mines_flier_s	bestiary_mines_flier_f	Mines_04 · Mines_07 · Mines_16 · Mines_20 · Mines_23 · Mines_25 · Mines_34 · Mines_35
+BeamMiner	ZOM_BEAM_MINER	结晶躯壳	Crystallised Husk	bestiary_zombie_miner_crystal_s	bestiary_zombie_miner_crystal_f	Mines_23 · Mines_24 · Mines_25
+ZombieMiner	ZOM_MINER	躯壳矿工	Husk Miner	bestiary_zombie_miner_s	bestiary_zombie_miner_f	Crossroads_45 · Mines_02 · Mines_03 · Mines_04 · Mines_05 · Mines_11 · Mines_17 · Mines_20 · Mines_37
+MegaBeamMiner	MEGA_BEAM_MINER	水晶守卫	Crystal Guardian	bestiary__0064_mega-beam-miner_s	bestiary__0065_mega-beam-miner	Mines_18 · Mines_32
+MinesCrawler	MINES_CRAWLER	晶刺螨	Shardmite	bestiary__0018_mines-crawler_s	bestiary__0019_mines-crawler	Mines_11 · Mines_20 · Mines_24 · Mines_25 · Mines_34 · Mines_35 · Mines_37
+AngryBuzzer	ANGRY_BUZZER	愤怒反击蝇	Furious Vengefly	bestiary_infected_buzzer_s	bestiary_infected_buzzer_f	Crossroads_01 · Crossroads_03 · Crossroads_04 · Crossroads_05 · Crossroads_11_alt · Crossroads_12 · Crossroads_13 · Crossroads_14 · Crossroads_16 · Crossroads_21 · Crossroads_42
+BurstingBouncer	BURSTING_BOUNCER	不稳定格鲁兹	Volatile Gruzzer	bestiary_infected_fly_s	bestiary_infected_fly_f	Crossroads_07 · Crossroads_25
+BurstingZombie	ZOM_BURSTING	暴力躯壳	Violent Husk	bestiary_infected_husk1_s	bestiary_infected_husk1_f	Crossroads_01 · Crossroads_04 · Crossroads_05 · Crossroads_08 · Crossroads_13 · Crossroads_21 · Crossroads_39 · Crossroads_40
+SpittingZombie	ZOM_SPITTING	流涎躯壳	Slobbering Husk	bestiary_infected_husk2_s	bestiary_infected_husk2_f	Crossroads_04 · Crossroads_08 · Crossroads_15 · Crossroads_21 · Crossroads_39 · Crossroads_40
+BabyCentipede	BABY_CENTIPEDE	刻尘者	Dirtcarver	bestiary_centipede_s	bestiary_centipede_f	Deepnest_01b · Deepnest_02 · Deepnest_16 · Deepnest_17 · Deepnest_26 · Deepnest_26b · Deepnest_30 · Deepnest_38
+CentipedeHatcher	CENTIPEDE_HATCHER	刻尘孵化者	Carver Hatcher	bestiary_centipede_hatcher_s	bestiary_centipede_hatcher_f	Deepnest_26 · Deepnest_26b
+LesserMawlek	LESSER_MAWLEK	小型毛里克	Lesser Mawlek	bestiary_mini_mawlek_s	bestiary_mini_mawlek_f	Abyss_17
+SlashSpider	SLASH_SPIDER	潜行信徒	Stalking Devout	bestiary_spider_soldier_s	bestiary_spider_soldier_f	Deepnest_34 · Deepnest_39 · Deepnest_41 · Deepnest_Spider_Town
+SpiderCorpse	ZOM_SPIDER	尸体爬虫	Corpse Creeper	bestiary_zombie_spider_02_s	bestiary_zombie_spider_01_f	Deepnest_33 · Deepnest_Spider_Town
+ShootSpider	SPITTING_SPIDER	深处猎手	Deephunter	bestiary__0050_spit-spider_s	bestiary__0051_spit-spider	Deepnest_02 · Deepnest_03 · Deepnest_16 · Deepnest_33 · Deepnest_34 · Deepnest_35 · Deepnest_41 · Deepnest_42 · Deepnest_Spider_Town
+MiniSpider	MINI_SPIDER	深处小虫	Deepling	bestiary_tiny_spider_s	bestiary_tiny_spider_f	Deepnest_39 · Deepnest_41 · Deepnest_42 · Deepnest_Spider_Town
+SpiderFlyer	SPIDER_FLYER	小型编织者	Little Weaver	bestiary__0010_spider-flyer_s	bestiary__0011_spider-flyer	Deepnest_39 · Deepnest_41 · Deepnest_42
+MimicSpider	MIMIC_SPIDER	诺斯克	Nosk	bestiary__0058_mimic-spider_s	bestiary__0059_mimic-spider	Deepnest_32
+BeeHatchling	BEE_HATCHLING	小蜜蜂	Hiveling	bestiary__bee_tiny_s	bestiary_bee_tiny	Abyss_03_c · Deepnest_East_01 · Deepnest_East_02 · Deepnest_East_14b · Hive_01 · Hive_02 · Hive_03 · Hive_03_c · Hive_04
+BeeStinger	BEE	蜂巢士兵	Hive Soldier	bestiary_bee_s	bestiary_bee_f	Hive_01 · Hive_02 · Hive_03 · Hive_03_c · Hive_04
+BigBee	BIG_BEE	蜂巢守卫	Hive Guardian	bestiary_bee_big_s	bestiary_bee_big_f	Hive_03 · Hive_03_c · Hive_04
+HiveKnight	HIVE_KNIGHT	蜂巢骑士	Hive Knight	bestiary_hive_knight_s	bestiary_hive_knight_f	Hive_05
+BlowFly	BIG_FAT_FLYER	肥波	Boofly	bestiary__0052_blow-fly_s	bestiary__0053_blow-fly	Deepnest_East_01 · Deepnest_East_03 · Deepnest_East_04 · Deepnest_East_07
+CeilingDropper	CEILING_DROPPER	爆肚蝠	Belfly	bestiary_bat_dropper_s	bestiary_bat_dropper_f	Abyss_17 · Deepnest_East_07 · Deepnest_East_08 · Deepnest_East_09 · RestingGrounds_10 · Ruins1_01 · Ruins1_05 · Ruins1_05c · Ruins2_07 · Waterways_01 · Waterways_02 · Waterways_04 · Waterways_04b · Waterways_07 · Waterways_08 · Waterways_13
+GiantHopper	GIANT_HOPPER	大跳虫	Great Hopper	bestiary__0070_giant-hopper_s	bestiary__0071_giant-hopper	Deepnest_East_06 · Deepnest_East_08 · Deepnest_East_14 · Deepnest_East_14b · Deepnest_East_16
+GrubMimic	GRUB_MIMIC	幼虫模仿者	Grub Mimic	bestiary_mimic_grub_s	bestiary_mimic_grub_f	Deepnest_36 · Mines_16
+MawlekTurret	MAWLEK_TURRET	毛鲁克	Mawlurk	bestiary_mawlek_turret_s	bestiary_mawlek_turret_f	Abyss_20
+HealthScuttler	HEALTH_SCUTTLER	生命籽	Lifeseed	bestiary_blue_blob	bestiary_blue_blob_f
+ZombieHive	ZOM_HIVE	蜂巢躯壳	Husk Hive	bestiary_zombie_hive_s	bestiary_zombie_hive_f	Hive_01 · Hive_02 · Hive_04
+Hornet	HORNET	大黄蜂	Hornet	bestiary_hornet_s	bestiary_hornet	Deepnest_East_Hornet · Fungus1_04
+AbyssCrawler	ABYSS_CRAWLER	阴影爬虫	Shadow Creeper	bestiary__0046_abyss-crawler_s	bestiary__0047_abyss-crawler	Abyss_04 · Abyss_06_Core · Abyss_12 · Abyss_19 · Abyss_20
+SuperSpitter	SUPER_SPITTER	原始阿司匹德	Primal Aspid	bestiary_super_spitter_s	bestiary_super_spitter_f	Deepnest_East_04 · Deepnest_East_06 · Deepnest_East_07 · Deepnest_East_11 · Deepnest_East_14 · Deepnest_East_14b
+Sibling	SIBLING	兄弟	Sibling	bestiary__0044_shade-sibling_s	bestiary__0045_shade-sibling
+PalaceFly	PALACE_FLY	翅膀傀儡	Wingmould	bestiary__0042_white-palace-fly_s	bestiary__0043_white-palace-fly
+EggSac	EGG_SAC	臭蛋口袋	Bluggsac	bestiar_egg_sac_s	bestiary_egg_sac	Crossroads_50 · Deepnest_39 · Deepnest_East_14 · Deepnest_Spider_Town · Fungus3_34 · Mines_01 · Mines_20 · Waterways_02 · Waterways_04 · Waterways_07
+Mummy	MUMMY	埋葬躯壳	Entombed Husk	bestiary__0006_grave-zombie_s	bestiary__0007_grave-zombie	RestingGrounds_10
+OrangeBalloon	ORANGE_BALLOON	感染气球	Infected Balloon	bestiary_parasite_flyer_s	bestiary_parasite_flyer_f	Abyss_19 · Abyss_20
+HeavyMantis	MANTIS_HEAVY	螳螂叛徒	Mantis Traitor	bestiary_heavy_mantis_s	bestiary_heavy_mantis_f	Fungus3_10 · Fungus3_23 · Fungus3_39
+TraitorLord	TRAITOR_LORD	叛徒领主	Traitor Lord	bestiary__0060_traitor-lord_s	bestiary__0061_traitor-lord	Fungus3_23
+MantisHeavyFlyer	MANTIS_FLYER_ADULT	螳螂佩特拉	Mantis Petra	bestiary_heavy_mantis_flyer_s	bestiary_heavy_mantis_flyer_f	Deepnest_43 · Fungus3_04 · Fungus3_05 · Fungus3_08 · Fungus3_10 · Fungus3_22 · Fungus3_40 · Fungus3_48
+GardenZombie	ZOM_SPINE	多刺躯壳	Spiny Husk	bestiary_fungus_zombie_03_s	bestiary_fungus_zombie_03_f	Deepnest_43 · Fungus3_10 · Fungus3_22 · Fungus3_34
+RoyalGuard	ROYAL_GUARD	国王傀儡	Kingsmould	bestiary_kingsguard_s	bestiary_kingsguard_f
+WhiteRoyal	WHITE_ROYAL	皇室家臣	Royal Retainer	bestiary_white_servant_s	bestiary_white_servant_f
+Oblobble	OBLOBBLE	奥波路波	Oblobble	bestiary__0062_giant-fat-bee_s	bestiary__0063_giant-fat-bee
+Blobble	BLOBBLE	战斗奥波	Battle Obble	bestiary__0034_blobble_s	bestiary__0035_blobble
+ColMosquito	COL_MOSQUITO	装甲斯奎特	Armoured Squit	bestiary_colosseum_armoured_mosquito_s	bestiary_colosseum_armoured_mosquito_f
+ColRoller	COL_ROLLER	尖刺巴德尔	Sharp Baldur	bestiary_colosseum_armoured_roller_s	bestiary_colosseum_armoured_roller_f
+ColFlyingSentry	COL_FLYINGSENTRY	有翼愚人	Winged Fool	bestiary_colosseum_flying_gladiator	bestiary_colosseum_flying_gladiator_f
+ColMiner	COL_MINER	强壮愚人	Sturdy Fool	bestiary_colosseum_miner_s	bestiary_colosseum_miner
+ColShield	COL_SHIELD	带盾愚人	Shielded Fool	bestiary_colosseum_shield_gladiator_s	bestiary_colosseum_shield_gladiator_f
+ColWorm	COL_WORM	重装愚人	Heavy Fool	bestiary_colosseum_worm_gladiator_s	bestiary_colosseum_worm_f
+ColHopper	COL_HOPPER	死亡鲁多	Death Loodle	bestiary_colosseum_hopper_s	bestiary_colosseum_hopper_f
+GhostAladar	GHOST_ALADAR	戈布	Gorb	bestiary_0000_ghost_brainslug	bestiary_ghosts__0000_brain-slug	Cliffs_02
+GhostXero	GHOST_XERO	泽若	Xero	bestiary_0006_ghost_xero	bestiary_ghosts__0001_xero	RestingGrounds_02
+GhostHu	GHOST_HU	胡长老	Elder Hu	bestiary_0001_ghost_elderhu	bestiary_ghosts__0002_elderhu	Fungus2_32
+GhostMarmu	GHOST_MARMU	马尔穆	Marmu	bestiary_0004_ghost_caterpillar	bestiary_ghosts__0005_marmu	Fungus3_40
+GhostNoEyes	GHOST_NOEYES	无眼	No Eyes	bestiary_0005_ghost_no-eyes	bestiary_ghosts__0006_no-eyes
+GhostMarkoth	GHOST_MARKOTH	马科斯	Markoth	bestiary_0003_ghost_markoth	bestiary_ghosts__0004_markoth	Deepnest_East_10 · Deepnest_East_16
+GhostGalien	GHOST_GALIEN	加利安	Galien	bestiary_0002_ghost_galien	bestiary_ghosts__0003_galien	Deepnest_40
+ShadeJournal	HOLLOW_SHADE	阴影	Shade	bestiary_hollow-shade_s	bestiary_hollow-shade_f
+HunterMark	HUNTERMARK	猎人的标记	Hunter’s Mark	bestiary_hunter_mark	bestiary_hunter_mark_f
+MenderBug	MENDERBUG	维修虫	Menderbug	bestiary_menderbug_s	bestiary_menderbug_f	Crossroads_01
+Zote	ZOTE	左特	Zote	bestiary__0048_zote_s	bestiary__0049_zote
+HollowKnight	HOLLOW_KNIGHT	空洞骑士	Hollow Knight	bestiary__0002_hollow-knight_s	bestiary__0003_hollow-knight
+FinalBoss	FINAL_BOSS	辐光	Radiance	bestiary__0000_radiant_moth_s	bestiary__0001_radiant_moth
+WhiteDefender	WHITE_DEFENDER	白色防御者	White Defender	bestiary_White_Defender_portrait	bestiary_White_Defender_full
+GreyPrince	GREY_PRINCE	灰色王子左特	Grey Prince Zote	bestiary_mighty_zote_portrait	bestiary_mighty_zote_full
+ZotelingBalloon	ZOTE_BALLOON	不稳定迷你左特	Volatile Zoteling	bestiary_mighty_zote_balloon_portrait	bestiary_mighty_zote_balloon_full
+ZotelingHopper	ZOTE_HOPPER	跳跃迷你左特	Hopping Zoteling	bestiary_mighty_zote_hopper_portrait	bestiary_mighty_zote_hopper_full
+ZotelingBuzzer	ZOTE_FLYER	有翼迷你左特	Winged Zoteling	bestiary_mighty_zoteling_portrait	bestiary_mighty_zoteling_full
+FlameBearerSmall	FLAMEBEARER_SMALL	格林亲族新手	Grimmkin Novice	bestiary__0004_grimmkin_little_portrait	Bestiary_Grimmkin_little
+FlameBearerMed	FLAMEBEARER_MED	格林亲族大师	Grimmkin Master	bestiary__0003_grimmkin_fat_portrait	Bestiary_Grimmkin_fat
+FlameBearerLarge	FLAMEBEARER_LARGE	格林亲族梦魇	Grimmkin Nightmare	bestiary__0002_grimmkin_tall_portrait	Bestiary_Grimmkin_tall
+Grimm	GRIMM	格林	Grimm	bestiary__0001_grimm_boss_portrait	Bestiary_Grimm_boss
+NightmareGrimm	NIGHTMARE_GRIMM	梦魇之王	Nightmare King	bestiary__0000_grimm_nightmare_boss_portrait	Bestiary_Grimm_Nightmare_boss
+BindingSeal	KIN_SEAL	束缚封印	Seal of Binding	bestiary_vessel_seal	vessel_seal
+NailBros	NAILMASTERS	骨钉大师奥罗 & 马托	Nailmasters Oro & Mato	bestiary_gg__0003_icon_nailmasters	bestiary_gg__0006_nailmasters
+Paintmaster	PAINTMASTER	绘画大师席奥	Paintmaster Sheo	bestiary_gg__0002_icon_paintmaster	bestiary_gg__0007_paintmaster
+Nailsage	SAGE_SLY	伟大骨钉贤者斯莱	Great Nailsage Sly	bestiary_gg__0004_icon_sage	bestiary_gg__0005_sage
+HollowKnightPrime	PURE_VESSEL	纯粹容器	Pure Vessel	bestiary_gg__0001_icon_HK_prime	bestiary_gg__0008_HK_prime
+GodseekerMask	GODSEEKER_MASK	风化面具	Weathered Mask	bestiary_gg_mask_icon	bestiary_gg_mask
+VoidIdol_1	VOID_IDOL_1	虚空神像	Void Idol	bestiary_gg_shade_idol_icon	bestiary_gg_void_idol
+VoidIdol_2	VOID_IDOL_2	虚空神像	Void Idol	bestiary_gg_shade_idol_icon	bestiary_gg_void_idol_states_0001_2
+VoidIdol_3	VOID_IDOL_3	虚空神像	Void Idol	bestiary_gg_shade_idol_icon	bestiary_gg_void_idol_states_0000_3
