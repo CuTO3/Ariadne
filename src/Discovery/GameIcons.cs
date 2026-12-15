@@ -11,6 +11,7 @@ internal static class GameIcons {
     public static ImageSource Find(Game game){
         string relative;
         switch(game.Preset){
+            case VanillaSlots.HollowKnight: relative=@"Hollow Knight\hollow_knight.exe";break;
             case VanillaSlots.Celeste: relative=@"Celeste\Celeste.exe";break;
             case StardewFarms.Preset: relative=@"Stardew Valley\Stardew Valley.exe";break;
             case "noita": relative=@"Noita\noita.exe";break;
@@ -23,10 +24,10 @@ internal static class GameIcons {
         }
         try{
             var libraries=Presets.SteamLibraries().ToArray();
-            if(game.Preset=="noita"){
+            if(game.Preset=="noita"||game.Preset==VanillaSlots.HollowKnight){
                 // Steam stores its library icon under the app ID and artwork hash.
                 foreach(string library in libraries){
-                    string cache=Path.Combine(library,"appcache","librarycache","881100");
+                    string cache=Path.Combine(library,"appcache","librarycache",game.Preset=="noita"?"881100":"367520");
                     if(!Directory.Exists(cache))continue;
                     foreach(string file in Directory.GetFiles(cache,"*.jpg").OrderBy(x=>x)){
                         if(!System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileNameWithoutExtension(file),@"^[0-9a-fA-F]{40}$"))continue;
