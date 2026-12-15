@@ -93,12 +93,14 @@ public static class ProgressInfo {
     static void Noita(string root,List<string> fields){
         bool active=File.Exists(Path.Combine(root,"player.xml"));
         fields.Add(active?"有进行中的探索":"无进行中的探索");
+        string seed=NoitaSeed.FromFolder(root);
+        Add(fields,"世界种子",seed);
         string sessions=Path.Combine(root,"stats","sessions");
         string path=Directory.Exists(sessions)?Directory.GetFiles(sessions,"*_stats.xml").OrderByDescending(p=>p,StringComparer.OrdinalIgnoreCase).FirstOrDefault():null;
         if(path==null)return;
         using(var xml=XmlReader.Create(path,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=Limit})){
             if(!xml.ReadToFollowing("stats"))return;
-            Add(fields,"最近记录种子",xml.GetAttribute("world_seed"));
+            if(seed==null)Add(fields,"最近记录种子",xml.GetAttribute("world_seed"));
             Add(fields,"击杀",xml.GetAttribute("enemies_killed"));
             Add(fields,"金币",xml.GetAttribute("gold"));
             Add(fields,"用时",Hours(xml.GetAttribute("playtime")));

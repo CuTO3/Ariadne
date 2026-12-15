@@ -52,6 +52,8 @@ internal class NoitaMap:Window {
         };
         text("Noita · 世界地图",22);
         text(backup==null?"当前存档":backup.Caption,15);
+        var seedPanel=new StackPanel();
+        side.Children.Add(seedPanel);
         text("普通世界参考图 · 地形因种子而异。平行世界坐标折回主世界。",13);
         var ornament=new Image{Height=18,Stretch=Stretch.Uniform,IsHitTestVisible=false};
         ornament.SetResourceReference(Image.SourceProperty,"HollowTop");
@@ -92,27 +94,50 @@ internal class NoitaMap:Window {
         string region=null;
         foreach(object[] p in (object[])data[1])places.Add(Tuple.Create((int)p[0]+1,(string)p[1],new Point((Convert.ToDouble(p[2])/512+35)*40,(Convert.ToDouble(p[3])/512+62)*40)));
         double x=0,y=0;Point start=new Point(1430,2500);
+        string seed=null;
         bool found=false;
         try{
             if(Backup!=null&&ChunkSnapshot.Present(Backup)){
                 found=SnapshotData.Read(Backup,root=>{
+                    seed=NoitaSeed.FromFolder(Path.Combine(root,"data"));
                     string xml=Path.Combine(root,"data","player.xml");
                     if(!File.Exists(xml))return false;
                     using(var input=File.OpenRead(xml))return Player(input,out x,out y);
                 });
             }else if(Backup!=null&&File.Exists(Path.Combine(Backup,"data.zip"))){
                 using(var zip=System.IO.Compression.ZipFile.OpenRead(Path.Combine(Backup,"data.zip"))){
+                    var streamInfo=zip.Entries.FirstOrDefault(e=>e.FullName.Replace('\\','/')=="data/world/.stream_info");
+                    if(streamInfo!=null)using(var input=streamInfo.Open())seed=NoitaSeed.Read(input,streamInfo.Length);
                     foreach(var e in zip.Entries)if(e.FullName.Replace('\\','/')=="data/player.xml"){
                         using(var input=e.Open())found=Player(input,out x,out y);
                         break;
                     }
                 }
             }else{
-                string xml=Path.Combine(Backup==null?game.Source:Path.Combine(Backup,"data"),"player.xml");
+                string folder=Backup==null?game.Source:Path.Combine(Backup,"data");
+                seed=NoitaSeed.FromFolder(folder);
+                string xml=Path.Combine(folder,"player.xml");
                 if(File.Exists(xml))using(var input=File.OpenRead(xml))found=Player(input,out x,out y);
             }
         }
         catch(Exception ex){text(ex.Message,13);}
+        var seedLabel=new TextBlock{Text=seed==null?"未读到世界种子":"世界种子   "+seed,FontSize=16,Margin=new Thickness(0,4,0,6)};
+        seedLabel.SetResourceReference(TextBlock.ForegroundProperty,"MapTitle");
+        seedPanel.Children.Add(seedLabel);
+        if(seed!=null){
+            var actions=new WrapPanel();
+            Button copy=null;
+            copy=AppWindow.Button("复制种子",false,()=>{
+                try{Clipboard.SetText(seed);copy.Content="已复制";}
+                catch(System.Runtime.InteropServices.COMException){copy.Content="重试复制";}
+            });
+            var analyze=AppWindow.Button("Noitool 解析 ↗",false,()=>{
+                try{System.Diagnostics.Process.Start("https://noitool.com/info?seed="+seed);}
+                catch(System.ComponentModel.Win32Exception ex){MessageBox.Show(this,ex.Message);}
+            });
+            analyze.ToolTip="在浏览器中打开 Noitool，仅传递世界种子";
+            actions.Children.Add(copy);actions.Children.Add(analyze);seedPanel.Children.Add(actions);
+        }
         if(found){
             start=new Point(((x/512+35)%70+70)%70*40,(y/512+62)*40);
             places.Add(Tuple.Create(5,"玩家位置  "+(int)x+", "+(int)y,start));
