@@ -3,7 +3,6 @@
     public string Search,Region;
     public int Filter,Status;
     public int? Layers;
-    public bool Hide,Notes;
     public bool HideAreas,HideRooms,UpdatedTerrain;
 }
 public sealed class LastView {

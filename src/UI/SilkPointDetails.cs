@@ -30,7 +30,9 @@ internal sealed class SilkPointDetails {
     internal SilkPointDetails(Window owner,DockPanel panel,ScrollViewer scroll){
         view=scroll;view.Focusable=true;
         var host=new Grid();
-        host.Children.Add(view);host.Children.Add(overlay);panel.Children.Add(host);
+        host.Children.Add(view);
+        HollowFrame.Add(host,5,84);
+        host.Children.Add(overlay);panel.Children.Add(host);
         overlay.Children.Add(ring);overlay.Children.Add(card);
         card.SetResourceReference(Border.BackgroundProperty,"ThemeFFFFFF");
         card.SetResourceReference(Border.BorderBrushProperty,"MapEdge");

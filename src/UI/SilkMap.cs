@@ -72,6 +72,7 @@ internal class SilkMap : Window {
         Border bar;
         using(var stream=GetType().Assembly.GetManifestResourceStream("MapSidebar"))
             bar=(Border)System.Windows.Markup.XamlReader.Load(stream);
+        HollowFrame.Surround(bar,5,67);
         panel.Children.Add(bar);
         var subtitle=(TextBlock)bar.FindName("Version");
         subtitle.Text=version;subtitle.ToolTip=version;

@@ -40,6 +40,7 @@ internal static class JournalSkin {
         r["JournalTabFill"]=light?r["JournalAccent"]:r["JournalSelected"];
         r["JournalTabRule"]=pixel||spire?r["JournalAccent"]:Brushes.Transparent;
         r["JournalRailFill"]=theme=="hollow"?new SolidColorBrush(Color.FromArgb(160,8,9,16)):r["JournalRail"];
+        r["JournalFrameLine"]=theme=="hollow"?Brushes.Transparent:r["JournalLine"];
         r["JournalRadius"]=new CornerRadius(pixel?0:spire?4:8);
         r["JournalThumbRadius"]=new CornerRadius(pixel?0:4);
         r["JournalTitleSize"]=pixel?24.0:28.0;

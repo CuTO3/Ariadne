@@ -60,6 +60,8 @@ internal partial class SilkWindow : Window {
         MinWidth=780;MinHeight=480;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))layout=(Grid)XamlReader.Load(stream);
         JournalSkin.Bind(this);Content=layout;
+        HollowFrame.Surround(Part<Border>("ChecklistRail"),-9,68);
+        HollowFrame.Surround(Part<Border>("ChecklistFrame"),-12,88);
         Closed+=(s,e)=>{if(map!=null)map.Close();};
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
         profiles=Part<ListBox>("Profiles");search=Part<TextBox>("Search");
