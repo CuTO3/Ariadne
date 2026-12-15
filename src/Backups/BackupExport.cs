@@ -7,7 +7,7 @@ using System.Linq;
 public static class BackupExport {
     public static string Write(Game slot,string snapshot,string directory,bool asFiles){
         snapshot=Path.GetFullPath(snapshot);
-        if(!Saves.History(slot).Contains(snapshot,StringComparer.OrdinalIgnoreCase))
+        if(!Saves.History(slot).Select(Path.GetFullPath).Contains(snapshot,StringComparer.OrdinalIgnoreCase))
             throw new IOException("备份已不存在或不属于当前槽位。");
         SavePaths.Guard(snapshot);
         string parent=Saves.Full(directory);
