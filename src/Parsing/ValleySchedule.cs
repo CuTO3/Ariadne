@@ -48,12 +48,12 @@ internal sealed class ValleySchedule {
         return friendship!=null&&friendship.TryGetValue(npc,out value)?value/250:0;
     }
     internal static IEnumerable<ValleyVisit> At(string season,int day,int time,bool rain,int year,Dictionary<string,int> friendship,string spouse,ISet<string> mail=null){
-        return Visits(null,season,day,time,rain,year,friendship,spouse,mail);
+        return Visits(null,season,day,time,rain,year,friendship,spouse,mail,null);
     }
     internal static IEnumerable<ValleyVisit> Day(string npc,string season,int day,bool rain,int year,Dictionary<string,int> friendship,string spouse,ISet<string> mail=null){
-        return Visits(npc,season,day,2600,rain,year,friendship,spouse,mail);
+        return Visits(npc,season,day,2600,rain,year,friendship,spouse,mail,null);
     }
-    static IEnumerable<ValleyVisit> Visits(string filter,string season,int day,int time,bool rain,int year,Dictionary<string,int> friendship,string spouse,ISet<string> mail){
+    internal static IEnumerable<ValleyVisit> Visits(string filter,string season,int day,int time,bool rain,int year,Dictionary<string,int> friendship,string spouse,ISet<string> mail,Dictionary<string,string> recorded){
         if(day<1||day>28)yield break;
         var plan=new ValleySchedule{season=season.ToLowerInvariant(),day=day,time=time,rain=rain,year=year,
             week=new[]{"Sun","Mon","Tue","Wed","Thu","Fri","Sat"}[day%7],friendship=friendship,mail=mail};
@@ -69,7 +69,11 @@ internal sealed class ValleySchedule {
             string home=plan.married?"FarmHouse":pair.Value;
             var visit=new ValleyVisit{Name=npc,Place=home,Time=600,Note=plan.married?"农场":"住处"};
             var stops=filter!=null?new List<ValleyVisit>():null;
-            if(routes.TryGetValue(pair.Key,out plan.table))plan.Apply(visit,home,stops);
+            if(routes.TryGetValue(pair.Key,out plan.table)){
+                string saved=null;
+                if(recorded!=null)recorded.TryGetValue(npc,out saved);
+                plan.Apply(visit,home,stops,saved);
+            }
             else visit.Note="常驻地点";
             if(stops!=null)foreach(var stop in stops)yield return stop;
             yield return visit;
@@ -121,8 +125,11 @@ internal sealed class ValleySchedule {
         return place=="JojaMart"&&community||place=="CommunityCenter"&&!community||
             place=="Railroad"&&year==1&&(season=="spring"||season=="summer"&&day<3);
     }
-    void Apply(ValleyVisit visit,string home,List<ValleyVisit> stops){
+    void Apply(ValleyVisit visit,string home,List<ValleyVisit> stops,string saved){
         var key=Keys(visit.Name).FirstOrDefault(table.ContainsKey);
+        // A save can retain yesterday's schedule. Only resolve variants of today's chosen route.
+        bool actualRain=key=="rain"&&(saved=="rain"||saved=="rain2")&&table.ContainsKey(saved);
+        if(actualRain)key=saved;
         var route=Resolve(key,new HashSet<string>());
         if(route.Any(step=>{
             string place=step.Split(' ')[1];
@@ -141,8 +148,8 @@ internal sealed class ValleySchedule {
             int offset=part.Length==3?1:2;
             if(offset==2)visit.Place=part[1];
             visit.X=int.Parse(part[offset]);visit.Y=int.Parse(part[offset+1]);
-            visit.Note=part[0][0]=='a'?"预计抵达":key=="rain"?"雨天日程":married?"婚后日程":"日程目标";
+            visit.Note=part[0][0]=='a'?"预计抵达":actualRain?"存档雨天路线":key=="rain"?"雨天日程":married?"婚后日程":"日程目标";
         }
-        if(key=="rain"&&table.ContainsKey("rain2"))visit.Note+=" · 另有随机路线";
+        if(!actualRain&&key=="rain"&&table.ContainsKey("rain2"))visit.Note+=" · 另有随机路线";
     }
 }

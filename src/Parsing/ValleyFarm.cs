@@ -11,6 +11,7 @@ internal sealed class ValleyFarm {
     internal readonly Dictionary<string,string> Social=new Dictionary<string,string>();
     internal readonly HashSet<string> Events=new HashSet<string>();
     internal readonly List<ExploreRow> Rows=new List<ExploreRow>();
+    readonly Dictionary<string,string> recorded=new Dictionary<string,string>();
     internal int Season,Day,Year;
     internal string Spouse,Farm;
     internal bool Rain;
@@ -35,6 +36,8 @@ internal sealed class ValleyFarm {
         Day=Number(save,"dayOfMonth");Year=Number(save,"year");
         if(Season<0||Day<1||Day>28||Year<1)throw new InvalidDataException("无法识别农场日期。");
         Rain=Get(save,"isRaining")=="true";
+        foreach(XmlNode npc in save.SelectNodes("locations/GameLocation/characters/NPC[dayScheduleName]"))
+            recorded[Get(npc,"name")]=Get(npc,"dayScheduleName");
         foreach(XmlNode value in player.SelectNodes("mailReceived/*|eventsSeen/*"))Events.Add(value.InnerText);
         foreach(XmlNode pair in player.SelectNodes("friendshipData/item")){
             string name=Get(pair,"key");
@@ -73,8 +76,9 @@ internal sealed class ValleyFarm {
         foreach(XmlNode pair in player.SelectNodes("cookingRecipes/item"))
             Rows.Add(new ExploreRow("烹饪配方",Get(pair,"key"),"已学会"));
     }
-    internal IEnumerable<ValleyVisit> Visits(int season,int day,int time,bool rain){
-        return ValleySchedule.At(Seasons[season],day,time,rain,Year,Hearts,Spouse,Events);
+    internal IEnumerable<ValleyVisit> Visits(int season,int day,int time,bool rain,string npc=null){
+        return ValleySchedule.Visits(npc,Seasons[season],day,time,rain,Year,Hearts,Spouse,Events,
+            season==Season&&day==Day&&rain==Rain?recorded:null);
     }
     internal string Friendship(string npc){
         if(!Hearts.ContainsKey(npc))return "暂无交往记录";

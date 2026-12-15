@@ -99,7 +99,7 @@ internal sealed class ValleyMap:Window {
             var panel=new DockPanel{Margin=new Thickness(2,5,2,5)};
             if(portrait!=null)panel.Children.Add(Picture(portrait,40));
             var text=new StackPanel{Margin=new Thickness(9,0,0,0)};
-            text.Children.Add(Label(name,17,"Accent"));text.Children.Add(Label(place,14,"Quiet"));panel.Children.Add(text);
+            text.Children.Add(Label(name,17,"Accent"));text.Children.Add(Label(place+" · "+Clock(visit.Time),14,"Quiet"));panel.Children.Add(text);
             var row=Clickable(panel,open);row.HorizontalContentAlignment=HorizontalAlignment.Stretch;
             string tip=name+" · "+place+"  "+Clock(visit.Time)+"  "+visit.Note;
             row.ToolTip=tip;people.Children.Add(row);
@@ -201,9 +201,9 @@ internal sealed class ValleyMap:Window {
             if(results.Children.Count==0)results.Children.Add(Label("没有匹配的礼物",15,"Quiet"));
         };
         section(DateText(season,day)+(rain?"  ·  雨天":"  ·  晴天"));
-        var visits=ValleySchedule.Day(id,ValleyFarm.Seasons[season],day,rain,farm.Year,farm.Hearts,farm.Spouse,farm.Events).ToList();
+        var visits=farm.Visits(season,day,2600,rain,id).ToList();
         foreach(var v in visits){
-            var step=Label(Clock(v.Time)+"    "+ValleyArt.Place(v.Place)+"    ·    "+v.Note,16);
+            var step=Label(Clock(v.Time)+"    "+ValleyArt.Place(v.Place)+(v.X>=0&&v.Y>=0?"  ("+v.X+", "+v.Y+")":"")+"    ·    "+v.Note,16);
             if(v.X>=0&&v.Y>=0)step.ToolTip=v.Place+"  ("+v.X+", "+v.Y+")";
             step.Margin=new Thickness(0,3,0,3);content.Children.Add(step);
         }
