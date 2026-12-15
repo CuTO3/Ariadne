@@ -35,7 +35,7 @@ public static class Saves {
         if(!Directory.Exists(g.Vault))return new string[0];
         return Directory.GetDirectories(g.Vault,"backup_*")
             .Where(x=>(g.Preset!=StardewFarms.Preset&&!VanillaSlots.Supports(g))||SafeFullSnapshot(x))
-            .Where(x=>File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
+            .Where(x=>ChunkSnapshot.Present(x)||File.Exists(Path.Combine(x,"data.zip"))||File.Exists(Path.Combine(x,"data"))||Directory.Exists(Path.Combine(x,"data"))).OrderByDescending(x=>x,StringComparer.Ordinal).ToArray();
     }
     public static string Backup(Game g){return Backup(g,"手动备份");}
     public static string Backup(Game g,string kind,string note=""){
@@ -72,13 +72,33 @@ public static class Saves {
 
             if(g.Preset==StardewFarms.Preset)StardewFarms.RequirePair(data,g.SlotName);
             if(VanillaSlots.Supports(g))VanillaSlots.Seal(g,tmp);
-            if(g.Compress)SnapshotData.Pack(tmp,g.FastZip);
+            if(g.Deduplicate)ChunkSnapshot.Pack(tmp);
+            else if(g.Compress)SnapshotData.Pack(tmp,g.FastZip);
             if(kind=="导入备份")File.WriteAllText(Path.Combine(tmp,"partial"),"");
             if(note.Length>0)File.WriteAllText(Path.Combine(tmp,"note.txt"),note);
             File.WriteAllText(Path.Combine(tmp,"kind.txt"),kind);
             Directory.Move(tmp,dst);
         }finally{if(Directory.Exists(tmp))Directory.Delete(tmp,true);}
         return dst;
+    }
+    public static string ExportZip(Game slot,string snapshot){
+        if(!History(slot).Contains(snapshot,StringComparer.OrdinalIgnoreCase)||!ChunkSnapshot.Present(snapshot))
+            throw new IOException("请选择当前槽位的去重备份。");
+        SavePaths.Guard(snapshot);
+        string tmp=Path.Combine(slot.Vault,"pending-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tmp);
+        try{
+            ChunkSnapshot.Extract(snapshot,tmp);
+            SnapshotData.Pack(tmp,false);
+            foreach(string name in new[]{"note.txt","partial","hollow-knight.sha256","celeste.sha256"}){
+                string from=Path.Combine(snapshot,name);
+                if(File.Exists(from))Copy(from,Path.Combine(tmp,name));
+            }
+            File.WriteAllText(Path.Combine(tmp,"kind.txt"),"独立 ZIP");
+            string dst=Path.Combine(slot.Vault,"backup_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
+            Directory.Move(tmp,dst);
+            return dst;
+        }finally{if(Directory.Exists(tmp))Directory.Delete(tmp,true);}
     }
     public static void DeleteSnapshot(Game slot,string snapshot){
         string path=Path.GetFullPath(snapshot);

@@ -94,7 +94,13 @@ internal class NoitaMap:Window {
         double x=0,y=0;Point start=new Point(1430,2500);
         bool found=false;
         try{
-            if(Backup!=null&&File.Exists(Path.Combine(Backup,"data.zip"))){
+            if(Backup!=null&&ChunkSnapshot.Present(Backup)){
+                found=SnapshotData.Read(Backup,root=>{
+                    string xml=Path.Combine(root,"data","player.xml");
+                    if(!File.Exists(xml))return false;
+                    using(var input=File.OpenRead(xml))return Player(input,out x,out y);
+                });
+            }else if(Backup!=null&&File.Exists(Path.Combine(Backup,"data.zip"))){
                 using(var zip=System.IO.Compression.ZipFile.OpenRead(Path.Combine(Backup,"data.zip"))){
                     foreach(var e in zip.Entries)if(e.FullName.Replace('\\','/')=="data/player.xml"){
                         using(var input=e.Open())found=Player(input,out x,out y);

@@ -381,6 +381,20 @@ public partial class AppWindow : Window {
             tools.Children.Add(Button("备份详情",false,()=>ShowDetails(true,dialog)));
             if(game.Preset=="noita")tools.Children.Add(Button("备份地图",false,()=>Track(new NoitaMap(this,game,entry))));
             if(game.Preset=="silksong")tools.Children.Add(Button("备份清单",false,()=>ShowSilkChecklist(true,dialog)));
+            if(ChunkSnapshot.Present(entry.Path)){
+                var export=Button("导出独立 ZIP",false,async ()=>{
+                    dialog.IsEnabled=false;
+                    busy=true;
+                    try{
+                        string path=await Task.Run(()=>Saves.ExportZip(game,entry.Path));
+                        Scan(true);
+                        MessageBox.Show(dialog,"已在当前槽位创建独立 ZIP 备份。"+Environment.NewLine+path,"导出完成");
+                    }catch(Exception ex){MessageBox.Show(dialog,ex.Message,"导出失败");}
+                    finally{busy=false;dialog.IsEnabled=true;}
+                });
+                export.ToolTip="在当前槽位生成无需共享数据块即可恢复的副本";
+                tools.Children.Add(export);
+            }
             tools.Children.Add(Button("打开文件夹",false,()=>{
                 try{System.Diagnostics.Process.Start(entry.Path);}
                 catch(Exception ex){MessageBox.Show(dialog,ex.Message);}

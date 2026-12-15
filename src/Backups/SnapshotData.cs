@@ -28,14 +28,16 @@ internal static class SnapshotData {
     }
     public static T Read<T>(string snapshot,Func<string,T> read){
         string zip=Path.Combine(snapshot,"data.zip");
-        if(!File.Exists(zip)){
+        bool shared=ChunkSnapshot.Present(snapshot);
+        if(!shared&&!File.Exists(zip)){
             if(File.Exists(zip+".sha256"))throw new IOException("找不到备份压缩包。");
             return read(snapshot);
         }
         string temp=Path.Combine(Path.GetTempPath(),"ari-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(temp);
         try{
-            using(var input=File.OpenRead(zip)){
+            if(shared)ChunkSnapshot.Extract(snapshot,temp);
+            else using(var input=File.OpenRead(zip)){
                 if(!File.Exists(zip+".sha256")||Hash(input)!=File.ReadAllText(zip+".sha256"))
                     throw new InvalidDataException("备份校验失败，已停止读取。");
                 SaveImport.Extract(zip,temp,true);

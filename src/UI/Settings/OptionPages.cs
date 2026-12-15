@@ -146,11 +146,12 @@ public partial class AppWindow {
         var descriptions=new[]{
             "直接复制存档，不压缩。可直接查看文件，占用空间通常较大。",
             "每份独立压成 ZIP，优先保证速度。恢复前自动校验并解压。",
-            "每份独立压成 ZIP，优先节省空间，压缩较慢。恢复前自动校验。"
+            "同槽位重复块只存一次。共享块损坏会影响多份备份，可导出独立 ZIP。"
         };
-        var format=SettingRow("备份格式","",()=>names[(int)selected],
-            d=>selected=(BackupFormat)(((int)selected+d+names.Length)%names.Length),
-            description:()=>descriptions[(int)selected]);
+        Func<int> formatIndex=()=>selected==BackupFormat.OptimalZip?1:(int)selected;
+        var format=SettingRow("备份格式","",()=>names[formatIndex()],
+            d=>selected=(BackupFormat)((formatIndex()+d+names.Length)%names.Length),
+            description:()=>descriptions[formatIndex()]);
         rows.Children.Add(format);
         Func<string,string,int,TextBox> input=(name,tip,value)=>{
             var box=new TextBox{Width=112,FontSize=18,Text=value.ToString(),Padding=new Thickness(6,4,6,4),TextAlignment=TextAlignment.Center,
