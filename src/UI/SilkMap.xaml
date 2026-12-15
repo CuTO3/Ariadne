@@ -36,7 +36,7 @@
     <Path Data="M 29,10 L 23,23 10,29 16,16 Z" Fill="{DynamicResource Theme104C97}"/>
     <Path Data="M 29,10 L 23,23 16,16 Z" Fill="{DynamicResource ThemeF4F5F8}"/>
    </Grid>
-   <StackPanel><TextBlock Text="纺络地图" FontSize="24" FontWeight="{DynamicResource SettingsWeight}" FontFamily="{DynamicResource Heading}" Foreground="{DynamicResource MapTitle}" Effect="{DynamicResource SettingsShadow}"/>
+   <StackPanel><TextBlock x:Name="MapHeading" Text="纺络地图" FontSize="24" FontWeight="{DynamicResource SettingsWeight}" FontFamily="{DynamicResource Heading}" Foreground="{DynamicResource MapTitle}" Effect="{DynamicResource SettingsShadow}"/>
    <TextBlock x:Name="Version" FontSize="14" Foreground="{DynamicResource Theme58677A}" TextTrimming="CharacterEllipsis"/></StackPanel>
   </DockPanel>
   <Image Source="{DynamicResource HollowTop}" Visibility="{DynamicResource NightOnly}" Height="18" Stretch="Uniform" Margin="0,4,0,-8" IsHitTestVisible="False"/>

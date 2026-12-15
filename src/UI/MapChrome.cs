@@ -1,4 +1,5 @@
 ﻿using System;
+using Media=System.Windows.Media;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -24,6 +25,17 @@ internal sealed class MapProfile {
 }
 
 internal static class MapChrome {
+    internal static Border Sidebar(DockPanel panel,string title,string version){
+        Border bar;
+        using(var stream=typeof(MapChrome).Assembly.GetManifestResourceStream("MapSidebar"))
+            bar=(Border)XamlReader.Load(stream);
+        ((TextBlock)bar.FindName("MapHeading")).Text=title;
+        HollowFrame.Surround(bar,5,67);
+        panel.Children.Add(bar);
+        var subtitle=(TextBlock)bar.FindName("Version");
+        subtitle.Text=version;subtitle.ToolTip=version;
+        return bar;
+    }
     // Appearance replaces its window brushes when changing game/theme. Watch
     // this on the map itself: no global event holding closed windows alive.
     static readonly DependencyProperty Surface=DependencyProperty.RegisterAttached("Surface",typeof(Brush),typeof(MapChrome),
@@ -65,4 +77,56 @@ internal static class MapChrome {
         button.SetResourceReference(Control.BorderBrushProperty,active?"Theme104C97":"MapEdge");
         button.SetResourceReference(Control.ForegroundProperty,active?"Theme104C97":"Theme58677A");
     }
+    internal static void DrawNames(Canvas canvas,SilkMapLabels captions,double scale,bool areas,bool rooms,string selected){
+        if(!SilkMapLabels.Enabled(scale,areas,rooms))return;
+        // The map mat is dark even in the daylight theme. Use pale ink with
+        // theme-specific hues instead of the sidebar's dark daylight text.
+        var profile=MapProfile.For(Appearance.Theme);
+        var areaInk=AppWindow.Brush(profile.Area);
+        var roomInk=AppWindow.Brush(profile.Room);
+        var heading=profile.Pixel?new Media.Typeface(NoitaTypography.Family,FontStyles.Normal,FontWeights.Normal,FontStretches.Normal):
+            new Media.Typeface(new Media.FontFamily("Georgia, Times New Roman"),FontStyles.Italic,FontWeights.Normal,FontStretches.Normal);
+        var roomFace=profile.Pixel?heading:new Media.Typeface("Arial, Segoe UI");
+        double dpi=Media.VisualTreeHelper.GetDpi(canvas).PixelsPerDip;
+        var art=new Media.DrawingGroup();
+        using(var dc=art.Open()){
+            // Clip any edge overhang so the DrawingImage cannot rescale the anchors.
+            var extent=new Rect(0,0,canvas.Width,canvas.Height);
+            dc.PushClip(new Media.RectangleGeometry(extent));
+            dc.DrawRectangle(Media.Brushes.Transparent,null,extent);
+            Media.FormattedText text=null;
+            captions.Place(areas,rooms,selected,
+                (name,area,font)=>{
+                    text=new Media.FormattedText(name,System.Globalization.CultureInfo.CurrentUICulture,
+                        FlowDirection.LeftToRight,area?heading:roomFace,font,Media.Brushes.Black,dpi);
+                    return new SilkMapLabels.Box(0,0,text.Width+(area?12:4),Math.Max(area?22:16,text.Height));
+                },(name,area,box,alpha)=>{
+                    var at=new Point(box.X+(box.W-text.Width)/2,box.Y+(box.H-text.Height)/2);
+                    dc.PushOpacity(alpha*(area ? .65 : .34));
+                    dc.DrawText(text,new Point(at.X,at.Y+1));dc.Pop();
+                    text.SetForegroundBrush(area?areaInk:roomInk);
+                    dc.PushOpacity(alpha);dc.DrawText(text,at);dc.Pop();
+                });
+            dc.Pop();
+        }
+        canvas.Children.Add(new Image{Source=new Media.DrawingImage(art),Width=canvas.Width,Height=canvas.Height,
+            Stretch=Media.Stretch.Fill,IsHitTestVisible=false});
+    }
+}
+
+internal sealed class MapStatusChoice : System.ComponentModel.INotifyPropertyChanged {
+    public string Label {get;set;}
+    public Brush Ink {get;set;}
+    int count;
+    public int Count {
+        get{return count;}
+        set{
+            if(value==count)return;
+            count=value;
+            var handler=PropertyChanged;
+            if(handler!=null)handler(this,new System.ComponentModel.PropertyChangedEventArgs("Count"));
+        }
+    }
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    public override string ToString(){return Label;}
 }

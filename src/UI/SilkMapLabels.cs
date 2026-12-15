@@ -38,6 +38,10 @@ internal sealed class SilkMapLabels {
     internal sealed class Catalog {
         internal readonly Label[] Areas,Rooms;
         readonly Dictionary<string,Label> byId;
+        internal Catalog(Label[] areas,Label[] rooms){
+            Areas=areas;Rooms=rooms;
+            byId=Rooms.ToDictionary(r=>r.Text,StringComparer.OrdinalIgnoreCase);
+        }
         internal Catalog(string raw,object[] bounds,object[] ids,bool updated){
             var indices=ids.Select((name,i)=>new {name,i}).ToDictionary(v=>(string)v.name,v=>v.i);
             var areas=new List<Label>();
@@ -92,6 +96,7 @@ internal sealed class SilkMapLabels {
     readonly Catalog catalog;
     internal Func<string,bool,bool> Include {get;set;}
     internal SilkMapLabels(double scale,Catalog catalog){this.scale=scale;this.catalog=catalog;}
+    internal bool AvoidPins {get;set;}
     internal void Reserve(double x,double y,double w,double h){taken.Add(new Box(x,y,w,h));}
 
     // The layout rules are shared by WPF and standalone tests with synthetic font metrics.
@@ -106,6 +111,13 @@ internal sealed class SilkMapLabels {
             double font=area?Math.Max(11,Math.Min(20,scale*1.14))*(label.Minor ? .82 : 1):13;
             var size=measure(label.Text,area,font);
             var box=new Box(label.X*scale-size.W/2,label.Y*scale-size.H/2,size.W,size.H);
+            if(area&&AvoidPins){
+                foreach(int step in new[]{0,-1,1}){
+                    var candidate=new Box(box.X,box.Y+step*size.H,box.W,box.H);
+                    if(taken.Any(candidate.Meets))continue;
+                    box=candidate;break;
+                }
+            }
             double alpha=area?(label.Minor ? .65 : .80)*AreaFade(scale):(taken.Any(box.Meets) ? .39 : .61);
             taken.Add(box);
             paint(label.Text,area,box,alpha);

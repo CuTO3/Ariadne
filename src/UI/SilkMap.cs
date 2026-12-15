@@ -13,22 +13,6 @@ using System.Web.Script.Serialization;
 // Coordinates only: mrtinotano/SilksongCompletionMap @ 1bc0157ba007f84daa1178f9ec0a2d8475e57cc1
 // web/data/{rooms,items}.json. See Pharloom.LICENSE. Room bounds are schematic.
 internal class SilkMap : Window {
-    sealed class StatusChoice : System.ComponentModel.INotifyPropertyChanged {
-        public string Label {get;set;}
-        public Media.Brush Ink {get;set;}
-        int count;
-        public int Count {
-            get{return count;}
-            set{
-                if(value==count)return;
-                count=value;
-                var handler=PropertyChanged;
-                if(handler!=null)handler(this,new System.ComponentModel.PropertyChangedEventArgs("Count"));
-            }
-        }
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        public override string ToString(){return Label;}
-    }
     static double N(object value){return Convert.ToDouble(value);}
     static readonly string[] types="all flea mask spool tool ability crest bench map bellway memento relic misc rosary mapper locket key craftmetal shards melody silkheart paleoil gate lock".Split();
     static readonly string[] labels="全部点位 跳蚤 面具碎片 丝轴碎片 工具 能力与丝技 纹章 长椅 区域地图 钟道站 纪念品 遗物 其他 念珠 制图师 记忆吊坠 钥匙 制作金属 碎片 旋律 丝心 苍白矿油 大门 门锁".Split();
@@ -69,13 +53,7 @@ internal class SilkMap : Window {
         Width=1100;Height=750;MinWidth=740;MinHeight=460;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         MapChrome.Install(this);FontSize=16;
         var panel=new DockPanel{Background=AppWindow.Brush("#F4F5F8")};Content=panel;
-        Border bar;
-        using(var stream=GetType().Assembly.GetManifestResourceStream("MapSidebar"))
-            bar=(Border)System.Windows.Markup.XamlReader.Load(stream);
-        HollowFrame.Surround(bar,5,67);
-        panel.Children.Add(bar);
-        var subtitle=(TextBlock)bar.FindName("Version");
-        subtitle.Text=version;subtitle.ToolTip=version;
+        var bar=MapChrome.Sidebar(panel,"纺络地图",version);
         var search=(TextBox)bar.FindName("Search");
         var layers=new MapLayers(panel,labels,n=>{
             foreach(object[] point in Points)
@@ -89,7 +67,7 @@ internal class SilkMap : Window {
         var names=new[]{"全部状态","未达成","已达成","待核实","房间已到访","房间未到访"};
         var colors=new[]{"#E5F0FF","#FFB259","#49D6A3","#79BAFA","#B3A1EC","#9BADBF"};
         int currentStatus=0;
-        var choices=names.Select((name,i)=>new StatusChoice{Label=name,Ink=AppWindow.Brush(colors[i])}).ToArray();
+        var choices=names.Select((name,i)=>new MapStatusChoice{Label=name,Ink=AppWindow.Brush(colors[i])}).ToArray();
         status.ItemsSource=choices;
         status.SelectedIndex=0;
         var searchError=(TextBlock)bar.FindName("SearchError");
@@ -453,38 +431,6 @@ internal class SilkMap : Window {
     // A single non-interactive vector layer scrolls with the map. Never create a
     // hit target over a marker, and never remeasure labels during drag-panning.
     void DrawNames(Canvas canvas,SilkMapLabels captions,double scale,bool areas,bool rooms,int selected){
-        if(!SilkMapLabels.Enabled(scale,areas,rooms))return;
-        // The map mat is dark even in the daylight theme. Use pale ink with
-        // theme-specific hues instead of the sidebar's dark daylight text.
-        var profile=MapProfile.For(Appearance.Theme);
-        var areaInk=AppWindow.Brush(profile.Area);
-        var roomInk=AppWindow.Brush(profile.Room);
-        var heading=profile.Pixel?new Media.Typeface(NoitaTypography.Family,FontStyles.Normal,FontWeights.Normal,FontStretches.Normal):
-            new Media.Typeface(new Media.FontFamily("Georgia, Times New Roman"),FontStyles.Italic,FontWeights.Normal,FontStretches.Normal);
-        var roomFace=profile.Pixel?heading:new Media.Typeface("Arial, Segoe UI");
-        double dpi=Media.VisualTreeHelper.GetDpi(canvas).PixelsPerDip;
-        var art=new Media.DrawingGroup();
-        using(var dc=art.Open()){
-            // Clip any edge overhang so the DrawingImage cannot rescale the anchors.
-            var extent=new Rect(0,0,canvas.Width,canvas.Height);
-            dc.PushClip(new Media.RectangleGeometry(extent));
-            dc.DrawRectangle(Media.Brushes.Transparent,null,extent);
-            Media.FormattedText text=null;
-            captions.Place(areas,rooms,selected<0?null:(string)((object[])Atlas[3])[selected],
-                (name,area,font)=>{
-                    text=new Media.FormattedText(name,System.Globalization.CultureInfo.CurrentUICulture,
-                        FlowDirection.LeftToRight,area?heading:roomFace,font,Media.Brushes.Black,dpi);
-                    return new SilkMapLabels.Box(0,0,text.Width+(area?12:4),Math.Max(area?22:16,text.Height));
-                },(name,area,box,alpha)=>{
-                    var at=new Point(box.X+(box.W-text.Width)/2,box.Y+(box.H-text.Height)/2);
-                    dc.PushOpacity(alpha*(area ? .65 : .34));
-                    dc.DrawText(text,new Point(at.X,at.Y+1));dc.Pop();
-                    text.SetForegroundBrush(area?areaInk:roomInk);
-                    dc.PushOpacity(alpha);dc.DrawText(text,at);dc.Pop();
-                });
-            dc.Pop();
-        }
-        canvas.Children.Add(new Image{Source=new Media.DrawingImage(art),Width=canvas.Width,Height=canvas.Height,
-            Stretch=Media.Stretch.Fill,IsHitTestVisible=false});
+        MapChrome.DrawNames(canvas,captions,scale,areas,rooms,selected<0?null:(string)((object[])Atlas[3])[selected]);
     }
 }
