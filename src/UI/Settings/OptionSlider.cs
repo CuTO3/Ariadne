@@ -52,8 +52,8 @@ internal sealed class OptionSlider : Grid {
         number.SetResourceReference(TextBox.CaretBrushProperty,"Theme1D1D1F");
         System.Windows.Automation.AutomationProperties.SetName(number,name+"数值");
         SetColumn(number,3);Children.Add(number);
-        var label=new TextBlock{Text=unit,VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
-        SetColumn(label,4);Children.Add(label);
+        unitLabel=new TextBlock{Text=unit,VerticalAlignment=VerticalAlignment.Center,FontSize=15,Opacity=.85};
+        SetColumn(unitLabel,4);Children.Add(unitLabel);
         OptionHover.Decorate(this,this);
         slider.ValueChanged+=(s,e)=>{Display();if(Changed!=null)Changed(Value);};
         slider.PreviewMouseLeftButtonDown+=(s,e)=>{
@@ -70,10 +70,10 @@ internal sealed class OptionSlider : Grid {
         };
         slider.PreviewKeyUp+=(s,e)=>{if(e.Key==Key.PageDown||e.Key==Key.PageUp)Commit();};
         number.PreviewMouseLeftButtonDown+=(s,e)=>{if(!number.IsKeyboardFocusWithin){e.Handled=true;number.Focus();}};
-        number.GotKeyboardFocus+=(s,e)=>{number.SelectAll();number.SetResourceReference(BackgroundProperty,"ThemeE5F0FF");};
+        number.GotKeyboardFocus+=(s,e)=>{if(number.Text=="关闭"){number.Text="0";unitLabel.Visibility=Visibility.Visible;}number.SelectAll();number.SetResourceReference(BackgroundProperty,"ThemeE5F0FF");};
         number.LostKeyboardFocus+=(s,e)=>{
             number.Background=Brushes.Transparent;
-            if(warning||!Pending)return;
+            if(warning)return;if(!Pending){Display();return;}
             if(FinishNumber(false))Commit();
             else Display();
         };
@@ -83,7 +83,7 @@ internal sealed class OptionSlider : Grid {
         };
         Display();
     }
-    bool Pending {get{return number.Text!=Value.ToString(format,CultureInfo.InvariantCulture);}}
+    bool Pending {get{return !(Value==0&&number.Text=="关闭")&&number.Text!=Value.ToString(format,CultureInfo.InvariantCulture);}}
     // Stage the edit only. On close the page saves all four controls together,
     // so a failed write can restore the profile and veto closing.
     public bool FinishNumber(bool closing=true){
@@ -111,5 +111,10 @@ internal sealed class OptionSlider : Grid {
         double nearest=stops.OrderBy(n=>Math.Abs(n-raw)).First();
         slider.Value=Math.Abs(raw-nearest)<=threshold?nearest:Normalize(raw);
     }
-    void Display(){number.Text=Value.ToString(format,CultureInfo.InvariantCulture);}
+    readonly TextBlock unitLabel;
+    void Display(){
+        bool off=unitLabel.Text=="秒"&&Value==0&&!number.IsKeyboardFocused;
+        unitLabel.Visibility=off?Visibility.Hidden:Visibility.Visible;
+        number.Text=off?"关闭":Value.ToString(format,CultureInfo.InvariantCulture);
+    }
 }

@@ -90,7 +90,7 @@ public partial class AppWindow {
         var storage=Choice("储存",StorageOptions);
         storage.IsEnabled=LibraryGame!=null;
         rows.Children.Add(storage);
-        rows.Children.Add(Choice("快捷键",ShowShortcutSettings));
+        rows.Children.Add(Choice("通用",GeneralOptions));
         foreach(var item in rows.Children.OfType<Button>()){
             item.Width=540;item.FontSize=21;item.Height=50;item.Margin=new Thickness(0,2,0,6);
         }
@@ -137,9 +137,10 @@ public partial class AppWindow {
     void StorageOptions(){
         var g=LibraryGame;if(g==null)return;
         var rows=Page("储存",()=>{if(CanLeaveOptionPage())GlobalSettings();});
-        rows.Children.Add(new TextBlock{Text=g.Name,FontSize=19,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,0,0,10)});
+        Section(rows,"存档位置");
         gamePreferences.Margin=new Thickness(0,0,0,8);
         rows.Children.Add(gamePreferences);
+        Section(rows,"备份规则");
         bool compressed=g.Compress;
         var format=SettingRow("备份格式","仅影响新备份，每份 ZIP 单独校验。",()=>compressed?"独立 ZIP":"原文件",d=>compressed=!compressed);
         rows.Children.Add(format);
@@ -157,6 +158,19 @@ public partial class AppWindow {
             return box;
         };
         var minutes=input("自动备份间隔（分钟）","设置为 0 时关闭自动备份。",g.Minutes);
+        var intervalRow=(DockPanel)minutes.Parent;
+        var menu=new ContextMenu{PlacementTarget=minutes,Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom};
+        var presets=Choice("⌄",()=>{menu.IsOpen=true;});
+        presets.Width=35;presets.Height=32;presets.Padding=new Thickness(0);presets.Margin=new Thickness(0);
+        presets.ToolTip="选择常用间隔，或直接输入分钟数";
+        DockPanel.SetDock(presets,Dock.Right);intervalRow.Children.Insert(0,presets);
+        foreach(int amount in new[]{0,5,10,15,30,60}){
+            var item=new MenuItem{Header=amount==0?"关闭":amount+" 分钟"};
+            item.Click+=(sender,args)=>minutes.Text=amount==0?"已关闭":amount.ToString();
+            menu.Items.Add(item);
+        }
+        presets.ContextMenu=menu;
+        Section(rows,"恢复与目录");
         var keep=input("恢复前备份保留份数","仅限制回档前的安全副本，普通备份不限量。",g.RecoveryKeep);
         // Keep the editable value numeric, but show a plain off state between edits.
         const string off="已关闭";
@@ -170,12 +184,15 @@ public partial class AppWindow {
         };
         minutes.LostKeyboardFocus+=(s,e)=>formatInterval();
         Func<string> intervalText=()=>minutes.Text==off?"0":minutes.Text;
+        Func<bool> save=null;
         leaveOptionPage=()=>{
             int interval,count;
             if(compressed==g.Compress&&int.TryParse(intervalText(),out interval)&&interval==g.Minutes&&
                 int.TryParse(keep.Text,out count)&&count==g.RecoveryKeep)return true;
-            if(MessageBox.Show(this,"储存设置尚未保存。要放弃修改吗？","未保存的设置",
-                MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
+            var response=MessageBox.Show(this,"是否保存当前游戏的储存设置？","未保存的设置",
+                MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
+            if(response==MessageBoxResult.Cancel)return false;
+            if(response==MessageBoxResult.Yes)return save();
             // The game editor can be cancelled without rebuilding this page.
             compressed=g.Compress;((Action)format.Tag)();
             minutes.Text=g.Minutes.ToString();formatInterval();
@@ -190,31 +207,33 @@ public partial class AppWindow {
             catch(Exception ex){MessageBox.Show(this,ex.Message);}
         });
         open.ToolTip=directory;open.Margin=new Thickness(0,2,12,2);actions.Children.Add(open);
-        actions.Children.Add(Choice("保存",()=>{
+        save=()=>{
             int m,r;
             if(!int.TryParse(intervalText(),out m)||m<0||m>525600||!int.TryParse(keep.Text,out r)||r<1){
-                MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return;
+                MessageBox.Show(this,"间隔请输入 0 到 525600 之间的整数，恢复前备份至少保留 1 份。");return false;
             }
             int oldM=g.Minutes,oldR=g.RecoveryKeep;bool oldC=g.Compress;
-            if(m==oldM&&r==oldR&&compressed==oldC){GlobalSettings();return;}
+            if(m==oldM&&r==oldR&&compressed==oldC)return true;
             g.Minutes=m;g.RecoveryKeep=r;g.Compress=compressed;
             try{SaveConfig(games);}
-            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Compress=oldC;MessageBox.Show(this,ex.Message);return;}
+            catch(Exception ex){g.Minutes=oldM;g.RecoveryKeep=oldR;g.Compress=oldC;MessageBox.Show(this,ex.Message);return false;}
             if(m!=oldM){
                 if(m>0)Schedule(g);
                 else due.Remove(g);
             }
-            Scan(true);GlobalSettings();
-        }));
+            Scan(true);return true;
+        };
+        actions.Children.Add(Choice("保存",()=>{if(save())GlobalSettings();}));
         rows.Children.Add(actions);
     }
+
     void VideoOptions(){
         var game=LibraryGame;if(game==null)return;
         var saved=CaptureVideo();
         var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(50)};
         var sliders=new OptionSlider[3];
         OptionSlider duration=null;
-        Button theme=null,background=null,startup=null;
+        Button theme=null,background=null;
         bool restoring=false;
         Func<bool> commit=()=>{
             var draft=CaptureVideo();
@@ -230,7 +249,7 @@ public partial class AppWindow {
                     Transitions.Milliseconds=saved.Duration;skipHome=saved.SkipHome;
                     sliders[0].Value=saved.Frost;sliders[1].Value=saved.Blur;sliders[2].Value=saved.Brightness;
                     duration.Value=saved.Duration/1000.0;
-                    foreach(var option in new[]{theme,background,startup})((Action)option.Tag)();
+                    foreach(var option in new[]{theme,background})((Action)option.Tag)();
                 }finally{restoring=false;}
                 MessageBox.Show(this,ex.Message,"无法保存视频设置");
                 return false;
@@ -250,11 +269,12 @@ public partial class AppWindow {
         };
         settings.Unloaded+=(s,e)=>timer.Stop();
         ((Border)settings.Children[0]).Opacity=1;
+        Section(rows,"主题与背景");
         theme=SettingRow("界面主题","为当前游戏选择界面，切换时同时载入配套背景。",()=>themeNames[Array.IndexOf(themeIds,Appearance.Theme)],d=>{
             int index=(Array.IndexOf(themeIds,Appearance.Theme)+themeIds.Length+d)%themeIds.Length;
             Transitions.Before(this);preview();
             var v=CaptureVideo();v.Theme=themeIds[index];
-            v.Scene=ThemeScenes.Default(v.Theme);
+            v.Scene=ThemeScenes.Resolve(v.Theme,v.Theme=="noita"?v.NoitaScene:v.HollowScene);
             Appearance.LoadProfile(v);commit();((Action)background.Tag)();
         });
         rows.Children.Add(theme);
@@ -266,13 +286,9 @@ public partial class AppWindow {
             commit();
         },()=>ThemeScenes.Step(Appearance.Theme,Appearance.Scene,1)!=Appearance.Scene);
         rows.Children.Add(background);
-        startup=SettingRow("启动时显示主界面","关闭后，启动程序直接进入存档库。",()=>SkipHome?"关":"开",d=>{
-            preview();skipHome=!skipHome;commit();
-        });
-        rows.Children.Add(startup);
         duration=new OptionSlider("过渡时长","秒",0,1,.01,Transitions.Milliseconds/1000.0,0,.25,.5,.75,1);
         duration.Committed=v=>{preview();Transitions.Milliseconds=(int)Math.Round(v*1000);commit();};
-        rows.Children.Add(duration);
+        Section(rows,"画面效果");
         sliders[0]=new OptionSlider("磨砂度","%",0,100,1,Appearance.Frost,0,25,50,75,100);
         sliders[1]=new OptionSlider("模糊半径","px",0,32,1,Appearance.Blur,0,8,16,24,32);
         sliders[2]=new OptionSlider("亮度","%",30,130,1,Appearance.Brightness,30,50,75,100,125,130);
@@ -282,6 +298,8 @@ public partial class AppWindow {
             slider.Changed=v=>{if(!restoring&&!timer.IsEnabled)timer.Start();};
             slider.Committed=v=>{preview();commit();};
         }
+        Section(rows,"过渡");
+        rows.Children.Add(duration);
         rows.Children.Add(Choice("恢复默认",()=>{
             Transitions.Before(this);timer.Stop();
             Appearance.Preview(ThemeScenes.Default(Appearance.Theme),0,0,100);
@@ -309,6 +327,10 @@ public partial class AppWindow {
                 if(manage)GlobalSettings();else ReturnToApp();
             });
             b.Content=line;b.Width=436;b.Height=48;b.ToolTip=target.Hidden?"切换并在存档库显示":target.Source;
+            if(manage){
+                b.ToolTip+="  ·  右键管理游戏";
+                b.MouseRightButtonUp+=(sender,args)=>{args.Handled=true;Edit(target);ListGames(true);};
+            }
             group.Children.Add(b);
             if(manage){
                 var eye=Choice("",()=>{if(ToggleHidden(target))ListGames(true);});
@@ -341,8 +363,16 @@ public partial class AppWindow {
     bool skipHome;
     VideoProfile defaults;
     VideoProfile CaptureVideo(){
-        return new VideoProfile{Theme=Appearance.Theme,Scene=Appearance.Scene,Frost=Appearance.Frost,Blur=Appearance.Blur,
+        var previous=LibraryGame==null?null:LibraryGame.Video;
+        var profile=new VideoProfile{Theme=Appearance.Theme,Scene=Appearance.Scene,Frost=Appearance.Frost,Blur=Appearance.Blur,
+            HollowScene=previous==null?null:previous.HollowScene,NoitaScene=previous==null?null:previous.NoitaScene,
             Brightness=Appearance.Brightness,Duration=Transitions.Milliseconds,SkipHome=skipHome};
+        if(previous!=null&&previous.Theme!=profile.Theme){
+            if(previous.Theme=="hollow")profile.HollowScene=previous.Scene;
+            if(previous.Theme=="noita")profile.NoitaScene=previous.Scene;
+        }
+        profile.RememberScene();
+        return profile;
     }
     void LoadVideo(Game game){
         var v=game.Video;

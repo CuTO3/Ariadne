@@ -30,14 +30,26 @@ public partial class AppWindow {
                 e.Handled=true;GlobalSettings();return;
             }
             if(landing.Visibility==Visibility.Visible||LibraryGame==null)return;
-            if(action==ShortcutBindings.Refresh){e.Handled=true;Scan(true);}
+            if(action==ShortcutBindings.Refresh){e.Handled=true;RefreshLibrary();}
             else if(action==ShortcutBindings.Backup&&Current!=null&&Current.Live&&backup.IsEnabled&&backup.IsVisible){
                 e.Handled=true;NoteDialog(null);
             }
         };
     }
-    void ShowShortcutSettings(){
-        var rows=Page("快捷键",GlobalSettings);
+    void GeneralOptions(){
+        var rows=Page("通用",GlobalSettings);
+        Section(rows,"启动");
+        var game=LibraryGame;
+        var startup=SettingRow("启动时显示主界面","仅对当前游戏生效。关闭后启动时直接进入存档库。",()=>SkipHome?"关闭":"开启",d=>{
+            var previous=game.Video;
+            skipHome=!skipHome;
+            game.Video=CaptureVideo();
+            try{SaveConfig(games);}
+            catch{skipHome=!skipHome;game.Video=previous;throw;}
+        });
+        startup.IsEnabled=game!=null;
+        rows.Children.Add(startup);
+        Section(rows,"快捷键");
         var titles=new[]{"新建备份","刷新存档列表","打开设置"};
         var labels=new TextBlock[titles.Length];
         var hint=new TextBlock{TextAlignment=TextAlignment.Center,FontSize=15,Margin=new Thickness(4,12,4,12)};
@@ -46,7 +58,7 @@ public partial class AppWindow {
         Action<string[],string> save=(keys,message)=>{
             try{
                 ShortcutBindings.Save(AppPaths.Shortcuts,keys);
-                shortcutKeys=keys;
+                shortcutKeys=keys;UpdateRefreshHint();
                 for(int i=0;i<keys.Length;i++)labels[i].Text=keys[i];
                 hint.Text=message;
             }catch(IOException){hint.Text="无法保存快捷键，已保留原设置";}
@@ -81,11 +93,16 @@ public partial class AppWindow {
                     save(keys,"已保存「"+titles[index]+"」的快捷键");
                 };
             });
-            button.Width=540;button.Content=line;
+            button.Width=540;button.Height=36;button.Content=line;
             button.LostKeyboardFocus+=(s,e)=>{if(recordShortcut!=null)cancel();};
             rows.Children.Add(button);
         }
         rows.Children.Add(hint);
-        rows.Children.Add(Choice("恢复默认",()=>save(ShortcutBindings.Defaults(),"已恢复默认快捷键")));
+        rows.Children.Add(Choice("恢复默认快捷键",()=>save(ShortcutBindings.Defaults(),"已恢复默认快捷键")));
+        Section(rows,"帮助");
+        var help=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center};
+        help.Children.Add(Choice("使用教程",ShowGuide));
+        help.Children.Add(Choice("关于归线",ShowAbout));
+        rows.Children.Add(help);
     }
 }

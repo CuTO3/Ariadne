@@ -70,6 +70,17 @@
         <Path Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" Data="M1,1 L11,11 M11,1 L1,11"/>
       </Button>
     </StackPanel>
+    <Button x:Name="RefreshLibrary" DockPanel.Dock="Right" Width="32" Height="32" Margin="10,0,0,0" Cursor="Hand" AutomationProperties.Name="刷新存档列表">
+      <Button.Template><ControlTemplate TargetType="Button">
+        <Border x:Name="Face" Background="{DynamicResource ThemeFFFFFF}" CornerRadius="{DynamicResource LibraryPill}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Button.Template>
+      <Path Width="18" Height="18" RenderTransformOrigin=".5,.5" Stroke="{DynamicResource Theme38506A}" StrokeThickness="1.65" StrokeLineJoin="Round" StrokeEndLineCap="Round" Data="M16,7 A7,7 0 1 0 15.6,12 M16,2 V7 H11"/>
+    </Button>
     <Button x:Name="HelpButton" DockPanel.Dock="Right" Content="?" Width="32" Height="32" FontSize="19" Foreground="{DynamicResource Theme38506A}" ToolTip="使用教程" AutomationProperties.Name="使用教程" Cursor="Hand">
       <Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource ThemeFFFFFF}" CornerRadius="{DynamicResource LibraryPill}" BorderBrush="{DynamicResource ThemeCAD3DE}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
     </Button>
@@ -99,14 +110,14 @@
       <TextBlock x:Name="PrefName" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     </DockPanel>
   </Button>
+  <ComboBox x:Name="Library" Visibility="Collapsed"/>
   <Border x:Name="GamePreferences" Grid.Row="1" Width="500">
     <StackPanel>
-      <ComboBox x:Name="Library" Visibility="Collapsed"/>
       <DockPanel>
-        <TextBlock Text="存档位置" FontSize="19" FontWeight="SemiBold" Margin="0,0,16,0"/>
-        <TextBlock x:Name="Source" VerticalAlignment="Center" TextAlignment="Right" TextTrimming="CharacterEllipsis" FontSize="16"/>
+        <TextBlock DockPanel.Dock="Left" Text="存档路径" FontSize="19" Margin="0,0,18,0"/>
+        <TextBlock x:Name="Source" Cursor="Hand" TextAlignment="Right" TextTrimming="CharacterEllipsis" FontSize="16" VerticalAlignment="Center"/>
       </DockPanel>
-      <WrapPanel x:Name="GameActions" Margin="0,8,0,0"/>
+      <WrapPanel x:Name="GameActions" HorizontalAlignment="Center" Margin="0,8,0,0"/>
     </StackPanel>
   </Border>
   <Grid Grid.Row="2" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False" Margin="-7,5,-7,-7" Panel.ZIndex="2">
@@ -176,7 +187,20 @@
   </Border>
   <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16">
     <DockPanel>
-      <TextBlock DockPanel.Dock="Top" Text="存档信息" FontSize="19" FontWeight="SemiBold"/>
+      <DockPanel DockPanel.Dock="Top">
+        <Button x:Name="FieldsButton" DockPanel.Dock="Right" Width="30" Height="26" ToolTip="选择显示字段" Cursor="Hand" AutomationProperties.Name="选择显示字段">
+          <Button.Template><ControlTemplate TargetType="Button">
+            <Border x:Name="Hit" Background="Transparent" CornerRadius="6">
+              <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{DynamicResource Theme38506A}" StrokeThickness="1.5" Data="M0,3 H17 M0,11 H17 M5,0 V6 M12,8 V14"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Hit" Property="Opacity" Value=".4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate></Button.Template>
+        </Button>
+        <TextBlock Text="存档信息" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </DockPanel>
       <TextBlock DockPanel.Dock="Top" x:Name="InfoSlot" Margin="0,4,0,12" Foreground="{DynamicResource Theme58677A}"/>
       <WrapPanel DockPanel.Dock="Bottom" x:Name="LiveDetailsAction" HorizontalAlignment="Center"/>
       <ListBox Background="Transparent" x:Name="InfoRows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">

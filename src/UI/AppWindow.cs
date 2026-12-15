@@ -54,7 +54,7 @@ public partial class AppWindow : Window {
             CaptionHeight=58,ResizeBorderThickness=new Thickness(6),GlassFrameThickness=new Thickness(0),
             CornerRadius=new CornerRadius(16),UseAeroCaptionButtons=false
         });
-        foreach(string name in new[]{"GlobalSettings","HelpButton","WindowActions","HomeLink","GameTitle"})
+        foreach(string name in new[]{"GlobalSettings","HelpButton","RefreshLibrary","WindowActions","HomeLink","GameTitle"})
             System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome((UIElement)body.FindName(name),true);
         var maximize=(Button)body.FindName("MaximizeWindow");
         ((Button)body.FindName("MinimizeWindow")).Click+=(s,e)=>SystemCommands.MinimizeWindow(this);
@@ -105,14 +105,24 @@ public partial class AppWindow : Window {
         };
         var gameActions=(WrapPanel)body.FindName("GameActions");
         chooseGame.Click+=(s,e)=>ListGames(true);
-        gameActions.Children.Add(Button("游戏设置",false,()=>{if(LibraryGame!=null&&CanLeaveOptionPage())Edit(LibraryGame);}));
-        gameActions.Children.Add(Button("刷新",false,()=>Scan(true)));
+        gameActions.Children.Add(Button("打开存档目录",false,()=>{
+            var game=LibraryGame;if(game==null)return;
+            string path=game.Folder?game.Source:Path.GetDirectoryName(game.Source);
+            if(!Directory.Exists(path)){MessageBox.Show(this,"尚未找到存档目录。");return;}
+            try{System.Diagnostics.Process.Start(path);}catch(Exception ex){MessageBox.Show(this,ex.Message);}
+        }));
+        gameActions.Children.Add(Button("更改存档位置",false,()=>{if(LibraryGame!=null&&CanLeaveOptionPage())ChooseLocation(LibraryGame);}));
+        source.MouseLeftButtonUp+=(s,e)=>{
+            if(LibraryGame==null)return;
+            try{Clipboard.SetText(LibraryGame.Source);source.ToolTip="已复制 · "+LibraryGame.Source;}
+            catch(System.Runtime.InteropServices.ExternalException){MessageBox.Show(this,"剪贴板暂时不可用。");}
+        };
         var actions=(StackPanel)body.FindName("Actions");
         restore=Button("恢复选中备份",false,ConfirmRestore);
         backup=Button("新建备份",true,()=>NoteDialog(null));
         backup.Margin=new Thickness(0);
         actions.Children.Add(restore);actions.Children.Add(backup);
-        liveDetails=Button("选择显示字段",false,()=>ShowDetails(false));
+        liveDetails=(Button)body.FindName("FieldsButton");liveDetails.Click+=(s,e)=>ShowDetails(false);
         var infoActions=(WrapPanel)body.FindName("LiveDetailsAction");
         silkButton=Button("探索清单",true,()=>{
             if(Current!=null&&Current.Preset=="noita")Track(new NoitaMap(this,Current,null));
@@ -121,7 +131,7 @@ public partial class AppWindow : Window {
         infoActions.Children.Add(silkButton);
         foreach(var button in new[]{silkButton,restore,backup,liveDetails})button.FontSize=19;
         silkButton.Margin=new Thickness(0);
-        gameActions.Children.Add(liveDetails);
+        InstallRefreshButton();
         foreach(Button b in gameActions.Children.OfType<Button>())b.FontSize=17;
         SetupLibraryActions(gameActions);
         history.SelectionChanged+=(sender,args)=>{if(history.IsKeyboardFocusWithin)Transitions.Before(this);restore.IsEnabled=history.SelectedItem!=null;};
@@ -171,8 +181,9 @@ public partial class AppWindow : Window {
     void Refresh(){
         var g=LibraryGame;
         deleteCustom.Visibility=g!=null&&String.IsNullOrEmpty(g.Preset)?Visibility.Visible:Visibility.Collapsed;
-        source.Text=g==null?"添加游戏，选择要保护的存档。":g.Source+(g.Preset!=null&&!Directory.Exists(g.Source)?"  ·  未找到目录，可在设置中选择位置":"");
-        source.ToolTip=source.Text;
+        string location=g==null?"":g.Source??"";
+        source.Text=location.Length<=40?location:location.Substring(0,14)+"…"+location.Substring(location.Length-24);
+        source.ToolTip=location+"  ·  单击复制";
         g=Current;
         switchList.Content=g==null?"槽位备份":g.SlotName+(recoveryMode?" · 恢复备份":" · 备份");
         empty.Text=g==null?"先选择左侧槽位":g.Live?"暂无备份，点击「新建备份」保存进度。":"此槽位暂无备份";
@@ -486,12 +497,23 @@ public partial class AppWindow : Window {
         section("备份与回档","点击「新建备份」，可填写进度备注。回档前先退出游戏，再选中右侧记录并点击「恢复选中备份」。在「设置」的「储存」里调整自动备份间隔和恢复前备份上限。");
         section("导入与恢复备份","将 ZIP、文件夹或存档文件拖入窗口，多个槽位时请先选择目标。点击列表左上角标题切换普通备份和恢复备份，超出上限后自动清理最早记录。");
         section("备份设置","双击备份或按 F2，修改备注、查看详情、打开文件夹或删除备份。丝之歌还可查看该版本的探索清单。");
-        section("自定义信息","进入「设置」中的「选择显示字段」，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
+        section("自定义信息","点击「存档信息」右侧的字段图标，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
-        section("找不到存档时","先在游戏中保存一次。点击「设置」修改存档位置，再点「刷新」。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
+        section("找不到存档时","先在游戏中保存一次。在「设置 → 储存」更改存档位置，再点击问号右侧的刷新图标。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
         window.ShowDialog();
     }
-    void Edit(Game g){
+    void ChooseLocation(Game g){
+        if(g.Folder){
+            using(var picker=new Forms.FolderBrowserDialog()){
+                if(Directory.Exists(g.Source))picker.SelectedPath=g.Source;
+                if(picker.ShowDialog()==Forms.DialogResult.OK)Edit(g,picker.SelectedPath);
+            }
+        }else{
+            var picker=new Microsoft.Win32.OpenFileDialog{FileName=g.Source};
+            if(picker.ShowDialog(this)==true)Edit(g,picker.FileName);
+        }
+    }
+    void Edit(Game g,string location=null){
         var w=new Window{Owner=this,Icon=Icon,Title=g==null?"添加游戏":"游戏设置",Width=560,MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.CanResizeWithGrip,MinWidth=430,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=16};
         var shell=new DockPanel();w.Content=shell;
         var footer=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(24,14,16,16)};
@@ -515,7 +537,7 @@ public partial class AppWindow : Window {
             p.Children.Add(rowRemoved);
         }
         var name=field(p,"游戏或槽位名称",g==null?"":g.Name);
-        var path=field(p,"存档位置",g==null?"":g.Source);
+        var path=field(p,"存档位置",location??(g==null?"":g.Source));
         System.Windows.Automation.AutomationProperties.SetName(path,"存档位置");
         var row=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,7,0,0)};
         p.Children.Add(row);
@@ -562,7 +584,7 @@ public partial class AppWindow : Window {
             if(!ValidFolder(folder)||(g==null&&games.Any(x=>String.Equals(x.GameFolder,folder,StringComparison.OrdinalIgnoreCase)))){
                 MessageBox.Show(w,"请输入可用且唯一的游戏目录名。");return;
             }
-            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Compress=g!=null&&g.Compress,RecoveryKeep=g==null?5:g.RecoveryKeep,Minutes=g==null?0:g.Minutes,Video=g==null?null:g.Video};
+            var n=new Game{FieldNames=g==null?null:g.FieldNames,FieldsConfigured=g!=null&&g.FieldsConfigured,VisibleFields=g==null?null:g.VisibleFields,GameFolder=folder,Preset=g==null?null:g.Preset,Name=name.Text.Trim(),Source=src,Folder=Directory.Exists(src)?true:File.Exists(src)?false:g!=null&&g.Folder,Vault=Path.Combine(home,folder),Compress=g!=null&&g.Compress,RecoveryKeep=g==null?5:g.RecoveryKeep,Minutes=g==null?0:g.Minutes,Hidden=g!=null&&g.Hidden,Video=g==null?null:g.Video};
             if(Saves.Full(n.Vault).StartsWith(Saves.Full(src),StringComparison.OrdinalIgnoreCase)||Saves.Full(src).StartsWith(Saves.Full(home),StringComparison.OrdinalIgnoreCase)){MessageBox.Show(w,"请选择与程序数据和备份分开的存档位置。");return;}
             if(setup!=null){
                 try{setup.Apply(n);}catch(ArgumentException ex){MessageBox.Show(w,ex.Message);return;}
