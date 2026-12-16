@@ -23,6 +23,13 @@
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
+    <DataTemplate x:Key="AdventureItem">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="23" Height="29" TextAlignment="Center" Foreground="{DynamicResource JournalAccent}"/>
+        <TextBlock Text="{Binding TileLabel}" FontSize="13" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="3,0"/>
+        <Viewbox Height="17" StretchDirection="DownOnly"><TextBlock Text="{Binding Badge}" FontSize="14" Style="{StaticResource ProgressInk}"/></Viewbox>
+      </StackPanel>
+    </DataTemplate>
     <DataTemplate x:Key="OverviewItem">
       <Grid Margin="1,2">
         <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="20"/></Grid.RowDefinitions>

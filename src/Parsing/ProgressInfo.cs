@@ -166,6 +166,10 @@ public static class ProgressInfo {
                 Flatten(rows,"",world.Data);
             }catch(Exception ex){Summary(rows,"解析失败",ex.Message);}
         }
+        if(AdventureBook.Supports(g)){
+            try{rows.AddRange(AdventureBook.Read(g,root,null).Fields);}
+            catch(Exception ex){Summary(rows,"解析失败",ex.Message);}
+        }
         if(VanillaSlots.Supports(g))Summary(rows,"主档",g.SlotName);
         if(g.Preset==StardewFarms.Preset){
             try{

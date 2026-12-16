@@ -8,19 +8,32 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 internal sealed class ExploreRow {
-    public string Group,Extra;
+    public string Group,Extra,Zone,Progress;
+    public double X=-1,Y=-1;
+    public string Glyph {get;set;}
+    public string ShortName {get{
+        if(Zone==null||!Name.StartsWith(Zone+" · ",StringComparison.Ordinal))return Name;
+        return Name.Substring(Zone.Length+3);
+    }}
+    public string TileLabel {get{
+        int split=ShortName.LastIndexOf(" · ",StringComparison.Ordinal);
+        return split<0?ShortName:ShortName.Substring(split+3);
+    }}
+    public string Badge {get{return !String.IsNullOrEmpty(Progress)?Progress:Done==true?"✓":"";}}
+    public string OverviewTip {get{return Group+" · "+Name+"  "+Badge+"\n"+Area+(Zone==null?"":"\n"+Zone+" · 双击定位");}}
     public string Name {get;set;}
     public string Area {get;set;}
     public bool? Done {get;set;}
-    public string Mark {get{return Done==null?"·":Done.Value?"✓":"○";}}
-    public string State {get{return "";}}
-    public string LocationHint {get{return "";}}
+    public string Mark {get{return Progress!=null?"":Done==null?"·":Done.Value?"✓":"○";}}
+    public string State {get{return Progress??"";}}
+    public string LocationHint {get{return Zone==null?"":"定位 ↗";}}
     public bool Hunter {get{return false;}}
     public bool Branch {get{return false;}}
     public object Children {get{return null;}}
     public ImageSource Ring {get{return null;}}
     public ImageSource Icon {get{return null;}}
     public ExploreRow(string group,string name,string detail,bool? done=null,string extra=""){
+        Glyph=group.Contains("击杀")||group.Contains("敌人")?"☠":group.Contains("法")?"✧":group.Contains("天赋")?"✦":group.Contains("牌")?"♠":"◆";
         Group=group;Name=name;Area=detail;Done=done;Extra=extra;
     }
 }
@@ -31,7 +44,7 @@ internal sealed class Explorer:Window {
         return new Explorer(owner,slots,selected,initial);
     }
     internal static bool Supports(Game g){
-        return g!=null&&new[]{"stardew","celeste","spire","spire2","spire2mod","cultist","noita"}.Contains(g.Preset);
+        return AdventureBook.Supports(g)||g!=null&&new[]{"stardew","spire","spire2","spire2mod","cultist","noita"}.Contains(g.Preset);
     }
     // Include the base chapter data for modded profiles only in the read-only explorer.
     internal static List<Game> Profiles(Game library,List<Game> slots){
@@ -61,6 +74,10 @@ internal sealed class Explorer:Window {
     Game slot;
 
     Window atlas;
+    AdventureBook book;
+    readonly ComboBox chapter=new ComboBox{Visibility=Visibility.Collapsed,MaxWidth=290,MaxDropDownHeight=320};
+    readonly ItemsPanelTemplate listPanel;
+    readonly DataTemplate listItem;
     int request,mode;
     T Part<T>(string name) where T:FrameworkElement{return (T)view.FindName(name);}
     public Explorer(Window owner,List<Game> slots,Game selected,string initial){
@@ -72,6 +89,7 @@ internal sealed class Explorer:Window {
         HollowFrame.Surround(Part<Border>("ChecklistRail"),-9,68);
         HollowFrame.Surround(Part<Border>("ChecklistFrame"),-12,88);
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
+        listPanel=items.ItemsPanel;listItem=items.ItemTemplate;
         profiles=Part<ListBox>("Profiles");versions=Part<ComboBox>("Versions");search=Part<TextBox>("Search");
         var heading=selected.Name.Split(new[]{" · "},StringSplitOptions.None)[0];
         Title=heading+" · 探索清单";
@@ -79,8 +97,11 @@ internal sealed class Explorer:Window {
         Part<TextBlock>("TotalLabel").Text="存档记录";
         Part<TextBlock>("Total").FontSize=20;
         var bar=Part<WrapPanel>("Scopes");
-        map=AppWindow.Button("世界地图",false,OpenMap);
-        if(selected.Preset=="noita")bar.Children.Add(map);
+        map=AppWindow.Button("世界地图",false,()=>OpenMap(null));
+        if(selected.Preset=="noita"||AdventureBook.Supports(selected))bar.Children.Add(map);
+        chapter.ToolTip="选择查看的存档，备份与恢复覆盖整个游戏存档目录";
+        bar.Children.Add(chapter);
+        chapter.SelectionChanged+=(s,e)=>{if(book!=null&&chapter.SelectedItem!=null&&(string)chapter.SelectedItem!=book.Selected)LoadVersion();};
         bar.Children.Add(AppWindow.Button("刷新",false,LoadVersion));
         profiles.ItemsSource=slots.Select((g,i)=>new {Game=g,ChecklistSlot=g.Preset=="celeste"?g.SlotName.Split('.')[0]:(i+1).ToString(),SlotName=g.SlotName??g.Name}).ToList();
         profiles.SelectionChanged+=(s,e)=>{
@@ -92,7 +113,16 @@ internal sealed class Explorer:Window {
             initial=null;
             if(choices.Count==0)LoadVersion();
         };
-        versions.SelectionChanged+=(s,e)=>LoadVersion();
+        versions.SelectionChanged+=(s,e)=>{chapter.SelectedIndex=-1;LoadVersion();};
+        items.MouseDoubleClick+=(s,e)=>{
+            var row=items.SelectedItem as ExploreRow;
+            if(row==null||ItemsControl.ContainerFromElement(items,e.OriginalSource as DependencyObject)==null)return;
+            if(row.Zone!=null)OpenMap(row);
+            else if(categories.SelectedIndex==0){
+                categories.SelectedItem=categories.Items.Cast<Shelf>().First(x=>x.Name==row.Group);
+                items.SelectedItem=row;items.ScrollIntoView(row);
+            }
+        };
         categories.SelectionChanged+=(s,e)=>{mode=0;Filter();};
         search.TextChanged+=(s,e)=>Filter();
         Part<Button>("FilterTitle").Click+=(s,e)=>{
@@ -107,8 +137,9 @@ internal sealed class Explorer:Window {
         Loaded+=(s,e)=>{profiles.SelectedIndex=slots.IndexOf(selected);search.Focus();};
         Closed+=(s,e)=>{request++;if(atlas!=null)atlas.Close();};
     }
-    void OpenMap(){
-        if(atlas!=null){atlas.Activate();return;}
+    void OpenMap(ExploreRow target){
+        if(atlas!=null){atlas.Activate();if(atlas is AdventureMap)((AdventureMap)atlas).Locate(target);return;}
+        if(AdventureBook.Supports(slot)&&book!=null)atlas=new AdventureMap(this,book,Part<TextBlock>("VersionTitle").Text,target);
         var choice=versions.SelectedItem as VersionChoice;
         if(slot.Preset=="noita")atlas=new NoitaMap(this,slot,choice==null||choice.Path==null?null:BackupEntry.Read(choice.Path));
 
@@ -121,6 +152,8 @@ internal sealed class Explorer:Window {
         if(atlas!=null)atlas.Close();
         var game=slot;
         var choice=versions.SelectedItem as VersionChoice;
+        var key=chapter.SelectedItem as string;
+        book=null;chapter.Visibility=Visibility.Collapsed;
         rows.Clear();categories.ItemsSource=null;search.Clear();mode=0;
         map.IsEnabled=game.Preset=="noita";
         Part<TextBlock>("Total").Text="—";
@@ -131,13 +164,23 @@ internal sealed class Explorer:Window {
         empty.Text=choice==null?"这个槽位暂无存档":"正在读取…";
         if(choice==null)return;
         try{
-            Func<string,List<ExploreRow>> parse=path=>OtherChecklists.Read(game,path).ToList();
+            Func<string,AdventureBook> parse=path=>AdventureBook.Read(game,path,key);
             var data=await Task.Run(()=>choice.Path==null?parse(choice.Root):SnapshotData.Read(choice.Path,root=>parse(System.IO.Path.Combine(root,"data"))));
             if(id!=request)return;
-            rows.AddRange(data);
+            rows.AddRange(data.Rows);
+            chapter.ItemsSource=data.Choices;chapter.SelectedItem=data.Selected;
+            chapter.Visibility=data.Choices.Length>1?Visibility.Visible:Visibility.Collapsed;
+            book=data;
+            if(AdventureBook.Supports(game)){
+                map.IsEnabled=book.Rooms.Count>0||rows.Any(x=>x.Zone!=null);
+                map.ToolTip=map.IsEnabled?"查看此版本的收集地图":"未找到可定位的地图数据";
+                ToolTipService.SetShowOnDisabled(map,true);
+                if(book.Selected!=null)Part<TextBlock>("VersionTitle").Text+=" · "+book.Selected;
+            }
             Part<TextBlock>("Total").Text=rows.Count+" 项";
-            Part<TextBlock>("Hint").Text="仅显示此版本中的记录。选择条目查看补充信息。";
-            var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=g.Any(x=>x.Done==false)&&g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
+            Part<TextBlock>("Hint").Text=map.IsEnabled&&AdventureBook.Supports(game)?"双击带位置的条目查看地图。"+(game.Preset=="celeste"?"":"备份与恢复覆盖整个存档目录。"):"双击图标进入分类，选择条目查看补充信息。";
+            var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
+            if(groups.Count>0)groups.Insert(0,new Shelf{Name="全部项目",CountLabel=rows.Count.ToString()});
             categories.ItemsSource=groups;
             if(groups.Count>0)categories.SelectedIndex=0;else empty.Text="这个版本没有可展示的记录";
         }catch(Exception ex){if(id==request){empty.Visibility=Visibility.Visible;empty.Text="无法读取清单 · "+ex.Message;map.IsEnabled=false;}}
@@ -145,7 +188,7 @@ internal sealed class Explorer:Window {
     void Filter(){
         var shelf=categories.SelectedItem as Shelf;
         var term=search.Text.Trim();
-        var found=rows.Where(x=>shelf!=null&&x.Group==shelf.Name&&(x.Name+" "+x.Area+" "+x.Extra).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
+        var found=rows.Where(x=>shelf!=null&&(categories.SelectedIndex==0||x.Group==shelf.Name)&&(x.Name+" "+x.Area+" "+x.Zone+" "+x.Extra).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
         var menu=new ContextMenu{Style=(Style)view.FindResource("StatusPopup")};
         JournalSkin.Bind(menu);
         for(int i=0;i<filters.Length;i++){
@@ -160,6 +203,13 @@ internal sealed class Explorer:Window {
         Part<TextBlock>("Title").Text=shelf==null?"":shelf.Name;
         var visible=found.Where(x=>Matches(x,mode)).ToList();
         Part<TextBlock>("Result").Text="·  "+filters[mode]+" "+visible.Count;
+        bool grid=categories.SelectedIndex==0&&mode==0&&term.Length==0;
+        if(grid!=(items.ItemsPanel!=listPanel)){
+            items.ItemsSource=null;
+            items.ItemsPanel=grid?(ItemsPanelTemplate)view.FindResource("OverviewPanel"):listPanel;
+            items.ItemTemplate=grid?(DataTemplate)view.FindResource("AdventureItem"):listItem;
+            items.ItemContainerStyle=grid?(Style)view.FindResource("OverviewCell"):null;
+        }
         items.ItemsSource=visible;
         if(visible.Count!=0)items.ScrollIntoView(visible[0]);
         Part<TextBlock>("Empty").Visibility=visible.Count==0?Visibility.Visible:Visibility.Collapsed;

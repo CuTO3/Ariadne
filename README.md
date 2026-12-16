@@ -1,6 +1,6 @@
 # SavingController
 
-Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 Celeste、Hollow Knight、Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
+Windows 游戏存档管理器。选择游戏和槽位后，中间显示可自定义的存档字段，右侧列出该槽位的备份。支持备份备注、定时备份和恢复前备份。内置 UNDERTALE、DELTARUNE、Blasphemous、Celeste、Hollow Knight、Stardew Valley、Noita、Hollow Knight: Silksong、Slay the Spire、Slay the Spire 2（原版与 Mod 版）和 Cultist Simulator 的 Windows 本地存档适配。
 
 ## 构建与运行
 
@@ -93,7 +93,10 @@ python ops/import-hallownest.py "F:\SteamLibrary\steamapps\common\Hollow Knight"
 在「存档信息 → 探索清单」查看当前进度，或双击历史备份选择「备份清单」。切换槽位和备份会重读该版本，关闭旧地图。记录类栏目只统计存档中存在的条目。
 
 - 星露谷物语的农场图鉴分为鱼类、制作物品、作物、全物品、烹饪、村民和技能。食谱和制作配方未解锁时留空，学会后显示累计次数。技能页展示职业、精通经验及已领取奖励。作物按出货记录统计，金币图标前的数字为普通品质的基础价。单击村民选中，双击村民或地图头像查看生日、关系、送礼次数、可搜索的礼物偏好和当天行程。地图默认使用存档日期与天气、中午 12 点，时间条步长 10 分钟。切换季节、日期、天气只用于预览，关系和事件仍取自所选版本。室外按地图区域估算，室内标注建筑。日程通常记录出发时间和目标位置，无法反映在途、随机分支、临时活动或模组变化。
-- 蔚蓝显示原版章节、草莓、磁带与水晶之心。带模组附加文件的槽位在清单中只读，仍受原有备份限制。
+- UNDERTALE、DELTARUNE 和 Blasphemous 在清单内选择要查看的存档。备份和恢复覆盖该游戏的整个存档目录，包含其他章节、槽位及共享文件。选择清单里的槽位只改变查看内容。
+- UNDERTALE 支持 file0 和 file9。DELTARUNE 支持第 1 至 5 章。地图按区域示意部分收集点，位置不代表游戏内精确坐标。字段参考 [Flowey’s Time Machine](https://crumblingstatue.github.io/FloweysTimeMachine/) 和 [Tenna Editor](https://github.com/tennaproject/tenna-editor/tree/main/src/data)。
+- Blasphemous 一代按存档中的已探索地图格与标记展示 Cvstodia，收集坐标参考 [Blasphemous.Randomizer](https://github.com/BrandenEK/Blasphemous.Randomizer) 与 [MapTracker](https://github.com/BrandenEK/Blasphemous.Randomizer.MapTracker)。无可靠坐标的条目只在清单显示，任务物品按当前持有状态统计。
+- 蔚蓝显示原版章节、草莓、磁带与水晶之心。地图和点位从本机游戏的 Content/Maps 读取，缺少地图文件时仅显示可从存档确认的记录。带模组附加文件的槽位在清单中只读，仍受原有备份限制。
 - Noita 显示法杖、法术、天赋、击杀和世界地图。地图从当前存档或所选备份的 `world/.stream_info` 读取世界种子。单击「Noitool 解析」会在浏览器中打开带有该种子的第三方页面。默认使用 [Noita Map](https://noitamap.com/) 的普通世界实景参考图（2024-08-12，种子 78633191），与当前世界的随机地形可能不同。首次查看时从 acidflow.stream 按视野加载 WebP 切片，缓存在 `var/cache/Noita`。可随时切换为离线区域示意图。杀戮尖塔系列按版本展示角色、已见图鉴、选牌或敌人战绩。密教模拟器展示桌面、行动和限时卡牌。缺少本机翻译时保留原名或 ID。
 
 在「设置 → 视频 → 界面主题」中选择「星露谷物语」。标题画面、地图、物品图标、人物头像和中文说明由本机游戏生成，缓存位于 `var/cache/Stardew`，不随 Git 提交。新电脑上在项目根目录用 PowerShell 7 运行以下命令，将路径改为本机安装位置。

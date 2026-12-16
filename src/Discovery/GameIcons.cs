@@ -12,6 +12,9 @@ internal static class GameIcons {
         string relative;
         switch(game.Preset){
             case VanillaSlots.HollowKnight: relative=@"Hollow Knight\hollow_knight.exe";break;
+            case "blasphemous": relative=@"Blasphemous\Blasphemous.exe";break;
+            case "undertale": relative=@"Undertale\UNDERTALE.exe";break;
+            case "deltarune": relative=@"DELTARUNE\DELTARUNE.exe";break;
             case VanillaSlots.Celeste: relative=@"Celeste\Celeste.exe";break;
             case StardewFarms.Preset: relative=@"Stardew Valley\Stardew Valley.exe";break;
             case "noita": relative=@"Noita\noita.exe";break;

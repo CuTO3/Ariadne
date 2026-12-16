@@ -10,7 +10,6 @@ internal static class OtherChecklists {
     const int Limit=32*1024*1024;
     public static IEnumerable<ExploreRow> Read(Game game,string path){
         switch(game.Preset){
-            case "celeste":return Celeste(path);
             case "spire":return Spire(path,game.Number);
             case "spire2":case "spire2mod":return Spire2(path);
             case "noita":return Noita(path);
@@ -149,33 +148,6 @@ internal static class OtherChecklists {
             default:return Sequel(id);
         }
     }
-    static string Timer(string ticks){
-        long t;
-        if(!long.TryParse(ticks,out t)||t<=0)return "—";
-        return TimeSpan.FromTicks(t).ToString(@"hh\:mm\:ss\.fff");
-    }
-    static IEnumerable<ExploreRow> Celeste(string path){
-        string[] titles={"序章","废弃城市","旧址","蔚蓝山庄","黄金山脊","镜之寺","沉思","山顶","尾声","核心","告别"};
-        foreach(XmlElement area in Xml(path).SelectNodes("/SaveData/Areas/AreaStats")){
-            int id;
-            if(!int.TryParse(area.GetAttribute("ID"),out id)||id<0||id>=titles.Length)continue;
-            bool sides=id>=1&&id<=7||id==9;
-            string name=titles[id];
-            if(sides)yield return new ExploreRow("磁带",name,"解锁 B 面",area.GetAttribute("Cassette")=="true");
-            int index=0;
-            foreach(XmlElement mode in area.SelectNodes("Modes/AreaModeStats")){
-                if(index>=(sides?3:1))break;
-                string title=name+(sides?" · "+"ABC"[index]+" 面":"");
-                index++;
-                string berries=mode.GetAttribute("TotalStrawberries");
-                yield return new ExploreRow("章节",title,"死亡 "+mode.GetAttribute("Deaths")+" · 草莓 "+berries,mode.GetAttribute("Completed")=="true",
-                    "最佳 "+Timer(mode.GetAttribute("BestTime"))+" · "+area.GetAttribute("SID"));
-                if(sides)yield return new ExploreRow("水晶之心",title,"心之宝石",mode.GetAttribute("HeartGem")=="true");
-                foreach(XmlElement b in mode.SelectNodes("Strawberries/EntityID"))
-                    yield return new ExploreRow("已摘草莓",title,b.GetAttribute("Key"),true);
-            }
-        }
-    }
     static IEnumerable<ExploreRow> Spire(string path,int number){
         string prefix=Path.Combine(path,"preferences")+Path.DirectorySeparatorChar+(number>1?(number-1)+"_":"");
         foreach(string hero in new[]{"Vagabond","TheSilent","Defect","Watcher"}){
@@ -211,12 +183,12 @@ internal static class OtherChecklists {
                 yield return new ExploreRow(pair.Value,Sequel(id),id,true);
         foreach(var card in List(m,"card_stats").OfType<DataMap>())
             yield return new ExploreRow("选牌记录",Sequel(Field(card,"id")),"选取 "+Field(card,"times_picked")+" · 跳过 "+Field(card,"times_skipped"),null,
-                Field(card,"id")+" · "+Field(card,"times_won")+" 胜 · "+Field(card,"times_lost")+" 负");
+                Field(card,"id")+" · "+Field(card,"times_won")+" 胜 · "+Field(card,"times_lost")+" 负"){Progress=Field(card,"times_picked")};
         foreach(var enemy in List(m,"enemy_stats").OfType<DataMap>()){
             var fights=List(enemy,"fight_stats").OfType<DataMap>().ToList();
             int wins=fights.Sum(f=>Convert.ToInt32(Get(f,"wins")));
             int losses=fights.Sum(f=>Convert.ToInt32(Get(f,"losses")));
-            yield return new ExploreRow("敌人战绩",Sequel(Field(enemy,"enemy_id")),wins+" 胜 · "+losses+" 负",wins>0,Field(enemy,"enemy_id"));
+            yield return new ExploreRow("敌人战绩",Sequel(Field(enemy,"enemy_id")),wins+" 胜 · "+losses+" 负",wins>0,Field(enemy,"enemy_id")){Progress=wins.ToString()};
         }
     }
     static IEnumerable<ExploreRow> Table(DataMap root,string owner){
@@ -268,6 +240,6 @@ internal static class OtherChecklists {
         var latest=Directory.GetFiles(sessions,"*_kills.xml").OrderByDescending(x=>x,StringComparer.OrdinalIgnoreCase).FirstOrDefault();
         if(latest==null)yield break;
         foreach(XmlElement kill in Xml(latest).SelectNodes("/Stats/kill_map/E"))
-            yield return new ExploreRow("最近击杀",Local(noitaLabels,"animal_",kill.GetAttribute("key")),kill.GetAttribute("value")+" 次",true,kill.GetAttribute("key"));
+            yield return new ExploreRow("最近击杀",Local(noitaLabels,"animal_",kill.GetAttribute("key")),kill.GetAttribute("value")+" 次",true,kill.GetAttribute("key")){Progress=kill.GetAttribute("value")};
     }
 }

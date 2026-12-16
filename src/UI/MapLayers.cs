@@ -5,6 +5,8 @@ using System.Windows.Controls;
 using System.Windows.Media;
 
 internal sealed class MapLayers:Border {
+    static readonly Brush[] colors={Brushes.Gold,Brushes.Salmon,Brushes.LightSkyBlue,Brushes.White,Brushes.SpringGreen,Brushes.Plum,Brushes.Orange,Brushes.Turquoise};
+    internal static Brush ColorFor(int index){return colors[(index-1)%colors.Length];}
     readonly Button[] buttons;
     readonly int all;
     public int Mask {get;private set;}
@@ -36,7 +38,7 @@ internal sealed class MapLayers:Border {
             var image=i==0||i==labels.Length||icon==null?null:icon(i);
             if(icon==null&&i>0&&i<labels.Length){
                 var line=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(3,0,3,0)};
-                var swatch=new System.Windows.Shapes.Ellipse{Width=10,Height=10,Fill=new Brush[]{null,Brushes.Gold,Brushes.Salmon,Brushes.LightSkyBlue,Brushes.White,Brushes.SpringGreen}[i],Margin=new Thickness(0,0,5,0)};
+                var swatch=new System.Windows.Shapes.Ellipse{Width=10,Height=10,Fill=ColorFor(i),Margin=new Thickness(0,0,5,0)};
                 swatch.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty,"Theme58677A");
                 line.Children.Add(swatch);
                 line.Children.Add(new TextBlock{Text=title});b.Content=line;

@@ -8,6 +8,10 @@ public static class Presets {
         string low=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),@"AppData\LocalLow");
         Add(games,home,"noita","Noita",Path.Combine(low,@"Nolla_Games_Noita\save00"));
         Add(games,home,"silksong","Hollow Knight: Silksong",Path.Combine(low,@"Team Cherry\Hollow Knight Silksong"));
+        string local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        AddIsolated(games,home,Path.Combine(local,"UNDERTALE"),"undertale","UNDERTALE");
+        AddIsolated(games,home,Path.Combine(local,"DELTARUNE"),"deltarune","DELTARUNE");
+        AddIsolated(games,home,Path.Combine(low,@"TheGameKitchen\Blasphemous\Savegames"),"blasphemous","Blasphemous");
         var libraries=SteamLibraries().ToArray();
         var installs=libraries.Select(x=>Path.Combine(x,@"steamapps\common\SlayTheSpire"));
         Add(games,home,"spire","Slay the Spire",installs.FirstOrDefault(Directory.Exists)??installs.First());
