@@ -21,6 +21,7 @@ public partial class AppWindow {
         var line=new TextBlock{Height=18,LineHeight=18,LineStackingStrategy=LineStackingStrategy.BlockLineHeight,FontSize=15,TextTrimming=TextTrimming.CharacterEllipsis,
             ToolTip=text,Text=text.Replace('\r',' ').Replace('\n',' ')};
         list.Add(line);
+        ((Border)activity.Parent).Visibility=Visibility.Visible;
         StyleLog();
         if(Transitions.Milliseconds>0&&!pending){
             line.BeginAnimation(OpacityProperty,new DoubleAnimation(.15,1,TimeSpan.FromMilliseconds(Transitions.Milliseconds)){

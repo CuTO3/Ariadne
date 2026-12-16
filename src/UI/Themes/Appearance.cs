@@ -167,6 +167,9 @@ internal static partial class Appearance {
         if(farm)FarmTheme.Apply(res);
         else if(Special)res["ActionTemplate"]=GameThemes.Buttons(spire);
         else res["ActionTemplate"]=res[night?"NightButton":"DayButton"];
+        res["LogPaper"]=farm?(Brush)res["PanelFill"]:Brushes.Transparent;
+        res["LogEdge"]=farm?Ink("#A65524"):Brushes.Transparent;
+        res["LogPadding"]=farm?new Thickness(9,2,9,2):new Thickness(0);
         res[SystemColors.WindowBrushKey]=res["ThemeFFFFFF"];
         res[SystemColors.WindowTextBrushKey]=res["Theme1D1D1F"];
         res[SystemColors.ControlTextBrushKey]=res["Theme1D1D1F"];

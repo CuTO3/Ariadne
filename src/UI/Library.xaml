@@ -210,9 +210,11 @@
   </Border>
   </Grid>
   <Image Grid.Row="2" Source="{DynamicResource HollowBottom}" Height="17" VerticalAlignment="Bottom" Margin="0,0,0,-17" Visibility="{DynamicResource NightOnly}" IsHitTestVisible="False"/>
-  <Grid Grid.Row="3" Margin="0,14,0,-10">
+  <Grid Grid.Row="3" MinHeight="78" Margin="0,14,0,-10">
     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-    <StackPanel x:Name="Status" Height="72" Margin="0,0,8,0" Background="Transparent" VerticalAlignment="Center" AutomationProperties.Name="近期操作"/>
+    <Border x:Name="LogPanel" Visibility="Collapsed" Grid.ColumnSpan="2" Margin="0,0,12,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource LogPaper}" BorderBrush="{DynamicResource LogEdge}" BorderThickness="1" Padding="{DynamicResource LogPadding}" CornerRadius="4">
+      <StackPanel x:Name="Status" Background="Transparent" AutomationProperties.Name="近期操作"/>
+    </Border>
     <StackPanel Grid.Column="2" x:Name="Actions" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
   </Grid>
 </Grid>
