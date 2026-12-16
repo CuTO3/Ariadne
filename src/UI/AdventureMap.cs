@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Collections.Generic;
 
-internal sealed class AdventureMap:Window {
+internal sealed partial class AdventureMap:Window {
     readonly AdventureBook book;
     readonly bool route;
     readonly ComboBox zones=new ComboBox{MaxDropDownHeight=320};
@@ -25,6 +25,7 @@ internal sealed class AdventureMap:Window {
     ImageSource artwork;
     int revision;
     async void ChangeRegion(){
+        if(Delta){CenterSheet(zones.SelectedIndex);return;}
         int ticket=++revision;
         scale=1;artwork=null;Draw();
         view.ScrollToHorizontalOffset(0);view.ScrollToVerticalOffset(0);
@@ -44,7 +45,7 @@ internal sealed class AdventureMap:Window {
     public AdventureMap(Window owner,AdventureBook source,string heading,ExploreRow target){
         book=source;Owner=owner;Icon=owner.Icon;
         route=book.Preset=="undertale"||book.Preset=="deltarune";
-        string title=route?"分区地图":"房间与收集";
+        string title=Delta?"第 "+book.Chapter+" 章 · 地图":route?"分区地图":"房间与收集";
         Title=heading+" · "+title;
         MapChrome.Install(this);FontSize=15;Width=1100;Height=720;MinWidth=720;MinHeight=470;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
@@ -59,13 +60,19 @@ internal sealed class AdventureMap:Window {
         label.SetResourceReference(TextBlock.ForegroundProperty,"MapTitle");top.Children.Add(label);
         if(route)regions=TaleAtlas.Regions(book);
         zones.ItemsSource=regions.Concat(source.Rooms.Select(x=>x.Zone).Concat(book.Rows.Select(x=>x.Zone)).Where(x=>x!=null)).Distinct().ToArray();
+        if(Delta){
+            sheets=Plan(book.Chapter);
+            zones.ItemsSource=new[]{Overview}.Concat(regions).ToArray();
+            Closed+=(s,e)=>closed=true;
+            view.ScrollChanged+=(s,e)=>FocusDetail();
+        }
         top.Children.Add(zones);
         top.Children.Add(new TextBlock{Text="搜索点位",Margin=new Thickness(0,12,0,0)});
         top.Children.Add(search);top.Children.Add(status);
         var controls=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,8,0,0)};
         controls.Children.Add(AppWindow.Button("−",false,()=>Zoom(.8)));
         controls.Children.Add(AppWindow.Button("+",false,()=>Zoom(1.25)));
-        controls.Children.Add(AppWindow.Button("全图",false,()=>{scale=1;Draw();}));
+        controls.Children.Add(AppWindow.Button("全图",false,()=>{if(Delta)Jump(-1);else{scale=1;Draw();}}));
         top.Children.Add(controls);
         DockPanel.SetDock(info,Dock.Bottom);side.Children.Add(info);
         ScrollViewer.SetHorizontalScrollBarVisibility(list,ScrollBarVisibility.Disabled);
@@ -87,7 +94,8 @@ internal sealed class AdventureMap:Window {
         };
         canvas.MouseLeftButtonUp+=(s,e)=>canvas.ReleaseMouseCapture();
         Loaded+=(s,e)=>{
-            zones.SelectedItem=route?(target==null?regions[0]:TaleAtlas.Region(target)??target.Zone):book.Rows.Where(HasPoint).Select(x=>x.Zone).FirstOrDefault();
+            if(Delta)LoadChapter();
+            zones.SelectedItem=Delta?Overview:route?(target==null?regions[0]:TaleAtlas.Region(target)??target.Zone):book.Rows.Where(HasPoint).Select(x=>x.Zone).FirstOrDefault();
             if(zones.SelectedIndex<0)zones.SelectedIndex=0;
             Locate(target);
         };
@@ -101,7 +109,9 @@ internal sealed class AdventureMap:Window {
     }
     internal void Locate(ExploreRow target){
         if(target==null)return;
-        zones.SelectedItem=route?TaleAtlas.Region(target)??target.Zone:target.Zone;search.Clear();status.SelectedIndex=0;layers.Select(0);
+        if(Delta)Jump(Array.IndexOf(regions,TaleAtlas.Region(target)));
+        else zones.SelectedItem=route?TaleAtlas.Region(target)??target.Zone:target.Zone;
+        search.Clear();status.SelectedIndex=0;layers.Select(0);
         var entry=list.Items.Cast<ListBoxItem>().FirstOrDefault(i=>i.Tag==target);
         if(entry!=null){list.SelectedItem=entry;list.ScrollIntoView(entry);}
     }
@@ -110,6 +120,11 @@ internal sealed class AdventureMap:Window {
         if(entry==null)return;
         var row=(ExploreRow)entry.Tag;
         info.Text=row.ShortName+"\n"+row.Area;
+        if(Delta){
+            int n=Array.IndexOf(regions,TaleAtlas.Region(row));
+            if(zones.SelectedIndex!=n+1)Jump(n);
+            return;
+        }
         if(regions.Contains(zones.SelectedItem as string))return;
         foreach(var pair in markers){
             bool active=pair.Key==row;
@@ -151,8 +166,15 @@ internal sealed class AdventureMap:Window {
         string area=zones.SelectedItem as string;
         if(area==null||view.ActualWidth<100||view.ActualHeight<100)return;
         canvas.Width=view.ActualWidth*scale;canvas.Height=view.ActualHeight*scale;
-        canvas.Children.Clear();list.Items.Clear();markers.Clear();
-        bool atlas=regions.Contains(area);
+        canvas.Children.Clear();markers.Clear();
+        if(Delta){
+            DrawChapter();
+            string key=layers.Mask+"|"+status.SelectedIndex+"|"+search.Text;
+            if(lastFilter==key)return;
+            lastFilter=key;
+        }
+        list.Items.Clear();
+        bool atlas=Delta||regions.Contains(area);
         if(atlas&&artwork!=null){
             var picture=new Image{Source=artwork,Width=canvas.Width,Height=canvas.Height,Stretch=Stretch.Uniform};
             RenderOptions.SetBitmapScalingMode(picture,BitmapScalingMode.NearestNeighbor);
@@ -160,7 +182,7 @@ internal sealed class AdventureMap:Window {
         }
         var rooms=book.Rooms.Where(r=>r.Zone==area).ToArray();
         Point? prev=null;
-        if(route)foreach(var r in rooms){
+        if(route&&!Delta)foreach(var r in rooms){
             double w=r.W*W,h=r.H*H,x=Pad+r.X*W,y=Pad+r.Y*H;
             var middle=new Point(x+w/2,y+h/2);
             if(prev.HasValue)Put(new Line{X1=prev.Value.X,Y1=prev.Value.Y,X2=middle.X,Y2=middle.Y,Stroke=Brushes.Wheat,StrokeDashArray=new DoubleCollection{4,4}},0,0);
@@ -173,12 +195,24 @@ internal sealed class AdventureMap:Window {
             if(w>40&&h>30)cell.Child=new TextBlock{Text=r.Name,TextAlignment=TextAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,Margin=new Thickness(3,5,3,0),FontSize=13,Foreground=Brushes.LightBlue};
             Put(cell,Pad+r.X*W,Pad+r.Y*H);
         }
-        foreach(var r in book.Rows.Where(r=>HasPoint(r)&&(atlas?TaleAtlas.Region(r)==area:r.Zone==area))){
+        foreach(var r in book.Rows.Where(r=>HasPoint(r)&&(Delta|| (atlas?TaleAtlas.Region(r)==area:r.Zone==area)))){
             int layer=Array.IndexOf(groups,r.Group)+1;
             int filter=status.SelectedIndex;
             if(!layers.Includes(layer)||filter==1&&r.Done!=false||filter==2&&r.Done!=true||filter==3&&r.Done!=null||
                 (r.Name+" "+r.Area).IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
             var entry=new ListBoxItem{Content=new TextBlock{Text=(r.Progress??r.Mark)+" "+r.ShortName,TextTrimming=TextTrimming.CharacterEllipsis,FontWeight=FontWeights.Normal},ToolTip=r.Area,Tag=r};list.Items.Add(entry);
+            if(Delta){
+                var card=new DockPanel{LastChildFill=true,Margin=new Thickness(0,3,0,3)};
+                if(r.Icon!=null)card.Children.Add(Sprite(r.Icon,23));
+                var line=new StackPanel();
+                var name=new TextBlock{Text=r.Name,TextTrimming=TextTrimming.CharacterEllipsis};
+                name.SetResourceReference(TextBlock.ForegroundProperty,r.Done==true?"Theme104C97":"Theme1D1D1F");
+                line.Children.Add(name);
+                var hint=new TextBlock{Text=(r.Done==true?"✓ ":"○ ")+(TaleAtlas.Region(r)??r.Area.Split('·')[0]+" · 待定位"),FontSize=13};
+                hint.SetResourceReference(TextBlock.ForegroundProperty,"Theme58677A");line.Children.Add(hint);
+                card.Children.Add(line);entry.Content=card;
+                entry.PreviewMouseLeftButtonDown+=(s,e)=>{if(entry.IsSelected)Jump(Array.IndexOf(regions,TaleAtlas.Region(r)));};
+            }
             if(atlas)continue;
             double size=route?28:Math.Min(28,13+scale*2);
             var pin=new Border{Width=size,Height=size,Background=MapLayers.ColorFor(layer),CornerRadius=new CornerRadius(size/2),
@@ -186,6 +220,10 @@ internal sealed class AdventureMap:Window {
                 Child=new Viewbox{Child=new TextBlock{Text=r.Done==true?"✓":r.Glyph??"·",FontFamily=new FontFamily("Segoe UI Emoji, Segoe UI Symbol"),Foreground=Brushes.Black}}};
             pin.MouseLeftButtonDown+=(s,e)=>{e.Handled=true;list.SelectedItem=entry;list.ScrollIntoView(entry);};
             Put(pin,Pad+r.X*W-size/2,Pad+r.Y*H-size/2);markers[r]=pin;
+        }
+        if(Delta){
+            info.Text="收集 "+list.Items.Count+" 项 · 虚线示意路线\n双击分区放大，拖动浏览全章。";
+            return;
         }
         if(atlas){
             if(artwork!=null)info.Text=book.Preset+".wiki · "+list.Items.Count+" 个关联条目\n按区域关联，精确位置未标注。";
