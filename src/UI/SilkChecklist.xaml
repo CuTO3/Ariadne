@@ -25,7 +25,12 @@
     </Style>
     <DataTemplate x:Key="AdventureItem">
       <StackPanel VerticalAlignment="Center">
-        <TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="23" Height="29" TextAlignment="Center" Foreground="{DynamicResource JournalAccent}"/>
+        <Grid Height="31">
+          <Image Source="{Binding Icon}" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="1"/>
+          <TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="23" TextAlignment="Center" Foreground="{DynamicResource JournalAccent}">
+            <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+          </TextBlock>
+        </Grid>
         <TextBlock Text="{Binding TileLabel}" FontSize="13" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="3,0"/>
         <Viewbox Height="17" StretchDirection="DownOnly"><TextBlock Text="{Binding Badge}" FontSize="14" Style="{StaticResource ProgressInk}"/></Viewbox>
       </StackPanel>

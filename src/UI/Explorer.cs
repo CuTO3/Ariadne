@@ -31,7 +31,7 @@ internal sealed class ExploreRow {
     public bool Branch {get{return false;}}
     public object Children {get{return null;}}
     public ImageSource Ring {get{return null;}}
-    public ImageSource Icon {get{return null;}}
+    public ImageSource Icon {get;set;}
     public ExploreRow(string group,string name,string detail,bool? done=null,string extra=""){
         Glyph=group.Contains("击杀")||group.Contains("敌人")?"☠":group.Contains("法")?"✧":group.Contains("天赋")?"✦":group.Contains("牌")?"♠":"◆";
         Group=group;Name=name;Area=detail;Done=done;Extra=extra;
@@ -174,6 +174,7 @@ internal sealed class Explorer:Window {
             Func<string,AdventureBook> parse=path=>AdventureBook.Read(game,path,key);
             var data=await Task.Run(()=>choice.Path==null?parse(choice.Root):SnapshotData.Read(choice.Path,root=>parse(System.IO.Path.Combine(root,"data"))));
             if(id!=request)return;
+            if(game.Preset=="deltarune")DeltaIcons.Bind(data);
             rows.AddRange(data.Rows);
             chapter.ItemsSource=data.Choices;chapter.SelectedItem=data.Selected;
             chapter.Visibility=data.Choices.Length>1?Visibility.Visible:Visibility.Collapsed;
