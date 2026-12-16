@@ -55,14 +55,60 @@ def extract(path):
     dest = Path(__file__).resolve().parents[1]/'var/cache/Tale/Icons'
     dest.mkdir(parents=True,exist_ok=True)
     wanted = {'equipchar','dmenu_items','dmenu_equip','treasurebox','savepoint','egg','heart','itemBag','shopicon'}
+    monsters = {
+        'diamondm_idle': 'Rudinn',
+        'heartenemy_overworld': 'Hathy',
+        'ponman_idle': 'Ponman',
+        'rabbick_enemy': 'Rabbick',
+        'blockguy_spared': 'Bloxer',
+        'jigsawry_idle': 'Jigsawry',
+        'diamond_knight_overworld': 'Rudinn_Ranger',
+        'hathyx_idle': 'Head_Hathy',
+        'omawaroid_idle': 'Ambyu-Lance',
+        'poppup_idle': 'Poppup',
+        'tasque_idle': 'Tasque',
+        'werewire_idle': 'Werewire',
+        'maus_idle': 'Maus',
+        'virovirokun_idle': 'Virovirokun',
+        'npc_swatchling_down': 'Swatchling',
+        'werewerewire_idle': 'Werewerewire',
+        'npc_tasquemanager': 'Tasque_Manager',
+        'mauswheel_idle': 'Mauswheel',
+        'shadowman_idle_a': 'Shadowguy',
+        'shutta_idle': 'Shuttah',
+        'npc_zapper': 'Zapper',
+        'ribbick_Idle': 'Ribbick',
+        'watercooler': 'Watercooler',
+        'pippins_idle': 'Pippins',
+        'elnina_idle': 'Elnina',
+        'lanino_idle': 'Lanino',
+        'npc_guei': 'Guei',
+        'incense_spared': 'Balthizard',
+        'bibliox_spare': 'Bibliox',
+        'holywater_idle': 'Mizzle',
+        'npc_wicabel': 'Wicabel',
+        'npc_halo_bat': 'Winglade',
+        'npc_organik': 'Organikk',
+        'mizzle_idle_large': 'Miss_Mizzle',
+        'enemy_floradin': 'Floradinn',
+        'leafling_serious_idle': 'Leafling',
+        'scarecrow_ow': 'Shi',
+        'shinobeetle_spare_alone': 'Shinobeetle',
+        'kakaw_idle': 'Kawkaw',
+        'scissordancer_idle': 'Sheary',
+        'netskie_recruit': 'Netskie',
+        'terracotta_walk_right': 'Terakota',
+    }
     pages = {}
     for j in range(u(chunks[b'SPRT'])):
         rec = u(chunks[b'SPRT']+4+j*4)
         start = u(rec)
         name = data[start:data.index(0,start)].decode().removeprefix('spr_')
-        if name not in wanted:
+        if name not in wanted and name not in monsters:
             continue
-        for frame in range(min(40,u(rec+84))):
+        limit = 1 if name in monsters else 40
+        name = monsters.get(name,name)
+        for frame in range(min(limit,u(rec+84))):
             ptr = u(rec+88+frame*4)
             x,y,w,h,*_,page = struct.unpack_from('<11H',data,ptr)
             pages.setdefault(page,[]).append((name,frame,x,y,w,h))

@@ -26,19 +26,20 @@ internal static class TaleBook {
         bool legacy=!ut&&file.Name[6]=='1'&&a.Length>=10318&&a.Length<=10328;
         if(ut?a.Length!=549:(!legacy&&(a.Length<3055||a.Length>3065)))
             throw new InvalidDataException(file.Name+" 长度异常或版本未支持");
-        Func<int,int> n=i=>{
+        Func<int,double> number=i=>{
             double v;
             if(!Double.TryParse(a[i],NumberStyles.Float,CultureInfo.InvariantCulture,out v)||Double.IsNaN(v)||v>Int32.MaxValue||v<Int32.MinValue)
                 throw new InvalidDataException(file.Name+" 第 "+(i+1)+" 行无效");
-            return (int)v;
+            return v;
         };
+        Func<int,int> n=i=>(int)number(i);
         int room=n(a.Length-2),seconds=n(a.Length-1)/30;
         book.Field("存档",keys[Array.IndexOf(files,file)],ut||game.Number==0);
         book.Field(ut?"玩家":"创造者",a[0].Trim());
         if(!ut)book.Field("容器",a[1].Trim(),false);
         book.Field("游玩",String.Format("{0}:{1:00}:{2:00}",seconds/3600,seconds/60%60,seconds%60));
         if(ut)Undertale(book,n,room);
-        else Delta(book,n,file.Name[6]-'0',legacy,room);
+        else Delta(book,n,number,file.Name[6]-'0',legacy,room);
         book.Field("剧情值",a[ut?542:a.Length-3].Trim(),false);
         book.Field("存档文件",file.Name,false);
     }
@@ -57,15 +58,15 @@ internal static class TaleBook {
                 if(parts.Length>3)count=Math.Max(0,value-threshold+1)+" / "+parts[3];
                 int col=(j-1)%3,row=(j-1)/3;
                 int columns=Math.Min(3,items.Length-1-row*3);
-                b.Add("区域收集",parts[1],items[0]+" · "+zone,parts.Length>3?value-threshold+1>=Int32.Parse(parts[3]):value>=threshold,parts[1].Contains("宝箱")?"▣":"✦",
+                b.Add(b.Chapter>0?DeltaCategory(Int32.Parse(parts[0])):"区域收集",parts[1],items[0]+" · "+zone,parts.Length>3?value-threshold+1>=Int32.Parse(parts[3]):value>=threshold,parts[1].Contains("宝箱")?"▣":"✦",
                     zone,x+.145+(col-(columns-1)*.5)*.081,y+(items.Length<=4?.226:.155+row*.092),count);
             }
         }
     }
     static string Name(string[] names,int id){return id>0 && id<names.Length && names[id]!=null?names[id]:"#"+id;}
     static void Inventory(AdventureBook b,Func<int,int> n,string group,string[] names,int start,int step,int size,string icon){
-        foreach(var g in Enumerable.Range(0,size).Select(i=>n(start+i*step)).Where(id=>id>0).GroupBy(id=>id))
-            b.Add(group,Name(names,g.Key),group+" · ID "+g.Key,null,icon,progress:g.Count().ToString());
+        foreach(var g in Enumerable.Range(0,size).Select(i=>n(start+i*step)).Where(id=>id>0&&(b.Chapter==0||id!=999)).GroupBy(id=>id))
+            b.Add(b.Chapter>0&&(group=="背包"||group=="仓库")?"物品":group,Name(names,g.Key),(b.Chapter>0&&group!="仓库"?"背包":group)+" · ID "+g.Key,null,icon,progress:g.Count().ToString());
     }
     static void Undertale(AdventureBook b,Func<int,int> n,int room){
         string[] names="空|怪物糖果|Croquet Roll|树枝|绷带|Rock Candy|Pumpkin Rings|蜘蛛甜甜圈|Stoic Onion|Ghost Fruit|蜘蛛果汁|奶油糖肉桂派|褪色缎带|玩具刀|坚韧手套|男子汉头巾|雪人块|好棒冰|Puppydough Icecream|双棒冰|单棒冰|肉桂面包|提米薄片|被遗弃的蛋派|旧芭蕾裙|芭蕾舞鞋|积分卡|烦人的狗|狗狗沙拉|狗狗残渣 1|狗狗残渣 2|狗狗残渣 3|狗狗残渣 4|狗狗残渣 5|狗狗残渣 6|太空食物|方便面|螃蟹苹果|热狗…？|热猫|华丽汉堡|海茶|星星芭菲|传说英雄|模糊眼镜|破损的笔记本|污渍围裙|焦黑平底锅|牛仔帽|空枪|心形挂坠|磨损的匕首|真刀|挂坠|糟糕的回忆|梦想|安黛因的信|安黛因的信 EX|薯片|垃圾食品|神秘钥匙|脸排|热狗面团|蜗牛派|提米盔甲".Split('|');
@@ -106,7 +107,49 @@ internal static class TaleBook {
         Inventory(b,n,"次元箱 A",names,330,1,10,"▣");
         Inventory(b,n,"次元箱 B",names,342,1,10,"▣");
     }
-    static void Delta(AdventureBook b,Func<int,int> n,int chapter,bool legacy,int room){
+    static string DeltaCategory(int flag){
+        switch(flag){
+            case 115:case 116:case 117:return "关键物品";
+            case 108:case 119:case 129:case 130:case 1062:return "武器";
+            case 104:case 105:case 109:case 118:case 120:case 134:case 141:
+            case 1067:case 1177:case 1181:case 1826:case 1831:case 1833:return "防具";
+            case 1040:case 1042:case 1043:case 1227:return "照片";
+            case 1620:case 1621:return "线索";
+            case 1907:return "暗影水晶";
+            case 112:case 142:case 1004:case 1028:case 1030:case 126:case 127:case 131:return "宝箱与奖励";
+            default:return flag>=1500&&flag<1600||flag==1610?"宝箱与奖励":"物品";
+        }
+    }
+    // Recruit ID, name, required spares. Zero denotes a story flag.
+    static readonly string[] recruits={
+        "5:Rudinn:0|6:Hathy:0|11:Ponman:0|13:Rabbick:0|14:Bloxer:0|15:Jigsawry:0|22:Rudinn Ranger:0|23:Head Hathy:0",
+        "30:Ambyu-Lance:4|31:Poppup:3|32:Tasque:5|33:Werewire:6|34:Maus:3|35:Virovirokun:4|36:Swatchling:5|40:Werewerewire:1|42:Tasque Manager:1|44:Mauswheel:1",
+        "54:Shadowguy:25|55:Shuttah:2|56:Zapper:2|57:Ribbick:3|58:Watercooler:1|59:Pippins:5|60:Elnina:0|61:Lanino:0",
+        "62:Guei:3|63:Balthizard:5|64:Bibliox:3|65:Mizzle:2|66:Wicabel:2|67:Winglade:2|68:Organikk:3|69:Miss Mizzle:1",
+        "70:Floradinn:2|71:Leafling:2|72:Shi:4|73:Shinobeetle:3|74:Kawkaw:2|75:Sheary:2|76:Netskie:1|77:Terakota:1"
+    };
+    static void Monsters(AdventureBook b,Func<int,double> flag){
+        if(b.Chapter==1){
+            // Chapter 1 tracks encounters. Recruitment begins in Chapter 2.
+            foreach(var pair in new[]{"500:Rudinn","501:Hathy","502:Ponman","505:Rabbick","506:Bloxer","507:Rudinn Ranger","508:Head Hathy"}){
+                var p=pair.Split(':');int id=Int32.Parse(p[0]);
+                int value=(int)flag(id);
+                bool count=id==500||id==502;
+                b.Add("怪物",p[1],count?"第 1 章 · 战斗次数":"第 1 章 · 遭遇记录",value>0,"♠",progress:count?value.ToString():null);
+            }
+            return;
+        }
+        for(int i=0;i<b.Chapter;i++)foreach(string record in recruits[i].Split('|')){
+            var p=record.Split(':');
+            int goal=Int32.Parse(p[2]);
+            double value=flag(600+Int32.Parse(p[0]));
+            bool done=value>=1;
+            string state=value<0?"已失去":done?"已招募":value>0?"招募中":"未招募";
+            string progress=goal>0&&value>=0?(int)Math.Round(Math.Min(1,value)*goal)+" / "+goal:null;
+            b.Add("怪物",p[1],"第 "+(i+1)+" 章 · "+state,done,"♠",progress:progress);
+        }
+    }
+    static void Delta(AdventureBook b,Func<int,int> n,Func<int,double> number,int chapter,bool legacy,int room){
         b.Chapter=chapter;
         // V1 has four 54-value character blocks followed by three bullet settings.
         // V2 has five 62-value character blocks and the same three settings.
@@ -132,6 +175,7 @@ internal static class TaleBook {
             default:location="";break;
         }
         b.Field("房间",(location.Length>0?location+" ":"")+"#"+room);
+        Monsters(b,i=>number(offset+i));
         string zone="第 "+chapter+" 章 · 区域示意";
         switch(chapter){
             case 1:
@@ -158,7 +202,7 @@ internal static class TaleBook {
         int[] eggs={911,918,930,931,941};
         for(int i=0;i<chapter;i++){
             if(chapter>1)b.Add("隐藏收集","第 "+(i+1)+" 章 · 蛋","本存档记录",flag(eggs[i])>0,"○");
-            if(chapter>=4)b.Add("暗影水晶","第 "+(i+1)+" 章","本存档记录",flag(i==4?1907:1646+i)>0,"♦");
+            if(chapter>=4&&i<4)b.Add("暗影水晶","第 "+(i+1)+" 章","本存档记录",flag(1646+i)>0,"♦");
         }
         for(int j=7;j<=9;j++){
             int id=n(j);
@@ -172,6 +216,15 @@ internal static class TaleBook {
         string[] food="空|黑暗糖果|复活薄荷|光亮碎片|手册|破碎蛋糕|顶级蛋糕|旋转蛋糕|黑暗汉堡|Lancer 饼干|巨型沙拉|梅花三明治|红心甜甜圈|钻石巧克力|最爱三明治|Rouxls Roux|CD 贝果|人偶|Kris 茶|Noelle 茶|Ralsei 茶|Susie 茶|双黑汉堡|光明糖果|管家果汁|意面代码|Java 饼干|Tension Bit|Tension Gem|Tension Max|复活粉尘|Revive Brite|S Poison|狗狗钞票|电视晚餐|Pipis|Flat Soda|TV Slop|豪华自助餐|Deluxe Dinner|Punch Bowl|Flavigne|绿茶|橙汁".Split('|');
         Array.Resize(ref food,71);
         "Ancient Sweet|Rhapsotea|Scarlixir|Bitter Tear|Schadenbrot|Tree Cake|S Potion|Raw Moon|Phanta|Flowery Soda|Shika Cola".Split('|').CopyTo(food,60);
+        string[] weapons="空|木剑|鬃毛斧|红围巾|Everybody Weapon|幽灵剑|勇气斧|恶魔刀|Trefoil|破布围巾|精致围巾|扭曲之剑|雪戒|荆棘指环|弹跳剑|应援围巾|机械剑|自动斧|纤维围巾|破布围巾 2|断剑|木偶围巾|冰冻指环|Saber10|毒斧|弹力围巾|黑色碎片".Split('|');
+        string[] armor="空|琥珀卡|骰子手环|粉色缎带|白缎带|铁镣铐|鼠标币|Jevilstail|银卡|双缎带|发光腕带|锁子甲|B.Shot 领结|尖刺手环|银表|Tension Bow|人偶|暗金手环|天空斗篷|尖刺镣铐|磨损领结|Dealmaker|皇家别针|暗影斗篷|磁石|Ginger Guard|蓝缎带|Tenna 领带".Split('|');
+        Array.Resize(ref weapons,55);Array.Resize(ref armor,55);
+        "木剑 2|Thatchet|蓝鞋|Aqua Knife|花围巾|破损围巾|镀金玫瑰|Mistle WP".Split('|').CopyTo(weapons,30);
+        "Jingle Blade|Scarf Mark|Justice Axe|Winglade|Absorb Ax".Split('|').CopyTo(weapons,50);
+        "Monarch Rbn|True Tie|Dog Widow|红缎带|Netskie 帽|Seth Specs|黄帽|O Glove|绿围裙".Split('|').CopyTo(armor,30);
+        "Waferguard|Mystic Band|Power Band|Princess Rbn|Gold Widow".Split('|').CopyTo(armor,50);
+        Inventory(b,n,"武器",weapons,legacy?237:355,legacy?4:2,legacy?13:48,"⚔");
+        Inventory(b,n,"防具",armor,legacy?238:356,legacy?4:2,legacy?13:48,"◇");
         Inventory(b,n,"关键物品",keys,legacy?236:330,legacy?4:2,13,"♦");
         Inventory(b,n,"背包",food,legacy?235:329,legacy?4:2,13,"▣");
         if(!legacy)Inventory(b,n,"仓库",food,451,1,72,"▣");

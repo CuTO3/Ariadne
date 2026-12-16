@@ -16,6 +16,7 @@ internal class AdventureBook {
     public Dictionary<string,string> Fields=new Dictionary<string,string>();
     public List<string> Items=new List<string>();
     public int Points;
+    public List<string> Groups=new List<string>();
     public void Field(string k,string v,bool visible=true){Fields[k]=v;}
     double l,t,r,d;
     public void Room(string area,string name,double x,double y,double width,double height){
@@ -27,6 +28,7 @@ internal class AdventureBook {
             if(x<l||x>r||y<t||y>d)throw new Exception(name);
             Points++;
         }
+        Groups.Add(group+" "+name);
         Items.Add(name+" "+done+" "+progress);
     }
 }
@@ -41,6 +43,11 @@ public static class TaleCheck {
             TaleBook.Read(g,root,b);
             if(b.Points<8||!b.Fields.ContainsKey("游玩"))throw new Exception(key);
             if(fixture){
+                if(preset=="deltarune"){
+                    if(!b.Groups.Contains("怪物 Rudinn")||!b.Groups.Contains("关键物品 蛋")||!b.Groups.Contains("物品 黑暗糖果")||
+                       !b.Groups.Contains("武器 木剑")||!b.Groups.Contains("防具 琥珀卡")||b.Items.Any(x=>x.StartsWith("#999 ")))throw new Exception("DR categories");
+                    if(key.Contains("第 2 章")&&!b.Items.Contains("Werewire False 3 / 6"))throw new Exception("Fractional recruitment");
+                }
                 if(b.Items.Any(x=>x.StartsWith("#100 ")))throw new Exception("Legacy bullet values in inventory");
                 if(b.Fields["游玩"]!="1:00:00")throw new Exception("Frames");
                 if(preset=="undertale"){
@@ -60,8 +67,8 @@ try {
         $a[-1]="1.08e+05 "
         switch($length){
             549 {$name="file0";$a[64]="2";$a[133]="1";$a[330]=$a[331]="13"}
-            10318 {$name="filech1_0";$a[232]=$a[233]="100";$a[236]="2";$a[316+104]="1"}
-            3055 {$name="filech2_1";$a[330]="2";$a[552+119]="1"}
+            10318 {$name="filech1_0";$a[232]=$a[233]="100";$a[235]=$a[237]=$a[238]="1";$a[236]="2";$a[316+104]="1"}
+            3055 {$name="filech2_1";$a[329]=$a[355]=$a[356]="1";$a[353]="999";$a[552+633]="0.5";$a[330]="2";$a[552+119]="1"}
         }
         [IO.File]::WriteAllLines((Join-Path $dir $name),$a)
     }

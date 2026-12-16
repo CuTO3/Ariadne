@@ -27,20 +27,21 @@ internal static class DeltaIcons {
     }
     static string Key(ExploreRow row){
         string n=row.Name;
+        if(row.Group=="怪物")return n.Replace(' ','_')+"-0";
         if(row.Group=="队伍"){
             int i=Array.IndexOf(new[]{"","Kris","Susie","Ralsei","Noelle"},n);
             return i>0?"equipchar-"+i:"heart-0";
         }
         if(n=="蛋"||n.EndsWith("· 蛋"))return "egg-0";
-        if(n.Contains("暗影水晶")||n.Contains("碎片"))return "dmenu_items-5";
+        if(row.Group=="暗影水晶"||n.Contains("暗影水晶")||n.Contains("碎片"))return "dmenu_items-5";
         if(n.Contains("宝箱")||n.Contains("宝藏")||n.Contains("奖励"))return "treasurebox-"+(row.Done==true?1:0);
         if(n.Contains("D$")||n.Contains("金钱"))return "itemBag-1";
-        if(n.Contains("剑")||n.Contains("围巾"))return "shopicon-0";
-        if(n.Contains("缎带")||n.Contains("手环")||n.Contains("锁子甲")||n.Contains("帽")||n.Contains("铁镣"))return "dmenu_items-4";
+        if(row.Group=="武器"||n.Contains("剑")||n.Contains("围巾"))return "shopicon-0";
+        if(row.Group=="防具"||n.Contains("缎带")||n.Contains("手环")||n.Contains("锁子甲")||n.Contains("帽")||n.Contains("铁镣"))return "dmenu_items-4";
         if(n.Contains("钥匙")||row.Group=="关键物品")return "dmenu_items-16";
         if(n.Contains("复活"))return "heart-0";
         if(n.Contains("照片")||n.Contains("线索"))return "dmenu_items-24";
-        if(row.Group=="仓库")return "treasurebox-0";
+        if(row.Area.StartsWith("仓库 ·"))return "treasurebox-0";
         return "itemBag-0";
     }
     internal static void Bind(AdventureBook book){

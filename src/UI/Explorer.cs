@@ -8,7 +8,8 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 internal sealed class ExploreRow {
-    public string Group,Extra,Zone,Progress;
+    public string Group {get;private set;}
+    public string Extra,Zone,Progress;
     public double X=-1,Y=-1;
     public string Glyph {get;set;}
     public string ShortName {get{
@@ -175,7 +176,10 @@ internal sealed class Explorer:Window {
             var data=await Task.Run(()=>choice.Path==null?parse(choice.Root):SnapshotData.Read(choice.Path,root=>parse(System.IO.Path.Combine(root,"data"))));
             if(id!=request)return;
             if(game.Preset=="deltarune")DeltaIcons.Bind(data);
-            rows.AddRange(data.Rows);
+            if(game.Preset=="deltarune"){
+                var order=new[]{"怪物","物品","关键物品","武器","防具","宝箱与奖励","照片","线索","隐藏收集","暗影水晶","队伍"}.ToList();
+                rows.AddRange(data.Rows.OrderBy(r=>order.IndexOf(r.Group)));
+            }else rows.AddRange(data.Rows);
             chapter.ItemsSource=data.Choices;chapter.SelectedItem=data.Selected;
             chapter.Visibility=data.Choices.Length>1?Visibility.Visible:Visibility.Collapsed;
             book=data;
@@ -218,7 +222,12 @@ internal sealed class Explorer:Window {
             items.ItemTemplate=grid?(DataTemplate)view.FindResource("AdventureItem"):listItem;
             items.ItemContainerStyle=grid?(Style)view.FindResource("OverviewCell"):null;
         }
-        items.ItemsSource=visible;
+        if(grid&&slot!=null&&slot.Preset=="deltarune"){
+            var grouped=new System.Windows.Data.ListCollectionView(visible);
+            grouped.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("Group"));
+            items.GroupStyle[0].Panel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(StackPanel)));
+            items.ItemsSource=grouped;
+        }else items.ItemsSource=visible;
         if(visible.Count!=0)items.ScrollIntoView(visible[0]);
         Part<TextBlock>("Empty").Visibility=visible.Count==0?Visibility.Visible:Visibility.Collapsed;
         Part<TextBlock>("Empty").Text="没有匹配的记录";
