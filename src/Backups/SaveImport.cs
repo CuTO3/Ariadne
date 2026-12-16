@@ -57,6 +57,8 @@ public static class SaveImport {
         string n=Path.GetFileName(path);
         string parent=Path.GetFileName(Path.GetDirectoryName(path));
         switch(slot.Preset){
+            case "deltarune":
+                return Slots.DeltaFiles(slot.Number).FirstOrDefault(key=>key.Equals(n,StringComparison.OrdinalIgnoreCase));
             case "silksong":
                 if(Regex.IsMatch(n,@"^user"+slot.Number+@"(?:_[0-9.]+)?\.dat(?:\.bak\d*)?$",RegexOptions.IgnoreCase))return n;
                 if(parent=="Restore_Points"+slot.Number && n.EndsWith(".dat"))return Path.Combine(parent,n);

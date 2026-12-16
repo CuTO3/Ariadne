@@ -43,6 +43,19 @@ internal static class MapChrome {
             var window=(Window)d;
             if(window.IsLoaded)window.Dispatcher.BeginInvoke(new Action(()=>{if(window.IsLoaded)Apply(window);}));
         }));
+    internal static void StylePicker(ComboBox box){
+        using(var stream=typeof(MapChrome).Assembly.GetManifestResourceStream("MapChrome")){
+            var styles=(ResourceDictionary)XamlReader.Load(stream);
+            box.Resources.MergedDictionaries.Add(styles);
+            box.Style=(Style)styles[typeof(ComboBox)];
+            box.ItemContainerStyle=(Style)styles[typeof(ComboBoxItem)];
+        }
+        box.Resources["MapFrame"]=new Thickness(1);
+        box.Resources["MapSmall"]=new CornerRadius(4);
+        box.Resources["MapCorners"]=new CornerRadius(6);
+        box.Resources["MapEdge"]=box.FindResource("ThemeDEE3EA");
+        box.Resources["MapFocus"]=box.FindResource("Theme104C97");
+    }
     static void Apply(Window w){
         var p=MapProfile.For(Appearance.Theme);
         var res=w.Resources;

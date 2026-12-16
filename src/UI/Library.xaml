@@ -149,10 +149,10 @@
   <Border Grid.Column="1" Width="1" Margin="0,26,0,12" Visibility="{DynamicResource NightOnly}" Background="#44FFFFFF"/>
   <Border Grid.Column="3" Width="1" Margin="0,26,0,12" Visibility="{DynamicResource NightOnly}" Background="#44FFFFFF"/>
   <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="12,16">
-    <DockPanel><StackPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="当前存档" FontSize="19" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="SlotCount"/><TextBlock Text=" 已使用"/></StackPanel></StackPanel>
+    <DockPanel><StackPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="当前存档" FontSize="19" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="SlotCount"/><TextBlock Text=" 已使用"/></StackPanel><ComboBox x:Name="DeltaChapter" Visibility="Collapsed" Margin="0,7,0,0" AutomationProperties.Name="切换章节"/></StackPanel>
 
       <ListBox Background="Transparent" x:Name="Slots" BorderThickness="0" AutomationProperties.Name="当前存档槽位" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding SlotName}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding SlotState}" FontSize="14" Foreground="{DynamicResource Theme58677A}"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+        <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding SlotCaption}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding SlotState}" FontSize="14" Foreground="{DynamicResource Theme58677A}"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
   </Border>

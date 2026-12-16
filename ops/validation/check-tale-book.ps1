@@ -4,8 +4,12 @@ $parser = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../../src/Pa
 $refs = @{}
 if ($PSVersionTable.PSEdition -eq "Desktop") { $refs.ReferencedAssemblies = @("System.dll","System.Core.dll") }
 Add-Type @refs -TypeDefinition ($parser + @"
-internal class Game { public string Preset; }
+internal class Game { public string Preset;public int Number=0; }
+internal static class Slots {
+    internal static string[] DeltaFiles(int number){throw new InvalidOperationException();}
+}
 internal class AdventureBook {
+    public int Chapter;
     public string[] Choices;
     public string Pick;
     public string Choose(string[] keys){ Choices=keys;return Pick??keys[0]; }
@@ -37,10 +41,11 @@ public static class TaleCheck {
             TaleBook.Read(g,root,b);
             if(b.Points<8||!b.Fields.ContainsKey("游玩"))throw new Exception(key);
             if(fixture){
+                if(b.Items.Any(x=>x.StartsWith("#100 ")))throw new Exception("Legacy bullet values in inventory");
                 if(b.Fields["游玩"]!="1:00:00")throw new Exception("Frames");
                 if(preset=="undertale"){
-                    if(!b.Items.Contains("派 False ")||!b.Items.Contains("怪物糖果 True 2 / 4")||!b.Items.Contains("玩具刀  2"))throw new Exception("UT");
-                }else if(!b.Items.Contains("蛋  1")||!b.Items.Contains(key.Contains("filech1")?"白缎带 True ":"纤维围巾 True "))throw new Exception(key);
+                    if(!b.Items.Contains("派 False ")||!b.Items.Contains("怪物糖果 False 2 / 4")||!b.Items.Contains("玩具刀  2"))throw new Exception("UT");
+                }else if(!b.Items.Contains("蛋  1")||!b.Items.Contains(key.Contains("第 1 章")?"白缎带 True ":"纤维围巾 True "))throw new Exception(key);
             }
         }
         return first.Choices.Length;
@@ -55,7 +60,7 @@ try {
         $a[-1]="1.08e+05 "
         switch($length){
             549 {$name="file0";$a[64]="2";$a[133]="1";$a[330]=$a[331]="13"}
-            10318 {$name="filech1_0";$a[233]="2";$a[315+104]="1"}
+            10318 {$name="filech1_0";$a[232]=$a[233]="100";$a[236]="2";$a[316+104]="1"}
             3055 {$name="filech2_1";$a[330]="2";$a[552+119]="1"}
         }
         [IO.File]::WriteAllLines((Join-Path $dir $name),$a)

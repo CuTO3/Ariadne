@@ -99,11 +99,18 @@ internal sealed class Explorer:Window {
         var bar=Part<WrapPanel>("Scopes");
         map=AppWindow.Button("世界地图",false,()=>OpenMap(null));
         if(selected.Preset=="noita"||AdventureBook.Supports(selected))bar.Children.Add(map);
-        chapter.ToolTip="选择查看的存档，备份与恢复覆盖整个游戏存档目录";
+        chapter.ToolTip=selected.Preset=="deltarune"?"查看本槽位的玩家档或通关档":"选择查看的存档，备份与恢复覆盖整个游戏存档目录";
+        MapChrome.StylePicker(chapter);
         bar.Children.Add(chapter);
         chapter.SelectionChanged+=(s,e)=>{if(book!=null&&chapter.SelectedItem!=null&&(string)chapter.SelectedItem!=book.Selected)LoadVersion();};
         bar.Children.Add(AppWindow.Button("刷新",false,LoadVersion));
-        profiles.ItemsSource=slots.Select((g,i)=>new {Game=g,ChecklistSlot=g.Preset=="celeste"?g.SlotName.Split('.')[0]:(i+1).ToString(),SlotName=g.SlotName??g.Name}).ToList();
+        if(selected.Preset=="deltarune"){
+            var factory=new FrameworkElementFactory(typeof(System.Windows.Controls.Primitives.UniformGrid));
+            factory.SetValue(System.Windows.Controls.Primitives.UniformGrid.ColumnsProperty,3);
+            profiles.ItemsPanel=new ItemsPanelTemplate(factory);
+            profiles.MaxHeight=196;
+        }
+        profiles.ItemsSource=slots.Select((g,i)=>new {Game=g,ChecklistSlot=g.Preset=="deltarune"?(g.Number==0?"旧档":((g.Number-1)%3+1).ToString()):g.Preset=="celeste"?g.SlotName.Split('.')[0]:(i+1).ToString(),SlotName=g.SlotName??g.Name}).ToList();
         profiles.SelectionChanged+=(s,e)=>{
             slot=profiles.SelectedIndex<0?null:slots[profiles.SelectedIndex];
             if(slot==null)return;
@@ -175,10 +182,10 @@ internal sealed class Explorer:Window {
                 map.IsEnabled=book.Rooms.Count>0||rows.Any(x=>x.Zone!=null);
                 map.ToolTip=map.IsEnabled?"查看此版本的收集地图":"未找到可定位的地图数据";
                 ToolTipService.SetShowOnDisabled(map,true);
-                if(book.Selected!=null)Part<TextBlock>("VersionTitle").Text+=" · "+book.Selected;
+                if(book.Selected!=null)Part<TextBlock>("VersionTitle").Text+=" · "+(game.Preset=="deltarune"&&game.Number>0?book.Selected.Split('·').Last().Trim():book.Selected);
             }
             Part<TextBlock>("Total").Text=rows.Count+" 项";
-            Part<TextBlock>("Hint").Text=map.IsEnabled&&AdventureBook.Supports(game)?"双击带位置的条目查看地图。"+(game.Preset=="celeste"?"":"备份与恢复覆盖整个存档目录。"):"双击图标进入分类，选择条目查看补充信息。";
+            Part<TextBlock>("Hint").Text=map.IsEnabled&&AdventureBook.Supports(game)?"双击带位置的条目查看地图。"+(game.Preset=="celeste"?"":game.Preset=="deltarune"&&game.Number>0?"仅备份本槽位的玩家档与通关档。":"备份与恢复覆盖整个存档目录。"):"双击图标进入分类，选择条目查看补充信息。";
             var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
             if(groups.Count>0)groups.Insert(0,new Shelf{Name="全部项目",CountLabel=rows.Count.ToString()});
             categories.ItemsSource=groups;

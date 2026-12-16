@@ -12,6 +12,7 @@ internal sealed class AdventureBook {
     internal readonly List<ProgressInfo.Detail> Fields=new List<ProgressInfo.Detail>();
     internal readonly List<Chamber> Rooms=new List<Chamber>();
     internal string Preset;
+    internal int Chapter;
     internal void Terrain(string area,string roomName,string tiles){
         var chamber=Rooms.LastOrDefault(r=>r.Zone==area&&r.Name==roomName);
         if(chamber!=null)chamber.Tiles=tiles;

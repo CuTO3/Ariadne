@@ -36,6 +36,10 @@ public partial class AppWindow {
             Top=Math.Max(area.Top,Math.Min(area.Bottom-Height,state.Top));
             if(state.Maximized)WindowState=WindowState.Maximized;
         }
+        if(LibraryGame!=null&&LibraryGame.Preset=="deltarune"){
+            int i=Slots.Read(LibraryGame).FindIndex(g=>g.Vault==state.Slot);
+            if(i>=0)deltaChapter.SelectedIndex=i/3;
+        }
         var slot=slotList.Items.Cast<Game>().FirstOrDefault(x=>x.Vault==state.Slot);
         if(slot!=null){
             slotList.SelectedItem=slot;recoveryMode=state.Recovery;Refresh();

@@ -31,6 +31,8 @@ public partial class AppWindow : Window {
     }
     static TextBlock Heading(string s,int size){return new TextBlock{Text=s,FontSize=size,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,12,0,9)};}
     ListBox slotList;
+    ComboBox deltaChapter;
+    bool changingChapter;
     Game LibraryGame {get{return library.SelectedItem as Game;}}
     Game Current {get{return slotList.SelectedItem as Game;}}
     void Scan(bool preserve){
@@ -41,6 +43,21 @@ public partial class AppWindow : Window {
             var slots=LibraryGame==null?new List<Game>():Slots.Read(LibraryGame);
 
             if(LibraryGame!=null&&LibraryGame.Preset=="silksong"&&slots.Count==0)Log("检测到多个账号，请登录 Steam 后刷新");
+            bool dr=LibraryGame!=null&&LibraryGame.Preset=="deltarune";
+            deltaChapter.Visibility=dr?Visibility.Visible:Visibility.Collapsed;
+            if(dr){
+                int chapter=deltaChapter.SelectedIndex;
+                if(chapter<0||chapter==5&&slots.Count==15){
+                    var latest=slots.LastOrDefault(s=>s.Live);
+                    chapter=latest==null?0:(latest.Number-1)/3;
+                }
+                changingChapter=true;
+                try{
+                    deltaChapter.ItemsSource=new[]{"第 1 章","第 2 章","第 3 章","第 4 章","第 5 章","旧版整目录"}.Take(slots.Count>15?6:5).ToArray();
+                    deltaChapter.SelectedIndex=chapter;
+                }finally{changingChapter=false;}
+                slots=slots.Skip(chapter*3).Take(3).ToList();
+            }
             slotList.ItemsSource=slots;
             slotList.SelectedItem=previous==null?null:slots.FirstOrDefault(x=>x.Vault==previous.Vault);
             if(Current==null&&LibraryGame!=null)slotList.SelectedItem=slots.FirstOrDefault(x=>x.Live)??slots.FirstOrDefault();
@@ -97,6 +114,9 @@ public partial class AppWindow : Window {
         source=(TextBlock)body.FindName("Source");InitLog();
         count=(TextBlock)body.FindName("Count");empty=(TextBlock)body.FindName("Empty");
         slotList=(ListBox)body.FindName("Slots");
+        deltaChapter=(ComboBox)body.FindName("DeltaChapter");
+        MapChrome.StylePicker(deltaChapter);
+        deltaChapter.SelectionChanged+=(s,e)=>{if(!changingChapter&&deltaChapter.SelectedIndex>=0)Scan(false);};
         slotList.SelectionChanged+=(s,e)=>{
             if(IsLoaded&&Current!=null&&slotList.IsKeyboardFocusWithin){
                 Transitions.Before(this);Log(Current.Name+" · 已切换槽位");
@@ -508,6 +528,7 @@ public partial class AppWindow : Window {
         if(entry==null||g==null)return;
         string message="将 "+g.Name+" 恢复到 "+entry.Date+" "+entry.Time+"（"+entry.Kind+"）。"+(entry.Note.Length==0?"":"\n备注："+entry.Note)+"\n\n请先退出游戏。现有进度会在替换前备份。";
         if(entry.Kind=="导入备份")message+="\n导入备份只替换其中包含的文件。";
+        if(g.Preset=="deltarune")message+=g.Number==0?"\n旧版整目录备份会替换全部章节、槽位和共享文件。":"\n仅恢复本槽位文件。其他槽位和共享文件保持不变。";
         if(ConfirmReplacement(message))Run(g,entry.Path);
     }
     async void Run(Game g,string snapshot,bool automatic=false,string note=""){

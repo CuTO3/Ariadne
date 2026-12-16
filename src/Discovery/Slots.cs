@@ -43,6 +43,18 @@ public static class Slots {
         if(g.Preset==null&&g.MultipleSlots)return CustomSlots.Read(g);
         if(VanillaSlots.Supports(g))return VanillaSlots.Read(g);
         var result=new List<Game>();
+        if(g.Preset=="deltarune"){
+            for(int chapter=1;chapter<=5;chapter++)for(int i=0;i<3;i++){
+                int number=(chapter-1)*3+i+1;
+                var slot=Slot(g,"第 "+chapter+" 章 · 槽 "+(i+1),"filech"+chapter+"_"+i,g.Source,number,false);
+                slot.Live=Parts(slot,g.Source).Any();
+                result.Add(slot);
+            }
+            // Keep access to directory backups made before per-slot support.
+            var old=Slot(g,"旧版整目录","slot01",g.Source,0,false);
+            if(Directory.Exists(old.Vault)&&Entries(old.Vault).Any())result.Add(old);
+            return result;
+        }
         if(g.Preset==StardewFarms.Preset){
             foreach(string name in StardewFarms.Names(g)){
                 string path=Path.Combine(g.Source,name);
@@ -113,7 +125,18 @@ public static class Slots {
         return result;
     }
     // Relative files or directories owned by this slot. Shared settings stay outside slot snapshots.
+    internal static IEnumerable<string> DeltaFiles(int number){
+        if(number<1||number>15)yield break;
+        int i=number-1;
+        string prefix="filech"+(i/3+1)+"_";
+        yield return prefix+i%3;
+        yield return prefix+(i%3+3);
+    }
     public static IEnumerable<string> Parts(Game g,string root){
+        if(g.Preset=="deltarune"){
+            foreach(string name in DeltaFiles(g.Number))if(File.Exists(Path.Combine(root,name)))yield return name;
+            yield break;
+        }
         if(g.Preset=="silksong"){
             string main="user"+g.Number+".dat";
             if(File.Exists(Path.Combine(root,main)))yield return main;
