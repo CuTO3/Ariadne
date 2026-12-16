@@ -109,7 +109,7 @@ internal partial class SilkWindow : Window {
         categories.SelectionChanged+=(s,e)=>{if(categories.IsKeyboardFocusWithin)Transitions.Before(this);UpdateResults();};
         items.SelectionChanged+=(s,e)=>{
             var item=items.SelectedItem as SilkChecklist.Item;
-            Part<Border>("Inspector").Visibility=item==null||item.Journal!=0?Visibility.Collapsed:Visibility.Visible;
+            Part<Border>("Inspector").Visibility=item==null||item.Journal!=0||item.Branch||items.ItemTemplate==listItem?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=item==null?"":item.Name+"   ·   "+item.Key;
         };
         profiles.ItemsSource=slots;
@@ -292,7 +292,6 @@ internal partial class SilkWindow : Window {
             items.ItemsPanel=overview?(ItemsPanelTemplate)layout.FindResource("OverviewPanel"):listPanel;
             items.ItemTemplate=overview?(DataTemplate)layout.FindResource("OverviewItem"):listItem;
             items.ItemContainerStyle=overview?(Style)layout.FindResource("OverviewCell"):null;
-            ScrollViewer.SetCanContentScroll(items,!overview);
         }
         items.ItemsSource=view;
         items.SelectedIndex=-1;
