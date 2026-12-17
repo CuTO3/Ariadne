@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Windows;
@@ -133,6 +133,8 @@ internal static partial class Appearance {
         res["DefaultThumb"]=Special?Visibility.Collapsed:Visibility.Visible;
         res["SpireThumb"]=spire?Visibility.Visible:Visibility.Collapsed;
         res["PixelThumb"]=pixel?Visibility.Visible:Visibility.Collapsed;
+        res["SettingsArtOpacity"]=Special?1.0:.52;
+        res["ScenerySampling"]=Theme=="noita"||farm?BitmapScalingMode.NearestNeighbor:BitmapScalingMode.HighQuality;
         res["DarkArt"]=night?Visibility.Visible:Visibility.Collapsed;
         res["ClassicTitle"]=Special?Visibility.Collapsed:Visibility.Visible;
         res["GameTitleArt"]=Special?Visibility.Visible:Visibility.Collapsed;
@@ -194,6 +196,8 @@ internal static partial class Appearance {
             if(illustration==null)illustration=Theme=="stardew"?FarmTheme.LandscapeBrush:Special?GameThemes.Art(Theme,Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
             var processed=Process(illustration);
             res["HomeScene"]=processed;
+
+
             if(!Night){
                 var daylight=new LinearGradientBrush(new GradientStopCollection{
                     new GradientStop(Parse("#FFF9EF"),0),new GradientStop(Parse("#F4F8FC"),.46),new GradientStop(Parse("#D3E5F2"),1)},70);

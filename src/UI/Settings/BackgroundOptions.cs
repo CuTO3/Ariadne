@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -51,19 +51,24 @@ internal static partial class Appearance {
         return mist;
     }
     static Brush Process(Brush source){
+        // Compose effects in source space. Only the outer brush fits the window.
+        var image=source as ImageBrush;
+        var bitmap=image==null?null:image.ImageSource as BitmapSource;
+        int width=bitmap==null?1200:bitmap.PixelWidth;
+        int height=bitmap==null?750:bitmap.PixelHeight;
+        var rect=new Rect(0,0,width,height);
         if(lastSource!=source||lastBlur!=Blur){
             lastSource=source;lastBlur=Blur;blurred=source;
             if(Blur>0){
                 // Rasterize only the scenery. Text, menus and controls stay sharp.
-                var layer=new Border{Width=800,Height=500,Background=source,Effect=new BlurEffect{Radius=Blur,RenderingBias=RenderingBias.Performance}};
-                layer.Measure(new Size(800,500));layer.Arrange(new Rect(0,0,800,500));
-                var frame=new RenderTargetBitmap(800,500,96,96,PixelFormats.Pbgra32);
+                var layer=new Border{Width=width,Height=height,Background=source,Effect=new BlurEffect{Radius=Blur,RenderingBias=RenderingBias.Performance}};
+                layer.Measure(rect.Size);layer.Arrange(rect);
+                var frame=new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
                 frame.Render(layer);frame.Freeze();blurred=new ImageBrush(frame);
             }
         }
-        if(Frost==0&&Brightness==100)return blurred;
+        if(bitmap==null&&Frost==0&&Brightness==100&&Blur==0)return source;
         var g=new DrawingGroup();
-        var rect=new Rect(0,0,800,500);
         using(var dc=g.Open()){
             dc.DrawRectangle(blurred,null,rect);
             if(Frost>0){
@@ -77,7 +82,14 @@ internal static partial class Appearance {
                 dc.DrawRectangle(Brightness<100?Brushes.Black:Brushes.White,null,rect);dc.Pop();
             }
         }
-        return new DrawingBrush(g);
+        var result=new DrawingBrush(g){
+            ViewboxUnits=BrushMappingMode.Absolute,Viewbox=rect,
+            Stretch=image==null?Stretch.Fill:image.Stretch,
+            AlignmentX=image==null?AlignmentX.Center:image.AlignmentX,
+            AlignmentY=image==null?AlignmentY.Center:image.AlignmentY
+        };
+        result.Freeze();
+        return result;
     }
     static readonly Brush Grain=MakeGrain();
     static Brush MakeGrain(){

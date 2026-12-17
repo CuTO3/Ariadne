@@ -18,7 +18,6 @@ internal static class NoitaTheme {
     // These resources also drive controls already on screen when a game or
     // theme changes. Always restore the original values on the way out.
     internal static void SetMetrics(ResourceDictionary res,bool active){
-        res["ScenerySampling"]=active?BitmapScalingMode.NearestNeighbor:BitmapScalingMode.Unspecified;
         res["HomeTypeSize"]=active?24.0:22.0;
         res["HomeRowHeight"]=active?36.0:45.0;
         res["HomeTitleWidth"]=active?375.0:420.0;

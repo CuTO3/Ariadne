@@ -46,7 +46,8 @@ public partial class AppWindow {
         settings=new Grid{Focusable=true,FocusVisualStyle=null,Margin=new Thickness(-28,-20,-28,-20)};
         Panel.SetZIndex(settings,10);Grid.SetRowSpan(settings,4);body.Children.Add(settings);
         settings.SetResourceReference(BackgroundProperty,"Page");
-        var art=new Border{IsHitTestVisible=false,Opacity=.52};
+        var art=new Border{IsHitTestVisible=false};
+        art.SetResourceReference(OpacityProperty,"SettingsArtOpacity");
         art.SetResourceReference(RenderOptions.BitmapScalingModeProperty,"ScenerySampling");
         art.SetResourceReference(BackgroundProperty,"HomeScene");art.SetResourceReference(VisibilityProperty,"DarkArt");settings.Children.Add(art);
         var dock=new DockPanel{Margin=new Thickness(34,48,34,12)};
