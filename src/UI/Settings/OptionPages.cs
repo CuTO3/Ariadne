@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -287,7 +287,7 @@ public partial class AppWindow {
             int index=(Array.IndexOf(themeIds,Appearance.Theme)+themeIds.Length+d)%themeIds.Length;
             Transitions.Before(this);preview();
             var v=CaptureVideo();v.Theme=themeIds[index];
-            v.Scene=ThemeScenes.Resolve(v.Theme,v.Theme=="noita"?v.NoitaScene:v.Theme=="stardew"?v.FarmScene:v.HollowScene);
+            v.Scene=ThemeScenes.Resolve(v.Theme,v.Theme=="noita"?v.NoitaScene:v.Theme=="stardew"?v.FarmScene:v.Theme=="light"?v.LightScene:v.Theme=="spire"?v.SpireScene:v.HollowScene);
             Appearance.LoadProfile(v);commit();((Action)background.Tag)();
         });
         rows.Children.Add(theme);
@@ -378,10 +378,13 @@ public partial class AppWindow {
     VideoProfile CaptureVideo(){
         var previous=LibraryGame==null?null:LibraryGame.Video;
         var profile=new VideoProfile{Theme=Appearance.Theme,Scene=Appearance.Scene,Frost=Appearance.Frost,Blur=Appearance.Blur,
+            LightScene=previous==null?null:previous.LightScene,SpireScene=previous==null?null:previous.SpireScene,
             FarmScene=previous==null?null:previous.FarmScene,
             HollowScene=previous==null?null:previous.HollowScene,NoitaScene=previous==null?null:previous.NoitaScene,
             Brightness=Appearance.Brightness,Duration=Transitions.Milliseconds,SkipHome=skipHome};
         if(previous!=null&&previous.Theme!=profile.Theme){
+            if(previous.Theme=="light")profile.LightScene=previous.Scene;
+            if(previous.Theme=="spire")profile.SpireScene=previous.Scene;
             if(previous.Theme=="hollow")profile.HollowScene=previous.Scene;
             if(previous.Theme=="stardew")profile.FarmScene=previous.Scene;
             if(previous.Theme=="noita")profile.NoitaScene=previous.Scene;

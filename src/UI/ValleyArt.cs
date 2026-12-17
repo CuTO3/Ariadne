@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Windows;
@@ -212,9 +212,9 @@ internal static class ValleyArt {
         ImageSource image;
         if(images.TryGetValue(key,out image))return image;
         var path=Path.Combine(AppPaths.Root,"var","cache","Stardew",key+".png");
-        if(!File.Exists(path))return null;
         try{
-            using(var stream=File.OpenRead(path)){
+            using(var stream=File.Exists(path)?File.OpenRead(path):typeof(ValleyArt).Assembly.GetManifestResourceStream("Valley"+key)){
+                if(stream==null)return null;
                 image=BitmapFrame.Create(stream,BitmapCreateOptions.IgnoreColorProfile,BitmapCacheOption.OnLoad);
                 image.Freeze();images[key]=image;return image;
             }

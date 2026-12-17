@@ -1,4 +1,13 @@
 {
+  "SpireScenes": "assets/images/SpireScenes.png",
+  "NoitaScenes": "assets/images/NoitaScenes.png",
+  "ValleyScenes": "assets/images/ValleyScenes.png",
+  "SpireHarbor": "assets/images/SpireHarbor.png",
+  "Valleyatlas-Clouds": "assets/images/ValleyClouds.png",
+  "Valleyatlas-Cursors": "assets/images/ValleyCursors.png",
+  "Valleyatlas-treestrip": "assets/images/Valleytreestrip.png",
+  "Valleyatlas-TitleButtons": "assets/images/ValleyTitleButtons.png",
+  "Valleyatlas-Intro": "assets/images/ValleyIntro.png",
   "Penitent": "assets/maps/Penitent.tsv",
   "ValleyCatalog": "assets/maps/ValleyCatalog.tsv",
   "ValleySchedules": "assets/maps/ValleySchedules.tsv",

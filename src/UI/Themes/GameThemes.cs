@@ -8,47 +8,26 @@ internal static class GameThemes {
     static Color C(string hex){return (Color)ColorConverter.ConvertFromString("#"+hex);}
     static Brush B(string hex){return new SolidColorBrush(C(hex));}
     static Brush Fade(string a,string b){return new LinearGradientBrush(C(a),C(b),90);}
-    static Brush tower;
-    public static Brush Art(bool spire,string scene){
-        return spire?(tower??(tower=PaintTower())):NoitaTheme.Background(scene);
-    }
-    static Brush PaintTower(){
-        var g=new DrawingGroup();
-        var bounds=new Rect(0,0,1040,670);
-        var rng=new Random(129);
-        using(var d=g.Open()){
-            d.DrawRectangle(Fade("302636","496273"),null,bounds);
-            var sun=new RadialGradientBrush(new GradientStopCollection{
-                new GradientStop(C("FFDC76"),0),new GradientStop(C("EB8829"),.29),
-                new GradientStop(C("A74F32"),.49),new GradientStop(C("00302137"),1)});
-            d.DrawEllipse(sun,null,new Point(842,65),510,270);
-            for(int layer=0;layer<4;layer++){
-                for(int i=0;i<90;i++){
-                    int x=rng.Next(1100);
-                    double y=220+layer*40-74*Math.Cos((x-820)/170.0)+rng.Next(32);
-                    d.DrawEllipse(Fade(layer==0?"40924235":"30332840","00362738"),null,new Point(x,y),rng.Next(38,125),rng.Next(30,94));
-                }
-            }
-            for(int i=0;i<160;i++)d.DrawEllipse(B("8C75DADF"),null,new Point(rng.Next(1040),rng.Next(235,570)),1,1);
-            d.DrawRectangle(Fade("36445B","192130"),null,new Rect(0,583,1040,87));
-            d.DrawGeometry(Fade("AB5B31","24172B"),new Pen(B("88201622"),2),Geometry.Parse("M775,588 L795,202 805,80 Q830,56 857,80 L865,245 888,588Z"));
-            for(int i=0;i<7;i++){
-                int y=115+i*70;
-                d.DrawGeometry(B("60241526"),null,Geometry.Parse(String.Format("M{0},{1} L{2},{3} l0,20 L{0},{4}Z",804-4*i,y+28,860+4*i,y-30,y+56)));
-                for(int j=0;j<7;j++)d.DrawRoundedRectangle(B("EEA044"),null,new Rect(811+rng.Next(42),y+rng.Next(63),2,5),1,1);
-            }
-            for(int i=0;i<48;i++){
-                int x=rng.Next(550,1040),h=rng.Next(23,Math.Max(32,135-Math.Abs(x-836)/2)),y=604-h,w=rng.Next(16,39);
-                var color=B(i%3==0?"201C32":"2D263D");
-                d.DrawRectangle(color,null,new Rect(x,y,w,h));
-                d.DrawGeometry(color,null,Geometry.Parse(String.Format("M{0},{1} l{2},-26 {2},26Z",x,y,w/2)));
-                for(int j=0;j<h/7;j++)d.DrawRectangle(B(j%3==0?"FFB94B":"A95C43"),null,new Rect(x+rng.Next(w),y+rng.Next(h),2,4));
-                d.DrawRectangle(B("55977756"),null,new Rect(x,609+rng.Next(58),rng.Next(15),1));
-            }
-            for(int i=0;i<240;i++)d.DrawRectangle(B("405E8AA8"),null,new Rect(rng.Next(1040),rng.Next(585,670),rng.Next(40),1));
+    static string atlasId;
+    static System.Windows.Media.Imaging.BitmapSource atlas;
+    internal static Brush Art(string theme,string scene){
+        if(theme=="spire" && scene=="焰冠港湾")
+            return new ImageBrush(AppWindow.HomeImage("SpireHarbor")){Stretch=Stretch.UniformToFill,AlignmentX=AlignmentX.Right};
+        int index=ThemeScenes.AtlasIndex(theme,scene);
+        if(index<0)return null;
+        string id=theme=="spire"?"SpireScenes":theme=="stardew"?"ValleyScenes":"NoitaScenes";
+        if(atlasId!=id){
+            atlas=(System.Windows.Media.Imaging.BitmapSource)AppWindow.HomeImage(id);
+            atlasId=id;
         }
-        g.ClipGeometry=new RectangleGeometry(bounds);g.Freeze();
-        var art=new DrawingBrush(g){Stretch=Stretch.Fill};art.Freeze();return art;
+        int w=atlas.PixelWidth/2,h=atlas.PixelHeight/2;
+        var crop=new System.Windows.Media.Imaging.CroppedBitmap(atlas,
+            new Int32Rect(index%2*w+3,index/2*h+3,w-6,h-6));
+        crop.Freeze();
+        var brush=new ImageBrush(crop){Stretch=Stretch.UniformToFill};
+        if(theme!="spire")RenderOptions.SetBitmapScalingMode(brush,BitmapScalingMode.NearestNeighbor);
+        brush.Freeze();
+        return brush;
     }
     public static ImageSource Title(bool spire){
         if(!spire)return NoitaTheme.Title;

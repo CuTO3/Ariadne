@@ -190,7 +190,8 @@ internal static partial class Appearance {
             }
             drawing.Freeze();
             var plain=new LinearGradientBrush(Parse("#06070C"),Parse("#131A29"),90);
-            if(illustration==null)illustration=Theme=="stardew"?FarmTheme.LandscapeBrush:Special?GameThemes.Art(Theme=="spire",Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
+            if(illustration==null && !Night)illustration=Daylight(Scene);
+            if(illustration==null)illustration=Theme=="stardew"?FarmTheme.LandscapeBrush:Special?GameThemes.Art(Theme,Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
             var processed=Process(illustration);
             res["HomeScene"]=processed;
             if(!Night){
@@ -200,7 +201,7 @@ internal static partial class Appearance {
                 var light=new DrawingGroup();
                 using(var dc=light.Open()){
                     dc.DrawRectangle(processed,null,new Rect(0,0,1200,750));
-                    daylight.Opacity=.89;
+                    daylight.Opacity=.18;
                     dc.DrawRectangle(daylight,null,new Rect(0,0,1200,750));
                 }
                 res["Page"]=new DrawingBrush(light);return;
@@ -215,6 +216,15 @@ internal static partial class Appearance {
                 }
                 res["Page"]=new DrawingBrush(dim);
             }
+        }
+    }
+    static Brush Daylight(string name){
+        switch(name){
+            case "杏白":return new LinearGradientBrush(Parse("#FFF9EE"),Parse("#EDD2B6"),65);
+            case "晴空":return new LinearGradientBrush(Parse("#F5FCFF"),Parse("#ADD6F6"),110);
+            case "薄荷":return new LinearGradientBrush(Parse("#FFFFF2"),Parse("#ABDFD0"),75);
+            case "晚樱":return new LinearGradientBrush(Parse("#FFF6E9"),Parse("#EABCD2"),45);
+            default:return Brushes.White;
         }
     }
     internal static void LoadProfile(VideoProfile v){

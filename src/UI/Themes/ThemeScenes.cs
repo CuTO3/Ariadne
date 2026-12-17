@@ -2,12 +2,11 @@
 
 internal static class ThemeScenes {
     // The first scene is the theme default. Light renders 素夜 as a daylight gradient.
-    static readonly string[] light={"素夜"};
+    static readonly string[] light={"素夜","杏白","晴空","薄荷","晚樱"};
     static readonly string[] hollow={"素夜","虚空","畸芽","钢铁","海湾","圣堡","幽雾"};
-    internal const string Snow="极夜雪原",Mine="翠晶矿洞",Lava="熔岩深窟";
-    static readonly string[] noita={"星夜山谷",Snow,Mine,Lava};
-    static readonly string[] farm={"晴日牧场","乡间小路","春日小镇","盛夏小镇","金秋小镇","冬雪小镇"};
-    static readonly string[] spire={"暮色塔城"};
+    static readonly string[] noita={"矿井入口","圣山","煤矿","沙漠金字塔"};
+    static readonly string[] farm={"晴日牧场","乡间小路","朝霞牧场","黄昏牧场","雨天牧场","繁星牧场","春日农舍","海滩鱼店","巫师塔","山间湖泊"};
+    static readonly string[] spire={"焰冠港湾","林间营火","商人帐篷","遗迹宝库","塔内回廊"};
 
     static string[] Choices(string theme){
         switch(theme){
@@ -17,6 +16,11 @@ internal static class ThemeScenes {
             case "stardew": return farm;
             default: return hollow;
         }
+    }
+    // Each atlas holds four scenes in reading order at the end of its theme list.
+    internal static int AtlasIndex(string theme,string scene){
+        var names=Choices(theme);
+        return Array.IndexOf(names,scene)-(names.Length-4);
     }
     internal static string Default(string theme){
         return Choices(theme)[0];

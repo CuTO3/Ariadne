@@ -33,12 +33,10 @@ internal static class FarmTheme {
             if(Appearance.Theme!="stardew")return sky;
             ImageSource scene;
             switch(Appearance.Scene){
+                case "朝霞牧场":case "黄昏牧场":case "雨天牧场":case "繁星牧场":return Landscape(Appearance.Scene);
                 case "乡间小路":scene=ValleyArt.Sprite("Intro",0,256,240,100);break;
-                case "春日小镇":scene=ValleyArt.SeasonMap("spring");break;
-                case "盛夏小镇":scene=ValleyArt.SeasonMap("summer");break;
-                case "金秋小镇":scene=ValleyArt.SeasonMap("fall");break;
-                case "冬雪小镇":scene=ValleyArt.SeasonMap("winter");break;
-                default:return sky;
+                default:return GameThemes.Art("stardew",Appearance.Scene)??sky;
+
             }
             if(scene==null)return sky;
             var brush=new ImageBrush(scene){Stretch=Stretch.UniformToFill};
@@ -135,7 +133,7 @@ internal static class FarmTheme {
         }
         return p.Bitmap();
     }
-    static Brush Landscape(){
+    static Brush Landscape(string weather=null){
         var scene=new DrawingGroup();
         using(var dc=scene.Open()){
             var bounds=new Rect(0,0,512,320);
@@ -145,6 +143,16 @@ internal static class FarmTheme {
                 new GradientStop(Color.FromRgb(77,184,255),.42),
                 new GradientStop(Color.FromRgb(174,233,255),.71),
                 new GradientStop(Color.FromRgb(74,159,77),1)},90),null,bounds);
+            var random=new Random(186);
+            bool night=weather=="繁星牧场", rain=weather=="雨天牧场";
+            if(weather!=null){
+                Color upper=night?Color.FromRgb(16,16,67):rain?Color.FromRgb(64,101,144):
+                    weather=="朝霞牧场"?Color.FromRgb(92,156,238):Color.FromRgb(91,54,147);
+                Color lower=night?Color.FromRgb(97,98,186):rain?Color.FromRgb(182,207,215):
+                    weather=="朝霞牧场"?Color.FromRgb(255,222,162):Color.FromRgb(255,131,72);
+                dc.DrawRectangle(new LinearGradientBrush(upper,lower,90),null,bounds);
+                if(night)for(int i=0;i<235;i++)dc.DrawRectangle(Brushes.White,null,new Rect(random.Next(512),random.Next(195),1,1));
+            }
             var cloud=ValleyArt.Sprite("Clouds",0,0,512,335);
             dc.DrawImage(cloud,new Rect(-132,83,302,198));
             dc.DrawImage(cloud,new Rect(339,64,330,216));
@@ -157,6 +165,19 @@ internal static class FarmTheme {
             dc.DrawImage(trees,new Rect(198,252,288,72));
             dc.DrawImage(trees,new Rect(414,228,384,96));
             dc.DrawImage(ValleyArt.Sprite("Clouds",0,544,512,151),new Rect(0,169,512,151));
+            if(weather!=null){
+                Color tint=night?Color.FromArgb(185,19,17,84):rain?Color.FromArgb(100,44,67,87):
+                    weather=="朝霞牧场"?Color.FromArgb(50,255,196,125):Color.FromArgb(110,157,52,73);
+                dc.DrawRectangle(new LinearGradientBrush(Colors.Transparent,tint,90),null,bounds);
+                if(rain){
+                    var drop=new SolidColorBrush(Color.FromArgb(137,190,225,248));
+                    for(int i=0;i<380;i++){
+                        int x=random.Next(512),y=random.Next(320);
+                        dc.DrawRectangle(drop,null,new Rect(x,y,1,3));
+                        dc.DrawRectangle(drop,null,new Rect(x-1,y+3,1,3));
+                    }
+                }
+            }
             dc.Pop();
         }
         var result=new DrawingBrush(scene){Stretch=Stretch.Fill};result.Freeze();return result;
