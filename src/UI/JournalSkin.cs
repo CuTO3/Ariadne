@@ -27,7 +27,8 @@ internal static class JournalSkin {
         bool pixel=theme=="noita"||theme=="stardew",spire=theme=="spire",light=theme=="light";
         // Sheet, rail, ink, quiet, accent, line, hover, selected, complete, thumb, portrait.
         string palette;
-        switch(theme){
+        if(AdventureTheme.Has(theme))palette=AdventureTheme.Palette(theme);
+        else switch(theme){
             case "light":palette="FFFFFF EEF4FA 192F47 465E76 125599 C3D4E4 EDF4FA DDEDFB 096747 7791AD 34445B";break;
             case "noita":palette="171627 1F1B30 F4EBF6 C7BFD9 FFD27C 5C4C69 30283F 45334C 90E2BC B899B9 38263D";break;
             case "stardew":palette="FFE7A6 FFD282 472014 733E20 8D300E 914B29 FFD380 F3B967 33581C A7582B F1B25C";break;
@@ -49,7 +50,9 @@ internal static class JournalSkin {
         r["JournalStatus"]=pixel?16.0:15.0;
         r["JournalPointer"]=Geometry.Parse(pixel?"M0,0 H4 V3 H8 V6 H4 V9 H0 Z":
             spire?"M4,0 L8,6 4,12 0,6 Z":light?"M0,0 H3 V18 H0 Z":"M0,0 Q2,6 8,8 Q2,10 0,16 Q4,8 0,0");
+        if(theme=="noita")r["Heading"]=r["BodyFont"]=NoitaTypography.Ember;
+        else {r.Remove("Heading");r.Remove("BodyFont");}
         TextOptions.SetTextFormattingMode(host,pixel?TextFormattingMode.Display:TextFormattingMode.Ideal);
-        TextOptions.SetTextRenderingMode(host,pixel?TextRenderingMode.Aliased:TextRenderingMode.Auto);
+        TextOptions.SetTextRenderingMode(host,theme=="noita"?TextRenderingMode.Grayscale:pixel?TextRenderingMode.Aliased:TextRenderingMode.Auto);
     }
 }

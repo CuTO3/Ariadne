@@ -18,11 +18,12 @@ internal sealed class NoitaTerrain:Canvas {
     readonly ScrollViewer view;
     readonly ScaleTransform zoom;
     readonly TextBlock status;
-    readonly DispatcherTimer timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(110)};
+    readonly DispatcherTimer timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(45)};
     readonly Dictionary<string,Image> visible=new Dictionary<string,Image>();
     readonly Queue<string> pending=new Queue<string>();
     readonly HashSet<string> loading=new HashSet<string>();
     readonly HashSet<string> failed=new HashSet<string>();
+    readonly HashSet<string> requested=new HashSet<string>();
     bool closed;
     internal NoitaTerrain(Window owner,ScrollViewer scroll,ScaleTransform scale,TextBlock message){
         Width=2800;Height=5760;ClipToBounds=true;IsHitTestVisible=false;
@@ -35,7 +36,7 @@ internal sealed class NoitaTerrain:Canvas {
     }
     void Schedule(){
         if(closed||Visibility!=Visibility.Visible)return;
-        timer.Stop();timer.Start();
+        if(!timer.IsEnabled)timer.Start();
     }
     internal void Toggle(){
         Visibility=Visibility==Visibility.Visible?Visibility.Collapsed:Visibility.Visible;
@@ -44,9 +45,10 @@ internal sealed class NoitaTerrain:Canvas {
     }
     void UpdateTiles(){
         double scale=zoom.ScaleX;
-        int level=Math.Max(11,Math.Min(17,(int)Math.Ceiling(Math.Log(scale*40/512,2))+17));
+        double pixels=scale*VisualTreeHelper.GetDpi(view).DpiScaleX;
+        int level=Math.Max(11,Math.Min(17,(int)Math.Ceiling(Math.Log(pixels*40/512,2))+17));
         var area=new Rect(view.HorizontalOffset/scale,view.VerticalOffset/scale,view.ViewportWidth/scale,view.ViewportHeight/scale);
-        var keep=new HashSet<string>();
+        requested.Clear();
         pending.Clear();
         foreach(int z in new[]{11,level}.Distinct()){
             int span=40<<(17-z);
@@ -54,17 +56,27 @@ internal sealed class NoitaTerrain:Canvas {
             for(int y=y0;y*span<Math.Min(5760,area.Bottom);y++)
             for(int x=x0;x*span<Math.Min(2800,area.Right);x++){
                 string key=z+"/"+x+"_"+y+".webp";
-                keep.Add(key);
+                requested.Add(key);
                 Image tile;
                 if(!visible.TryGetValue(key,out tile)){
                     tile=new Image{Stretch=Stretch.Fill};
-                    SetLeft(tile,x*span);SetTop(tile,y*span);SetZIndex(tile,z);
+                    RenderOptions.SetBitmapScalingMode(tile,BitmapScalingMode.NearestNeighbor);
+                    SetLeft(tile,x*span);SetTop(tile,y*span);
                     visible.Add(key,tile);Children.Add(tile);
                 }
+                SetZIndex(tile,z==level?18:11);
                 if(tile.Source==null&&!loading.Contains(key)&&!failed.Contains(key))pending.Enqueue(key);
             }
         }
-        foreach(var key in visible.Keys.Where(k=>!keep.Contains(k)).ToArray()){
+        // Keep the last sharp layer under the incoming tiles, never flash back
+        // to the world overview while crossing a pyramid boundary.
+        foreach(var key in visible.Keys.Where(k=>!requested.Contains(k)).ToArray()){
+            var tile=visible[key];
+            if(tile.Source!=null&&GetZIndex(tile)>11&&
+                area.IntersectsWith(new Rect(GetLeft(tile),GetTop(tile),tile.Width,tile.Height))){
+                SetZIndex(tile,12);
+                continue;
+            }
             Children.Remove(visible[key]);visible.Remove(key);
         }
         Pump();
@@ -72,6 +84,11 @@ internal sealed class NoitaTerrain:Canvas {
     void Pump(){
         if(closed||Visibility!=Visibility.Visible)return;
         while(loading.Count<4&&pending.Count>0)LoadTile(pending.Dequeue());
+        if(loading.Count==0&&requested.Count>0&&requested.All(k=>visible[k].Source!=null)){
+            foreach(var key in visible.Keys.Where(k=>!requested.Contains(k)).ToArray()){
+                Children.Remove(visible[key]);visible.Remove(key);
+            }
+        }
         status.Text=loading.Count>0?"正在加载地形…":visible.Any(p=>failed.Contains(p.Key))?
             "部分地图未加载，切换底图可重试":"实景参考图 · Noita Map";
     }

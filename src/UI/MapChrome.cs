@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Media=System.Windows.Media;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,6 +15,11 @@ internal sealed class MapProfile {
         Mat=mat;Edge=edge;Focus=focus;Area=area;Room=room;Radius=radius;Frame=frame;Pixel=pixel;
     }
     internal static MapProfile For(string theme){
+        if(AdventureTheme.Has(theme)){
+            var p=AdventureTheme.Palette(theme).Split();
+            bool pixel=theme!="hollowknight"&&theme!="cultist";
+            return new MapProfile("#"+p[0],"#"+p[5],"#"+p[4],"#"+p[2],"#"+p[3],pixel?0:5,pixel?2:1,pixel);
+        }
         switch(theme){
             case "light":return new MapProfile("#263547","#A2B9D2","#16589D","#F0FFFF","#E4EDFC",8,1);
             case "noita":return new MapProfile("#171627","#88678E","#FFD27C","#FFF1B8","#F5DDFB",0,2,true);

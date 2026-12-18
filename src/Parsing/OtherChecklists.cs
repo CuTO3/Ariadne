@@ -211,7 +211,12 @@ internal static class OtherChecklists {
                 foreach(var row in Table(d,next))yield return row;
         }
     }
+    internal static readonly Lazy<NoitaIcons> noitaArt=new Lazy<NoitaIcons>(()=>new NoitaIcons(Install("Noita")));
     static IEnumerable<ExploreRow> Noita(string path){
+        var art=noitaArt.Value;
+        var spells=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+        var perks=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        var flags=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         string player=Path.Combine(path,"player.xml");
         if(File.Exists(player)){
             var doc=Xml(player);
@@ -220,26 +225,52 @@ internal static class OtherChecklists {
                 var gun=wand.SelectSingleNode("gun_config") as XmlElement;
                 if(gun==null)continue;
                 string name="法杖 "+(++i);
+                var config=WandConfig.Read(wand,gun,name,id=>Local(noitaLabels,"action_",id));
                 yield return new ExploreRow("法杖",name,"容量 "+gun.GetAttribute("deck_capacity")+" · 法力上限 "+wand.GetAttribute("mana_max"),null,
-                    (gun.GetAttribute("shuffle_deck_when_empty")=="1"?"乱序":"顺序")+" · 每次施放 "+gun.GetAttribute("actions_per_round"));
-                foreach(XmlElement spell in wand.ParentNode.SelectNodes(".//ItemActionComponent[@action_id!='']"))
-                    yield return new ExploreRow("装配法术",Local(noitaLabels,"action_",spell.GetAttribute("action_id")),name,null,spell.GetAttribute("action_id"));
+                    (gun.GetAttribute("shuffle_deck_when_empty")=="1"?"乱序":"顺序")+" · 每次施放 "+gun.GetAttribute("actions_per_round")){
+                    Wand=config,Icon=art.Get(config.Sprite)};
+                foreach(var spell in config.Cards){
+                    string id=spell.Id;
+                    if(!spells.ContainsKey(id))spells[id]=new List<string>();
+                    spells[id].Add(name);
+                }
             }
             foreach(XmlElement perk in doc.SelectNodes("//UIIconComponent[starts-with(@name,'$perk_')]"))
-                yield return new ExploreRow("当前天赋",Local(noitaLabels,"perk_",perk.GetAttribute("name").Substring(6)),"已获得",true,perk.GetAttribute("name"));
+                perks[perk.GetAttribute("name").Substring(6)]=perk.GetAttribute("icon_sprite_file");
         }
-        string flags=Path.Combine(path,"persistent","flags");
-        if(Directory.Exists(flags))
-            foreach(var file in Directory.GetFiles(flags).OrderBy(x=>x)){
+        string folder=Path.Combine(path,"persistent","flags");
+        if(Directory.Exists(folder))
+            foreach(var file in Directory.GetFiles(folder).OrderBy(x=>x)){
                 var key=Path.GetFileName(file);
-                if(key.StartsWith("action_"))yield return new ExploreRow("法术记录",Local(noitaLabels,"action_",key.Substring(7)),"永久记录",true,key);
-                if(key.StartsWith("perk_"))yield return new ExploreRow("天赋记录",Local(noitaLabels,"perk_",key.Substring(5)),"永久记录",true,key);
+                flags.Add(key);
+                if(key.StartsWith("action_")&&!spells.ContainsKey(key.Substring(7)))spells[key.Substring(7)]=new List<string>();
+                if(key.StartsWith("perk_")&&!perks.ContainsKey(key.Substring(5)))perks[key.Substring(5)]=null;
             }
+        foreach(var pair in spells){
+            var id=pair.Key;
+            string detail=String.Join("、",pair.Value.GroupBy(x=>x).Select(g=>g.Key+" × "+g.Count()));
+            if(flags.Contains("action_"+id))detail+=(detail==""?"":" · ")+"永久记录";
+            yield return new ExploreRow("法术",Local(noitaLabels,"action_",id),detail,true,id){
+                Progress=pair.Value.Count==0?null:pair.Value.Count.ToString(),Icon=art.Get("data/ui_gfx/gun_actions/"+id+".png")};
+        }
+        foreach(var pair in perks){
+            var id=pair.Key;
+            string detail=pair.Value==null?"永久记录":flags.Contains("perk_"+id)?"本局持有 · 永久记录":"本局持有";
+            yield return new ExploreRow("天赋",Local(noitaLabels,"perk_",id),detail,true,id){
+                Icon=art.Get(pair.Value)??art.Get("data/ui_gfx/perk_icons/"+id+".png")};
+        }
         var sessions=Path.Combine(path,"stats","sessions");
         if(!Directory.Exists(sessions))yield break;
         var latest=Directory.GetFiles(sessions,"*_kills.xml").OrderByDescending(x=>x,StringComparer.OrdinalIgnoreCase).FirstOrDefault();
         if(latest==null)yield break;
-        foreach(XmlElement kill in Xml(latest).SelectNodes("/Stats/kill_map/E"))
-            yield return new ExploreRow("最近击杀",Local(noitaLabels,"animal_",kill.GetAttribute("key")),kill.GetAttribute("value")+" 次",true,kill.GetAttribute("key")){Progress=kill.GetAttribute("value")};
+        foreach(XmlElement kill in Xml(latest).SelectNodes("/Stats/kill_map/E").Cast<XmlElement>()
+            .OrderBy(k=>k.GetAttribute("key")=="mine"||k.GetAttribute("key")=="potion_aggressive")){
+            string id=kill.GetAttribute("key");
+            bool trap=id=="mine"||id=="potion_aggressive";
+            string icon=id=="mine"?"data/enemies_gfx/mine.png":id=="potion_aggressive"?"data/ui_gfx/items/potion_alchemist.png":"data/ui_gfx/animal_icons/"+id+".png";
+            string label=id=="mine"?"地雷":id=="potion_aggressive"?"炼金药瓶":Local(noitaLabels,"animal_",id);
+            yield return new ExploreRow(trap?"机关与道具":"怪物",label,trap?"最近一局摧毁":"最近一局击杀",true,id){
+                Progress=kill.GetAttribute("value"),Icon=art.Get(icon)};
+        }
     }
 }

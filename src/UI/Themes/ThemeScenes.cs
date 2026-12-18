@@ -14,6 +14,12 @@ internal static class ThemeScenes {
             case "noita": return noita;
             case "spire": return spire;
             case "stardew": return farm;
+            case "hollowknight":return new[]{"泪水之城"};
+            case "cultist":return new[]{"烛影密仪"};
+            case "celeste":return new[]{"星落山巅"};
+            case "blasphemous":return new[]{"赤月教堂"};
+            case "undertale":return new[]{"地底回廊"};
+            case "deltarune":return new[]{"暗之喷泉"};
             default: return hollow;
         }
     }

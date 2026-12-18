@@ -372,8 +372,8 @@ public partial class AppWindow {
         if(target==LibraryGame||LibraryGame==null)Bind(null);
         return true;
     }
-    static readonly string[] themeIds={"light","hollow","noita","spire","stardew"};
-    static readonly string[] themeNames={"晴昼","空洞骑士","Noita","杀戮尖塔","星露谷物语"};
+    static readonly string[] themeIds={"light","hollow","noita","spire","stardew","hollowknight","cultist","celeste","blasphemous","undertale","deltarune"};
+    static readonly string[] themeNames={"晴昼","丝之歌","Noita","杀戮尖塔","星露谷物语","空洞骑士","密教模拟器","蔚蓝","亵渎","UNDERTALE","DELTARUNE"};
     bool skipHome;
     VideoProfile defaults;
     VideoProfile CaptureVideo(){
@@ -400,6 +400,7 @@ public partial class AppWindow {
             else if(game.Preset=="noita")v=new VideoProfile{Theme="noita",Scene=ThemeScenes.Default("noita"),SkipHome=defaults.SkipHome};
             else if((game.Preset??"").StartsWith("spire"))v=new VideoProfile{Theme="spire",Scene=ThemeScenes.Default("spire"),SkipHome=defaults.SkipHome};
             else if(game.Preset=="silksong"&&defaults.Theme!="hollow"&&defaults.Theme!="light")v=new VideoProfile{SkipHome=defaults.SkipHome};
+            else if(AdventureTheme.Has(game.Preset))v=new VideoProfile{Theme=game.Preset,Scene=ThemeScenes.Default(game.Preset),SkipHome=defaults.SkipHome};
             else v=defaults;
         }
         skipHome=v.SkipHome;

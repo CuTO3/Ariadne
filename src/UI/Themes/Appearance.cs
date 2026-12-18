@@ -12,7 +12,7 @@ internal static partial class Appearance {
     static readonly Dictionary<string,string> dark=new Dictionary<string,string>();
     internal static bool Night;
     internal static string Theme="hollow";
-    internal static bool Special {get{return Theme=="noita"||Theme=="spire"||Theme=="stardew";}}
+    internal static bool Special {get{return AdventureTheme.Has(Theme)||Theme=="noita"||Theme=="spire"||Theme=="stardew";}}
     static string path;
     static string scenePath;
     internal static string Scene="素夜";
@@ -109,6 +109,7 @@ internal static partial class Appearance {
             if(paint.IsFrozen)shared[pair.Key]=paint=paint.Clone();
             string color=night?pair.Value:pair.Key;
             if(Theme=="stardew")color=FarmTheme.ColorFor(pair.Value);
+            else if(AdventureTheme.Has(Theme))color=AdventureTheme.ColorFor(Theme,color);
             else if(Special){
                 bool blue=Theme=="spire";
                 if(!blue&&color=="#F5F1E7")color="#EAE7F1";
@@ -130,7 +131,7 @@ internal static partial class Appearance {
         res["StandardHome"]=farm?Visibility.Collapsed:Visibility.Visible;
         bool pixel=Theme=="noita"||farm;
         NoitaTheme.SetMetrics(res,pixel);
-        res["DefaultThumb"]=Special?Visibility.Collapsed:Visibility.Visible;
+        res["DefaultThumb"]=Special&&!AdventureTheme.Has(Theme)?Visibility.Collapsed:Visibility.Visible;
         res["SpireThumb"]=spire?Visibility.Visible:Visibility.Collapsed;
         res["PixelThumb"]=pixel?Visibility.Visible:Visibility.Collapsed;
         res["SettingsArtOpacity"]=Special?1.0:.52;
@@ -140,14 +141,15 @@ internal static partial class Appearance {
         res["GameTitleArt"]=Special?Visibility.Visible:Visibility.Collapsed;
         res["NightOnly"]=night&&!Special?Visibility.Visible:Visibility.Collapsed;
         res["LightOnly"]=night?Visibility.Collapsed:Visibility.Visible;
-        res["Heading"]=res["BodyFont"]=pixel?NoitaTypography.Family:new FontFamily("FangSong, 仿宋, STFangsong, SimSun");
+        res["Heading"]=res["BodyFont"]=Theme=="noita"?NoitaTypography.Ember:pixel?NoitaTypography.Family:new FontFamily("FangSong, 仿宋, STFangsong, SimSun");
         res[SystemFonts.MessageFontFamilyKey]=res["BodyFont"];
         res["PanelRadius"]=new CornerRadius(night?0:16);
         res["PanelEdge"]=new Thickness(night?0:1);
         res["PanelFill"]=night?(Brush)new SolidColorBrush(Color.FromArgb(105,0,0,3)):(Brush)res["ThemeFFFFFF"];
         res["Selection"]=night?(Brush)new LinearGradientBrush(new GradientStopCollection{
             new GradientStop(Colors.Transparent,0),new GradientStop(Color.FromArgb(56,226,226,234),.45),new GradientStop(Colors.Transparent,1)},0):(Brush)res["ThemeE5F0FF"];
-        if(Special&&!farm){
+        if(AdventureTheme.Has(Theme))AdventureTheme.Style(res,Theme);
+        else if(Special&&!farm){
             res["PanelFill"]=spire?Ink("#FFFFFF"):new SolidColorBrush(Parse("#D2161526"));
             res["PanelEdge"]=new Thickness(spire?2:1);
             res["PanelRadius"]=new CornerRadius(spire?9:0);
@@ -167,6 +169,7 @@ internal static partial class Appearance {
         res["PrimaryFill"]=night?res["Theme007AFF"]:new SolidColorBrush(Parse("#245D89"));
         res["SecondaryFill"]=night?res["ThemeE8EBF0"]:new SolidColorBrush(Parse("#EDFFFFFF"));
         if(farm)FarmTheme.Apply(res);
+        else if(AdventureTheme.Has(Theme))res["ActionTemplate"]=AdventureTheme.Buttons(Theme);
         else if(Special)res["ActionTemplate"]=GameThemes.Buttons(spire);
         else res["ActionTemplate"]=res[night?"NightButton":"DayButton"];
         res["LogPaper"]=farm?(Brush)res["PanelFill"]:Brushes.Transparent;
@@ -192,6 +195,7 @@ internal static partial class Appearance {
             }
             drawing.Freeze();
             var plain=new LinearGradientBrush(Parse("#06070C"),Parse("#131A29"),90);
+            if(illustration==null&&AdventureTheme.Has(Theme))illustration=AdventureTheme.Art(Theme);
             if(illustration==null && !Night)illustration=Daylight(Scene);
             if(illustration==null)illustration=Theme=="stardew"?FarmTheme.LandscapeBrush:Special?GameThemes.Art(Theme,Scene):Scene=="素夜"?(Brush)plain:Scene=="幽雾"?Mist():Scene=="圣堡"?new DrawingBrush(drawing):AppWindow.Landscape(Scene);
             var processed=Process(illustration);
@@ -232,7 +236,7 @@ internal static partial class Appearance {
         }
     }
     internal static void LoadProfile(VideoProfile v){
-        Theme=v.Theme=="light"||v.Theme=="spire"||v.Theme=="noita"||v.Theme=="stardew"?v.Theme:"hollow";
+        Theme=AdventureTheme.Has(v.Theme)||v.Theme=="light"||v.Theme=="spire"||v.Theme=="noita"||v.Theme=="stardew"?v.Theme:"hollow";
         string scene=ThemeScenes.Resolve(Theme,v.Scene);
         if(Scene!=scene)illustration=null;
         Scene=scene;Frost=Math.Max(0,Math.Min(100,v.Frost));Blur=Math.Max(0,Math.Min(32,v.Blur));

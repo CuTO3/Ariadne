@@ -9,6 +9,7 @@ using System.Collections.Generic;
 
 internal sealed class ExploreRow {
     public string Group {get;private set;}
+    internal WandConfig Wand;
     public string Extra,Zone,Progress;
     public double X=-1,Y=-1;
     public string Glyph {get;set;}
@@ -87,6 +88,12 @@ internal sealed class Explorer:Window {
         MinWidth=780;MinHeight=480;FontSize=16;WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=GetType().Assembly.GetManifestResourceStream("SilkLayout"))view=(Grid)XamlReader.Load(stream);
         JournalSkin.Bind(this);Content=view;
+        if(selected.Preset=="noita"){
+            view.Resources["GalleryWidth"]=100.0;
+            view.Resources["GalleryHeight"]=92.0;
+            view.Resources["GalleryIconHeight"]=46.0;
+            view.Resources["GalleryLabel"]=14.0;
+        }
         HollowFrame.Surround(Part<Border>("ChecklistRail"),-9,68);
         HollowFrame.Surround(Part<Border>("ChecklistFrame"),-12,88);
         categories=Part<ListBox>("Categories");items=Part<ListBox>("Items");
@@ -95,11 +102,29 @@ internal sealed class Explorer:Window {
         var heading=selected.Name.Split(new[]{" · "},StringSplitOptions.None)[0];
         Title=heading+" · 探索清单";
         Part<TextBlock>("GameHeading").Text=heading;
-        Part<TextBlock>("TotalLabel").Text="存档记录";
+        Part<TextBlock>("TotalLabel").Text=selected.Preset=="noita"?"本局与图鉴":"存档记录";
         Part<TextBlock>("Total").FontSize=20;
         var bar=Part<WrapPanel>("Scopes");
         map=AppWindow.Button("世界地图",false,()=>OpenMap(null));
         if(selected.Preset=="noita"||AdventureBook.Supports(selected))bar.Children.Add(map);
+        if(selected.Preset=="noita"){
+            bar.Children.Add(AppWindow.Button("法杖保存库",false,()=>WandLibrary.Open(this,null)));
+            items.PreviewMouseLeftButtonUp+=(s,e)=>{
+                var box=ItemsControl.ContainerFromElement(items,e.OriginalSource as DependencyObject) as ListBoxItem;
+                var row=box==null?null:box.Content as ExploreRow;
+                if(row!=null&&row.Wand!=null&&items.SelectedItem==row){
+                    e.Handled=true;
+                    new WandWindow(this,row.Wand).ShowDialog();
+                }
+            };
+            items.PreviewKeyDown+=(s,e)=>{
+                var row=items.SelectedItem as ExploreRow;
+                if(e.Key==System.Windows.Input.Key.Enter&&row!=null&&row.Wand!=null){
+                    e.Handled=true;
+                    new WandWindow(this,row.Wand).ShowDialog();
+                }
+            };
+        }
         chapter.ToolTip=selected.Preset=="deltarune"?"查看本槽位的玩家档或通关档":"选择查看的存档，备份与恢复覆盖整个游戏存档目录";
         MapChrome.StylePicker(chapter);
         bar.Children.Add(chapter);
@@ -125,6 +150,7 @@ internal sealed class Explorer:Window {
         items.MouseDoubleClick+=(s,e)=>{
             var row=items.SelectedItem as ExploreRow;
             if(row==null||ItemsControl.ContainerFromElement(items,e.OriginalSource as DependencyObject)==null)return;
+            if(row.Wand!=null)return;
             if(row.Zone!=null)OpenMap(row);
             else if(categories.SelectedIndex==0){
                 categories.SelectedItem=categories.Items.Cast<Shelf>().First(x=>x.Name==row.Group);
@@ -139,7 +165,7 @@ internal sealed class Explorer:Window {
         };
         items.SelectionChanged+=(s,e)=>{
             var row=items.SelectedItem as ExploreRow;
-            Part<Border>("Inspector").Visibility=row==null||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
+            Part<Border>("Inspector").Visibility=row==null||(slot!=null&&slot.Preset=="noita"&&categories.SelectedIndex==0)||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=row==null?"":row.Extra;
         };
         Loaded+=(s,e)=>{profiles.SelectedIndex=slots.IndexOf(selected);search.Focus();};
@@ -191,8 +217,9 @@ internal sealed class Explorer:Window {
             }
             Part<TextBlock>("Total").Text=rows.Count+" 项";
             Part<TextBlock>("Hint").Text=map.IsEnabled&&AdventureBook.Supports(game)?"双击带位置的条目查看地图。"+(game.Preset=="celeste"?"":game.Preset=="deltarune"&&game.Number>0?"仅备份本槽位的玩家档与通关档。":"备份与恢复覆盖整个存档目录。"):"双击图标进入分类，选择条目查看补充信息。";
-            var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
-            if(groups.Count>0)groups.Insert(0,new Shelf{Name="全部项目",CountLabel=rows.Count.ToString()});
+            if(game.Preset=="noita")Part<TextBlock>("Hint").Text="单击法杖查看配置并保存。法术显示装配数量，怪物显示最近一局击杀数。";
+            var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=game.Preset!="noita"&&g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
+            if(groups.Count>0)groups.Insert(0,new Shelf{Name=game.Preset=="noita"?"图鉴总览":"全部项目",CountLabel=rows.Count.ToString()});
             categories.ItemsSource=groups;
             if(groups.Count>0)categories.SelectedIndex=0;else empty.Text="这个版本没有可展示的记录";
         }catch(Exception ex){if(id==request){empty.Visibility=Visibility.Visible;empty.Text="无法读取清单 · "+ex.Message;map.IsEnabled=false;}}
@@ -222,7 +249,7 @@ internal sealed class Explorer:Window {
             items.ItemTemplate=grid?(DataTemplate)view.FindResource("AdventureItem"):listItem;
             items.ItemContainerStyle=grid?(Style)view.FindResource("OverviewCell"):null;
         }
-        if(grid&&slot!=null&&slot.Preset=="deltarune"){
+        if(grid&&slot!=null&&(slot.Preset=="deltarune"||slot.Preset=="noita")){
             var grouped=new System.Windows.Data.ListCollectionView(visible);
             grouped.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("Group"));
             items.GroupStyle[0].Panel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(StackPanel)));

@@ -1,4 +1,6 @@
 {
+  "WandLibrary": "src/UI/WandLibrary.xaml",
+  "AdventureScenes": "assets/images/AdventureScenes.png",
   "SpireScenes": "assets/images/SpireScenes.png",
   "NoitaScenes": "assets/images/NoitaScenes.png",
   "ValleyScenes": "assets/images/ValleyScenes.png",
@@ -38,6 +40,11 @@
   "MapLabels": "assets/maps/PharloomLabels.tsv",
   "MapRegions": "assets/maps/PharloomRegions.tsv",
   "MapLicense": "assets/maps/Pharloom.LICENSE",
+  "MercyFont": "assets/fonts/AriadneMercy.zip",
+  "RuneFont": "assets/fonts/AriadneRune.zip",
+  "SummitFont": "assets/fonts/AriadneSummit.zip",
+  "ThornFont": "assets/fonts/AriadneThorn.zip",
+  "EmberFont": "assets/fonts/AriadneEmber.zip",
   "NoitaFont": "assets/fonts/FusionPixel-12px-zh-Hans-2026.11.10.zip",
   "HallownestCharms": "assets/maps/HallownestCharms.tsv",
   "HallownestJournal": "assets/maps/HallownestJournal.tsv",

@@ -1,5 +1,9 @@
 ﻿<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Page}" UseLayoutRounding="True">
   <Grid.Resources>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="GalleryWidth">74</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="GalleryHeight">72</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="GalleryIconHeight">31</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="GalleryLabel">13</sys:Double>
     <Style x:Key="ProgressInk" TargetType="TextBlock">
       <Setter Property="Foreground" Value="{DynamicResource JournalQuiet}"/>
       <Style.Triggers><DataTrigger Binding="{Binding Done}" Value="True">
@@ -13,7 +17,7 @@
       <Setter Property="AutomationProperties.Name" Value="{Binding OverviewTip}"/>
       <Setter Property="Template"><Setter.Value>
         <ControlTemplate TargetType="ListBoxItem">
-          <Border x:Name="frame" CornerRadius="{DynamicResource JournalRadius}" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1,2" Width="74" Height="72">
+          <Border x:Name="frame" CornerRadius="{DynamicResource JournalRadius}" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1,2" Width="{DynamicResource GalleryWidth}" Height="{DynamicResource GalleryHeight}">
             <ContentPresenter/>
           </Border>
           <ControlTemplate.Triggers>
@@ -25,13 +29,13 @@
     </Style>
     <DataTemplate x:Key="AdventureItem">
       <StackPanel VerticalAlignment="Center">
-        <Grid Height="31">
+        <Grid Height="{DynamicResource GalleryIconHeight}">
           <Image Source="{Binding Icon}" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="1"/>
           <TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="23" TextAlignment="Center" Foreground="{DynamicResource JournalAccent}">
             <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
           </TextBlock>
         </Grid>
-        <TextBlock Text="{Binding TileLabel}" FontSize="13" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="3,0"/>
+        <TextBlock Text="{Binding TileLabel}" FontSize="{DynamicResource GalleryLabel}" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="3,0"/>
         <Viewbox Height="17" StretchDirection="DownOnly"><TextBlock Text="{Binding Badge}" FontSize="14" Style="{StaticResource ProgressInk}"/></Viewbox>
       </StackPanel>
     </DataTemplate>
