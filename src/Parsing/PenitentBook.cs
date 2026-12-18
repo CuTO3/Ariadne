@@ -52,7 +52,7 @@ internal static class PenitentBook {
         if(Get(state,"Percent")!=null)book.Field("完成度",String.Format("{0:0.##}%",Get(state,"Percent")));
         if(Get(state,"Time")!=null){
             var t=TimeSpan.FromSeconds(Convert.ToDouble(Get(state,"Time")));
-            book.Field("游玩",(long)t.TotalHours+" 小时 "+t.Minutes+" 分");
+            book.Field("游玩",PlayClock.Format((long)t.TotalSeconds));
         }
         if(Get(state,"Purge")!=null)book.Field("赎罪之泪",Math.Floor(Convert.ToDouble(Get(state,"Purge"))).ToString());
         book.Field("祈祷台",Convert.ToString(Get(Get(m,"ID_CHECKPOINT_MANAGER"),"activePrieDieuScene")));

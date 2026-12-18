@@ -49,7 +49,7 @@ internal sealed class ValleyFarm {
         Mine=Get(player,"deepestMineLevel");House=Get(player,"houseUpgradeLevel");
         long milliseconds;
         if(long.TryParse(Get(player,"millisecondsPlayed"),out milliseconds))
-            PlayTime=milliseconds/3600000+" 小时 "+milliseconds/60000%60+" 分";
+            PlayTime=PlayClock.Format(milliseconds/1000);
         Season=Array.IndexOf(Seasons,Get(save,"currentSeason").ToLowerInvariant());
         Day=Number(save,"dayOfMonth");Year=Number(save,"year");
         if(Season<0||Day<1||Day>28||Year<1)throw new InvalidDataException("无法识别农场日期。");

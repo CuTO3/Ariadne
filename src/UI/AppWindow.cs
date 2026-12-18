@@ -217,7 +217,7 @@ public partial class AppWindow : Window {
         if(g!=null&&g.Preset==StardewFarms.Preset&&!recoveryMode)empty.Text="点击「新建备份」保存当前农场的完整存档。";
         if(VanillaSlots.Supports(g)&&!recoveryMode)empty.Text="点击「新建备份」保存此槽位的原版主档。";
         empty.TextWrapping=TextWrapping.Wrap;
-        try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(BackupEntry.Read).ToList();}
+        try{history.ItemsSource=g==null?null:Saves.History(g).Where(p=>Saves.IsRecovery(p)==recoveryMode).Select(p=>BackupEntry.TimelineRow(g,p)).ToList();}
         catch(Exception ex){history.ItemsSource=null;Log(ex.Message);}
         history.SelectedIndex=0;
         count.Text=history.Items.Count+(recoveryMode&&g!=null?" / "+g.RecoveryKeep:" 份");

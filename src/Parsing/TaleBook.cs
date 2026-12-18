@@ -37,7 +37,7 @@ internal static class TaleBook {
         book.Field("存档",keys[Array.IndexOf(files,file)],ut||game.Number==0);
         book.Field(ut?"玩家":"创造者",a[0].Trim());
         if(!ut)book.Field("容器",a[1].Trim(),false);
-        book.Field("游玩",String.Format("{0}:{1:00}:{2:00}",seconds/3600,seconds/60%60,seconds%60));
+        book.Field("游玩",PlayClock.Format(seconds,true));
         if(ut)Undertale(book,n,room);
         else Delta(book,n,number,file.Name[6]-'0',legacy,room);
         book.Field("剧情值",a[ut?542:a.Length-3].Trim(),false);

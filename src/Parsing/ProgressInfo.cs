@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Xml;
 using System.Linq;
@@ -30,8 +30,7 @@ public static class ProgressInfo {
     static string Hours(string raw){
         double seconds;
         if(!double.TryParse(raw,NumberStyles.Float,CultureInfo.InvariantCulture,out seconds)||seconds<0||seconds>1e10)return "";
-        long minutes=(long)(seconds/60);
-        return minutes>=60?minutes/60+" 小时 "+minutes%60+" 分":minutes+" 分";
+        return PlayClock.Format((long)seconds);
     }
     internal static Dictionary<string,object> SilkData(Game g,string root){
         return TeamCherryData(Path.Combine(root,"user"+g.Number+".dat"));
@@ -76,6 +75,7 @@ public static class ProgressInfo {
         string name=Path.GetFileNameWithoutExtension(path).Substring(prefix.Length);
         Add(fields,"最近对局",name);
         var data=SpireData(path);
+        Add(fields,"用时",Hours(Field(data,"play_time")));
         Add(fields,"层数",Field(data,"floor_num"));Add(fields,"进阶",Field(data,"ascension_level"));
         string hp=Field(data,"current_health"),max=Field(data,"max_health");
         if(hp!=""&&max!="")Add(fields,"生命",hp+"/"+max);
@@ -265,6 +265,34 @@ public static class ProgressInfo {
         }
         if(g.Preset==null)rows[1].DefaultVisible=true;
         return rows;
+    }
+    internal static string Timeline(Game g,string root){
+        var fields=new List<string>();
+        if(g.Preset=="silksong"||g.Preset=="spire"||g.Preset=="noita"){
+            var values=Read(g,root).Split(new[]{"  ·  "},StringSplitOptions.RemoveEmptyEntries);
+            foreach(var key in new[]{"游玩 ","完成度 ","用时 ","层数 ","进阶 ","击杀 ","金币 "}){
+                var field=values.FirstOrDefault(x=>x.StartsWith(key,StringComparison.Ordinal));
+                if(field!=null)fields.Add(field);
+                if(fields.Count==2)break;
+            }
+        }else if(g.Preset==VanillaSlots.HollowKnight){
+            var world=new Hallownest(root);
+            Add(fields,"游玩",Hours(world.Get("playTime")));
+            Add(fields,"完成度",SilkCompletion(world.Player));
+        }else if(g.Preset==StardewFarms.Preset){
+            var farm=new ValleyFarm(g,root);
+            Add(fields,"游玩",farm.PlayTime);fields.Add(farm.Date);
+        }else if(AdventureBook.Supports(g)){
+            var rows=AdventureBook.Read(g,root,null).Fields;
+            foreach(var key in new[]{"游玩","完成度","死亡","玩家","创造者"}){
+                var row=rows.FirstOrDefault(r=>r.Key==key);
+                if(row!=null)Add(fields,key,row.Value);
+                if(fields.Count==2)break;
+            }
+        }else if(g.Preset=="spire2"||g.Preset=="spire2mod"||g.Preset=="cultist"){
+            fields.AddRange(All(g,root).Where(r=>r.DefaultVisible&&r.Key!="主档"&&!r.Key.Contains("失败")).Take(2).Select(r=>r.Key+" "+r.Value));
+        }
+        return String.Join("  ·  ",fields.Where(x=>!x.EndsWith("未记录")));
     }
     public static string Read(Game g,string root){
         var fields=new List<string>();

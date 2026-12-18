@@ -10,8 +10,7 @@ internal static class CelesteBook {
     static string Time(string raw){
         long ticks;
         if(!long.TryParse(raw,out ticks)||ticks<0)return "—";
-        var t=TimeSpan.FromTicks(ticks);
-        return ((long)t.TotalHours)+t.ToString(@"\:mm\:ss");
+        return PlayClock.Format(ticks/TimeSpan.TicksPerSecond,true);
     }
     static string Value(XmlNode node,string path){
         var child=node.SelectSingleNode(path);return child==null?"":child.InnerText;

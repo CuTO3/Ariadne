@@ -12,6 +12,7 @@ internal static class AppPaths {
     internal static readonly string Appearance=Config("UI/Themes/Appearance","appearance.txt");
     internal static readonly string Background=Config("UI/Themes/ThemeScenes","background.txt");
     internal static readonly string Effects=Config("UI/Settings/BackgroundOptions","effects.txt");
+    internal static readonly string Clock=Config("Core/PlayClock","play-clock.txt");
     internal static readonly string Motion=Config("UI/Themes/Transitions","motion.txt");
     // Keep using an installed map pack in place, including its download markers.
     internal static readonly string Art=Directory.Exists(Path.Combine(runtime,"SilksongArt"))

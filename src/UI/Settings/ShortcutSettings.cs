@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -49,6 +49,12 @@ public partial class AppWindow {
         });
         startup.IsEnabled=game!=null;
         rows.Children.Add(startup);
+        rows.Children.Add(SettingRow("时长显示秒数","对所有游戏的游玩时长与关卡计时生效。",()=>PlayClock.ShowSeconds?"开启":"关闭",d=>{
+            var selected=history.SelectedValue;
+            PlayClock.Toggle();
+            Refresh();
+            if(selected!=null)history.SelectedValue=selected;
+        }));
         Section(rows,"快捷键");
         var titles=new[]{"新建备份","刷新存档列表","打开设置"};
         var labels=new TextBlock[titles.Length];

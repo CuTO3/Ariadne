@@ -1,7 +1,33 @@
-﻿using System;
+using System;
 using System.IO;
 
-public class BackupEntry {
+public class BackupEntry : System.ComponentModel.INotifyPropertyChanged {
+    static readonly System.Threading.SemaphoreSlim readers=new System.Threading.SemaphoreSlim(2);
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    Game game;
+    string summary;
+    internal static BackupEntry TimelineRow(Game g,string path){
+        var entry=Read(path);
+        if(g!=null&&!String.IsNullOrEmpty(g.Preset))entry.game=g;
+        return entry;
+    }
+    public string Summary {
+        get{
+            if(summary==null&&game!=null){summary="";LoadSummary();}
+            return summary??"";
+        }
+    }
+    async void LoadSummary(){
+        await System.Threading.Tasks.Task.Yield();
+        await readers.WaitAsync();
+        try{
+            summary=await System.Threading.Tasks.Task.Run(()=>SnapshotData.Read(Path,root=>
+                ProgressInfo.Timeline(game,System.IO.Path.Combine(root,"data"))));
+        }catch(Exception){summary="";}
+        finally{readers.Release();}
+        var notify=PropertyChanged;
+        if(notify!=null)notify(this,new System.ComponentModel.PropertyChangedEventArgs("Summary"));
+    }
     public string Path {get;set;}
     public string Date {get;set;}
     public string Time {get;set;}
