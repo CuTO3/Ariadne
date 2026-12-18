@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
@@ -35,9 +35,12 @@ public partial class AppWindow : Window {
     bool changingChapter;
     Game LibraryGame {get{return library.SelectedItem as Game;}}
     Game Current {get{return slotList.SelectedItem as Game;}}
-    void Scan(bool preserve){
+    bool scanningSlots;
+    void Scan(bool preserve,LibraryPosition position=null){
         var previous=preserve?Current:null;
-        bool keepRecovery=preserve&&recoveryMode;
+        string vault=position==null?(previous==null?null:previous.Vault):position.Slot;
+        bool keepRecovery=position==null?preserve&&recoveryMode:position.Recovery;
+        scanningSlots=true;
         try{
             scannedSteam=Slots.ActiveSteam();
             var slots=LibraryGame==null?new List<Game>():Slots.Read(LibraryGame);
@@ -46,7 +49,8 @@ public partial class AppWindow : Window {
             bool dr=LibraryGame!=null&&LibraryGame.Preset=="deltarune";
             deltaChapter.Visibility=dr?Visibility.Visible:Visibility.Collapsed;
             if(dr){
-                int chapter=deltaChapter.SelectedIndex;
+                int index=slots.FindIndex(x=>x.Vault==vault);
+                int chapter=index<0?deltaChapter.SelectedIndex:index/3;
                 if(chapter<0||chapter==5&&slots.Count==15){
                     var latest=slots.LastOrDefault(s=>s.Live);
                     chapter=latest==null?0:(latest.Number-1)/3;
@@ -59,12 +63,18 @@ public partial class AppWindow : Window {
                 slots=slots.Skip(chapter*3).Take(3).ToList();
             }
             slotList.ItemsSource=slots;
-            slotList.SelectedItem=previous==null?null:slots.FirstOrDefault(x=>x.Vault==previous.Vault);
+            slotList.SelectedItem=vault==null?null:slots.FirstOrDefault(x=>x.Vault==vault);
             if(Current==null&&LibraryGame!=null)slotList.SelectedItem=slots.FirstOrDefault(x=>x.Live)??slots.FirstOrDefault();
-            recoveryMode=keepRecovery&&Current!=null;
+            recoveryMode=keepRecovery&&Current!=null&&Current.Vault==vault;
             ((TextBlock)body.FindName("SlotCount")).Text=slots.Count(x=>x.Live)+" / "+slots.Count;
-        }catch(Exception ex){slotList.ItemsSource=null;Log(ex.Message);}
+        }catch(Exception ex){slotList.ItemsSource=null;recoveryMode=false;Log(ex.Message);}
+        finally{scanningSlots=false;}
         Refresh();
+        if(position!=null&&Current!=null&&Current.Vault==vault){
+            slotList.ScrollIntoView(Current);
+            var match=history.Items.Cast<BackupEntry>().FirstOrDefault(x=>x.Path==position.Backup);
+            if(match!=null){history.SelectedItem=match;history.ScrollIntoView(match);}
+        }
     }
     void InstallFrame(){
         System.Windows.Shell.WindowChrome.SetWindowChrome(this,new System.Windows.Shell.WindowChrome{
@@ -118,6 +128,7 @@ public partial class AppWindow : Window {
         MapChrome.StylePicker(deltaChapter);
         deltaChapter.SelectionChanged+=(s,e)=>{if(!changingChapter&&deltaChapter.SelectedIndex>=0)Scan(false);};
         slotList.SelectionChanged+=(s,e)=>{
+            if(scanningSlots)return;
             if(IsLoaded&&Current!=null&&slotList.IsKeyboardFocusWithin){
                 Transitions.Before(this);Log(Current.Name+" · 已切换槽位");
             }
@@ -166,12 +177,16 @@ public partial class AppWindow : Window {
         Presets.Load(games,home);
         if(!File.Exists(config))SaveConfig(games);
         library.SelectionChanged+=(s,e)=>{
+            if(e.RemovedItems.Count>0)CaptureLibrary(e.RemovedItems[0] as Game);
+            LibraryPosition saved=null;
+            if(LibraryGame!=null&&LibraryGame.GameFolder!=null)positions.TryGetValue(LibraryGame.GameFolder,out saved);
             if(IsLoaded&&LibraryGame!=null){
                 Transitions.Before(this);Log(LibraryGame.Name+" · 已切换游戏");
             }
             if(LibraryGame!=null)LoadVideo(LibraryGame);
-            UpdateGameIcon();Scan(false);
+            UpdateGameIcon();Scan(false,saved);
         };var last=ReadSession();
+        LoadPositions(last);
         Bind(games.FirstOrDefault(x=>x.GameFolder==last.Game&&!x.Removed)??games.FirstOrDefault());
         Resume(last);
         SetupLanding();ShowLanding(!SkipHome);InstallShortcuts();
@@ -195,7 +210,7 @@ public partial class AppWindow : Window {
     void Bind(Game g){
         var visible=games.Where(x=>!x.Removed&&!x.Hidden).ToList();
         library.ItemsSource=null;library.ItemsSource=visible;
-        library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();if(LibraryGame==null)UpdateGameIcon();Refresh();
+        library.SelectedItem=visible.Contains(g)?g:visible.FirstOrDefault();if(LibraryGame==null){UpdateGameIcon();Refresh();}
         // Editing can replace the game object or remove it from the library.
         if(gamePreferences.Parent!=null){
             if(LibraryGame==null)GlobalSettings();else StorageOptions();

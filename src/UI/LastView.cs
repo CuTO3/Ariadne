@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -10,11 +10,27 @@ public partial class AppWindow {
         try{return new JavaScriptSerializer().Deserialize<LastView>(File.ReadAllText(sessionFile))??new LastView();}
         catch(Exception){return new LastView();}
     }
+    readonly System.Collections.Generic.Dictionary<string,LibraryPosition> positions=
+        new System.Collections.Generic.Dictionary<string,LibraryPosition>(StringComparer.OrdinalIgnoreCase);
+    void CaptureLibrary(Game game){
+        if(game==null||String.IsNullOrEmpty(game.GameFolder)||Current==null)return;
+        positions[game.GameFolder]=new LibraryPosition{
+            Slot=Current.Vault,Backup=history.SelectedValue as string,Recovery=recoveryMode
+        };
+    }
+    void LoadPositions(LastView state){
+        if(state.Library!=null)
+            foreach(var pair in state.Library)positions[pair.Key]=pair.Value;
+        // Migrate sessions that only remembered the most recent game.
+        if(!String.IsNullOrEmpty(state.Game)&&state.Slot!=null&&!positions.ContainsKey(state.Game))
+            positions[state.Game]=new LibraryPosition{Slot=state.Slot,Backup=state.Backup,Recovery=state.Recovery};
+    }
     void Remember(){
         if(resumeWindows!=null)return;
+        CaptureLibrary(LibraryGame);
         try{
             var bounds=RestoreBounds;
-            var state=new LastView{Game=LibraryGame==null?null:LibraryGame.GameFolder,Slot=Current==null?null:Current.Vault,
+            var state=new LastView{Library=positions,Game=LibraryGame==null?null:LibraryGame.GameFolder,Slot=Current==null?null:Current.Vault,
                 Backup=history.SelectedValue as string,Recovery=recoveryMode,Width=bounds.Width,Height=bounds.Height,
                 Top=bounds.Top,Left=bounds.Left,Maximized=WindowState==WindowState.Maximized};
             var windows=Application.Current.Windows.Cast<Window>().ToList();
@@ -35,16 +51,6 @@ public partial class AppWindow {
             Left=Math.Max(area.Left,Math.Min(area.Right-Width,state.Left));
             Top=Math.Max(area.Top,Math.Min(area.Bottom-Height,state.Top));
             if(state.Maximized)WindowState=WindowState.Maximized;
-        }
-        if(LibraryGame!=null&&LibraryGame.Preset=="deltarune"){
-            int i=Slots.Read(LibraryGame).FindIndex(g=>g.Vault==state.Slot);
-            if(i>=0)deltaChapter.SelectedIndex=i/3;
-        }
-        var slot=slotList.Items.Cast<Game>().FirstOrDefault(x=>x.Vault==state.Slot);
-        if(slot!=null){
-            slotList.SelectedItem=slot;recoveryMode=state.Recovery;Refresh();
-            if(history.Items.Cast<BackupEntry>().Any(x=>x.Path==state.Backup))history.SelectedValue=state.Backup;
-            if(history.SelectedItem!=null)history.ScrollIntoView(history.SelectedItem);
         }
         resumeWindows=()=>{
             try{
