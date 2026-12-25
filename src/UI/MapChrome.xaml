@@ -1,4 +1,17 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <ControlTemplate x:Key="MapSymbol" TargetType="Button">
+  <Grid Background="Transparent" SnapsToDevicePixels="True">
+   <Border x:Name="Halo" Background="{DynamicResource ThemeE8EBF0}" CornerRadius="18" Margin="0,0,0,3" Opacity="0"/>
+   <ContentPresenter x:Name="Glyph" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,3" Opacity=".42"/>
+   <Border x:Name="Line" Width="10" Height="2" Opacity=".65" CornerRadius="1" VerticalAlignment="Bottom" Background="{DynamicResource Theme104C97}" Visibility="Hidden"/>
+  </Grid>
+  <ControlTemplate.Triggers>
+   <Trigger Property="Tag" Value="on"><Setter TargetName="Line" Property="Visibility" Value="Visible"/><Setter TargetName="Glyph" Property="Opacity" Value="1"/></Trigger>
+   <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Halo" Property="Opacity" Value="1"/><Setter TargetName="Glyph" Property="Opacity" Value="1"/></Trigger>
+   <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Halo" Property="Opacity" Value="1"/><Setter TargetName="Halo" Property="BorderThickness" Value="1"/><Setter TargetName="Halo" Property="BorderBrush" Value="{DynamicResource MapFocus}"/></Trigger>
+   <Trigger Property="IsPressed" Value="True"><Setter TargetName="Glyph" Property="Opacity" Value=".7"/></Trigger>
+  </ControlTemplate.Triggers>
+ </ControlTemplate>
  <ControlTemplate x:Key="MapCompact" TargetType="Button">
   <Border x:Name="Box" CornerRadius="{DynamicResource MapSmall}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>

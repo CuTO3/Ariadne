@@ -21,6 +21,7 @@
             <ContentPresenter/>
           </Border>
           <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Fishing}" Value="True"><Setter TargetName="frame" Property="MinWidth" Value="92"/></DataTrigger>
             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
             <Trigger Property="IsSelected" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalSelected}"/><Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger>
           </ControlTemplate.Triggers>
@@ -187,7 +188,10 @@
   <DockPanel Grid.Column="1" Margin="24,22,24,18">
     <WrapPanel x:Name="Scopes" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14"/>
     <Image DockPanel.Dock="Top" Source="{DynamicResource HollowBottom}" Height="17" Margin="0,0,0,12" Visibility="{DynamicResource NightOnly}"/>
-    <TextBlock x:Name="VersionTitle" DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource JournalQuiet}" Margin="0,0,0,10"/>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button x:Name="TrackProgress" Content="追踪浮窗" DockPanel.Dock="Right" Padding="10,4" Foreground="{DynamicResource JournalAccent}" Background="{DynamicResource JournalRail}" BorderBrush="{DynamicResource JournalLine}" ToolTip="置顶显示当前分类中未完成的项目，游戏保存后自动更新"/>
+      <TextBlock x:Name="VersionTitle" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource JournalQuiet}" Margin="0,0,8,0"/>
+    </DockPanel>
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
       <Border DockPanel.Dock="Right" Background="{DynamicResource JournalSheet}" CornerRadius="{DynamicResource JournalRadius}" Padding="10,8" Width="210" BorderThickness="1">
         <Border.Style><Style TargetType="Border">
@@ -260,7 +264,7 @@
             </Border>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="{Binding Name}" FontWeight="{DynamicResource SettingsWeight}" TextWrapping="Wrap"/>
-              <TextBlock Text="{Binding Area}" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" TextWrapping="Wrap" Margin="0,3,0,0">
+              <TextBlock Text="{Binding AreaLabel}" Foreground="{DynamicResource JournalQuiet}" FontSize="{DynamicResource JournalSmall}" TextWrapping="Wrap" Margin="0,3,0,0">
                 <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Area}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
               </TextBlock>
             </StackPanel>

@@ -44,7 +44,10 @@ public sealed class SilkMapProgress {
             }
         }
     }
+    internal readonly string CurrentArea;
     public SilkMapProgress(Dictionary<string,object> save,Dictionary<string,object> player){
+        object area;
+        if(player!=null&&player.TryGetValue("currentArea",out area))CurrentArea=area as string;
         foreach(var pair in player)if(pair.Value is bool)flags[pair.Key]=(bool)pair.Value;
         ReadInventory(player);
         var rooms=List(player,"scenesVisited");

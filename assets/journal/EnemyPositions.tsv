@@ -1,0 +1,2424 @@
+# Silksong build 33404. Journal ID, scene, act (0 = shared), local x/y from bottom left, TileMap width/height (0 = room only). Spawn selector and optional event.
+Abyss Crawler	abyss_01	0	29.75	92.23	50	161	fixed
+Abyss Crawler	abyss_02	0	135.75	16.09	192	39	fixed
+Abyss Crawler	abyss_02b	0	35.82	26.38	228	55	fixed
+Abyss Crawler	abyss_03	0	10.41	14.27	82	85	fixed
+Abyss Crawler	abyss_05	0	83.06	65.37	190	105	fixed
+Abyss Crawler	abyss_05	0	170.33	21.42	190	105	fixed
+Abyss Crawler	abyss_13	0	67.68	13.31	240	36	fixed
+Abyss Crawler Large	abyss_04	0	55.94	73.14	115	81	fixed
+Abyss Crawler Large	abyss_05	0	143.25	67.24	190	105	fixed
+Abyss Crawler Large	abyss_06	0	20.2	11.18	60	51	fixed
+Abyss Mass	bone_steel_servant	0	0	0	0	0
+Arborium Keeper	arborium_01	3	11.49	110.45	29	151	conditional	场景事件
+Arborium Keeper	arborium_03	0	4.14	99.87	29	110	fixed
+Arborium Keeper	arborium_07	0	140.35	13.02	180	22	conditional	战斗第 1 波
+Arborium Keeper	arborium_07	0	153.57	9.76	180	22	conditional	战斗第 1 波
+Aspid Collector	aspid_01	0	40.61	16.43	80	273	fixed
+Aspid Collector	aspid_01	2	26.71	22.31	80	273	conditional	场景事件
+Aspid Collector	aspid_01	2	50.04	17.09	80	273	conditional	场景事件
+Aspid Collector	aspid_01	3	27.45	33.74	80	273	conditional	场景事件
+Aspid Collector	aspid_01	3	55.9	28.01	80	273	conditional	场景事件
+Aspid Collector	bone_01b	2	17.24	65.41	38	91	conditional	场景事件
+Aspid Collector	bone_01b	3	20.77	73.76	38	91	conditional	场景事件
+Aspid Collector	bone_01b	3	28.06	72.56	38	91	conditional	场景事件
+Aspid Collector	bone_05b	0	5.54	22.25	80	30	fixed
+Aspid Collector	bone_05b	0	60.18	25.08	80	30	fixed
+Aspid Collector	bone_11	0	14.34	12.54	120	31	fixed
+Aspid Collector	bonegrave	0	252.64	42.33	315	82	fixed
+Aspid Collector	bonegrave	0	289.12	63.78	315	82	fixed
+Aspid Collector	bonetown	2	234.24	61.79	315	90	conditional	场景事件
+Aspid Collector	bonetown	2	282.34	49.3	315	90	conditional	场景事件
+Aspid Collector	bonetown	2	287.09	59.4	315	90	conditional	场景事件
+Aspid Collector	crawl_06	0	77.11	29.61	85	35	fixed
+Aspid Collector	crawl_06	0	82.11	19.72	85	35	fixed
+Aspid Collector	mosstown_01	3	108.73	13.73	140	30	conditional	场景事件
+Aspid Collector	mosstown_02	0	16.66	49.32	160	65	conditional	场景事件
+Aspid Collector	mosstown_02	0	110.18	37.99	160	65	fixed
+Aspid Collector	mosstown_03	0	6.71	46.72	34	146	fixed
+Aspid Collector	mosstown_03	0	28.16	55.67	34	146	fixed
+Bell Fly	belltown_04	0	46.16	5.99	85	97	fixed
+Bell Fly	belltown_04	0	46.16	47.0	85	97	fixed
+Bell Fly	belltown_04	0	46.24	65.65	85	97	fixed
+Bell Fly	belltown_basement_03	0	63.87	73.15	150	150	fixed
+Bell Fly	belltown_basement_03	0	124.18	81.16	150	150	fixed
+Bell Goomba	belltown_04	0	0	0	0	0
+Bell Goomba	belltown_basement_03	0	0	0	0	0
+Bell Goomba	wisp_03	0	0	0	0	0
+Black Thread Core	ant_04_left	3	58.69	30.08	145	37	conditional	场景事件
+Black Thread Core	ant_05b	3	45.44	16.06	120	20	conditional	场景事件
+Black Thread Core	bone_02	3	8.15	40.02	155	46	conditional	场景事件
+Black Thread Core	bone_04	3	58.92	4.85	233	31	conditional	场景事件
+Black Thread Core	bone_07	3	53.53	66.52	92	74	conditional	场景事件
+Black Thread Core	bone_09	3	133.59	36.55	164	45	conditional	场景事件
+Black Thread Core	bone_east_02b	3	289.67	12.27	330	35	conditional	场景事件
+Black Thread Core	bone_east_03	3	181.84	31.7	224	42	conditional	场景事件
+Black Thread Core	bone_east_05	3	150.08	7.08	190	47	conditional	场景事件
+Black Thread Core	bone_east_17	3	16.53	86.64	115	107	conditional	场景事件
+Black Thread Core	bone_east_26	3	107.97	26.02	205	48	conditional
+Black Thread Core	cog_04	3	68.78	28.48	72	150	conditional	场景事件
+Black Thread Core	coral_11	3	51.47	21.75	180	31	conditional	场景事件
+Black Thread Core	coral_12	3	6.17	47.72	94	78	conditional	场景事件
+Black Thread Core	coral_32	3	95.54	70.29	170	115	conditional	场景事件
+Black Thread Core	dock_04	3	4.4	68.32	30	105	conditional	场景事件
+Black Thread Core	dust_03	3	96.46	19.67	145	40	conditional	场景事件
+Black Thread Core	dust_11	3	99.64	12.74	140	40	conditional	战斗第 1 波
+Black Thread Core	dust_11	3	111.21	9.25	140	40	conditional	战斗第 1 波
+Black Thread Core	greymoor_02	3	56.47	138.33	90	150	conditional	场景事件
+Black Thread Core	greymoor_07	3	53.47	11.12	75	100	conditional	场景事件
+Black Thread Core	greymoor_11	3	11.24	45.21	110	70	conditional	场景事件
+Black Thread Core	greymoor_12	3	81.39	27.12	180	35	conditional	场景事件
+Black Thread Core	greymoor_16	3	116.0	35.51	171	60	conditional	场景事件
+Black Thread Core	hang_03	3	5.43	20.16	30	98	conditional	场景事件
+Black Thread Core	hang_13	3	46.06	44.23	92	60	conditional	场景事件
+Black Thread Core	library_04	3	15.64	140.24	67	220	conditional	场景事件
+Black Thread Core	library_04	3	59.12	89.31	67	220	conditional	场景事件
+Black Thread Core	library_06	3	6.4	40.17	66	78	conditional	场景事件
+Black Thread Core	mosstown_02	3	154.37	57.77	160	65	conditional	场景事件
+Black Thread Core	shadow_05	3	101.88	30.62	212	55	conditional	场景事件
+Black Thread Core	shellwood_01b	3	34.01	13.0	48	109	conditional	场景事件
+Black Thread Core	shellwood_02	3	52.17	79.52	80	102	conditional	场景事件
+Black Thread Core	shellwood_04b	3	80.27	14.78	230	26	conditional	场景事件
+Black Thread Core	shellwood_15	3	57.04	11.48	135	25	conditional	场景事件
+Black Thread Core	shellwood_26	3	67.23	109.14	135	130	conditional	场景事件
+Black Thread Core	song_01	3	36.89	88.22	162	150	conditional	场景事件
+Black Thread Core	song_04	3	58.37	14.01	143	68	conditional	场景事件
+Black Thread Core	song_05	3	44.89	36.61	50	118	conditional	场景事件
+Black Thread Core	song_15	3	21.97	8.47	85	41	conditional	场景事件
+Black Thread Core	song_17	3	70.89	64.22	135	115	conditional	场景事件
+Black Thread Core	song_27	3	31.38	13.64	215	25	conditional	场景事件
+Black Thread Core	under_02	3	12.99	79.27	42	230	conditional	场景事件
+Black Thread Core	under_05	3	23.34	71.24	29	141	conditional	场景事件
+Black Thread Core	under_18	3	26.89	29.82	160	50	conditional	场景事件
+Black Thread Core	under_27	3	41.11	47.32	130	90	conditional	场景事件
+Black Thread Core	weave_03	3	151.24	30.47	284	35	conditional	场景事件
+Blade Spider	bay_05	0	38.27	92.66	130	148	fixed
+Blade Spider	bay_05	0	51.65	118.98	130	148	fixed
+Blade Spider	clover_20	0	55.49	21.71	150	47	fixed
+Blade Spider	coral_02	0	42.05	9.64	245	80	fixed
+Blade Spider	coral_02	0	42.87	21.68	245	80	fixed
+Blade Spider	coral_03	0	26.65	92.64	60	215	fixed
+Blade Spider	coral_03	0	36.36	33.75	60	215	fixed
+Blade Spider	coral_03	0	40.36	80.09	60	215	fixed
+Blade Spider	coral_03	0	45.28	15.26	60	215	fixed
+Blade Spider	coral_12	0	81.59	53.42	94	78	fixed
+Blade Spider	coral_19	0	76.89	37.9	427	55	fixed
+Blade Spider	coral_19b	0	61.63	53.46	118	117	fixed
+Blade Spider	coral_19b	0	67.56	80.54	118	117	fixed
+Blade Spider	coral_19b	0	87.57	86.82	118	117	fixed
+Blade Spider	coral_19b	0	105.05	82.6	118	117	fixed
+Blade Spider	coral_25	0	126.75	44.94	149	98	fixed
+Blade Spider	coral_25	0	140.25	39.32	149	98	fixed
+Blade Spider	cradle_destroyed_challenge_02	3	0	0	0	0
+Blade Spider	library_09	0	140.32	82.4	160	106	fixed
+Blade Spider	library_12	0	37.36	34.78	136	116	fixed
+Blade Spider	library_12	0	41.84	55.78	136	116	fixed
+Blade Spider	library_12	0	78.32	76.71	136	116	fixed
+Blade Spider	wisp_09	0	60.63	13.73	100	39	fixed
+Blade Spider Hang	bay_05	0	14.1	82.6	130	148	fixed
+Blade Spider Hang	bay_05	0	52.46	72.87	130	148	fixed
+Blade Spider Hang	bay_05	0	96.43	99.12	130	148	fixed
+Blade Spider Hang	clover_20	0	12.01	20.32	150	47	fixed
+Blade Spider Hang	clover_20	0	106.44	25.76	150	47	fixed
+Blade Spider Hang	cradle_destroyed_challenge_02	3	0	0	0	0
+Blade Spider Hang	library_09	0	137.58	101.03	160	106	fixed
+Blade Spider Hang	library_12	0	18.51	32.15	136	116	fixed
+Blade Spider Hang	library_12	0	59.38	48.26	136	116	fixed
+Blade Spider Hang	library_12	0	105.52	73.1	136	116	fixed
+Blade Spider Hang	weave_05b	0	110.36	16.36	221	43	fixed
+Blade Spider Hang	weave_05b	0	128.48	15.41	221	43	fixed
+Blade Spider Hang	wisp_09	0	38.32	33.03	100	39	fixed
+Blade Spider Hang	wisp_09	0	83.83	31.3	100	39	fixed
+Bloat Roach	shadow_01	0	47.18	89.6	87	177	fixed
+Bloat Roach	shadow_01	0	49.07	14.41	87	177	fixed
+Bloat Roach	shadow_01	0	54.8	53.42	87	177	fixed
+Bloat Roach	shadow_01	0	58.84	40.19	87	177	fixed
+Bloat Roach	shadow_02	0	13.63	187.39	70	207	fixed
+Bloat Roach	shadow_02	0	25.9	167.33	70	207	fixed
+Bloat Roach	shadow_02	0	33.86	124.74	70	207	fixed
+Bloat Roach	shadow_02	0	43.3	96.71	70	207	fixed
+Bloom Puncher	arborium_05	0	30.49	9.21	132	29	fixed
+Bloom Puncher	arborium_05	0	37.5	16.72	132	29	fixed
+Bloom Puncher	arborium_05	0	45.12	9.21	132	29	fixed
+Bloom Puncher	shellwood_01b	0	14.93	84.1	48	109	fixed
+Bloom Puncher	shellwood_01b	0	19.5	63.52	48	109	fixed
+Bloom Puncher	shellwood_01b	0	43.78	64.35	48	109	fixed
+Bloom Puncher	shellwood_01b	0	43.96	75.29	48	109	fixed
+Bloom Puncher	shellwood_10	0	5.81	48.55	79	102	fixed
+Bloom Puncher	shellwood_10	0	7.14	38.75	79	102	fixed
+Bloom Puncher	shellwood_10	0	33.43	56.93	79	102	fixed
+Bloom Puncher	shellwood_10	0	37.19	51.96	79	102	fixed
+Bloom Puncher	shellwood_11	0	4.16	13.84	102	78	fixed
+Bloom Puncher	shellwood_11	0	17.78	17.69	102	78	fixed
+Bloom Puncher	shellwood_11	0	46.71	22.99	102	78	fixed
+Bloom Puncher	shellwood_11	0	51.73	27.16	102	78	fixed
+Bloom Puncher	shellwood_11	0	91.61	11.15	102	78	fixed
+Bloom Shooter	arborium_03	0	3.23	55.13	29	110	fixed
+Bloom Shooter	arborium_03	0	3.74	59.05	29	110	fixed
+Bloom Shooter	arborium_03	0	3.83	86.0	29	110	fixed
+Bloom Shooter	arborium_03	0	26.08	50.08	29	110	fixed
+Bloom Shooter	arborium_05	0	11.54	11.18	132	29	fixed
+Bloom Shooter	shellwood_03	0	23.86	58.86	40	135	fixed
+Bloom Shooter	shellwood_03	0	24.06	74.16	40	135	fixed
+Bloom Shooter	shellwood_03	0	24.06	94.94	40	135	fixed
+Bloom Shooter	shellwood_03	0	35.6	81.09	40	135	fixed
+Bloom Shooter	shellwood_03	0	35.98	49.07	40	135	fixed
+Bloom Shooter	under_27	0	73.57	19.69	130	90	fixed
+Blue Assistant	crawl_10	0	0	0	0	0
+Bone Beast	bone_05_boss	0	0	0	0	0
+Bone Circler	ant_19	0	57.26	19.52	173	106	fixed
+Bone Circler	arborium_02	0	19.51	15.31	132	29	fixed
+Bone Circler	arborium_02	0	102.03	12.92	132	29	fixed
+Bone Circler	aspid_01	0	26.23	116.48	80	273	conditional	场景事件
+Bone Circler	aspid_01	0	34.3	114.76	80	273	conditional	场景事件
+Bone Circler	aspid_01	0	43.17	208.18	80	273	fixed
+Bone Circler	aspid_01	0	47.12	197.74	80	273	fixed
+Bone Circler	aspid_01	0	56.06	189.45	80	273	fixed
+Bone Circler	bone_02	0	29.38	40.22	155	46	fixed
+Bone Circler	bone_02	0	74.76	34.42	155	46	fixed
+Bone Circler	bone_02	0	84.12	29.31	155	46	fixed
+Bone Circler	bone_03	0	19.78	68.38	60	138	fixed
+Bone Circler	bone_03	0	23.63	27.76	60	138	fixed
+Bone Circler	bone_03	0	36.11	106.78	60	138	fixed
+Bone Circler	bone_03	2	15.25	106.33	60	138	conditional	场景事件
+Bone Circler	bone_03	2	24.47	51.62	60	138	conditional	场景事件
+Bone Circler	bone_06	0	17.06	21.38	112	50	fixed
+Bone Circler	bone_06	0	72.1	24.43	112	50	fixed
+Bone Circler	bone_06	2	50.07	7.48	112	50	conditional	场景事件
+Bone Circler	bone_06	3	73.98	9.91	112	50	conditional	场景事件
+Bone Circler	bone_07	0	24.73	55.73	92	74	fixed
+Bone Circler	bone_07	0	31.29	43.11	92	74	fixed
+Bone Circler	bone_07	2	54.0	62.14	92	74	conditional	场景事件
+Bone Circler	bone_09	0	43.68	14.62	164	45	fixed
+Bone Circler	bone_14	0	62.56	25.56	135	38	fixed
+Bone Circler	bone_14	2	108.25	30.98	135	38	conditional	场景事件
+Bone Circler	bone_14	2	116.33	27.18	135	38	conditional	场景事件
+Bone Circler	bone_14	3	114.81	28.58	135	38	conditional	场景事件
+Bone Circler	bone_16	0	61.68	19.94	135	75	fixed
+Bone Circler	bone_16	0	70.76	19.1	135	75	fixed
+Bone Circler	bone_east_03	2	81.45	18.92	224	42	conditional	场景事件
+Bone Circler	bone_east_03	2	163.54	27.84	224	42	conditional	场景事件
+Bone Circler	bone_east_03	2	183.09	28.6	224	42	conditional	场景事件
+Bone Circler	bone_east_05	2	149.67	25.45	190	47	conditional	场景事件
+Bone Circler	bone_east_05	2	153.57	22.73	190	47	conditional	场景事件
+Bone Circler	bone_east_09	0	29.13	9.73	100	97	fixed
+Bone Circler	bone_east_09	0	56.2	16.68	100	97	fixed
+Bone Circler	bone_east_09b	0	19.71	107.51	100	200	fixed
+Bone Circler	bone_east_11	0	20.01	68.34	40	278	fixed
+Bone Circler	bone_east_11	0	24.92	72.38	40	278	fixed
+Bone Circler	bone_east_11	2	13.7	166.32	40	278	conditional	场景事件
+Bone Circler	bone_east_11	2	32.38	23.07	40	278	conditional	场景事件
+Bone Circler	bone_east_11	3	20.22	167.87	40	278	conditional	场景事件
+Bone Circler	dock_02	0	42.45	11.4	125	101	fixed
+Bone Circler	dock_02	0	49.31	8.62	125	101	fixed
+Bone Circler	dock_02	0	55.67	19.74	125	101	fixed
+Bone Circler	dock_02b	0	12.12	7.94	94	120	fixed
+Bone Circler	dock_02b	0	59.86	13.1	94	120	fixed
+Bone Circler	dock_02b	0	70.89	11.38	94	120	fixed
+Bone Circler	dock_16	0	16.94	30.79	75	39	fixed
+Bone Circler Vicious	ant_19	0	41.51	19.57	173	106	fixed
+Bone Circler Vicious	ant_19	0	62.39	23.48	173	106	fixed
+Bone Circler Vicious	ant_19	0	88.14	57.16	173	106	fixed
+Bone Circler Vicious	ant_19	0	105.23	57.36	173	106	fixed
+Bone Circler Vicious	ant_19	0	110.62	56.64	173	106	fixed
+Bone Circler Vicious	arborium_02	0	71.31	14.03	132	29	fixed
+Bone Circler Vicious	arborium_02	0	94.59	13.72	132	29	fixed
+Bone Circler Vicious	arborium_02	0	113.34	14.46	132	29	fixed
+Bone Circler Vicious	bellway_03	0	105.16	46.72	150	60	fixed
+Bone Circler Vicious	bellway_03	0	139.48	44.4	150	60	fixed
+Bone Circler Vicious	bellway_03	2	117.08	51.03	150	60	conditional	场景事件
+Bone Circler Vicious	bone_east_03	3	126.01	22.71	224	42	conditional	场景事件
+Bone Circler Vicious	bone_east_07	2	17.46	158.75	40	190	conditional	场景事件
+Bone Circler Vicious	bone_east_07	2	18.58	15.26	40	190	conditional	场景事件
+Bone Circler Vicious	bone_east_07	2	30.37	146.6	40	190	conditional	场景事件
+Bone Circler Vicious	bone_east_07	3	11.87	181.36	40	190	conditional	场景事件
+Bone Circler Vicious	bone_east_07	3	16.35	66.6	40	190	conditional	场景事件
+Bone Circler Vicious	bone_east_09	0	43.73	12.09	100	97	fixed
+Bone Circler Vicious	bone_east_09b	0	25.88	109.66	100	200	fixed
+Bone Circler Vicious	bone_east_09b	0	73.48	164.8	100	200	fixed
+Bone Circler Vicious	bone_east_11	0	20.84	146.29	40	278	fixed
+Bone Circler Vicious	bone_east_11	2	19.95	181.22	40	278	conditional	场景事件
+Bone Circler Vicious	bone_east_11	2	27.49	27.7	40	278	conditional	场景事件
+Bone Circler Vicious	bone_east_11	3	17.38	91.74	40	278	conditional	场景事件
+Bone Circler Vicious	bone_east_11	3	29.63	24.27	40	278	conditional	场景事件
+Bone Circler Vicious	bone_east_15	0	130.81	98.03	173	110	fixed
+Bone Circler Vicious	bone_east_lavachallenge	0	6.48	7.93	29	289	conditional	战斗第 3 波
+Bone Circler Vicious	bone_east_lavachallenge	0	22.5	7.93	29	289	conditional	战斗第 3 波
+Bone Circler Vicious	dock_02	0	84.02	10.93	125	101	fixed
+Bone Circler Vicious	dock_02	0	106.02	7.87	125	101	fixed
+Bone Circler Vicious	dock_02b	0	31.35	6.42	94	120	fixed
+Bone Crawler	ant_19	0	90.73	52.5	173	106	fixed
+Bone Crawler	arborium_02	0	61.17	21.7	132	29	fixed
+Bone Crawler	bone_07	0	10.85	17.36	92	74	fixed
+Bone Crawler	bone_10	0	28.39	39.61	115	69	fixed
+Bone Crawler	bone_10	0	38.84	40.29	115	69	fixed
+Bone Crawler	bone_10	0	55.32	53.61	115	69	fixed
+Bone Crawler	bone_10	0	83.02	53.61	115	69	fixed
+Bone Crawler	bone_10	0	88.33	6.75	115	69	fixed
+Bone Crawler	bone_16	0	17.97	46.51	135	75	fixed
+Bone Crawler	bone_16	0	58.2	46.56	135	75	fixed
+Bone Crawler	bone_16	0	76.17	46.67	135	75	fixed
+Bone Crawler	bone_16	0	77.22	47.32	135	75	fixed
+Bone Flyer	ant_19	0	50.85	23.7	173	106	fixed
+Bone Flyer	ant_19	0	81.23	56.75	173	106	fixed
+Bone Flyer	ant_19	0	99.13	57.56	173	106	fixed
+Bone Flyer	arborium_02	0	38.67	15.94	132	29	fixed
+Bone Flyer	arborium_02	0	44.2	9.76	132	29	fixed
+Bone Flyer	bone_01	0	85.64	31.23	130	91	conditional	战斗第 3 波
+Bone Flyer	bone_01	0	96.21	53.49	130	91	fixed
+Bone Flyer	bone_01	0	109.27	31.23	130	91	conditional	战斗第 3 波
+Bone Flyer	bone_01	0	109.39	24.7	130	91	conditional	战斗第 1 波
+Bone Flyer	bone_06	0	25.6	8.03	112	50	fixed
+Bone Flyer	bone_06	0	50.83	42.9	112	50	fixed
+Bone Flyer	bone_06	0	61.84	39.62	112	50	fixed
+Bone Flyer	bone_east_03	3	185.41	16.77	224	42	conditional	场景事件
+Bone Flyer	bone_east_15	0	144.46	98.34	173	110	fixed
+Bone Flyer	bone_east_lavachallenge	0	2.79	4.81	29	289	conditional	战斗第 1 波
+Bone Flyer	bone_east_lavachallenge	0	26.31	4.72	29	289	conditional	战斗第 1 波
+Bone Flyer	dock_08	0	11.68	26.49	110	35	conditional	战斗第 5 波 · 战斗第 6 波
+Bone Flyer	dock_08	0	11.68	27.49	110	35	conditional	战斗第 2 波 · 战斗第 4 波
+Bone Flyer	dock_08	0	11.68	30.49	110	35	conditional	战斗第 7 波
+Bone Flyer	dock_08	0	36.88	26.49	110	35	conditional	战斗第 4 波 · 战斗第 6 波
+Bone Flyer	dock_08	0	37.33	27.49	110	35	conditional	战斗第 2 波
+Bone Flyer	dock_08	0	37.33	30.49	110	35	conditional	战斗第 7 波
+Bone Flyer Giant	ant_19	0	45.01	36.89	173	106	conditional	首领战
+Bone Flyer Giant	bone_east_08_boss_beastfly	0	0	0	0	0
+Bone Goomba	abyss_09	0	37.02	999.12	60	1023	fixed
+Bone Goomba	arborium_02	0	15.94	8.97	132	29	fixed
+Bone Goomba	bone_01	0	19.84	22.24	130	91	fixed
+Bone Goomba	bone_01	0	34.13	37.11	130	91	fixed
+Bone Goomba	bone_01	0	88.75	23.08	130	91	conditional	战斗第 2 波
+Bone Goomba	bone_01	0	97.62	64.07	130	91	conditional	场景事件
+Bone Goomba	bone_01	0	105.55	23.08	130	91	conditional	战斗第 2 波
+Bone Goomba	bone_02	0	57.01	9.07	155	46	fixed
+Bone Goomba	bone_02	0	107.15	8.08	155	46	fixed
+Bone Goomba	bone_04	0	171.71	4.92	233	31	fixed
+Bone Goomba	bone_06	0	33.09	26.89	112	50	fixed
+Bone Goomba	bone_07	0	46.03	4.06	92	74	fixed
+Bone Goomba	bone_07	0	71.46	24.06	92	74	conditional	场景事件
+Bone Goomba	bone_09	0	44.43	30.91	164	45	fixed
+Bone Goomba	bone_09	2	34.1	32.0	164	45	conditional	场景事件
+Bone Goomba	bone_09	2	64.95	5.13	164	45	conditional	场景事件
+Bone Goomba	bone_14	0	82.22	9.09	135	38	fixed
+Bone Goomba	bone_14	0	101.35	9.99	135	38	fixed
+Bone Goomba	bone_15	0	28.79	8.07	113	29	fixed
+Bone Goomba	bone_16	0	23.0	55.2	135	75	fixed
+Bone Goomba	bone_16	0	121.15	65.92	135	75	fixed
+Bone Goomba	bone_east_03	0	54.27	17.14	224	42	fixed
+Bone Goomba	bone_east_03	2	39.04	7.05	224	42	conditional	场景事件
+Bone Goomba Bounce Fly	abyss_09	0	15.77	587.71	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	17.42	550.34	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	21.96	1000.36	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	27.69	673.83	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	27.82	594.0	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	28.06	1003.51	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	36.07	605.58	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	36.37	556.63	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	40.31	688.03	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	41.45	716.8	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	45.49	608.38	60	1023	fixed
+Bone Goomba Bounce Fly	abyss_09	0	47.39	710.78	60	1023	fixed
+Bone Goomba Bounce Fly	weave_05b	0	175.73	19.27	221	43	fixed
+Bone Goomba Bounce Fly	weave_05b	0	176.64	32.04	221	43	fixed
+Bone Goomba Bounce Fly	weave_05b	0	180.76	16.4	221	43	fixed
+Bone Goomba Bounce Fly	weave_05b	0	182.94	31.59	221	43	fixed
+Bone Goomba Large	arborium_02	0	26.63	11.64	132	29	fixed
+Bone Goomba Large	bone_01	0	78.58	71.85	130	91	conditional	场景事件
+Bone Goomba Large	bone_01	0	101.56	23.39	130	91	conditional	战斗第 4 波
+Bone Goomba Large	bone_01c	0	78.58	72.85	198	91	conditional	场景事件
+Bone Goomba Large	bone_02	0	44.72	28.84	155	46	conditional	场景事件
+Bone Goomba Large	bone_03	0	15.49	36.77	60	138	fixed
+Bone Goomba Large	bone_03	2	14.55	115.81	60	138	conditional	场景事件
+Bone Goomba Large	bone_03	3	17.0	115.81	60	138	conditional	场景事件
+Bone Goomba Large	bone_06	0	47.12	17.67	112	50	fixed
+Bone Goomba Large	bone_06	0	73.64	35.99	112	50	conditional	场景事件
+Bone Goomba Large	bone_09	0	38.73	39.87	164	45	fixed
+Bone Goomba Large	bone_14	0	125.58	8.55	135	38	fixed
+Bone Goomba Large	bone_16	0	45.07	66.87	135	75	fixed
+Bone Goomba Large	bone_16	0	57.52	33.62	135	75	fixed
+Bone Goomba Large	bone_east_03	2	127.81	15.8	224	42	conditional	场景事件
+Bone Goomba Large	dock_16	0	5.62	13.74	75	39	fixed
+Bone Hopper	bone_east_03	0	93.64	13.84	224	42	fixed
+Bone Hopper	bone_east_03	0	171.0	11.62	224	42	fixed
+Bone Hopper	bone_east_03	2	61.73	7.72	224	42	conditional	场景事件
+Bone Hopper	bone_east_03	2	198.16	19.08	224	42	conditional	场景事件
+Bone Hopper	bone_east_18	0	103.04	3.69	178	62	fixed
+Bone Hopper	bone_east_24	0	86.13	25.6	263	76	fixed
+Bone Hopper	bone_east_24	0	96.13	25.6	263	76	fixed
+Bone Hopper Giant	bone_east_18	0	107.47	4.85	178	62	fixed
+Bone Hopper Giant	bone_east_24	0	90.44	26.8	263	76	fixed
+Bone Hopper Giant	bone_east_24	0	171.76	26.8	263	76	fixed
+Bone Hunter	ant_04	2	288.88	17.53	384	34	conditional	场景事件
+Bone Hunter	ant_04	3	290.33	17.53	384	34	conditional	场景事件
+Bone Hunter	ant_04_left	0	44.69	24.37	145	37	fixed
+Bone Hunter	ant_04_left	2	109.92	6.46	145	37	conditional	场景事件
+Bone Hunter	ant_04_mid	2	200.58	13.28	235	37	conditional	战斗第 1 波
+Bone Hunter	ant_04_mid	2	200.71	13.28	235	37	conditional	战斗第 3 波 · 战斗第 6 波
+Bone Hunter	ant_04_mid	3	200.58	13.28	235	37	conditional	战斗第 1 波
+Bone Hunter	ant_04_mid	3	200.71	13.28	235	37	conditional	战斗第 3 波 · 战斗第 6 波
+Bone Hunter	ant_08	0	8.34	80.77	85	90	conditional	战斗第 1 波
+Bone Hunter	ant_08	0	31.32	27.4	85	90	conditional	战斗事件
+Bone Hunter	ant_08	0	32.05	27.4	85	90	conditional	战斗第 2 波
+Bone Hunter	ant_08	0	66.51	26.59	85	90	conditional	战斗第 1 波
+Bone Hunter	ant_20	0	78.2	9.4	222	48	conditional	场景事件
+Bone Hunter	bone_east_02	3	142.84	10.48	162	35	conditional	场景事件
+Bone Hunter	bone_east_02b	2	234.0	14.1	330	35	conditional	场景事件
+Bone Hunter	bone_east_02b	3	196.58	10.39	330	35	conditional	场景事件
+Bone Hunter	bone_east_05	2	124.9	10.05	190	47	conditional	场景事件
+Bone Hunter	bone_east_05	3	133.43	10.5	190	47	conditional	场景事件
+Bone Hunter	bone_east_16	2	16.48	17.45	57	30	conditional	场景事件
+Bone Hunter	bone_east_17	2	22.35	64.48	115	107	conditional	场景事件
+Bone Hunter	bone_east_17	3	16.8	64.4	115	107	conditional	场景事件
+Bone Hunter	bone_east_24	0	243.98	66.37	263	76	fixed
+Bone Hunter	bone_east_26	0	102.29	19.52	205	48	fixed
+Bone Hunter	memory_ant_queen	0	0	0	0	0
+Bone Hunter Buzzer	ant_03	0	30.59	29.85	50	78	fixed
+Bone Hunter Buzzer	ant_03	2	40.88	49.54	50	78	conditional	场景事件
+Bone Hunter Buzzer	ant_03	3	35.92	60.45	50	78	conditional	场景事件
+Bone Hunter Buzzer	ant_04	2	336.71	11.07	384	34	conditional	场景事件
+Bone Hunter Buzzer	ant_04	3	316.26	9.96	384	34	conditional	场景事件
+Bone Hunter Buzzer	ant_04_left	2	50.95	18.49	145	37	conditional	场景事件
+Bone Hunter Buzzer	ant_04_left	2	104.56	21.28	145	37	conditional	场景事件
+Bone Hunter Buzzer	ant_04_left	3	106.16	17.44	145	37	conditional	场景事件
+Bone Hunter Buzzer	ant_04_mid	2	185.11	24.6	235	37	conditional	战斗第 2 波
+Bone Hunter Buzzer	ant_04_mid	2	203.11	24.6	235	37	conditional	战斗第 2 波
+Bone Hunter Buzzer	ant_05b	2	40.61	17.01	120	20	conditional	战斗第 4 波
+Bone Hunter Buzzer	ant_05b	2	43.97	18.2	120	20	conditional	战斗事件 · 战斗第 5 波
+Bone Hunter Buzzer	ant_05b	2	56.28	18.2	120	20	conditional	战斗第 4 波
+Bone Hunter Buzzer	ant_08	0	35.99	47.77	85	90	conditional	战斗第 1 波
+Bone Hunter Buzzer	ant_08	0	44.93	55.21	85	90	conditional	战斗第 2 波
+Bone Hunter Buzzer	ant_08	0	53.76	70.31	85	90	conditional	战斗第 1 波
+Bone Hunter Buzzer	ant_14	2	11.42	83.68	29	130	conditional	场景事件
+Bone Hunter Buzzer	ant_14	2	12.56	111.61	29	130	conditional	场景事件
+Bone Hunter Buzzer	ant_14	2	21.75	49.05	29	130	conditional	场景事件
+Bone Hunter Buzzer	ant_14	3	11.69	44.97	29	130	conditional	场景事件
+Bone Hunter Buzzer	ant_14	3	18.21	97.47	29	130	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04	2	43.27	92.18	83	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04	2	55.45	57.77	83	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04	3	63.11	61.11	83	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04b	2	6.39	72.1	44	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04b	2	16.95	69.91	44	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04b	2	18.13	54.96	44	100	conditional	场景事件
+Bone Hunter Buzzer	bone_east_04b	3	19.01	56.12	44	100	conditional	场景事件
+Bone Hunter Child	ant_04	2	283.41	16.73	384	34	conditional	场景事件
+Bone Hunter Child	ant_04	2	296.87	6.73	384	34	conditional	场景事件
+Bone Hunter Child	ant_04_left	2	30.84	6.52	145	37	conditional	场景事件
+Bone Hunter Child	ant_04_left	2	109.68	15.76	145	37	conditional	场景事件
+Bone Hunter Child	ant_04_mid	2	184.95	12.43	235	37	conditional	战斗第 3 波 · 战斗第 5 波
+Bone Hunter Child	ant_04_mid	2	200.42	12.43	235	37	conditional	战斗第 5 波
+Bone Hunter Child	ant_04_mid	3	186.22	12.43	235	37	conditional	战斗第 1 波
+Bone Hunter Child	ant_05b	2	42.92	7.53	120	20	conditional	战斗第 1 波
+Bone Hunter Child	ant_05b	2	48.04	7.73	120	20	conditional	战斗第 1 波
+Bone Hunter Child	ant_05b	2	48.39	7.51	120	20	conditional	战斗事件
+Bone Hunter Child	ant_05b	2	49.92	7.51	120	20	conditional	战斗第 5 波
+Bone Hunter Child	ant_05b	3	42.94	7.64	120	20	conditional	场景事件
+Bone Hunter Child	ant_05b	3	49.15	7.64	120	20	conditional	场景事件
+Bone Hunter Child	ant_08	0	31.15	55.54	85	90	conditional	战斗第 2 波
+Bone Hunter Child	ant_08	0	31.26	32.91	85	90	conditional	战斗第 1 波
+Bone Hunter Child	ant_08	0	31.44	67.57	85	90	conditional	战斗第 1 波
+Bone Hunter Child	bone_east_02	3	100.49	15.72	162	35	conditional	场景事件
+Bone Hunter Child	bone_east_02	3	137.39	9.66	162	35	conditional	场景事件
+Bone Hunter Child	bone_east_02b	2	182.4	9.58	330	35	conditional	场景事件
+Bone Hunter Child	bone_east_02b	2	239.27	13.5	330	35	conditional	场景事件
+Bone Hunter Child	bone_east_02b	3	293.82	5.62	330	35	conditional	场景事件
+Bone Hunter Child	bone_east_03	2	175.86	25.34	224	42	conditional	场景事件
+Bone Hunter Child	bone_east_04c	0	37.95	4.5	68	17	conditional	场景事件
+Bone Hunter Child	bone_east_05	2	130.91	9.68	190	47	conditional	场景事件
+Bone Hunter Child	bone_east_05	2	158.56	14.8	190	47	conditional	场景事件
+Bone Hunter Child	bone_east_09b	0	71.7	125.48	100	200	fixed
+Bone Hunter Child	bone_east_17	2	77.11	81.56	115	107	conditional	场景事件
+Bone Hunter Child	bone_east_17	3	76.51	81.56	115	107	conditional	场景事件
+Bone Hunter Child	bone_east_17b	0	18.81	31.48	115	64	fixed
+Bone Hunter Child	bone_east_17b	0	68.05	29.5	115	64	fixed
+Bone Hunter Child	bone_east_22	0	27.36	5.54	59	35	conditional	场景事件
+Bone Hunter Child	bone_east_22	0	44.64	5.58	59	35	conditional	场景事件
+Bone Hunter Child	bone_east_24	0	160.73	25.56	263	76	fixed
+Bone Hunter Child	bone_east_24	0	180.7	25.56	263	76	fixed
+Bone Hunter Child	memory_ant_queen	0	0	0	0	0
+Bone Hunter Fly	ant_04	0	257.98	24.45	384	34	fixed
+Bone Hunter Fly	ant_04_left	0	65.31	26.68	145	37	fixed
+Bone Hunter Fly	ant_04_left	3	61.84	36.95	145	37	conditional	场景事件
+Bone Hunter Fly	ant_04_mid	2	188.97	20.34	235	37	conditional	战斗第 3 波 · 战斗第 6 波
+Bone Hunter Fly	ant_04_mid	2	199.37	20.36	235	37	conditional	战斗第 2 波 · 战斗第 3 波
+Bone Hunter Fly	ant_04_mid	3	188.97	20.34	235	37	conditional	战斗第 3 波 · 战斗第 6 波
+Bone Hunter Fly	ant_04_mid	3	189.09	20.38	235	37	conditional	战斗第 2 波
+Bone Hunter Fly	ant_04_mid	3	199.37	20.36	235	37	conditional	战斗第 2 波 · 战斗第 3 波
+Bone Hunter Fly	ant_05b	3	0	0	0	0
+Bone Hunter Fly	ant_08	0	44.71	67.75	85	90	conditional	战斗第 2 波
+Bone Hunter Fly	ant_08	0	50.18	55.02	85	90	conditional	战斗第 1 波
+Bone Hunter Fly	ant_09	0	91.91	18.73	170	48	fixed
+Bone Hunter Fly	ant_21	0	67.41	74.62	138	89	conditional	场景事件
+Bone Hunter Fly	ant_21	0	67.65	74.69	138	89	conditional	战斗第 1 波
+Bone Hunter Fly	ant_21	0	71.09	74.62	138	89	conditional	场景事件
+Bone Hunter Fly	ant_21	0	85.53	78.35	138	89	conditional	战斗第 1 波
+Bone Hunter Fly	bone_08	3	21.5	55.69	40	95	conditional	场景事件
+Bone Hunter Fly	bone_east_02b	3	191.88	9.6	330	35	conditional	场景事件
+Bone Hunter Fly	bone_east_04c	0	40.84	4.84	68	17	conditional	场景事件
+Bone Hunter Fly	bone_east_05	3	121.77	17.72	190	47	conditional	场景事件
+Bone Hunter Fly	bone_east_17	3	17.6	79.85	115	107	conditional	场景事件
+Bone Hunter Fly	bone_east_17	3	81.31	86.51	115	107	conditional	场景事件
+Bone Hunter Fly	bone_east_22	0	45.89	9.65	59	35	conditional	场景事件
+Bone Hunter Fly	bone_east_26	0	73.35	22.32	205	48	fixed
+Bone Hunter Fly	memory_ant_queen	0	0	0	0	0
+Bone Hunter Throw	ant_02	0	55.44	6.83	130	25	conditional	战斗第 1 波
+Bone Hunter Throw	ant_08	0	59.8	43.81	85	90	conditional	战斗第 2 波
+Bone Hunter Throw	ant_21	0	67.2	76.97	138	89	conditional	场景事件
+Bone Hunter Throw	ant_21	0	67.41	76.91	138	89	conditional	战斗第 1 波
+Bone Hunter Throw	bone_east_25	0	137.65	9.79	157	27	conditional	战斗第 1 波
+Bone Hunter Tiny	ant_03	0	18.27	3.81	50	78	fixed
+Bone Hunter Tiny	ant_03	2	22.31	20.81	50	78	conditional	场景事件
+Bone Hunter Tiny	ant_04	2	255.79	19.87	384	34	conditional	场景事件
+Bone Hunter Tiny	ant_04	2	320.86	18.82	384	34	conditional	场景事件
+Bone Hunter Tiny	ant_04_left	0	15.18	28.75	145	37	fixed
+Bone Hunter Tiny	ant_04_left	2	85.66	5.9	145	37	conditional	场景事件
+Bone Hunter Tiny	ant_05b	2	35.94	6.8	120	20	conditional	战斗第 2 波
+Bone Hunter Tiny	ant_05b	2	56.46	6.8	120	20	conditional	战斗第 2 波
+Bone Hunter Tiny	ant_08	0	19.96	32.85	85	90	conditional	战斗第 1 波
+Bone Hunter Tiny	ant_08	0	20.58	32.86	85	90	conditional	战斗第 2 波
+Bone Hunter Tiny	ant_08	0	33.17	54.83	85	90	conditional	战斗第 2 波
+Bone Hunter Tiny	ant_08	0	36.57	54.86	85	90	conditional	战斗第 1 波
+Bone Hunter Tiny	ant_08	0	45.47	72.96	85	90	conditional	战斗第 1 波
+Bone Hunter Tiny	ant_08	0	53.27	40.77	85	90	conditional	战斗第 1 波
+Bone Hunter Tiny	ant_14	2	4.99	20.71	29	130	conditional	场景事件
+Bone Hunter Tiny	bone_east_04	0	59.17	92.7	83	100	fixed
+Bone Hunter Tiny	bone_east_04	0	77.37	73.0	83	100	fixed
+Bone Hunter Trapper	bone_east_18b	0	172.21	8.89	327	108	conditional	首领战
+Bone Roller	arborium_03	0	11.01	25.61	29	110	fixed
+Bone Roller	arborium_03	0	21.6	30.38	29	110	fixed
+Bone Roller	tut_01b	2	118.39	52.51	160	99	conditional	场景事件
+Bone Roller	tut_01b	2	123.26	70.14	160	99	conditional	场景事件
+Bone Roller	tut_01b	2	147.74	39.56	160	99	conditional	场景事件
+Bone Roller	tut_01b	2	152.54	46.54	160	99	conditional	场景事件
+Bone Roller	tut_01b	3	113.29	47.57	160	99	conditional	场景事件
+Bone Roller	weave_03	0	139.17	22.42	284	35	fixed
+Bone Roller	weave_03	0	168.1	11.96	284	35	fixed
+Bone Roller	weave_03	0	175.59	24.44	284	35	fixed
+Bone Roller	weave_03	2	147.55	16.93	284	35	conditional	场景事件
+Bone Spitter	bone_east_08_boss_beastfly	0	0	0	0	0
+Bone Spitter	bone_east_14b	0	164.09	20.72	309	75	conditional	场景事件
+Bone Spitter	bone_east_14b	0	166.52	30.11	309	75	conditional	场景事件
+Bone Spitter	bone_east_lavachallenge	0	5.4	143.3	29	289	conditional	战斗事件
+Bone Spitter	bone_east_lavachallenge	0	6.35	7.92	29	289	conditional	战斗第 4 波
+Bone Spitter	bone_east_lavachallenge	0	6.43	87.8	29	289	conditional	战斗事件
+Bone Spitter	bone_east_lavachallenge	0	15.3	8.22	29	289	conditional	战斗第 2 波
+Bone Spitter	bone_east_lavachallenge	0	21.24	249.63	29	289	fixed
+Bone Spitter	bone_east_lavachallenge	0	21.4	137.02	29	289	conditional	战斗事件
+Bone Spitter	bone_east_lavachallenge	0	21.47	77.02	29	289	conditional	战斗事件
+Bone Spitter	bone_east_lavachallenge	0	22.43	115.54	29	289	conditional	战斗事件
+Bone Spitter	bone_east_lavachallenge	0	22.57	7.92	29	289	conditional	战斗第 4 波
+Bone Thumper	arborium_04	0	114.59	8.43	132	34	fixed
+Bone Thumper	tut_01	2	101.12	17.42	120	120	conditional	场景事件
+Bone Thumper	tut_01b	3	115.41	39.5	160	99	conditional	场景事件
+Bone Thumper	weave_03	0	108.14	8.33	284	35	fixed
+Bone Thumper	weave_03	0	194.4	23.5	284	35	fixed
+Bone Thumper	weave_11	0	22.27	24.51	130	32	fixed
+Bone Thumper	weave_11	0	32.58	7.51	130	32	fixed
+Bone Worm	crawl_01	0	0	0	0	0
+Bone Worm	crawl_03	0	0	0	0	0
+Bone Worm	crawl_03b	0	0	0	0	0
+Bone Worm	crawl_05	0	0	0	0	0
+Bone Worm	crawl_06	0	14.92	16.39	85	35	fixed
+Bone Worm	crawl_06	0	31.46	15.34	85	35	fixed
+Bone Worm	crawl_06	0	38.45	15.34	85	35	fixed
+Bone Worm	crawl_06	0	41.1	15.34	85	35	fixed
+Bone Worm	crawl_07	0	0	0	0	0
+Bone Worm	crawl_09	0	0	0	0	0
+Bone Worm BlueBlood	crawl_03	0	0	0	0	0
+Bone Worm BlueBlood	crawl_05	0	0	0	0	0
+Bone Worm BlueBlood	crawl_07	0	0	0	0	0
+Bone Worm BlueBlood	crawl_09	0	0	0	0	0
+Bone Worm BlueTurret	crawl_03	0	0	0	0	0
+Bone Worm BlueTurret	crawl_03b	0	0	0	0	0
+Bone Worm BlueTurret	crawl_05	0	0	0	0	0
+Citadel Bat	arborium_11	0	114.92	15.75	222	61	conditional	任务进行中 · 战斗第 2 波
+Citadel Bat	arborium_11	0	125.9	16.37	222	61	conditional	任务进行中 · 战斗第 1 波
+Citadel Bat	arborium_11	0	137.62	15.27	222	61	conditional	任务进行中 · 战斗第 1 波
+Citadel Bat	arborium_11	0	145.54	15.49	222	61	conditional	任务进行中 · 战斗第 2 波
+Citadel Bat	hang_06_bank	0	51.97	49.83	129	60	fixed
+Citadel Bat	hang_10	0	27.45	10.26	92	48	fixed
+Citadel Bat	hang_10	0	64.68	8.56	92	48	fixed
+Citadel Bat	hang_15	0	77.52	21.66	93	48	fixed
+Citadel Bat	library_01	2	26.98	95.84	60	112	conditional	场景事件
+Citadel Bat	library_02	0	76.22	58.35	120	64	fixed
+Citadel Bat	library_02	2	78.44	58.22	120	64	conditional	场景事件
+Citadel Bat	library_04	0	41.53	102.59	67	220	fixed
+Citadel Bat	library_04	2	48.59	125.44	67	220	conditional	场景事件
+Citadel Bat	organ_01	0	47.02	14.52	160	229	fixed
+Citadel Bat	organ_01	0	98.88	43.61	160	229	fixed
+Citadel Bat	organ_01	0	132.21	24.01	160	229	fixed
+Citadel Bat	slab_04	0	31.84	25.05	100	37	fixed
+Citadel Bat	slab_04	0	47.01	27.64	100	37	fixed
+Citadel Bat	slab_06	0	83.24	31.03	101	35	fixed
+Citadel Bat	song_09	2	21.25	72.42	50	85	conditional	场景事件
+Citadel Bat	song_09	2	41.54	14.45	50	85	conditional	场景事件
+Citadel Bat	song_09	3	18.73	60.38	50	85	conditional	场景事件
+Citadel Bat	song_12	0	15.08	110.07	35	113	fixed
+Citadel Bat	song_12	3	14.13	92.96	35	113	conditional	场景事件
+Citadel Bat	under_01	0	14.57	154.51	54	160	fixed
+Citadel Bat	under_07c	0	7.38	69.04	85	106	fixed
+Citadel Bat	under_07c	0	43.1	88.85	85	106	fixed
+Citadel Bat	under_07c	0	51.43	101.51	85	106	fixed
+Citadel Bat	under_07c	0	77.44	41.31	85	106	fixed
+Citadel Bat	under_16	0	63.64	20.95	80	60	fixed
+Citadel Bat	ward_02b	0	59.85	26.87	151	31	fixed
+Citadel Bat Large	arborium_11	0	123.1	19.07	222	61	conditional	任务进行中 · 战斗第 2 波
+Citadel Bat Large	arborium_11	0	131.81	18.16	222	61	conditional	任务进行中 · 战斗第 1 波
+Citadel Bat Large	arborium_11	0	137.88	19.18	222	61	conditional	任务进行中 · 战斗第 2 波
+Clam Air	bay_island_clam	0	301.7	85.2	600	250	fixed
+Clam Air	bay_island_clam	0	306.28	46.84	600	250	fixed
+Clam Air	bay_island_clam	0	326.8	109.82	600	250	fixed
+Clam Air	bay_island_clam	0	335.44	30.47	600	250	fixed
+Clam Air	bay_island_clam	0	362.76	58.87	600	250	fixed
+Clam Air	bay_island_clam	0	371.6	103.14	600	250	fixed
+Clam Air	bay_island_clam	0	396.05	53.4	600	250	fixed
+Clam Goomba	bay_cave_05	0	89.78	50.53	194	68	fixed
+Clam Goomba	bay_cave_05	0	100.22	42.45	194	68	fixed
+Clam Goomba	bay_island_clam	0	309.7	143.2	600	250	fixed
+Clam Goomba	bay_island_clam	0	382.18	49.11	600	250	fixed
+Clam Goomba	bay_island_clam	0	384.01	20.82	600	250	fixed
+Clam Goomba	bay_island_clam	0	385.76	9.39	600	250	fixed
+Clam Goomba	bay_island_clam	0	398.09	128.11	600	250	fixed
+Cloverstag	clover_06	0	0	0	0	0
+Cloverstag	clover_16	0	0	0	0	0
+Conductor Boss	ward_02_boss	0	0	0	0	0
+Coral Big Jellyfish	memory_coral_tower	0	0	0	0	0
+Coral Brawler	memory_coral_tower	0	0	0	0	0
+Coral Bubble Brute	memory_coral_tower	0	0	0	0	0
+Coral Conch Driller	coral_38	0	62.89	69.42	131	95	random
+Coral Conch Driller	coral_38	0	62.89	85.53	131	95	random
+Coral Conch Driller	coral_38	0	75.06	69.42	131	95	random
+Coral Conch Driller	coral_38	0	75.06	85.53	131	95	random
+Coral Conch Driller	memory_coral_tower	0	0	0	0	0
+Coral Conch Shooter	arborium_06	0	81.46	17.3	132	29	fixed
+Coral Conch Shooter	coral_03	0	23.52	53.32	60	215	fixed
+Coral Conch Shooter	coral_03	0	29.94	68.32	60	215	fixed
+Coral Conch Shooter	coral_03	0	49.52	50.98	60	215	fixed
+Coral Conch Shooter	coral_03	2	12.12	110.97	60	215	conditional	场景事件
+Coral Conch Shooter	coral_03	3	15.84	105.69	60	215	conditional	场景事件
+Coral Conch Shooter	coral_11	0	110.62	27.83	180	31	fixed
+Coral Conch Shooter	coral_11	2	133.35	14.76	180	31	conditional	场景事件
+Coral Conch Shooter	coral_11	3	139.78	12.79	180	31	conditional	场景事件
+Coral Conch Shooter	coral_12	0	23.25	31.9	94	78	fixed
+Coral Conch Shooter	coral_12	0	61.33	32.37	94	78	fixed
+Coral Conch Shooter	coral_32	0	30.8	17.23	170	115	fixed
+Coral Conch Shooter	coral_32	0	84.6	57.11	170	115	fixed
+Coral Conch Shooter	coral_41	0	137.05	60.45	153	68	fixed
+Coral Conch Shooter Heavy	arborium_06	0	22.89	15.2	132	29	fixed
+Coral Conch Shooter Heavy	coral_11	3	61.63	21.0	180	31	conditional	场景事件
+Coral Conch Shooter Heavy	coral_23	0	102.42	62.07	316	102	fixed
+Coral Conch Shooter Heavy	coral_23	0	257.78	58.32	316	102	fixed
+Coral Conch Shooter Heavy	coral_24	0	77.5	15.0	183	55	fixed
+Coral Conch Shooter Heavy	coral_27	0	105.41	24.04	202	46	fixed
+Coral Conch Shooter Heavy	coral_41	0	52.65	28.48	153	68	fixed
+Coral Conch Shooter Heavy	memory_coral_tower	0	0	0	0	0
+Coral Conch Stabber	coral_24	0	159.82	36.25	183	55	fixed
+Coral Conch Stabber	coral_24	0	164.26	45.0	183	55	fixed
+Coral Conch Stabber	coral_26	0	16.2	53.89	30	141	fixed
+Coral Conch Stabber	coral_26	0	20.96	72.52	30	141	fixed
+Coral Conch Stabber	coral_35b	0	10.79	34.99	29	168	fixed
+Coral Conch Stabber	coral_35b	0	18.66	71.42	29	168	fixed
+Coral Conch Stabber	coral_35b	0	19.49	15.44	29	168	fixed
+Coral Conch Stabber	coral_44	0	47.49	36.29	183	55	fixed
+Coral Conch Stabber	coral_44	0	101.06	28.99	183	55	fixed
+Coral Flyer	memory_coral_tower	0	0	0	0	0
+Coral Flyer Throw	memory_coral_tower	0	0	0	0	0
+Coral Goomba Large	arborium_06	0	19.94	9.75	132	29	fixed
+Coral Goomba Large	arborium_06	0	99.72	15.75	132	29	fixed
+Coral Goomba Large	arborium_06	0	119.33	9.19	132	29	fixed
+Coral Hunter	memory_coral_tower	0	0	0	0	0
+Coral Judge	coral_02	0	147.33	48.8	245	80	fixed
+Coral Judge	coral_02	0	199.3	58.8	245	80	fixed
+Coral Judge	coral_02	2	87.11	31.78	245	80	conditional	场景事件
+Coral Judge	coral_12	0	24.4	40.93	94	78	fixed
+Coral Judge	coral_12	2	45.26	59.8	94	78	conditional	场景事件
+Coral Judge	coral_32	0	32.8	27.1	170	115	fixed
+Coral Judge	coral_32	2	74.5	50.1	170	115	conditional	场景事件
+Coral King	memory_coral_tower	0	0	0	0	0
+Coral Spike Goomba	coral_23	0	124.22	26.61	316	102	fixed
+Coral Spike Goomba	coral_23	0	284.81	51.61	316	102	fixed
+Coral Spike Goomba	coral_24	0	111.88	16.64	183	55	fixed
+Coral Spike Goomba	coral_24	0	119.38	31.08	183	55	fixed
+Coral Spike Goomba	coral_38	0	43.23	10.5	131	95	fixed
+Coral Spike Goomba	coral_41	0	43.85	42.73	153	68	fixed
+Coral Spike Goomba	coral_41	0	88.95	33.69	153	68	fixed
+Coral Spike Goomba	coral_41	0	131.77	32.69	153	68	fixed
+Coral Spike Goomba	coral_41	0	131.8	13.34	153	68	fixed
+Coral Swimmer Fat	memory_coral_tower	0	0	0	0	0
+Coral Swimmer Small	memory_coral_tower	0	0	0	0	0
+Coral Warrior	memory_coral_tower	0	0	0	0	0
+Coral Warrior Grey	coral_39	0	126.11	8.44	192	43	fixed
+Crawfather	room_crowcourt_02	0	32.39	28.91	70	92	conditional	战斗第 6 波
+Crow	greymoor_01	0	35.7	29.41	130	52	fixed
+Crow	greymoor_01	0	61.27	38.47	130	52	fixed
+Crow	greymoor_01	0	73.37	33.37	130	52	fixed
+Crow	greymoor_02	0	46.09	98.97	90	150	fixed
+Crow	greymoor_02	2	55.25	126.75	90	150	conditional	场景事件
+Crow	greymoor_03	0	45.88	34.57	120	140	conditional	场景事件
+Crow	greymoor_03	0	59.99	38.66	120	140	conditional	场景事件
+Crow	greymoor_03	0	60.0	38.68	120	140	conditional	场景事件
+Crow	greymoor_03	0	68.9	31.24	120	140	conditional	场景事件
+Crow	greymoor_15	0	37.56	48.48	78	84	fixed
+Crow	greymoor_15	0	38.91	14.25	78	84	fixed
+Crow	greymoor_15	0	58.08	14.57	78	84	fixed
+Crow	greymoor_15b	0	96.88	16.6	220	141	conditional	鸦庭休庭时
+Crow	greymoor_15b	0	101.61	34.86	220	141	conditional	鸦庭休庭时
+Crow	greymoor_15b	0	110.47	13.86	220	141	conditional	气球未出现时 · 鸦庭休庭时
+Crow	greymoor_15b	0	118.96	85.91	220	141	conditional	气球升起后 · 鸦庭休庭时
+Crow	greymoor_15b	0	133.91	51.67	220	141	conditional	气球升起后 · 鸦庭休庭时
+Crow	greymoor_15b	0	138.59	51.61	220	141	conditional	气球升起后 · 鸦庭休庭时
+Crow	greymoor_15b	0	165.41	99.06	220	141	conditional	鸦庭休庭时
+Crow	greymoor_15b	0	200.76	11.21	220	141	conditional	气球未出现时 · 鸦庭休庭时
+Crow	greymoor_15b	0	201.97	13.11	220	141	conditional	气球未出现时 · 鸦庭休庭时
+Crow	greymoor_17	0	0	0	0	0
+Crow	greymoor_22	0	60.31	35.69	110	50	fixed
+Crow	greymoor_22	0	77.31	35.69	110	50	fixed
+Crow	greymoor_22	0	81.72	23.27	110	50	fixed
+Crow	room_crowcourt	0	16.81	46.7	70	80	conditional	战斗第 4 波
+Crow	room_crowcourt	0	21.49	47.17	70	80	conditional	战斗第 2 波
+Crow	room_crowcourt	0	23.57	47.41	70	80	conditional	战斗第 3 波
+Crow	room_crowcourt	0	29.16	47.74	70	80	conditional	战斗第 5 波
+Crow	room_crowcourt	0	31.14	47.76	70	80	conditional	战斗第 4 波
+Crow	room_crowcourt	0	36.54	48.14	70	80	conditional	战斗第 2 波
+Crow	room_crowcourt	0	40.02	49.17	70	80	conditional	战斗第 1 波
+Crow	room_crowcourt	0	42.33	48.92	70	80	conditional	战斗第 4 波
+Crowman	greymoor_02	2	52.12	81.75	90	150	conditional	场景事件
+Crowman	greymoor_02	3	52.86	125.6	90	150	conditional	场景事件
+Crowman	greymoor_15b	0	162.76	99.34	220	141	fixed
+Crowman	greymoor_15b	0	163.55	21.67	220	141	fixed
+Crowman	greymoor_15b	0	198.83	61.61	220	141	fixed
+Crowman	room_crowcourt	0	20.89	48.83	70	80	conditional	战斗第 6 波
+Crowman	room_crowcourt	0	22.54	43.15	70	80	conditional	战斗事件
+Crowman	room_crowcourt	0	38.14	48.83	70	80	conditional	战斗第 3 波
+Crowman Dagger	greymoor_02	2	49.26	99.71	90	150	conditional	场景事件
+Crowman Dagger	greymoor_02	3	40.45	136.78	90	150	conditional	场景事件
+Crowman Dagger	greymoor_15b	0	107.8	104.77	220	141	fixed
+Crowman Dagger	greymoor_15b	0	164.51	33.72	220	141	fixed
+Crowman Dagger	room_crowcourt	0	20.32	49.42	70	80	conditional	战斗第 1 波
+Crowman Dagger	room_crowcourt	0	38.2	49.42	70	80	conditional	战斗事件 · 战斗第 6 波
+Crowman Dagger Juror	room_crowcourt_02	0	0	0	0	0
+Crowman Dagger Juror	room_crowcourt_02	0	22.66	28.25	70	92	conditional	战斗第 3 波
+Crowman Dagger Juror	room_crowcourt_02	0	26.74	28.11	70	92	conditional	战斗第 1 波
+Crowman Dagger Juror	room_crowcourt_02	0	39.76	28.95	70	92	conditional	战斗第 3 波
+Crowman Juror	room_crowcourt_02	0	0	0	0	0
+Crowman Juror	room_crowcourt_02	0	25.28	26.07	70	92	conditional	战斗第 5 波
+Crowman Juror	room_crowcourt_02	0	37.1	30.14	70	92	conditional	战斗第 5 波
+Crowman Juror	room_crowcourt_02	0	42.51	28.47	70	92	conditional	战斗第 1 波
+Crowman Juror Tiny	greymoor_15	0	37.56	48.44	78	84	fixed
+Crowman Juror Tiny	greymoor_15	0	38.91	14.25	78	84	fixed
+Crowman Juror Tiny	greymoor_15	0	58.08	14.57	78	84	fixed
+Crowman Juror Tiny	greymoor_15b	0	96.88	16.6	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	101.61	34.86	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	110.47	13.86	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	118.96	85.91	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	133.91	51.67	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	138.59	51.61	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	165.41	99.06	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	200.76	11.21	220	141	fixed
+Crowman Juror Tiny	greymoor_15b	0	201.97	13.11	220	141	fixed
+Crowman Juror Tiny	room_crowcourt_02	0	0	0	0	0
+Crowman Juror Tiny	room_crowcourt_02	0	25.76	30.45	70	92	conditional	战斗第 2 波 · 战斗第 4 波
+Crowman Juror Tiny	room_crowcourt_02	0	41.22	30.37	70	92	conditional	战斗第 2 波 · 战斗第 4 波
+Crypt Worm	crawl_01	0	0	0	0	0
+Crypt Worm	crawl_03	0	0	0	0	0
+Crypt Worm	crawl_05	0	0	0	0	0
+Crypt Worm	crawl_07	0	0	0	0	0
+Crypt Worm	crawl_09	0	0	0	0	0
+Crystal Drifter	peak_02	0	15.5	69.0	100	212	fixed
+Crystal Drifter	peak_02	0	15.84	123.02	100	212	fixed
+Crystal Drifter	peak_02	0	18.02	101.35	100	212	fixed
+Crystal Drifter	peak_02	0	20.22	145.89	100	212	fixed
+Crystal Drifter	peak_02	0	21.95	42.34	100	212	fixed
+Crystal Drifter	peak_02	0	22.08	184.2	100	212	fixed
+Crystal Drifter	peak_02	0	26.36	162.4	100	212	fixed
+Crystal Drifter	peak_02	2	29.23	35.93	100	212	conditional	场景事件
+Crystal Drifter	peak_02	3	28.99	25.21	100	212	conditional	场景事件
+Crystal Drifter	peak_04	0	146.7	19.64	352	41	fixed
+Crystal Drifter	peak_04	0	181.19	19.51	352	41	fixed
+Crystal Drifter	peak_04	0	215.14	21.91	352	41	fixed
+Crystal Drifter	peak_04	0	260.72	26.88	352	41	fixed
+Crystal Drifter	peak_04	0	281.69	16.7	352	41	fixed
+Crystal Drifter	peak_04	0	304.75	14.77	352	41	fixed
+Crystal Drifter	peak_04	0	328.34	18.29	352	41	fixed
+Crystal Drifter	peak_05c	0	217.64	32.96	268	125	fixed
+Crystal Drifter	peak_05c	0	233.21	36.53	268	125	fixed
+Crystal Drifter	peak_05c	0	236.5	49.74	268	125	fixed
+Crystal Drifter	peak_05c	0	242.45	60.75	268	125	fixed
+Crystal Drifter	peak_05c	0	246.04	41.2	268	125	fixed
+Crystal Drifter	peak_05e	0	39.62	9.72	115	64	fixed
+Crystal Drifter	peak_05e	0	69.46	9.46	115	64	fixed
+Crystal Drifter	peak_06	0	17.49	17.46	51	233	fixed
+Crystal Drifter	peak_06	0	30.18	12.81	51	233	fixed
+Crystal Drifter Giant	peak_06	0	16.93	80.86	51	233	fixed
+Crystal Drifter Giant	peak_06	0	19.91	149.52	51	233	fixed
+Crystal Drifter Giant	peak_06	0	21.89	167.9	51	233	fixed
+Crystal Drifter Giant	peak_06	0	23.36	124.3	51	233	fixed
+Crystal Drifter Giant	peak_06	0	25.91	70.74	51	233	fixed
+Crystal Drifter Giant	peak_06	0	26.36	91.81	51	233	fixed
+Crystal Drifter Giant	peak_06	0	29.91	39.74	51	233	fixed
+Crystal Drifter Giant	peak_06	0	30.81	56.21	51	233	fixed
+Crystal Drifter Giant	peak_06	0	34.01	158.93	51	233	fixed
+Crystal Drifter Giant	peak_06	0	35.96	114.72	51	233	fixed
+Crystal Drifter Giant	peak_06	0	37.49	139.51	51	233	fixed
+Dock Bomber	dock_02	0	103.94	52.02	125	101	fixed
+Dock Bomber	dock_03	0	10.76	86.76	168	120	fixed
+Dock Bomber	dock_03	0	57.16	85.38	168	120	fixed
+Dock Bomber	dock_03c	0	36.82	51.54	163	80	conditional	战斗第 5 波
+Dock Bomber	dock_03c	0	43.73	51.54	163	80	conditional	战斗第 6 波
+Dock Bomber	dock_03c	0	50.48	51.54	163	80	conditional	战斗第 2 波 · 战斗第 5 波
+Dock Bomber	dock_03c	0	64.02	8.62	163	80	fixed
+Dock Bomber	dock_03c	0	80.86	48.47	163	80	fixed
+Dock Charger	dock_02b	0	36.02	80.12	94	120	fixed
+Dock Charger	dock_03	0	29.09	100.12	168	120	fixed
+Dock Charger	dock_03c	0	39.93	51.45	163	80	conditional	战斗第 3 波
+Dock Flyer	bone_09	0	92.64	19.74	164	45	fixed
+Dock Flyer	bone_east_01	2	16.25	39.7	47	83	conditional	场景事件
+Dock Flyer	bone_east_01	3	9.51	45.29	47	83	conditional	场景事件
+Dock Flyer	bone_east_13	0	55.32	12.83	128	35	fixed
+Dock Flyer	bone_east_13	0	67.96	18.35	128	35	fixed
+Dock Flyer	bone_east_13	0	99.35	22.89	128	35	fixed
+Dock Flyer	dock_02	0	61.12	81.19	125	101	fixed
+Dock Flyer	dock_03	0	20.21	84.89	168	120	fixed
+Dock Flyer	dock_03c	0	43.38	51.09	163	80	conditional	战斗第 1 波
+Dock Flyer	dock_03c	0	47.42	51.09	163	80	conditional	战斗第 4 波
+Dock Flyer	dock_04	2	18.63	18.61	30	105	conditional	场景事件
+Dock Flyer	dock_04	2	19.67	63.14	30	105	conditional	场景事件
+Dock Flyer	dock_04	3	10.95	96.77	30	105	conditional	场景事件
+Dock Flyer	dock_06_church	2	29.77	21.62	75	35	conditional	场景事件
+Dock Flyer	dock_08	0	18.87	34.42	110	35	conditional	战斗第 5 波
+Dock Flyer	dock_08	0	30.88	34.42	110	35	conditional	战斗第 3 波
+Dock Flyer	dock_09	0	25.16	20.44	77	35	conditional	首领战
+Dock Flyer	dock_09	0	32.09	10.28	77	35	conditional	首领战
+Dock Flyer	room_forge	0	65.13	21.0	140	69	conditional	战斗第 3 波
+Dock Flyer	room_forge	0	67.16	21.21	140	69	conditional	战斗第 4 波
+Dock Flyer	room_forge	0	81.24	21.15	140	69	conditional	战斗第 1 波 · 战斗第 3 波
+Dock Guard Thrower	dock_09	0	38.36	19.64	77	35	conditional	首领战
+Dock Worker	bone_09	2	73.1	12.86	164	45	conditional	场景事件
+Dock Worker	bone_09	2	144.62	8.12	164	45	conditional	场景事件
+Dock Worker	bone_09	3	132.99	8.59	164	45	conditional	场景事件
+Dock Worker	bone_east_01	2	26.65	7.94	47	83	conditional	场景事件
+Dock Worker	bone_east_03	0	33.26	21.66	224	42	fixed
+Dock Worker	bone_east_03	2	7.07	9.76	224	42	conditional	场景事件
+Dock Worker	bone_east_05	2	31.91	7.78	190	47	conditional	场景事件
+Dock Worker	dock_02	0	10.19	66.72	125	101	fixed
+Dock Worker	dock_02b	0	29.1	79.64	94	120	fixed
+Dock Worker	dock_02b	0	86.99	79.76	94	120	fixed
+Dock Worker	dock_03	0	8.05	99.64	168	120	fixed
+Dock Worker	dock_03	0	58.17	99.75	168	120	fixed
+Dock Worker	dock_03c	0	41.08	20.77	163	80	fixed
+Dock Worker	dock_03c	0	49.84	36.73	163	80	conditional	战斗第 1 波
+Dock Worker	dock_03c	2	24.62	7.84	163	80	conditional	场景事件
+Dock Worker	dock_04	2	5.64	48.76	30	105	conditional	场景事件
+Dock Worker	dock_04	3	8.64	48.62	30	105	conditional	场景事件
+Dock Worker	dock_05	2	23.04	3.66	30	18	conditional	场景事件
+Dock Worker	dock_05	2	23.04	10.8	30	18	conditional	场景事件
+Dock Worker	dock_06_church	2	9.69	21.78	75	35	conditional	场景事件
+Dock Worker	dock_06_church	2	38.45	21.71	75	35	conditional	场景事件
+Dock Worker	dock_08	0	25.69	21.67	110	35	conditional	战斗第 1 波
+Dock Worker	dock_09	0	29.58	7.8	77	35	conditional	首领战
+Dock Worker	room_forge	0	67.2	7.71	140	69	conditional	战斗第 1 波 · 战斗第 5 波
+Dragonfly Large	clover_18	0	0	0	0	0
+Dustroach	dust_01	0	68.18	6.34	155	27	conditional	场景事件
+Dustroach	dust_01	0	81.55	18.38	155	27	conditional	场景事件
+Dustroach	dust_01	0	102.92	5.17	155	27	conditional	场景事件
+Dustroach	dust_03	0	0	0	0	0
+Dustroach	dust_03	0	40.86	3.97	145	40	conditional	场景事件
+Dustroach	dust_03	0	41.99	18.18	145	40	conditional	场景事件
+Dustroach	dust_03	0	49.14	11.13	145	40	conditional	场景事件
+Dustroach	dust_03	0	73.06	18.3	145	40	conditional	场景事件
+Dustroach	dust_03	0	82.85	6.3	145	40	fixed
+Dustroach	dust_03	0	95.26	3.18	145	40	conditional	场景事件
+Dustroach	dust_03	0	116.5	3.21	145	40	conditional	场景事件
+Dustroach	dust_03	0	144.36	3.21	145	40	conditional	场景事件
+Dustroach	dust_05	0	196.2	3.15	352	31	fixed
+Dustroach	dust_05	0	252.67	5.22	352	31	fixed
+Dustroach	dust_05	0	287.87	4.22	352	31	fixed
+Dustroach	dust_05	2	180.85	3.2	352	31	conditional	场景事件
+Dustroach	dust_11	0	101.84	3.16	140	40	conditional	战斗第 1 波
+Dustroach	dust_11	0	107.55	3.16	140	40	conditional	战斗第 1 波
+Dustroach	dust_11	3	100.59	3.16	140	40	conditional	战斗事件
+Dustroach	dust_12	0	20.89	4.6	44	16	fixed
+Dustroach Pollywog	shadow_13	0	0	0	0	0
+Farmer Catcher	greymoor_03	0	71.34	83.84	120	140	fixed
+Farmer Catcher	greymoor_03	2	65.29	103.61	120	140	conditional	场景事件
+Farmer Catcher	greymoor_04	2	12.19	11.91	40	170	conditional	战斗第 1 波
+Farmer Catcher	greymoor_04	2	27.88	11.91	40	170	conditional	战斗第 1 波
+Farmer Catcher	greymoor_04	3	12.19	12.44	40	170	conditional	战斗第 1 波
+Farmer Catcher	greymoor_04	3	20.76	12.5	40	170	conditional	战斗第 2 波
+Farmer Catcher	greymoor_04	3	27.88	12.44	40	170	conditional	战斗第 1 波
+Farmer Catcher	greymoor_05	0	28.64	26.64	110	75	conditional	场景事件
+Farmer Catcher	greymoor_05	0	70.2	6.53	110	75	conditional	场景事件
+Farmer Catcher	greymoor_07	2	34.15	64.5	75	100	conditional	场景事件
+Farmer Catcher	greymoor_20c	0	27.93	33.56	52	86	conditional	战斗第 2 波
+Farmer Catcher	greymoor_20c	0	46.3	33.21	52	86	conditional	战斗第 2 波
+Farmer Catcher	wisp_03	0	135.43	9.56	179	47	fixed
+Farmer Centipede	greymoor_04	2	25.44	13.32	40	170	conditional	战斗第 2 波
+Farmer Centipede	greymoor_04	3	13.15	13.32	40	170	conditional	战斗第 3 波
+Farmer Centipede	greymoor_04	3	27.15	13.32	40	170	conditional	战斗第 3 波
+Farmer Centipede	greymoor_05	0	35.11	7.31	110	75	conditional	场景事件
+Farmer Centipede	greymoor_10	0	59.77	11.38	110	25	fixed
+Farmer Centipede	greymoor_20c	0	29.84	34.37	52	86	conditional	战斗第 3 波
+Farmer Scissors	greymoor_04	0	7.88	84.19	40	170	fixed
+Farmer Scissors	greymoor_05	0	72.5	72.13	110	75	fixed
+Farmer Scissors	greymoor_06	0	17.8	50.12	40	207	fixed
+Farmer Scissors	greymoor_06	0	19.03	71.13	40	207	fixed
+Farmer Scissors	greymoor_07	0	37.11	93.45	75	100	fixed
+Farmer Scissors	greymoor_07	2	26.02	19.92	75	100	conditional	场景事件
+Farmer Scissors	greymoor_07	2	38.93	78.95	75	100	conditional	场景事件
+Farmer Scissors	greymoor_07	3	56.85	4.18	75	100	conditional	场景事件
+Farmer Scissors	greymoor_20c	0	31.41	44.99	52	86	conditional	战斗第 4 波
+Farmer Scissors	greymoor_20c	0	42.57	45.01	52	86	conditional	战斗第 4 波
+Farmer Scissors	greymoor_20c	0	42.6	45.01	52	86	conditional	战斗第 1 波
+Farmer Wisp	wisp_02	0	37.98	19.06	230	46	fixed
+Farmer Wisp	wisp_02	0	64.27	19.06	230	46	fixed
+Farmer Wisp	wisp_02	0	184.95	19.06	230	46	fixed
+Farmer Wisp	wisp_07	0	128.0	23.0	290	39	fixed
+Farmer Wisp	wisp_07	0	184.45	19.02	290	39	fixed
+Fields Flock Flyers	bone_east_02	2	37.18	6.72	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	38.79	6.72	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	41.98	6.72	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	44.55	5.86	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	45.06	4.78	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	46.05	5.54	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	46.68	5.62	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	50.26	6.72	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	76.06	14.7	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	76.9	13.84	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	78.51	12.32	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	79.25	14.7	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	79.76	14.17	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	83.1	12.14	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	104.91	14.23	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	105.96	13.21	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	106.77	14.71	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	2	108.15	14.78	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	3	92.0	20.75	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02	3	94.41	20.75	162	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02b	2	262.67	11.81	330	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02b	2	263.71	12.56	330	35	conditional	场景事件
+Fields Flock Flyers	bone_east_02b	2	265.24	12.56	330	35	conditional	场景事件
+Fields Flock Flyers	bone_east_07	0	10.5	52.55	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	12.01	53.75	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	12.57	53.32	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	15.39	53.69	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	16.15	43.88	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	20.58	83.72	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	21.37	81.58	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	24.3	83.71	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	31.94	86.66	40	190	fixed
+Fields Flock Flyers	bone_east_07	0	34.68	93.84	40	190	fixed
+Fields Flock Flyers	bone_east_07	2	10.59	131.72	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	10.76	173.64	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	12.03	173.49	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	12.6	131.72	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	12.73	130.05	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	13.04	175.7	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	15.05	175.7	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_07	2	15.9	131.72	40	190	conditional	场景事件
+Fields Flock Flyers	bone_east_14	0	42.18	7.58	140	80	fixed
+Fields Flock Flyers	bone_east_14	0	45.21	7.82	140	80	fixed
+Fields Flock Flyers	bone_east_14	0	45.21	9.91	140	80	fixed
+Fields Flock Flyers	bone_east_14	0	46.77	9.91	140	80	fixed
+Fields Flock Flyers	bone_east_14	2	105.91	6.73	140	80	conditional	场景事件
+Fields Flock Flyers	bone_east_14	2	108.28	7.72	140	80	conditional	场景事件
+Fields Flock Flyers	bone_east_14	2	108.72	7.21	140	80	conditional	场景事件
+Fields Flock Flyers	bone_east_14	2	110.16	6.68	140	80	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	0	217.33	8.49	309	75	fixed
+Fields Flock Flyers	bone_east_14b	2	212.08	9.67	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	216.06	9.67	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	220.06	9.62	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	222.91	9.67	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	244.19	19.72	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	249.22	19.76	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_14b	2	251.47	19.76	309	75	conditional	场景事件
+Fields Flock Flyers	bone_east_15	0	62.93	6.9	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	64.67	6.38	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	65.78	52.76	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	65.82	24.73	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	66.06	7.65	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	69.97	3.48	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	75.07	42.77	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	102.6	2.96	173	110	fixed
+Fields Flock Flyers	bone_east_15	0	149.02	47.74	173	110	fixed
+Fields Flock Flyers	bone_east_15	2	61.42	51.48	173	110	conditional	场景事件
+Fields Flock Flyers	bone_east_15	2	68.4	52.68	173	110	conditional	场景事件
+Fields Flock Flyers	bone_east_17	0	29.13	83.8	115	107	fixed
+Fields Flock Flyers	bone_east_17	0	31.02	62.7	115	107	fixed
+Fields Flock Flyers	bone_east_17	0	32.85	62.73	115	107	fixed
+Fields Flock Flyers	bone_east_17	2	27.27	82.22	115	107	conditional	场景事件
+Fields Flock Flyers	bone_east_17	2	52.25	61.99	115	107	conditional	场景事件
+Fields Flock Flyers	bone_east_17	2	53.98	61.97	115	107	conditional	场景事件
+Fields Flock Flyers	bone_east_17	2	54.34	61.14	115	107	conditional	场景事件
+Fields Flock Flyers	bone_east_17	2	55.88	62.84	115	107	conditional	场景事件
+Fields Flock Flyers	bone_east_24	0	21.04	43.76	263	76	fixed
+Fields Flock Flyers	bone_east_24	0	23.04	43.76	263	76	fixed
+Fields Flock Flyers	bone_east_24	0	28.04	43.76	263	76	fixed
+Fields Flock Flyers	bone_east_24	0	45.04	27.76	263	76	fixed
+Fields Flock Flyers	bone_east_24	0	48.04	27.76	263	76	fixed
+Fields Flock Flyers	bone_east_24	0	51.04	27.76	263	76	fixed
+Fields Flyer	bone_east_02	2	116.09	22.84	162	35	conditional	场景事件
+Fields Flyer	bone_east_02	2	147.2	15.85	162	35	conditional	场景事件
+Fields Flyer	bone_east_02b	0	319.96	16.12	330	35	fixed
+Fields Flyer	bone_east_02b	2	210.14	27.49	330	35	conditional	场景事件
+Fields Flyer	bone_east_02b	3	196.14	27.49	330	35	conditional	场景事件
+Fields Flyer	bone_east_09b	0	59.84	127.56	100	200	fixed
+Fields Flyer	bone_east_15	0	71.43	30.21	173	110	fixed
+Fields Flyer	bone_east_15	0	81.09	9.36	173	110	fixed
+Fields Flyer	bone_east_15	0	111.81	73.1	173	110	fixed
+Fields Flyer	bone_east_17	0	42.85	88.35	115	107	fixed
+Fields Flyer	bone_east_17	2	33.25	81.51	115	107	conditional	场景事件
+Fields Flyer	bone_east_17	2	65.99	87.13	115	107	conditional	场景事件
+Fields Flyer	bone_east_17	2	92.83	88.13	115	107	conditional	场景事件
+Fields Flyer	bone_east_18b	0	47.6	76.81	327	108	fixed
+Fields Flyer	bone_east_24	0	192.5	58.4	263	76	fixed
+Fields Flyer	bone_east_24	0	212.93	43.92	263	76	fixed
+Fields Flyer	bone_east_25	0	112.9	18.6	157	27	fixed
+Fields Flyer	dock_03d	0	92.3	70.06	110	78	fixed
+Fields Goomba	bone_east_02	2	91.79	21.65	162	35	conditional	场景事件
+Fields Goomba	bone_east_02	2	121.51	13.48	162	35	conditional	场景事件
+Fields Goomba	bone_east_02b	0	195.78	23.67	330	35	fixed
+Fields Goomba	bone_east_02b	2	288.98	5.53	330	35	conditional	场景事件
+Fields Goomba	bone_east_02b	2	294.78	26.68	330	35	conditional	场景事件
+Fields Goomba	bone_east_07	0	16.79	37.62	40	190	fixed
+Fields Goomba	bone_east_09	0	9.49	55.61	100	97	fixed
+Fields Goomba	bone_east_09b	0	63.97	141.41	100	200	fixed
+Fields Goomba	bone_east_14	0	17.81	19.69	140	80	fixed
+Fields Goomba	bone_east_14	0	112.28	69.5	140	80	fixed
+Fields Goomba	bone_east_14b	0	165.44	59.34	309	75	fixed
+Fields Goomba	bone_east_14b	0	188.12	8.75	309	75	conditional	场景事件
+Fields Goomba	bone_east_14b	0	198.29	8.75	309	75	conditional	场景事件
+Fields Goomba	bone_east_14b	2	198.29	8.75	309	75	conditional	场景事件
+Fields Goomba	bone_east_15	0	71.01	5.66	173	110	fixed
+Fields Goomba	bone_east_16	0	29.88	5.52	57	30	conditional	场景事件
+Fields Goomba	bone_east_17	0	62.77	63.65	115	107	fixed
+Fields Goomba	bone_east_17b	0	25.4	40.51	115	64	conditional	场景事件
+Fields Goomba	bone_east_17b	0	30.56	11.56	115	64	fixed
+Fields Goomba	bone_east_18	0	96.36	40.52	178	62	fixed
+Fields Goomba	bone_east_18	0	153.69	10.83	178	62	fixed
+Fields Goomba	bone_east_18b	0	22.53	85.51	327	108	fixed
+Fields Goomba	bone_east_18c	0	31.25	12.69	80	25	fixed
+Fields Goomba	bone_east_20	0	98.13	5.29	150	33	fixed
+Fields Goomba	bone_east_24	0	248.96	24.43	263	76	fixed
+Fields Goomba	bone_east_26	0	22.06	29.51	205	48	fixed
+Fields Goomba	dock_03b	0	156.9	91.35	168	120	fixed
+Fields Goomba	dock_03d	0	67.28	66.38	110	78	fixed
+Fields Goomba	dock_03d	0	83.21	63.49	110	78	fixed
+First Weaver	slab_10b	0	0	0	0	0
+Flower Drifter	arborium_03	0	11.59	78.87	29	110	fixed
+Flower Drifter	arborium_03	0	18.06	86.37	29	110	fixed
+Flower Drifter	shellwood_01b	0	14.21	6.7	48	109	conditional	战斗第 1 波
+Flower Drifter	shellwood_01b	0	22.76	103.44	48	109	fixed
+Flower Drifter	shellwood_01b	0	28.97	11.56	48	109	conditional	战斗第 3 波
+Flower Drifter	shellwood_01b	0	41.57	6.75	48	109	conditional	战斗第 1 波
+Flower Drifter	shellwood_03	0	5.08	74.84	40	135	fixed
+Flower Drifter	shellwood_03	0	6.07	112.61	40	135	fixed
+Flower Drifter	shellwood_03	0	15.38	60.8	40	135	fixed
+Flower Drifter	shellwood_03	0	20.37	125.95	40	135	fixed
+Flower Drifter	shellwood_03	0	24.95	73.29	40	135	fixed
+Flower Drifter	shellwood_03	0	33.85	114.51	40	135	fixed
+Flower Drifter	shellwood_08	0	60.24	8.49	98	19	fixed
+Flower Drifter	shellwood_08	0	72.42	10.81	98	19	fixed
+Flower Drifter	shellwood_10	0	31.88	68.54	79	102	fixed
+Flower Drifter	shellwood_10	0	49.18	37.35	79	102	fixed
+Flower Drifter	shellwood_10	0	52.33	30.93	79	102	fixed
+Flower Drifter	shellwood_11	0	28.79	11.46	102	78	fixed
+Flower Drifter	shellwood_11	0	68.81	24.68	102	78	fixed
+Flower Drifter	shellwood_14	0	21.86	10.38	135	19	fixed
+Flower Drifter	shellwood_14	0	64.14	13.06	135	19	fixed
+Flower Drifter	shellwood_14	0	79.87	11.63	135	19	fixed
+Flower Drifter	shellwood_14	0	107.52	8.78	135	19	fixed
+Flower Drifter	shellwood_14	0	115.33	12.38	135	19	fixed
+Flower Drifter	shellwood_witch	0	0	0	0	0
+Flower Drifter	under_27	0	6.46	6.28	130	90	fixed
+Flower Drifter	under_27	0	31.95	26.16	130	90	fixed
+Flower Drifter	under_27	0	59.75	62.81	130	90	fixed
+Flower Drifter	under_27	0	119.22	32.39	130	90	fixed
+Giant Flea	arborium_08	0	33.65	34.55	132	60	fixed
+Gloom Beast	abyss_02b	0	54.79	13.57	228	55	fixed
+Gloom Beast	abyss_02b	0	163.85	22.52	228	55	fixed
+Gnat Giant	greymoor_16	0	93.18	9.45	171	60	fixed
+Gnat Giant	greymoor_16	0	122.66	22.47	171	60	fixed
+Gnat Giant	greymoor_16	0	131.32	43.62	171	60	fixed
+Grass Goomba	clover_01b	0	144.66	13.74	175	21	fixed
+Grass Goomba	clover_02c	0	116.0	16.38	209	75	fixed
+Grass Goomba	clover_02c	0	122.35	46.23	209	75	fixed
+Grass Goomba	clover_02c	0	180.21	62.32	209	75	fixed
+Grass Goomba	clover_03	0	15.6	79.31	30	176	fixed
+Grass Goomba	clover_05c	0	0	0	0	0
+Grass Goomba	clover_16	0	0	0	0	0
+Grasshopper Child	clover_04b	0	13.02	21.01	200	95	conditional	战斗第 3 波
+Grasshopper Child	clover_04b	0	34.37	21.01	200	95	conditional	战斗第 5 波
+Grasshopper Child	clover_10_web	0	46.4	32.71	60	54	fixed
+Grasshopper Child	clover_11	0	18.36	15.31	75	30	fixed
+Grasshopper Child	clover_11	0	36.15	11.64	75	30	fixed
+Grasshopper Child	clover_11	0	47.75	16.92	75	30	fixed
+Grasshopper Fly	clover_02c	0	139.42	56.23	209	75	fixed
+Grasshopper Fly	clover_04b	0	27.17	50.83	200	95	conditional	战斗第 4 波 · 战斗第 7 波
+Grasshopper Fly	clover_04b	0	152.84	27.07	200	95	fixed
+Grasshopper Fly	clover_21	0	0	0	0	0
+Grasshopper Slasher	clover_02c	0	36.69	47.51	209	75	fixed
+Grasshopper Slasher	clover_02c	0	40.81	47.96	209	75	fixed
+Grasshopper Slasher	clover_04b	0	23.99	18.5	200	95	conditional	战斗事件
+Grasshopper Slasher	clover_04b	0	25.13	45.16	200	95	conditional	战斗第 2 波 · 战斗第 6 波
+Grasshopper Slasher	clover_04b	0	30.13	45.16	200	95	conditional	战斗第 2 波
+Grasshopper Slasher	clover_04b	0	117.29	48.02	200	95	fixed
+Grasshopper Slasher	clover_21	0	0	0	0	0
+Gull Small	bay_02	0	0	0	0	0
+Gull Small	bay_02	0	40.9	20.92	330	185	conditional	场景事件
+Gull Small	bay_02	0	71.91	142.33	330	185	fixed
+Gull Small	bay_02	0	74.19	9.47	330	185	conditional	场景事件
+Gull Small	bay_02	0	76.35	78.15	330	185	conditional	场景事件
+Gull Small	bay_02	0	77.55	9.4	330	185	conditional	场景事件
+Gull Small	bay_02	0	84.48	95.38	330	185	fixed
+Gull Small	bay_02	0	89.76	101.14	330	185	conditional	场景事件
+Gull Small	bay_02	0	121.72	138.58	330	185	conditional	场景事件
+Gull Small	bay_02	0	186.06	162.19	330	185	conditional	场景事件
+Gull Small	bay_fort_06	0	0	0	0	0
+Gull Small	bay_fort_06	0	332.86	21.0	400	180	fixed
+Gull Small	bay_fort_06	0	347.0	80.91	400	180	fixed
+Gull Small	bay_fort_06	0	349.19	105.27	400	180	fixed
+Gull Small	bay_fort_06	0	350.62	131.95	400	180	fixed
+Gull Small	bay_fort_06	0	362.0	33.6	400	180	fixed
+Gull Small	bay_fort_06	0	377.74	168.26	400	180	fixed
+Gull Small	bay_fort_10	0	0	0	0	0
+Gull Small	bay_fort_10	0	23.53	10.33	400	180	fixed
+Gull Small	bay_fort_10	0	57.82	161.02	400	180	fixed
+Gull Small	bay_fort_10	0	59.48	151.83	400	180	fixed
+Gull Small	bay_fort_10	0	66.9	27.25	400	180	fixed
+Gull Small	bay_fort_10	0	90.31	103.91	400	180	fixed
+Gull Small	bay_fort_10	0	95.1	121.0	400	180	fixed
+Gull Small	bay_fort_12	0	5.96	68.85	66	105	random
+Gull Small	bay_fort_12	0	11.26	72.48	66	105	random
+Gull Small	bay_fort_12	0	13.3	68.85	66	105	random
+Gull Small	bay_fort_12	0	21.03	76.0	66	105	random
+Gull Small	bay_fort_12	0	23.32	73.22	66	105	random
+Gull Small	bay_fort_12	0	28.15	68.85	66	105	random
+Gull Small	bay_fort_12	0	31.14	73.18	66	105	random
+Gull Small	bay_fort_12	0	42.79	53.99	66	105	random
+Gull Small	bay_fort_12	0	45.81	56.39	66	105	random
+Gull Small	bay_fort_12	0	49.23	53.99	66	105	random
+Gull Small	bay_fort_13	0	0	0	0	0
+Gull Small	bay_fort_13	0	66.07	17.07	135	50	fixed
+Gull Small	bay_fort_13	0	92.56	24.72	135	50	fixed
+Gull Small	bay_fort_13	0	112.83	24.11	135	50	fixed
+Gull Small	bay_island_clam	0	0	0	0	0
+Gull Small	bay_island_pillars	0	63.22	152.08	400	220	fixed
+Gull Small	bay_island_pillars	0	65.69	152.06	400	220	fixed
+Gull Small	bay_island_test	0	0	0	0	0
+Gull Small	bay_island_test	0	293.5	66.76	1024	150	fixed
+Gull Small	bay_island_test	0	631.84	33.68	1024	150	conditional	场景事件
+Gull Small	bay_island_test	0	706.5	19.7	1024	150	conditional	场景事件
+Gull Small	bay_island_test	0	724.08	10.98	1024	150	conditional	场景事件
+Gull Small	bay_island_twins	0	0	0	0	0
+Gull Small	bay_island_twins	0	138.26	43.77	600	140	fixed
+Gull Small	bay_island_twins	0	148.4	51.96	600	140	fixed
+Gull Small	bay_island_twins	0	157.59	91.09	600	140	fixed
+Gull Small	bay_island_twins	0	166.81	90.54	600	140	fixed
+Gull Small	bay_island_twins	0	171.2	60.91	600	140	fixed
+Gull Small	bay_island_twins	0	205.06	80.17	600	140	fixed
+Gull Small	bay_island_twins	0	323.18	23.88	600	140	fixed
+Gull Small	bay_mansion	0	0	0	0	0
+Gull Small	bay_mansion	0	335.9	90.39	600	150	fixed
+Gull Small	bay_mansion	0	379.4	88.91	600	150	fixed
+Gull Small	bay_mansion	0	393.24	92.52	600	150	fixed
+Gull Small	bay_mansion	0	421.48	76.39	600	150	fixed
+Hornet Dragonfly	clover_01b	0	84.11	5.66	175	21	fixed
+Hornet Dragonfly	clover_01b	0	163.21	7.66	175	21	fixed
+Hornet Dragonfly	clover_03	0	15.53	69.85	30	176	fixed
+Hornet Dragonfly	clover_04b	0	73.21	17.2	200	95	fixed
+Hornet Dragonfly	clover_04b	0	103.01	22.84	200	95	fixed
+Hornet Dragonfly	clover_05c	0	0	0	0	0
+Hornet Dragonfly	clover_06	0	0	0	0	0
+Hornet Dragonfly	clover_16	0	0	0	0	0
+Hornet Dragonfly	clover_18	0	0	0	0	0
+Jelly Giant	bay_cave_02	0	76.08	16.72	220	44	fixed
+Jelly Giant	bay_cave_02	0	105.04	14.0	220	44	fixed
+Jelly Giant	bay_cave_02	0	137.82	20.02	220	44	fixed
+Jelly Giant	bay_cave_06	0	21.3	44.8	80	156	fixed
+Jelly Giant	bay_cave_06	0	35.15	82.42	80	156	fixed
+Jelly Giant	bay_cave_06	0	36.52	118.36	80	156	fixed
+Jelly Giant	bay_cave_06	0	41.95	139.14	80	156	fixed
+Jelly Giant	bay_cave_12	0	15.16	56.47	64	145	fixed
+Jelly Giant	bay_cave_12	0	33.12	108.66	64	145	fixed
+Jelly Giant	bay_cave_12	0	33.25	19.55	64	145	fixed
+Jelly Giant	bay_cave_12	0	39.0	82.0	64	145	fixed
+Jelly Tiny	bay_cave_02	0	32.12	16.95	220	44	fixed
+Jelly Tiny	bay_cave_02	0	34.61	19.04	220	44	fixed
+Jelly Tiny	bay_cave_02	0	49.39	12.28	220	44	fixed
+Jelly Tiny	bay_cave_02	0	84.7	27.5	220	44	fixed
+Jelly Tiny	bay_cave_02	0	87.24	25.01	220	44	fixed
+Jelly Tiny	bay_cave_02	0	120.6	32.53	220	44	fixed
+Jelly Tiny	bay_cave_02	0	123.84	34.35	220	44	fixed
+Jelly Tiny	bay_cave_02	0	126.79	35.65	220	44	fixed
+Jelly Tiny	bay_cave_02	0	157.6	15.52	220	44	fixed
+Jelly Tiny	bay_cave_02	0	159.4	11.55	220	44	fixed
+Jelly Tiny	bay_cave_02	0	161.52	13.27	220	44	fixed
+Jelly Tiny	bay_cave_02	0	175.1	36.59	220	44	fixed
+Jelly Tiny	bay_cave_02	0	178.06	37.74	220	44	fixed
+Jelly Tiny	bay_cave_02	0	181.13	36.08	220	44	fixed
+Jelly Tiny	bay_cave_03	0	51.39	8.06	185	26	fixed
+Jelly Tiny	bay_cave_03	0	53.57	10.83	185	26	fixed
+Jelly Tiny	bay_cave_03	0	96.64	13.65	185	26	fixed
+Jelly Tiny	bay_cave_03	0	99.98	14.94	185	26	fixed
+Jelly Tiny	bay_cave_03	0	102.22	13.66	185	26	fixed
+Jelly Tiny	bay_cave_04	0	100.63	25.88	190	40	fixed
+Jelly Tiny	bay_cave_04	0	103.61	27.01	190	40	fixed
+Jelly Tiny	bay_cave_04	0	128.36	29.06	190	40	fixed
+Jelly Tiny	bay_cave_04	0	130.68	26.51	190	40	fixed
+Jelly Tiny	bay_cave_05	0	55.57	35.18	194	68	fixed
+Jelly Tiny	bay_cave_05	0	57.93	33.13	194	68	fixed
+Jelly Tiny	bay_cave_05	0	111.69	22.08	194	68	fixed
+Jelly Tiny	bay_cave_05	0	114.41	24.04	194	68	fixed
+Jelly Tiny	bay_cave_05	0	121.6	18.51	194	68	fixed
+Jelly Tiny	bay_cave_06	0	8.69	27.55	80	156	fixed
+Jelly Tiny	bay_cave_06	0	10.55	29.94	80	156	fixed
+Jelly Tiny	bay_cave_06	0	11.35	32.79	80	156	fixed
+Jelly Tiny	bay_cave_06	0	15.98	68.26	80	156	fixed
+Jelly Tiny	bay_cave_06	0	26.05	99.91	80	156	fixed
+Jelly Tiny	bay_cave_06	0	35.92	57.4	80	156	fixed
+Jelly Tiny	bay_cave_06	0	37.6	54.77	80	156	fixed
+Jelly Tiny	bay_cave_06	0	57.4	99.22	80	156	fixed
+Jelly Tiny	bay_cave_06	0	59.18	119.28	80	156	fixed
+Jelly Tiny	bay_cave_06	0	59.33	101.32	80	156	fixed
+Jelly Tiny	bay_cave_06	0	62.52	99.92	80	156	fixed
+Jelly Tiny	bay_cave_08	0	114.0	15.24	148	38	fixed
+Jelly Tiny	bay_cave_09	0	8.48	14.42	34	70	fixed
+Jelly Tiny	bay_cave_09	0	11.21	15.7	34	70	fixed
+Jelly Tiny	bay_cave_09	0	23.64	34.76	34	70	fixed
+Jelly Tiny	bay_cave_09	0	25.98	32.25	34	70	fixed
+Jelly Tiny	bay_cave_11	0	171.55	59.45	190	70	conditional	场景事件
+Jelly Tiny	bay_cave_11	0	175.92	60.73	190	70	conditional	场景事件
+Jelly Tiny	bay_cave_11	0	179.42	58.91	190	70	conditional	场景事件
+Jelly Tiny	bay_cave_12	0	17.8	80.26	64	145	fixed
+Jelly Tiny	bay_cave_12	0	19.43	82.53	64	145	fixed
+Jelly Tiny	bay_cave_12	0	35.12	66.15	64	145	fixed
+Jelly Tiny	bay_cave_12	0	35.59	122.05	64	145	fixed
+Lightbearer	library_04	0	11.33	17.0	67	220	fixed
+Lightbearer	library_04	2	14.89	67.0	67	220	conditional	场景事件
+Lightbearer	library_04	2	22.62	156.05	67	220	conditional	场景事件
+Lightbearer	library_04	3	28.5	102.03	67	220	conditional	场景事件
+Lilypad Fly	clover_02c	0	18.63	7.27	209	75	fixed
+Lilypad Fly	clover_02c	0	23.95	7.49	209	75	fixed
+Lilypad Fly	clover_02c	0	31.2	7.14	209	75	fixed
+Lilypad Fly	clover_02c	0	157.1	42.24	209	75	fixed
+Lilypad Fly	clover_02c	0	163.57	41.9	209	75	fixed
+Lilypad Fly	clover_02c	0	176.09	10.81	209	75	fixed
+Lilypad Fly	clover_02c	0	176.68	42.23	209	75	random
+Lilypad Fly	clover_02c	0	187.32	42.23	209	75	random
+Lilypad Fly	clover_06	0	0	0	0	0
+Lilypad Fly	clover_16	0	0	0	0	0
+Lilypad Fly	clover_18	0	0	0	0	0
+Mite	ant_08	0	11.73	79.06	85	90	conditional	战斗事件
+Mite	ant_08	0	41.36	49.03	85	90	conditional	战斗事件
+Mite	ant_08	0	47.23	41.08	85	90	conditional	战斗事件
+Mite	ant_08	0	53.45	67.05	85	90	conditional	战斗事件
+Mite	dust_02	0	33.13	8.1	40	130	fixed
+Mite	dust_03	0	106.08	25.19	145	40	fixed
+Mite	dust_03	0	130.67	3.09	145	40	fixed
+Mite	dust_04	0	19.09	54.68	110	90	fixed
+Mite	dust_04	0	80.8	38.94	110	90	fixed
+Mite	dust_06	0	6.08	47.81	30	190	fixed
+Mite	dust_06	0	14.47	13.42	30	190	fixed
+Mite	dust_06	0	21.23	103.07	30	190	fixed
+Mite	greymoor_01	0	100.08	30.19	130	52	fixed
+Mite	greymoor_02	2	29.9	127.04	90	150	conditional	场景事件
+Mite	greymoor_03	0	15.12	62.28	120	140	fixed
+Mite	greymoor_06	0	19.76	28.17	40	207	fixed
+Mite	greymoor_06	0	20.07	128.14	40	207	fixed
+Mite	greymoor_06	0	34.91	102.75	40	207	fixed
+Mite	greymoor_07	0	32.65	41.98	75	100	fixed
+Mite	greymoor_07	0	66.72	72.05	75	100	fixed
+Mite	greymoor_11	0	42.09	29.09	110	70	fixed
+Mite	greymoor_12	0	146.15	6.02	180	35	fixed
+Mite	greymoor_12	2	65.0	15.15	180	35	conditional	场景事件
+Mite	greymoor_13	3	95.62	13.09	180	23	conditional	场景事件
+Mite	greymoor_15	0	65.58	27.27	78	84	fixed
+Mite	greymoor_15b	0	197.49	47.1	220	141	fixed
+Mite	greymoor_16	0	77.63	21.1	171	60	fixed
+Mite	greymoor_16	0	146.85	26.32	171	60	fixed
+Mite	greymoor_16	2	126.52	32.1	171	60	conditional	场景事件
+Mite	greymoor_17	0	30.49	51.13	57	65	fixed
+Mite	room_crowcourt	0	37.83	9.19	70	80	fixed
+Mite	room_crowcourt	0	39.05	30.17	70	80	fixed
+Mite	room_crowcourt	0	46.99	9.19	70	80	fixed
+Mite Heavy	cog_05	0	32.35	3.05	125	50	fixed
+Mite Heavy	cog_07	0	44.66	28.95	90	87	fixed
+Mite Heavy	cog_10_destroyed	3	16.27	4.04	29	187	conditional
+Mite Heavy	hang_06_bank	0	90.49	47.08	129	60	fixed
+Mite Heavy	library_01	0	30.22	51.94	60	112	fixed
+Mite Heavy	library_01	0	56.58	55.78	60	112	fixed
+Mite Heavy	library_02	0	71.86	6.96	120	64	fixed
+Mite Heavy	library_04	0	28.98	41.14	67	220	fixed
+Mite Heavy	library_04	0	39.94	152.22	67	220	fixed
+Mite Heavy	library_04	0	44.66	167.14	67	220	fixed
+Mite Heavy	library_04	0	60.0	18.83	67	220	fixed
+Mite Heavy	library_05	0	35.45	28.01	49	79	fixed
+Mite Heavy	library_05	0	42.14	28.01	49	79	fixed
+Mite Heavy	library_06	0	57.22	29.98	66	78	fixed
+Mite Heavy	slab_13	0	27.43	3.16	100	25	fixed
+Mite Heavy	slab_13	0	36.77	3.1	100	25	fixed
+Mite Heavy	slab_15	0	38.5	18.03	100	25	fixed
+Mite Heavy	slab_16	0	63.1	12.17	100	80	conditional	场景事件
+Mite Heavy	slab_18	0	15.44	11.02	100	76	fixed
+Mite Heavy	song_02	0	119.43	3.14	188	34	fixed
+Mite Heavy	song_02	2	94.14	3.24	188	34	conditional	场景事件
+Mite Heavy	song_04	0	126.94	30.04	143	68	fixed
+Mite Heavy	song_09	0	11.38	55.95	50	85	fixed
+Mite Heavy	song_09	0	42.56	19.95	50	85	fixed
+Mite Heavy	song_10	0	74.95	12.07	127	70	fixed
+Mite Heavy	song_18	0	57.49	24.81	110	72	fixed
+Mite Heavy	song_18	0	76.57	49.12	110	72	fixed
+Mite Heavy	song_18	0	99.89	48.93	110	72	fixed
+Mite Heavy	under_01	0	35.43	149.08	54	160	fixed
+Mite Heavy	under_03c	0	9.72	59.0	29	66	fixed
+Mite Heavy	under_04	0	94.76	23.88	120	32	fixed
+Mite Heavy	under_07c	0	40.64	49.78	85	106	fixed
+Mite Heavy	under_23	0	52.8	23.0	160	35	fixed
+Mite Heavy	under_23	0	102.98	23.0	160	35	fixed
+Mitefly	ant_08	0	35.92	56.33	85	90	conditional	战斗事件
+Mitefly	ant_08	0	42.25	62.44	85	90	conditional	战斗事件
+Mitefly	ant_08	0	54.02	43.26	85	90	conditional	战斗事件
+Mitefly	greymoor_03	0	24.82	101.62	120	140	fixed
+Mitefly	greymoor_03	0	46.33	115.04	120	140	fixed
+Mitefly	greymoor_03	0	46.9	91.26	120	140	fixed
+Mitefly	greymoor_03	0	63.41	67.2	120	140	fixed
+Mitefly	greymoor_03	2	39.36	95.88	120	140	conditional	场景事件
+Mitefly	greymoor_03	2	44.11	58.53	120	140	conditional	场景事件
+Mitefly	greymoor_04	0	11.98	46.02	40	170	fixed
+Mitefly	greymoor_04	0	25.15	38.45	40	170	fixed
+Mitefly	greymoor_05	0	8.57	30.63	110	75	fixed
+Mitefly	greymoor_05	0	21.14	35.1	110	75	fixed
+Mitefly	greymoor_05	0	79.49	25.07	110	75	fixed
+Mitefly	greymoor_05	0	81.66	60.33	110	75	fixed
+Mitefly	greymoor_05	0	89.89	37.94	110	75	fixed
+Mitefly	greymoor_05	2	77.01	50.02	110	75	conditional	场景事件
+Mitefly	greymoor_07	2	47.56	63.6	75	100	conditional	场景事件
+Mitefly	greymoor_07	2	48.41	42.62	75	100	conditional	场景事件
+Mitefly	greymoor_11	0	29.26	36.22	110	70	fixed
+Mitefly	greymoor_11	0	66.24	35.16	110	70	fixed
+Mitefly	greymoor_12	0	133.13	7.56	180	35	fixed
+Mitefly	greymoor_12	2	113.45	10.43	180	35	conditional	场景事件
+Mitefly	greymoor_16	0	74.33	42.67	171	60	fixed
+Mitefly	greymoor_16	0	75.2	32.97	171	60	fixed
+Mitefly	greymoor_16	2	114.34	29.42	171	60	conditional	场景事件
+Mitefly	greymoor_17	0	49.36	47.55	57	65	fixed
+Mitefly	greymoor_17	0	50.36	40.7	57	65	fixed
+MossBone Crawler	arborium_01	0	7.3	27.85	29	151	fixed
+MossBone Crawler	arborium_01	0	12.1	61.09	29	151	fixed
+MossBone Crawler	arborium_04	0	71.7	7.81	132	34	fixed
+MossBone Crawler	arborium_04	0	75.02	14.11	132	34	fixed
+MossBone Crawler	arborium_04	0	92.71	15.48	132	34	fixed
+MossBone Crawler	arborium_04	0	95.07	23.8	132	34	fixed
+MossBone Crawler	arborium_09	0	56.05	18.89	66	112	fixed
+MossBone Crawler	tut_01b	0	67.75	79.62	160	99	fixed
+MossBone Crawler	tut_01b	0	94.09	61.83	160	99	fixed
+MossBone Crawler	tut_01b	2	75.68	46.78	160	99	conditional	场景事件
+MossBone Crawler	tut_02	0	4.76	33.22	150	59	fixed
+MossBone Crawler	tut_02	0	8.19	17.29	150	59	fixed
+MossBone Crawler	tut_02	0	66.69	11.79	150	59	fixed
+MossBone Crawler	tut_02	0	87.51	10.76	150	59	fixed
+MossBone Crawler	tut_02	0	98.44	29.84	150	59	fixed
+MossBone Crawler	tut_02	0	114.65	5.8	150	59	fixed
+MossBone Crawler	tut_02	2	124.11	30.77	150	59	conditional	场景事件
+MossBone Crawler	tut_02	2	127.88	30.77	150	59	conditional	场景事件
+MossBone Crawler	weave_03	0	114.52	24.54	284	35	fixed
+MossBone Crawler	weave_03	0	195.3	6.81	284	35	fixed
+MossBone Crawler Fat	arborium_09	0	32.98	12.69	66	112	fixed
+MossBone Crawler Fat	arborium_09	0	51.87	12.69	66	112	fixed
+MossBone Fly	arborium_01	0	6.81	67.86	29	151	fixed
+MossBone Fly	arborium_01	0	24.27	88.03	29	151	fixed
+MossBone Fly	arborium_04	0	26.45	12.27	132	34	fixed
+MossBone Fly	arborium_04	0	30.42	13.89	132	34	fixed
+MossBone Fly	arborium_04	0	93.99	23.99	132	34	fixed
+MossBone Fly	tut_01	0	6.85	74.66	120	120	fixed
+MossBone Fly	tut_01	0	14.34	77.2	120	120	fixed
+MossBone Fly	tut_01b	2	90.01	89.74	160	99	conditional	场景事件
+MossBone Fly	tut_01b	2	102.56	43.53	160	99	conditional	场景事件
+MossBone Fly	tut_01b	3	105.41	84.12	160	99	conditional	场景事件
+MossBone Fly	tut_02	0	52.02	39.69	150	59	fixed
+MossBone Fly	tut_02	2	88.1	35.22	150	59	conditional	场景事件
+MossBone Fly	tut_02	2	130.26	52.72	150	59	conditional	场景事件
+MossBone Fly	tut_02	3	27.73	32.94	150	59	conditional	场景事件
+MossBone Fly	weave_03	0	57.19	23.1	284	35	fixed
+MossBone Fly	weave_03	0	67.1	22.52	284	35	fixed
+MossBone Fly	weave_03	0	224.99	14.47	284	35	fixed
+MossBone Fly	weave_03	3	144.53	23.08	284	35	conditional	场景事件
+MossBone Fly	weave_03	3	155.03	23.2	284	35	conditional	场景事件
+Mossbone Mother	tut_03	2	54.77	25.76	126	35	conditional	战斗第 1 波
+Peaks Drifter	peak_01	0	34.01	123.0	100	300	fixed
+Peaks Drifter	peak_01	0	36.21	265.52	100	300	fixed
+Peaks Drifter	peak_01	0	59.21	277.27	100	300	fixed
+Peaks Drifter	peak_01	0	60.45	214.4	100	300	fixed
+Peaks Drifter	peak_01	0	65.55	226.94	100	300	fixed
+Peaks Drifter	peak_01	0	70.32	282.84	100	300	fixed
+Peaks Drifter	peak_01	0	73.45	217.39	100	300	fixed
+Peaks Drifter	peak_04c	0	79.46	19.77	105	48	fixed
+Peaks Drifter	peak_05	0	86.31	45.91	232	179	fixed
+Peaks Drifter	peak_05	0	90.01	26.3	232	179	fixed
+Peaks Drifter	peak_05	0	101.11	52.17	232	179	fixed
+Peaks Drifter	peak_05	0	120.38	64.85	232	179	fixed
+Peaks Drifter	peak_05	0	132.5	70.71	232	179	fixed
+Peaks Drifter	peak_05	0	152.72	112.82	232	179	fixed
+Peaks Drifter	peak_05	0	169.79	111.78	232	179	fixed
+Peaks Drifter	peak_05	0	188.31	136.39	232	179	fixed
+Peaks Drifter	peak_05	0	189.91	119.83	232	179	fixed
+Peaks Drifter	peak_05d	0	189.46	241.53	366	262	fixed
+Peaks Drifter	peak_05d	0	200.93	232.03	366	262	fixed
+Peaks Drifter	peak_07	0	26.43	99.94	115	150	conditional	场景事件
+Peaks Drifter	peak_07	0	33.27	122.24	115	150	fixed
+Peaks Drifter	peak_07	0	34.97	130.68	115	150	fixed
+Peaks Drifter	peak_07	0	42.79	25.44	115	150	fixed
+Peaks Drifter	peak_07	0	54.3	83.34	115	150	conditional	场景事件
+Peaks Drifter	peak_07	0	75.51	51.39	115	150	fixed
+Peaks Drifter	peak_08	0	32.62	39.14	343	186	fixed
+Peaks Drifter	peak_08	0	33.6	16.82	343	186	fixed
+Phantom	organ_01	0	77.44	104.24	160	229	conditional	首领战
+Pilgrim 01	bone_04	0	98.14	13.64	233	31	conditional	场景事件
+Pilgrim 01	bone_04	0	170.54	14.66	233	31	conditional	场景事件
+Pilgrim 01	bone_07	0	43.82	15.48	92	74	fixed
+Pilgrim 01	bone_09	0	65.18	29.52	164	45	fixed
+Pilgrim 01	bone_11	0	73.15	18.44	120	31	fixed
+Pilgrim 01	bone_11	2	46.15	3.44	120	31	conditional	场景事件
+Pilgrim 01	bone_14	0	29.37	18.48	135	38	fixed
+Pilgrim 01	bone_18	0	30.27	21.43	49	33	conditional	战斗第 3 波
+Pilgrim 01	bone_18	3	32.5	21.43	49	33	conditional	战斗第 3 波
+Pilgrim 01	bone_east_14	2	72.3	8.67	140	80	conditional	场景事件
+Pilgrim 01	bone_east_14	2	90.71	40.38	140	80	conditional	场景事件
+Pilgrim 01	bonegrave	0	214.65	7.54	315	82	fixed
+Pilgrim 01	chapel_wanderer	0	37.76	91.36	87	140	conditional	战斗第 1 波
+Pilgrim 01	coral_02	2	100.23	46.15	245	80	conditional	场景事件
+Pilgrim 01	greymoor_13	2	39.32	5.34	180	23	conditional	场景事件
+Pilgrim 01	greymoor_13	2	133.13	5.34	180	23	conditional	场景事件
+Pilgrim 01	mosstown_01	0	74.8	4.54	140	30	fixed
+Pilgrim 01	mosstown_02	0	149.74	55.56	160	65	fixed
+Pilgrim 01	mosstown_02	2	63.78	39.48	160	65	conditional	场景事件
+Pilgrim 01	mosstown_02	3	91.66	34.76	160	65	conditional	场景事件
+Pilgrim 01	shellgrave	0	58.26	10.57	138	22	conditional	战斗第 1 波
+Pilgrim 01	shellgrave	0	69.29	10.48	138	22	conditional	战斗第 2 波
+Pilgrim 01 Song	library_02	0	66.9	32.42	120	64	conditional	战斗第 4 波
+Pilgrim 01 Song	library_02	0	89.02	32.42	120	64	conditional	战斗第 2 波
+Pilgrim 01 Song	song_01	0	81.06	36.64	162	150	fixed
+Pilgrim 01 Song	song_01	2	89.88	80.46	162	150	conditional
+Pilgrim 01 Song	song_01	2	127.26	36.38	162	150	conditional
+Pilgrim 01 Song	song_02	2	110.04	17.42	188	34	conditional	场景事件
+Pilgrim 01 Song	song_02	3	113.17	17.49	188	34	conditional	场景事件
+Pilgrim 01 Song	song_03	0	10.8	10.31	140	40	fixed
+Pilgrim 01 Song	song_04	2	50.16	3.6	143	68	conditional	战斗第 2 波
+Pilgrim 01 Song	song_05	0	23.07	68.35	50	118	fixed
+Pilgrim 01 Song	song_05	2	23.01	68.35	50	118	conditional	场景事件
+Pilgrim 01 Song	song_09	0	17.21	30.41	50	85	fixed
+Pilgrim 01 Song	song_09b	0	16.62	74.37	165	146	fixed
+Pilgrim 01 Song	song_11	2	10.48	103.49	60	188	conditional	场景事件
+Pilgrim 01 Song	song_11	2	42.77	44.93	60	188	conditional	场景事件
+Pilgrim 01 Song	song_12	2	11.7	37.59	35	113	conditional	场景事件
+Pilgrim 01 Song	song_17	0	67.77	55.59	135	115	fixed
+Pilgrim 01 Song	song_17	0	98.77	55.59	135	115	fixed
+Pilgrim 01 Song	song_20	0	30.08	69.47	50	165	fixed
+Pilgrim 01 Song	song_27	2	17.52	4.5	215	25	conditional	场景事件
+Pilgrim 02	bone_east_14	3	93.94	8.39	140	80	conditional	场景事件
+Pilgrim 02	bone_east_14b	0	252.19	9.65	309	75	fixed
+Pilgrim 02	bone_east_14b	2	240.68	52.36	309	75	conditional	场景事件
+Pilgrim 02	chapel_wanderer	0	34.98	81.44	87	140	conditional	战斗第 2 波
+Pilgrim 02	chapel_wanderer	0	51.04	81.44	87	140	conditional	战斗第 4 波
+Pilgrim 02	dock_08	0	18.85	21.49	110	35	conditional	战斗第 3 波
+Pilgrim 02	shellgrave	0	49.58	10.48	138	22	conditional	战斗第 5 波
+Pilgrim 02	shellgrave	0	62.45	10.48	138	22	conditional	战斗第 2 波
+Pilgrim 02	shellgrave	0	71.95	10.48	138	22	conditional	战斗第 3 波
+Pilgrim 02 Song	library_02	0	68.35	32.38	120	64	conditional	战斗第 2 波
+Pilgrim 02 Song	library_02	0	86.33	32.38	120	64	conditional	战斗第 1 波
+Pilgrim 02 Song	song_01	0	76.0	80.43	162	150	fixed
+Pilgrim 02 Song	song_01	2	84.44	36.73	162	150	conditional
+Pilgrim 02 Song	song_02	2	49.05	15.46	188	34	conditional	场景事件
+Pilgrim 02 Song	song_05	2	19.12	4.46	50	118	conditional	场景事件
+Pilgrim 02 Song	song_05	3	29.53	4.46	50	118	conditional	场景事件
+Pilgrim 02 Song	song_09	0	23.6	30.5	50	85	fixed
+Pilgrim 02 Song	song_11	0	27.03	44.84	60	188	fixed
+Pilgrim 02 Song	song_27	0	161.82	4.4	215	25	conditional	场景事件
+Pilgrim 02 Song	song_27	0	169.61	4.4	215	25	conditional	场景事件
+Pilgrim 02 Song	song_27	0	191.8	4.4	215	25	conditional	场景事件
+Pilgrim 03	bone_04	0	65.87	13.33	233	31	conditional	场景事件
+Pilgrim 03	bone_04	0	86.93	13.17	233	31	conditional	场景事件
+Pilgrim 03	bone_11	0	18.33	3.21	120	31	fixed
+Pilgrim 03	bone_11	0	80.42	4.07	120	31	fixed
+Pilgrim 03	bone_11	0	83.41	18.19	120	31	fixed
+Pilgrim 03	bone_11	0	97.91	3.13	120	31	fixed
+Pilgrim 03	bone_11	0	98.07	23.19	120	31	fixed
+Pilgrim 03	bone_14	0	85.2	25.07	135	38	fixed
+Pilgrim 03	bone_18	0	32.55	21.22	49	33	conditional	战斗第 2 波
+Pilgrim 03	bone_18	0	35.77	22.34	49	33	conditional	战斗第 3 波
+Pilgrim 03	bone_18	3	30.42	21.22	49	33	conditional	战斗第 2 波
+Pilgrim 03	bone_18	3	38.69	21.22	49	33	conditional	战斗第 3 波
+Pilgrim 03	bone_east_14	2	102.33	8.18	140	80	conditional	场景事件
+Pilgrim 03	bone_east_14	2	103.49	40.33	140	80	conditional	场景事件
+Pilgrim 03	bonegrave	0	221.9	7.19	315	82	fixed
+Pilgrim 03	chapel_wanderer	0	51.14	81.15	87	140	conditional	战斗第 1 波
+Pilgrim 03	coral_02	2	86.88	46.02	245	80	conditional	场景事件
+Pilgrim 03	greymoor_13	0	147.59	5.2	180	23	fixed
+Pilgrim 03	mosstown_01	0	40.18	3.24	140	30	fixed
+Pilgrim 03	mosstown_02	0	118.99	33.18	160	65	conditional	场景事件
+Pilgrim 03	mosstown_02	2	145.8	41.1	160	65	conditional	场景事件
+Pilgrim 03	mosstown_02	2	146.01	55.08	160	65	conditional	场景事件
+Pilgrim 03	shellgrave	0	54.04	10.05	138	22	conditional	战斗第 3 波
+Pilgrim 03	shellgrave	0	64.15	10.05	138	22	conditional	战斗第 1 波
+Pilgrim 03 Song	hang_04_boss	0	0	0	0	0
+Pilgrim 03 Song	library_02	0	64.45	36.31	120	64	conditional	战斗第 4 波
+Pilgrim 03 Song	library_02	0	76.79	33.45	120	64	conditional	战斗第 3 波
+Pilgrim 03 Song	library_09	2	76.92	22.67	160	106	conditional	场景事件
+Pilgrim 03 Song	song_02	2	105.8	19.62	188	34	conditional	场景事件
+Pilgrim 03 Song	song_02	3	157.01	23.3	188	34	conditional	场景事件
+Pilgrim 03 Song	song_04	2	47.17	3.25	143	68	conditional	战斗第 3 波
+Pilgrim 03 Song	song_04	3	65.71	9.02	143	68	conditional	场景事件
+Pilgrim 03 Song	song_05	2	14.52	94.39	50	118	conditional	场景事件
+Pilgrim 03 Song	song_05	3	38.12	36.09	50	118	conditional	场景事件
+Pilgrim 03 Song	song_11	0	12.06	155.77	60	188	fixed
+Pilgrim 03 Song	song_12	0	25.48	27.29	35	113	fixed
+Pilgrim 03 Song	song_14	0	20.14	10.38	72	21	fixed
+Pilgrim 03 Song	song_15	0	53.13	9.93	85	41	fixed
+Pilgrim 03 Song	song_15	0	67.53	10.08	85	41	fixed
+Pilgrim 03 Song	song_20	2	6.77	94.98	50	165	conditional	场景事件
+Pilgrim 03 Song	song_20b	2	35.77	234.37	50	243	conditional	场景事件
+Pilgrim 03 Song	song_20b	3	13.62	214.31	50	243	conditional	场景事件
+Pilgrim 03 Understore	under_03b	0	53.81	14.15	95	32	fixed
+Pilgrim 03 Understore	under_04	0	75.99	8.13	120	32	fixed
+Pilgrim 03 Understore	under_07c	0	65.86	34.06	85	106	fixed
+Pilgrim 03 Understore	under_10	0	42.92	5.26	80	20	conditional	战斗第 5 波
+Pilgrim 03 Understore	under_10	0	53.72	5.4	80	20	conditional	战斗第 2 波
+Pilgrim 03 Understore	under_11	0	38.59	13.15	80	19	fixed
+Pilgrim 03 Understore	under_13	0	33.28	24.05	52	130	fixed
+Pilgrim 03 Understore	under_18	0	109.58	37.14	160	50	conditional	战斗第 1 波
+Pilgrim 03 Understore	under_19	0	100.94	10.13	170	24	fixed
+Pilgrim 04	bone_east_14b	0	260.8	9.15	309	75	fixed
+Pilgrim 04	bonegrave	0	175.58	7.03	315	82	fixed
+Pilgrim 04	bonegrave	0	215.93	7.03	315	82	fixed
+Pilgrim 04	bonegrave	0	224.12	7.03	315	82	fixed
+Pilgrim 04	chapel_wanderer	0	31.82	81.05	87	140	conditional	战斗第 4 波
+Pilgrim 04	chapel_wanderer	0	48.99	81.05	87	140	conditional	战斗第 3 波
+Pilgrim 04	crawl_06	0	59.91	8.23	85	35	fixed
+Pilgrim 04	greymoor_08	3	39.18	4.46	161	38	conditional	场景事件
+Pilgrim 04	shellwood_01	3	105.64	6.14	132	98	conditional	场景事件
+Pilgrim 04	shellwood_04b	3	84.13	6.7	230	26	conditional	场景事件
+Pilgrim 04 Song	library_02	0	67.28	32.49	120	64	conditional	战斗第 3 波
+Pilgrim 04 Song	library_02	0	76.76	31.68	120	64	conditional	战斗第 1 波
+Pilgrim 04 Song	library_02	0	89.28	35.41	120	64	conditional	战斗第 4 波
+Pilgrim 04 Song	song_01	0	38.29	55.38	162	150	fixed
+Pilgrim 04 Song	song_02	2	53.35	17.59	188	34	conditional	场景事件
+Pilgrim 04 Song	song_04	2	65.46	3.25	143	68	conditional	战斗第 2 波
+Pilgrim 04 Song	song_09	2	13.63	22.1	50	85	conditional	场景事件
+Pilgrim 04 Song	song_09	3	31.86	11.2	50	85	conditional	场景事件
+Pilgrim 04 Song	song_11	0	10.96	97.75	60	188	fixed
+Pilgrim 04 Song	song_11	0	14.24	21.54	60	188	fixed
+Pilgrim 04 Song	song_11	0	20.88	173.43	60	188	fixed
+Pilgrim 04 Song	song_12	0	25.52	74.99	35	113	fixed
+Pilgrim 04 Song	song_14	0	39.76	9.73	72	21	fixed
+Pilgrim 04 Song	song_20	2	42.31	91.77	50	165	conditional	场景事件
+Pilgrim 04 Song	song_27	0	165.39	6.53	215	25	conditional	场景事件
+Pilgrim 04 Song	song_27	0	165.43	6.53	215	25	conditional	场景事件
+Pilgrim 04 Song	song_27	0	195.37	6.53	215	25	conditional	场景事件
+Pilgrim 04 Song	song_27	2	35.1	3.3	215	25	conditional	场景事件
+Pilgrim 05	bone_18	0	38.91	21.39	49	33	conditional	战斗第 1 波
+Pilgrim 05	bone_18	3	38.91	21.39	49	33	conditional	战斗第 1 波
+Pilgrim 05	bonegrave	0	177.85	7.33	315	82	fixed
+Pilgrim 05	coral_33	3	19.91	61.45	58	74	conditional	场景事件
+Pilgrim 05	greymoor_08	3	39.37	4.43	161	38	conditional	场景事件
+Pilgrim 05	greymoor_08	3	42.81	4.43	161	38	conditional	场景事件
+Pilgrim 05	shellwood_01	3	105.67	6.56	132	98	conditional	场景事件
+Pilgrim Bell Thrower	coral_02	0	40.58	62.29	245	80	fixed
+Pilgrim Bell Thrower	greymoor_13	2	32.26	5.16	180	23	conditional	场景事件
+Pilgrim Bell Thrower	greymoor_13	2	127.64	10.2	180	23	conditional	场景事件
+Pilgrim Bell Thrower	shellgrave	0	53.35	10.17	138	22	conditional	战斗第 2 波
+Pilgrim Bell Thrower	shellgrave	0	57.0	10.21	138	22	conditional	场景事件
+Pilgrim Bellthrower Fly	coral_12	0	69.84	48.34	94	78	fixed
+Pilgrim Bellthrower Fly	crawl_02	0	0	0	0	0
+Pilgrim Bellthrower Fly	greymoor_13	3	68.98	12.52	180	23	conditional	场景事件
+Pilgrim Bellthrower Fly	shellwood_04c	0	21.85	65.6	29	80	fixed
+Pilgrim Bellthrower Fly	shellwood_04c	2	22.57	25.06	29	80	conditional	场景事件
+Pilgrim Bellthrower Fly	shellwood_04c	3	8.93	23.58	29	80	conditional	场景事件
+Pilgrim Fisher	shellwood_01	2	55.2	13.35	132	98	conditional	场景事件
+Pilgrim Fisher	shellwood_02	0	23.83	15.45	80	102	fixed
+Pilgrim Fisher	shellwood_04b	0	173.42	11.76	230	26	fixed
+Pilgrim Fisher	shellwood_04b	2	110.72	7.05	230	26	conditional	场景事件
+Pilgrim Fisher	shellwood_04b	3	73.5	12.62	230	26	conditional	场景事件
+Pilgrim Fly	bone_04	0	180.09	18.42	233	31	conditional	场景事件
+Pilgrim Fly	bone_07	0	57.46	6.04	92	74	fixed
+Pilgrim Fly	bone_18	0	43.33	20.7	49	33	conditional	战斗第 2 波
+Pilgrim Fly	bone_18	3	39.7	20.7	49	33	conditional	战斗第 2 波
+Pilgrim Fly	bone_east_14	2	117.29	15.99	140	80	conditional	场景事件
+Pilgrim Fly	bone_east_14	3	98.35	13.02	140	80	conditional	场景事件
+Pilgrim Fly	bonegrave	0	177.22	6.76	315	82	fixed
+Pilgrim Fly	chapel_wanderer	0	32.95	80.77	87	140	conditional	战斗第 1 波
+Pilgrim Fly	chapel_wanderer	0	42.13	80.77	87	140	conditional	战斗第 4 波
+Pilgrim Fly	chapel_wanderer	0	50.47	80.77	87	140	conditional	战斗第 2 波
+Pilgrim Fly	coral_32	3	110.44	65.09	170	115	conditional	场景事件
+Pilgrim Fly	coral_33	3	16.76	65.1	58	74	conditional	场景事件
+Pilgrim Fly	crawl_02	0	0	0	0	0
+Pilgrim Fly	greymoor_08	3	24.09	7.98	161	38	conditional	场景事件
+Pilgrim Fly	greymoor_08	3	37.35	8.43	161	38	conditional	场景事件
+Pilgrim Fly	greymoor_08	3	37.61	10.34	161	38	conditional	场景事件
+Pilgrim Fly	shellwood_04c	2	17.42	40.57	29	80	conditional	场景事件
+Pilgrim Fly	shellwood_04c	3	21.63	48.24	29	80	conditional	场景事件
+Pilgrim Hiker	coral_02	2	44.34	62.35	245	80	conditional	场景事件
+Pilgrim Hiker	coral_02	3	43.38	41.48	245	80	conditional	场景事件
+Pilgrim Hiker	coral_03	0	20.56	141.19	60	215	fixed
+Pilgrim Hiker	coral_12	0	64.27	44.38	94	78	fixed
+Pilgrim Hiker	coral_32	3	96.55	61.3	170	115	conditional	场景事件
+Pilgrim Hiker	coral_33	3	33.66	61.37	58	74	conditional	场景事件
+Pilgrim Moss Spitter	bonegrave	0	280.87	72.39	315	82	fixed
+Pilgrim Moss Spitter	crawl_06	0	79.48	8.39	85	35	fixed
+Pilgrim Moss Spitter	mosstown_01	2	57.82	14.34	140	30	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_01	2	92.36	4.4	140	30	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_01	3	41.57	13.29	140	30	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_01	3	86.14	10.6	140	30	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_02	3	65.09	39.57	160	65	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_02	3	109.06	53.5	160	65	conditional	场景事件
+Pilgrim Moss Spitter	mosstown_02	3	145.69	41.41	160	65	conditional	场景事件
+Pilgrim Staff Understore	under_04	0	58.43	23.52	120	32	fixed
+Pilgrim Staff Understore	under_05	0	24.54	84.16	29	141	fixed
+Pilgrim Staff Understore	under_07	0	26.74	22.52	85	27	fixed
+Pilgrim Staff Understore	under_10	0	37.07	6.64	80	20	conditional	战斗第 2 波
+Pilgrim Staff Understore	under_18	0	123.37	38.59	160	50	conditional	战斗第 1 波
+Pilgrim Staff Understore	under_19	0	146.65	19.57	170	24	fixed
+Pilgrim StaffWielder	bone_12	2	9.85	28.61	58	43	conditional	场景事件
+Pilgrim StaffWielder	bonegrave	0	182.96	8.58	315	82	fixed
+Pilgrim StaffWielder	chapel_wanderer	0	35.12	82.61	87	140	conditional	战斗第 3 波
+Pilgrim StaffWielder	greymoor_12	0	97.0	11.72	180	35	fixed
+Pilgrim StaffWielder	greymoor_13	2	35.88	6.59	180	23	conditional	场景事件
+Pilgrim StaffWielder	greymoor_13	3	45.0	6.59	180	23	conditional	场景事件
+Pilgrim StaffWielder	shellgrave	0	63.16	11.68	138	22	conditional	战斗第 3 波
+Pilgrim StaffWielder	shellgrave	0	70.0	11.56	138	22	conditional	场景事件
+Pilgrim Stomper Song	library_02	0	81.7	39.44	120	64	conditional	战斗第 2 波
+Pilgrim Stomper Song	song_02	3	118.58	21.97	188	34	conditional	场景事件
+Pilgrim Stomper Song	song_11	0	10.0	65.74	60	188	fixed
+Pilgrim Stomper Song	song_12	2	21.91	22.43	35	113	conditional	场景事件
+Pilgrim Stomper Song	song_12	3	20.08	30.82	35	113	conditional	场景事件
+Pilgrim Stomper Song	song_20	2	9.98	82.58	50	165	conditional	场景事件
+Pinstress Boss	peak_07	0	38.05	90.49	115	150	conditional	场景事件
+Pirate Boss	bay_treasure_island	0	0	0	0	0
+Pirate Crab	bay_armada	0	0	0	0	0
+Pirate Crab	bay_fort_02	0	16.73	143.78	55	148	fixed
+Pirate Crab	bay_fort_05	0	111.19	6.01	140	22	fixed
+Pirate Crab	bay_fort_09	0	39.26	14.01	115	22	fixed
+Pirate Crab	bay_fort_09	0	81.74	6.02	115	22	fixed
+Pirate Crab	bay_fort_11	0	102.38	29.99	132	45	fixed
+Pirate Crab	bay_fort_12	0	52.49	52.08	66	105	conditional	战斗第 3 波
+Pirate Crab	bay_island_test	0	694.25	8.86	1024	150	conditional	战斗第 3 波
+Pirate Crab	bay_island_test	0	715.65	8.86	1024	150	conditional	战斗第 6 波
+Pirate Crab	bay_ship_03	0	92.87	111.13	177	135	conditional	场景事件
+Pirate Crab	bay_ship_04	0	234.41	42.0	324	135	conditional	场景事件
+Pirate Crab	bay_ship_06	0	291.69	77.54	325	135	conditional	战斗第 2 波
+Pirate Crab	bay_ship_06	0	301.5	77.02	325	135	conditional	战斗第 4 波
+Pirate Crab	bay_ship_08	0	98.87	68.97	182	110	conditional	战斗第 3 波
+Pirate Hookfly	bay_01_boss	0	0	0	0	0
+Pirate Hookfly	bay_armada	0	0	0	0	0
+Pirate Hookfly	bay_cave_08	0	28.08	16.74	148	38	conditional	场景事件
+Pirate Hookfly	bay_cave_08	0	28.08	16.75	148	38	conditional	场景事件
+Pirate Hookfly	bay_cave_11	0	155.29	58.95	190	70	conditional	战斗第 2 波
+Pirate Hookfly	bay_cave_11	0	179.6	50.69	190	70	conditional	战斗第 1 波
+Pirate Hookfly	bay_fort_02	0	21.09	137.3	55	148	fixed
+Pirate Hookfly	bay_fort_02	0	21.43	102.61	55	148	fixed
+Pirate Hookfly	bay_fort_02	0	30.04	140.82	55	148	fixed
+Pirate Hookfly	bay_fort_03	0	6.67	75.62	29	107	fixed
+Pirate Hookfly	bay_fort_04	0	14.34	10.02	120	22	conditional	战斗第 3 波
+Pirate Hookfly	bay_fort_04	0	19.16	9.73	120	22	conditional	战斗第 4 波
+Pirate Hookfly	bay_fort_04	0	23.84	8.69	120	22	conditional	战斗第 1 波
+Pirate Hookfly	bay_fort_05	0	56.53	6.35	140	22	fixed
+Pirate Hookfly	bay_fort_05	0	70.29	11.2	140	22	fixed
+Pirate Hookfly	bay_fort_05	0	100.26	6.22	140	22	fixed
+Pirate Hookfly	bay_fort_06	0	331.09	140.75	400	180	fixed
+Pirate Hookfly	bay_fort_06	0	346.84	96.31	400	180	fixed
+Pirate Hookfly	bay_fort_07	0	52.8	40.92	600	70	fixed
+Pirate Hookfly	bay_fort_10	0	54.06	73.48	400	180	fixed
+Pirate Hookfly	bay_fort_12	0	35.63	58.14	66	105	conditional	战斗第 2 波
+Pirate Hookfly	bay_fort_13	0	115.65	25.65	135	50	fixed
+Pirate Hookfly	bay_island_test	0	696.35	14.58	1024	150	conditional	战斗第 7 波
+Pirate Hookfly	bay_island_test	0	696.35	15.56	1024	150	conditional	战斗第 1 波
+Pirate Hookfly	bay_island_test	0	713.22	14.58	1024	150	conditional	战斗第 7 波
+Pirate Hookfly	bay_ship_03	0	145.22	110.25	177	135	conditional	场景事件
+Pirate Hookfly	bay_ship_06	0	280.41	82.58	325	135	conditional	战斗第 2 波
+Pirate Hookfly	bay_ship_06	0	308.61	82.58	325	135	conditional	战斗第 6 波
+Pirate Hookfly	bay_ship_08	0	98.83	72.68	182	110	conditional	战斗第 2 波
+Pirate Hookfly	bay_ship_08	0	114.71	72.68	182	110	conditional	战斗第 1 波
+Pirate Hookshot	bay_01_boss	0	0	0	0	0
+Pirate Hookshot	bay_armada	0	0	0	0	0
+Pirate Hookshot	bay_fort_02	0	13.59	137.59	55	148	fixed
+Pirate Hookshot	bay_fort_02	0	13.74	137.57	55	148	fixed
+Pirate Hookshot	bay_fort_02	0	27.78	75.65	55	148	fixed
+Pirate Hookshot	bay_fort_04	0	23.43	5.05	120	22	conditional	战斗第 4 波
+Pirate Hookshot	bay_fort_04	0	30.32	5.05	120	22	conditional	战斗第 3 波
+Pirate Hookshot	bay_fort_04	0	35.55	8.08	120	22	conditional	战斗第 1 波
+Pirate Hookshot	bay_fort_04	0	46.9	5.05	120	22	conditional	战斗第 3 波
+Pirate Hookshot	bay_fort_05	0	28.84	6.46	140	22	fixed
+Pirate Hookshot	bay_fort_05	0	52.12	6.23	140	22	fixed
+Pirate Hookshot	bay_fort_05	0	54.52	7.05	140	22	fixed
+Pirate Hookshot	bay_fort_05	0	81.66	11.39	140	22	fixed
+Pirate Hookshot	bay_fort_05	0	102.49	7.05	140	22	fixed
+Pirate Hookshot	bay_fort_05	0	104.79	6.05	140	22	fixed
+Pirate Hookshot	bay_fort_06	0	335.0	122.67	400	180	fixed
+Pirate Hookshot	bay_fort_06	0	345.72	133.15	400	180	fixed
+Pirate Hookshot	bay_fort_07	0	75.39	10.66	600	70	fixed
+Pirate Hookshot	bay_fort_07	0	80.66	13.76	600	70	fixed
+Pirate Hookshot	bay_fort_08	0	46.38	4.65	90	55	conditional	战斗第 1 波 · 战斗第 2 波
+Pirate Hookshot	bay_fort_08	0	67.8	4.65	90	55	conditional	战斗第 1 波
+Pirate Hookshot	bay_fort_09	0	86.65	5.6	115	22	fixed
+Pirate Hookshot	bay_fort_10	0	39.55	59.0	400	180	fixed
+Pirate Hookshot	bay_fort_12	0	36.02	53.2	66	105	conditional	战斗第 1 波
+Pirate Hookshot	bay_fort_12	0	52.01	53.2	66	105	conditional	战斗第 1 波
+Pirate Hookshot	bay_fort_13	0	56.58	12.62	135	50	fixed
+Pirate Hookshot	bay_ship_01	0	257.63	110.61	380	135	conditional	场景事件
+Pirate Hookshot	bay_ship_01	0	262.63	110.68	380	135	conditional	场景事件
+Pirate Hookshot	bay_ship_02	0	191.53	110.68	235	135	conditional	场景事件
+Pirate Hookshot	bay_ship_03	0	149.21	110.55	177	135	conditional	场景事件
+Pirate Hookshot	bay_ship_04	0	238.64	41.63	324	135	conditional	场景事件
+Pirate Hookshot	bay_ship_04	0	301.03	41.71	324	135	conditional	场景事件
+Pirate Hookshot	bay_ship_04	0	307.63	50.33	324	135	conditional	场景事件
+Pirate Hookshot	bay_ship_06	0	284.41	77.78	325	135	conditional	战斗第 4 波
+Pirate Hookshot	bay_ship_06	0	296.9	77.12	325	135	conditional	战斗第 6 波
+Pirate Hookshot	bay_ship_06	0	303.53	77.54	325	135	conditional	战斗第 1 波
+Pirate Hookshot	bay_ship_08	0	112.0	68.69	182	110	conditional	场景事件
+Pirate Hookshot	bay_ship_08	0	114.72	68.73	182	110	conditional	战斗第 2 波
+Pond Skater	arborium_05	0	91.92	7.02	132	29	fixed
+Pond Skater	arborium_05	0	118.0	7.02	132	29	fixed
+Pond Skater	shellwood_01	0	34.26	3.79	132	98	fixed
+Pond Skater	shellwood_01	0	49.86	3.79	132	98	fixed
+Pond Skater	shellwood_01	0	75.5	3.79	132	98	fixed
+Pond Skater	shellwood_02	0	18.65	4.5	80	102	fixed
+Pond Skater	shellwood_02	0	52.09	4.5	80	102	fixed
+Pond Skater	shellwood_04b	0	123.68	3.35	230	26	fixed
+Pond Skater	shellwood_04b	0	164.65	3.35	230	26	fixed
+Pond Skater	shellwood_04b	0	192.1	3.35	230	26	fixed
+Pond Skater	shellwood_25	0	94.36	12.68	290	40	fixed
+Pond Skater	shellwood_25	0	116.19	12.74	290	40	fixed
+Pond Skater	shellwood_25	0	274.66	9.92	290	40	fixed
+Pond Skater	shellwood_26	0	47.19	57.0	135	130	fixed
+Pond Skater	shellwood_26	0	76.59	57.0	135	130	fixed
+Prawn	bay_02	0	17.45	136.29	330	185	conditional	场景事件
+Prawn	bay_02	0	21.3	97.54	330	185	conditional	场景事件
+Prawn	bay_02	0	22.01	62.97	330	185	conditional	场景事件
+Prawn	bay_02	0	22.76	41.98	330	185	conditional	场景事件
+Prawn	bay_02	0	93.32	155.96	330	185	conditional	场景事件
+Prawn	bay_03	0	4.86	21.64	29	96	fixed
+Prawn	bay_04	0	166.94	5.77	310	25	fixed
+Prawn	bay_04	0	232.27	11.1	310	25	fixed
+Prawn	bay_04	0	235.79	6.54	310	25	fixed
+Prawn	bay_fort_02	0	26.72	16.37	55	148	fixed
+Prawn	bay_fort_02	0	27.72	16.37	55	148	fixed
+Prawn	bay_fort_02	0	28.23	11.36	55	148	fixed
+Prawn	bay_fort_02	0	46.88	21.19	55	148	fixed
+Prawn	bay_fort_02	0	48.38	23.02	55	148	fixed
+Prawn	bay_fort_03	0	6.92	14.91	29	107	fixed
+Prawn	bay_fort_03	0	9.28	4.08	29	107	fixed
+Prawn	bay_fort_03	0	16.37	4.08	29	107	fixed
+Prawn	bay_fort_07	0	15.78	17.24	600	70	fixed
+Prawn	bay_fort_07	0	30.69	4.12	600	70	fixed
+Prawn	bay_fort_07	0	41.5	10.22	600	70	fixed
+Prawn	bay_fort_07	0	45.91	10.19	600	70	fixed
+Prawn	bay_fort_07	0	70.97	4.12	600	70	fixed
+Prawn	bay_island_clam	0	427.56	7.33	600	250	fixed
+Prawn	bay_island_clam	0	432.68	7.3	600	250	fixed
+Prawn	bay_island_test	0	292.13	26.14	1024	150	fixed
+Prawn	bay_island_twins	0	195.25	8.16	600	140	fixed
+Prawn	bay_island_twins	0	230.86	3.29	600	140	fixed
+Prawn	bay_island_twins	0	258.6	48.36	600	140	fixed
+Prawn	bay_island_twins	0	261.73	8.33	600	140	fixed
+Prawn	bay_island_twins	0	289.08	23.1	600	140	fixed
+Prawn	bay_island_twins	0	311.62	3.04	600	140	fixed
+Prawn	bay_mansion_interior	0	383.16	8.08	420	63	fixed
+Prawn Kelp	bay_cave_01	0	134.92	34.25	150	60	fixed
+Prawn Kelp	bay_cave_03	0	43.0	15.99	185	26	fixed
+Prawn Kelp	bay_cave_04	0	67.86	19.73	190	40	fixed
+Prawn Kelp	bay_cave_04	0	108.61	5.09	190	40	fixed
+Prawn Kelp	bay_cave_05	0	34.49	52.23	194	68	fixed
+Prawn Kelp	bay_cave_05	0	76.53	28.12	194	68	fixed
+Prawn Kelp	bay_cave_06	0	54.0	49.06	80	156	fixed
+Prawn Kelp	bay_cave_07	0	53.0	9.54	126	57	fixed
+Prawn Kelp	bay_cave_08	0	113.56	26.0	148	38	fixed
+Prawn Kelp	bay_cave_09	0	14.54	61.05	34	70	fixed
+Prawn Kelp	bay_cave_11	0	18.0	34.22	190	70	fixed
+Rhino	arborium_02	0	111.05	8.94	132	29	fixed
+Rhino	bone_east_02b	3	240.17	13.82	330	35	conditional	场景事件
+Rhino	bone_east_10_church	0	139.32	10.97	200	30	fixed
+Rhino	bone_east_10_room	2	46.94	13.87	155	50	conditional	场景事件
+Roachfeeder Short	dust_02	0	22.38	57.63	40	130	fixed
+Roachfeeder Short	dust_03	0	116.61	10.1	145	40	conditional	战斗第 2 波 · 战斗第 4 波 · 战斗第 6 波
+Roachfeeder Short	dust_04	0	0	0	0	0
+Roachfeeder Short	dust_04	0	17.02	70.36	110	90	conditional	场景事件
+Roachfeeder Short	dust_04	0	17.53	72.24	110	90	conditional	场景事件
+Roachfeeder Short	dust_04	0	38.22	30.98	110	90	fixed
+Roachfeeder Short	greymoor_04	3	12.6	17.9	40	170	conditional	战斗第 2 波
+Roachfeeder Short	greymoor_07	3	47.21	12.47	75	100	conditional	场景事件
+Roachfeeder Short	greymoor_11	0	43.39	40.35	110	70	fixed
+Roachfeeder Short	greymoor_12	2	79.24	10.51	180	35	conditional	场景事件
+Roachfeeder Short	greymoor_12	2	94.05	23.57	180	35	conditional	场景事件
+Roachfeeder Short	greymoor_12	3	76.83	13.2	180	35	conditional	场景事件
+Roachfeeder Short	greymoor_12	3	103.23	20.42	180	35	conditional	场景事件
+Roachfeeder Tall	dust_01	0	139.52	10.35	155	27	conditional	场景事件
+Roachfeeder Tall	dust_02	2	19.1	74.88	40	130	conditional	场景事件
+Roachfeeder Tall	dust_02	2	24.07	107.1	40	130	conditional	场景事件
+Roachfeeder Tall	dust_02	3	20.53	92.2	40	130	conditional	场景事件
+Roachfeeder Tall	dust_02	3	24.82	78.74	40	130	conditional	场景事件
+Roachfeeder Tall	dust_03	0	41.55	5.88	145	40	conditional	场景事件
+Roachfeeder Tall	dust_03	0	58.48	5.72	145	40	conditional	场景事件
+Roachfeeder Tall	dust_03	0	71.57	5.52	145	40	conditional	场景事件
+Roachfeeder Tall	dust_03	0	104.23	6.23	145	40	conditional	场景事件
+Roachfeeder Tall	dust_04	0	20.53	26.68	110	90	fixed
+Roachfeeder Tall	dust_04	0	24.99	72.25	110	90	conditional	场景事件
+Roachfeeder Tall	dust_04	0	47.56	52.27	110	90	conditional	场景事件
+Roachfeeder Tall	dust_06	0	14.69	27.47	30	190	fixed
+Roachfeeder Tall	dust_06	0	18.57	118.32	30	190	fixed
+Roachfeeder Tall	dust_11	3	105.62	8.33	140	40	conditional	战斗事件
+Roachkeeper	dust_05	0	49.48	15.89	352	31	fixed
+Roachkeeper	dust_05	0	226.4	13.78	352	31	fixed
+Roachkeeper	dust_06	0	0	0	0	0
+Roachkeeper Chef	dust_chef	0	41.77	49.95	60	74	conditional	战斗第 2 波
+Roachkeeper Chef Tiny	dust_chef	0	34.86	35.41	60	74	conditional	战斗第 1 波
+Roachkeeper Chef Tiny	dust_chef	0	36.2	34.77	60	74	fixed
+Roachkeeper Chef Tiny	dust_chef	0	38.6	34.65	60	74	conditional	战斗事件
+Roachkeeper Chef Tiny	dust_chef	0	39.7	34.81	60	74	fixed
+Roachkeeper Chef Tiny	dust_chef	0	51.27	35.27	60	74	conditional	战斗第 1 波
+Rock Roller	bone_01	0	78.46	78.95	130	91	conditional	场景事件
+Rock Roller	bone_04	0	165.86	22.31	233	31	conditional	场景事件
+Rock Roller	bone_06	0	84.94	40.44	112	50	conditional	场景事件
+Rock Roller	bone_07	0	60.63	25.83	92	74	conditional	场景事件
+Roof Crab	crawl_04	0	0	0	0	0
+Rosary Pilgrim	bonegrave	0	219.37	7.93	315	82	fixed
+Rosary Pilgrim	shadow_23	0	32.95	7.81	52	19	conditional	场景事件
+Rosary Pilgrim	shellgrave	0	59.67	10.51	138	22	conditional	场景事件
+Rosary Thief	bone_east_10	0	66.63	4.57	132	38	fixed
+Rosary Thief	bone_east_10	0	70.3	4.57	132	38	fixed
+Rosary Thief	bone_east_10_room	3	58.63	13.46	155	50	conditional	场景事件
+Rosary Thief	bonetown	3	279.65	7.56	315	90	conditional	场景事件
+Rosary Thief	bonetown	3	281.71	7.56	315	90	conditional	场景事件
+Rosary Thief	bonetown	3	283.82	7.56	315	90	conditional	场景事件
+Rosary Thief	coral_42	0	48.78	4.79	62	32	fixed
+Rosary Thief	hang_06_bank	0	89.29	26.13	129	60	conditional	场景事件
+Rosary Thief	shadow_28	0	24.21	21.58	65	34	conditional	战斗第 1 波
+Rosary Thief	shadow_28	0	31.97	21.58	65	34	conditional	场景事件
+Rosary Thief	shadow_28	0	41.46	21.58	65	34	conditional	战斗第 1 波
+Rosary Thief	slab_07	0	38.1	28.68	88	40	fixed
+Rosary Thief	slab_07	0	51.12	28.66	88	40	fixed
+Rosary Thief	song_24	2	41.43	17.57	61	55	conditional	场景事件
+Rosary Thief	song_24	2	45.43	17.57	61	55	conditional	场景事件
+Scholar	library_02	0	68.08	37.23	120	64	conditional	战斗第 6 波
+Scholar	library_02	0	76.13	33.26	120	64	conditional	战斗第 5 波
+Scholar	library_02	0	86.03	37.23	120	64	conditional	战斗第 6 波
+Scholar	library_04	0	35.11	10.03	67	220	fixed
+Scholar	library_04	0	38.04	117.13	67	220	fixed
+Scholar	library_06	0	30.6	9.92	66	78	fixed
+Scholar	library_14	0	30.58	8.82	65	30	fixed
+Scholar	library_14	0	30.73	8.78	65	30	fixed
+Scrollkeeper	library_01	0	23.14	41.54	60	112	fixed
+Scrollkeeper	library_01	0	36.59	18.2	60	112	fixed
+Scrollkeeper	library_04	2	38.89	190.56	67	220	conditional	场景事件
+Scrollkeeper	library_06	0	5.01	32.53	66	78	fixed
+Seth	shellwood_22	0	104.8	6.81	182	28	conditional	首领战
+Shell Fossil Mimic	bone_14	0	99.3	34.34	135	38	fixed
+Shell Fossil Mimic	bone_east_03	0	154.7	17.43	224	42	fixed
+Shell Fossil Mimic	bone_east_14	0	113.41	65.52	140	80	fixed
+Shell Fossil Mimic	coral_38	0	63.48	47.54	131	95	fixed
+Shell Fossil Mimic	crawl_01	0	0	0	0	0
+Shell Fossil Mimic	greymoor_17	0	14.18	38.32	57	65	fixed
+Shellwood Wasp	shellwood_01	0	0	0	0	0
+Shellwood Wasp	shellwood_01	0	95.31	80.02	132	98	fixed
+Shellwood Wasp	shellwood_01	0	98.01	85.16	132	98	fixed
+Shellwood Wasp	shellwood_02	0	0	0	0	0
+Shellwood Wasp	shellwood_02	0	70.29	58.65	80	102	fixed
+Shellwood Wasp	shellwood_02	0	70.77	79.88	80	102	fixed
+Shellwood Wasp	shellwood_26	0	0	0	0	0
+Shield Dock Worker	dock_02	0	86.99	51.21	125	101	fixed
+Shield Dock Worker	dock_02	0	109.28	79.18	125	101	fixed
+Shield Dock Worker	dock_03	0	52.12	79.1	168	120	fixed
+Shield Dock Worker	dock_03c	0	36.55	36.11	163	80	conditional	战斗第 1 波
+Shield Dock Worker	dock_03c	0	49.88	36.11	163	80	conditional	战斗第 3 波
+Shield Dock Worker	dock_08	0	29.68	21.1	110	35	conditional	战斗第 5 波
+Shield Dock Worker	dock_09	0	39.8	20.12	77	35	conditional	首领战
+Shield Dock Worker	room_forge	0	80.63	7.07	140	69	conditional	战斗第 5 波
+Shield Dock Worker	room_forge	0	80.63	7.11	140	69	conditional	战斗第 4 波
+Shield Dock Worker	room_forge	0	82.84	7.13	140	69	conditional	战斗第 2 波
+Skull King	bone_15	0	99.57	15.64	113	29	conditional	首领战
+Skull King	bonetown_boss	0	0	0	0	0
+Slab Fly Broodmother	slab_16b	0	0	0	0	0
+Slab Fly Large	slab_16	0	17.33	20.24	100	80	conditional	场景事件
+Slab Fly Large	slab_16	0	17.57	20.57	100	80	conditional	场景事件 · 战斗第 4 波 · 有披风时
+Slab Fly Large	slab_16	0	18.44	20.57	100	80	conditional	战斗第 8 波 · 无披风时
+Slab Fly Large	slab_16	0	24.81	21.25	100	80	conditional	场景事件
+Slab Fly Large	slab_16	0	30.49	20.57	100	80	conditional	场景事件 · 战斗第 1 波 · 有披风时
+Slab Fly Large	slab_16	0	31.22	20.57	100	80	conditional	战斗第 2 波 · 无披风时
+Slab Fly Large	slab_16	0	32.01	20.27	100	80	conditional	场景事件
+Slab Fly Large	slab_16	0	35.78	20.57	100	80	conditional	场景事件 · 战斗第 4 波 · 有披风时
+Slab Fly Large	slab_16b	0	63.84	10.78	80	32	conditional	战斗第 3 波
+Slab Fly Large	slab_22	0	22.94	19.23	260	50	fixed
+Slab Fly Large	slab_22	0	66.21	31.33	260	50	fixed
+Slab Fly Large	slab_22	0	112.57	19.19	260	50	fixed
+Slab Fly Large	slab_22	0	131.91	27.29	260	50	fixed
+Slab Fly Large	slab_22	0	198.2	18.22	260	50	fixed
+Slab Fly Mid	slab_03	0	6.77	75.52	29	285	fixed
+Slab Fly Mid	slab_03	0	20.0	169.46	29	285	fixed
+Slab Fly Mid	slab_04	0	4.89	11.43	100	37	fixed
+Slab Fly Mid	slab_04	0	53.09	6.49	100	37	fixed
+Slab Fly Mid	slab_13	0	68.36	10.23	100	25	fixed
+Slab Fly Mid	slab_15	0	52.14	11.15	100	25	fixed
+Slab Fly Mid	slab_16	0	15.58	20.31	100	80	conditional	场景事件 · 战斗第 2 波 · 有披风时
+Slab Fly Mid	slab_16	0	16.31	20.25	100	80	conditional	战斗第 4 波 · 无披风时
+Slab Fly Mid	slab_16	0	20.61	20.42	100	80	conditional	战斗第 3 波 · 无披风时
+Slab Fly Mid	slab_16	0	20.74	20.25	100	80	conditional	战斗第 1 波 · 无披风时
+Slab Fly Mid	slab_16	0	20.74	20.37	100	80	conditional	场景事件 · 战斗第 1 波 · 有披风时
+Slab Fly Mid	slab_16	0	27.35	20.48	100	80	conditional	场景事件
+Slab Fly Mid	slab_16	0	31.8	20.49	100	80	conditional	战斗第 6 波 · 无披风时
+Slab Fly Mid	slab_16	0	32.94	20.37	100	80	conditional	场景事件 · 战斗第 2 波 · 有披风时
+Slab Fly Mid	slab_16	0	35.56	20.15	100	80	conditional	场景事件
+Slab Fly Mid	slab_16	0	35.91	20.25	100	80	conditional	战斗第 8 波 · 无披风时
+Slab Fly Mid	slab_16b	0	56.3	11.35	80	32	conditional	战斗第 2 波
+Slab Fly Mid	slab_23	0	71.06	15.31	102	22	conditional	战斗第 4 波
+Slab Fly Mid	slab_23	0	84.74	15.0	102	22	conditional	战斗第 4 波
+Slab Fly Mid	slab_23	0	84.91	14.52	102	22	conditional	战斗第 1 波
+Slab Fly Small	slab_05	0	30.99	10.95	100	36	fixed
+Slab Fly Small	slab_05	0	67.05	10.13	100	36	fixed
+Slab Fly Small	slab_16	0	15.66	24.41	100	80	conditional	战斗第 5 波 · 无披风时
+Slab Fly Small	slab_16	0	16.33	24.75	100	80	conditional	战斗第 3 波 · 战斗第 7 波 · 无披风时 · 有披风时
+Slab Fly Small	slab_16	0	17.94	20.8	100	80	conditional	战斗事件 · 无披风时
+Slab Fly Small	slab_16	0	22.39	20.28	100	80	conditional	战斗第 3 波 · 战斗第 7 波 · 无披风时 · 有披风时
+Slab Fly Small	slab_16	0	28.18	24.75	100	80	conditional	战斗第 3 波 · 战斗第 7 波 · 无披风时 · 有披风时
+Slab Fly Small	slab_16	0	28.56	20.8	100	80	conditional	战斗第 4 波 · 无披风时
+Slab Fly Small	slab_16	0	32.9	20.8	100	80	conditional	战斗事件 · 无披风时
+Slab Fly Small	slab_16	0	32.96	24.96	100	80	conditional	战斗第 6 波 · 无披风时
+Slab Fly Small	slab_16	0	34.33	24.75	100	80	conditional	战斗第 4 波 · 无披风时
+Slab Fly Small	slab_16	0	35.1	20.28	100	80	conditional	战斗第 3 波 · 战斗第 7 波 · 无披风时 · 有披风时
+Slab Fly Small	slab_23	0	61.94	14.45	102	22	conditional	战斗第 1 波 · 战斗第 2 波
+Slab Fly Small	slab_23	0	70.75	11.95	102	22	conditional	战斗第 1 波 · 战斗第 2 波
+Slab Fly Small	slab_23	0	77.47	13.33	102	22	conditional	战斗第 1 波
+Slab Fly Small	slab_23	0	78.17	15.69	102	22	conditional	战斗第 1 波 · 战斗第 2 波
+Slab Fly Small	slab_23	0	91.73	16.94	102	22	conditional	战斗第 1 波
+Slab Fly Small	slab_23	0	92.9	14.97	102	22	conditional	战斗第 1 波 · 战斗第 2 波
+Slab Fly Small Fresh	slab_16b	0	50.69	4.5	80	32	conditional	战斗第 2 波
+Slab Fly Small Fresh	slab_16b	0	50.79	13.56	80	32	conditional	战斗第 1 波
+Slab Fly Small Fresh	slab_16b	0	52.96	4.61	80	32	conditional	战斗第 3 波
+Slab Fly Small Fresh	slab_16b	0	55.81	4.12	80	32	conditional	战斗第 1 波
+Slab Fly Small Fresh	slab_16b	0	58.64	15.14	80	32	conditional	战斗第 3 波
+Slab Fly Small Fresh	slab_16b	0	60.89	15.48	80	32	conditional	战斗第 2 波
+Slab Fly Small Fresh	slab_16b	0	66.48	9.25	80	32	conditional	战斗事件
+Slab Fly Small Fresh	slab_16b	0	67.18	3.75	80	32	conditional	战斗第 1 波
+Slab Fly Small Fresh	slab_16b	0	68.01	4.55	80	32	conditional	战斗第 3 波
+Slab Fly Small Fresh	slab_16b	0	69.45	14.79	80	32	conditional	战斗第 1 波
+Slab Fly Small Fresh	slab_16b	0	71.1	4.72	80	32	conditional	战斗第 2 波
+Slab Prisoner Fly New	slab_14	0	5.29	2.33	100	29	fixed
+Slab Prisoner Fly New	slab_14	0	24.38	2.2	100	29	fixed
+Slab Prisoner Fly New	slab_15	0	37.07	2.86	100	25	fixed
+Slab Prisoner Leaper New	slab_05	0	67.92	9.67	100	36	fixed
+Slab Prisoner Leaper New	slab_14	0	24.94	2.83	100	29	fixed
+Slab Prisoner Leaper New	slab_15	0	21.43	3.7	100	25	fixed
+Slab Prisoner Leaper New	slab_15	0	51.88	3.7	100	25	fixed
+Small Crab	crawl_04	0	0	0	0	0
+Song Administrator	hang_03	0	24.83	15.41	30	98	fixed
+Song Administrator	hang_03	2	15.05	66.92	30	98	conditional	场景事件
+Song Administrator	hang_03_top	0	5.67	124.56	30	170	fixed
+Song Administrator	hang_03_top	0	24.44	107.2	30	170	fixed
+Song Administrator	hang_04	3	33.97	12.45	71	26	conditional	战斗第 1 波
+Song Administrator	hang_04_boss	0	0	0	0	0
+Song Administrator	hang_08	0	22.74	90.22	30	230	fixed
+Song Administrator	hang_13	0	54.61	43.96	92	60	fixed
+Song Administrator	hang_13	0	74.18	47.96	92	60	fixed
+Song Automaton 01	cog_04	0	17.73	59.95	72	150	fixed
+Song Automaton 01	cog_04	0	21.99	59.95	72	150	fixed
+Song Automaton 01	cog_04	0	51.53	23.43	72	150	fixed
+Song Automaton 01	cog_04	2	13.07	97.19	72	150	conditional	场景事件
+Song Automaton 01	cog_04	2	21.44	116.54	72	150	conditional	场景事件
+Song Automaton 01	cog_05	0	0	0	0	0
+Song Automaton 01	cog_08	0	32.6	20.4	72	160	fixed
+Song Automaton 01	cog_09	0	26.54	35.31	72	117	fixed
+Song Automaton 01	cog_09	0	53.92	35.42	72	117	fixed
+Song Automaton 02	cog_04	2	18.75	45.06	72	150	conditional	场景事件
+Song Automaton 02	cog_04	3	21.75	45.06	72	150	conditional	场景事件
+Song Automaton 02	cog_05	0	0	0	0	0
+Song Automaton 02	cog_08	0	19.14	74.16	72	160	fixed
+Song Automaton 02	cog_08	0	36.51	20.56	72	160	fixed
+Song Automaton Ball	cog_07	2	27.65	55.65	90	87	conditional	场景事件
+Song Automaton Fly	cog_05	0	50.11	24.07	125	50	conditional	战斗第 3 波
+Song Automaton Fly	cog_05	0	58.02	19.53	125	50	conditional	战斗第 5 波
+Song Automaton Fly	cog_05	0	58.02	24.53	125	50	conditional	战斗第 5 波
+Song Automaton Fly	cog_05	0	66.09	20.02	125	50	conditional	战斗第 3 波
+Song Automaton Fly	cog_06	0	30.04	36.19	90	42	fixed
+Song Automaton Fly	cog_07	2	76.54	48.48	90	87	conditional	场景事件
+Song Automaton Fly	cog_07	2	80.86	48.39	90	87	conditional	场景事件
+Song Automaton Fly	song_27	0	95.57	18.31	215	25	fixed
+Song Automaton Fly	song_27	0	115.45	5.96	215	25	fixed
+Song Automaton Fly	song_27	0	124.37	5.48	215	25	fixed
+Song Automaton Fly	song_29	2	14.53	12.94	41	21	conditional	场景事件
+Song Automaton Fly Spike	cog_05	0	54.83	18.82	125	50	conditional	战斗第 2 波
+Song Automaton Fly Spike	cog_05	0	58.19	25.82	125	50	conditional	战斗第 2 波
+Song Automaton Fly Spike	cog_05	0	61.32	18.82	125	50	conditional	战斗第 2 波
+Song Automaton Fly Spike	cog_05	0	104.53	17.6	125	50	fixed
+Song Automaton Fly Spike	cog_05	0	115.69	7.18	125	50	fixed
+Song Automaton Fly Spike	cog_08	0	23.28	23.01	72	160	fixed
+Song Automaton Fly Spike	cog_08	0	48.95	122.8	72	160	fixed
+Song Automaton Fly Spike	cog_08	0	49.28	82.04	72	160	fixed
+Song Automaton Fly Spike	cog_08	0	50.58	17.34	72	160	fixed
+Song Automaton Goomba	cog_04	0	28.5	50.44	72	150	fixed
+Song Automaton Goomba	cog_04	0	28.55	118.33	72	150	fixed
+Song Automaton Goomba	cog_08	0	5.56	29.09	72	160	fixed
+Song Automaton Goomba	cog_08	0	6.88	66.96	72	160	fixed
+Song Automaton Goomba	cog_08	0	27.88	120.18	72	160	fixed
+Song Automaton Shield	cog_05	0	0	0	0	0
+Song Automaton Shield	cog_06	0	41.9	30.05	90	42	fixed
+Song Automaton Shield	cog_08	0	34.85	75.75	72	160	fixed
+Song Creeper	ward_03	0	39.51	16.04	240	52	fixed
+Song Creeper	ward_03	0	128.29	16.27	240	52	fixed
+Song Creeper	ward_03	0	186.09	16.04	240	52	fixed
+Song Creeper	ward_09	0	53.1	4.18	150	18	conditional	战斗第 2 波
+Song Creeper	ward_09	0	61.02	4.18	150	18	conditional	战斗第 2 波
+Song Handmaiden	hang_04_boss	0	0	0	0	0
+Song Handmaiden	hang_14	0	0	0	0	0
+Song Handmaiden	hang_14	0	15.9	4.92	105	35	fixed
+Song Handmaiden	hang_14	0	21.6	6.91	105	35	fixed
+Song Handmaiden	hang_14	0	25.85	7.84	105	35	fixed
+Song Handmaiden	hang_14	0	30.4	6.91	105	35	fixed
+Song Handmaiden	hang_14	0	33.55	5.43	105	35	fixed
+Song Handmaiden	hang_14	0	38.09	6.02	105	35	fixed
+Song Handmaiden	hang_14	0	39.84	6.1	105	35	fixed
+Song Handmaiden	hang_14	0	53.66	8.13	105	35	fixed
+Song Handmaiden	hang_14	0	58.13	6.21	105	35	fixed
+Song Handmaiden	hang_14	0	61.31	5.95	105	35	fixed
+Song Handmaiden	song_04	2	0	0	0	0
+Song Handmaiden	song_17	0	66.5	39.2	135	115	fixed
+Song Heavy Sentry	hang_04	3	22.01	7.37	71	26	conditional	战斗第 1 波
+Song Heavy Sentry	hang_04_boss	0	0	0	0	0
+Song Knight	hang_07	0	81.98	7.96	148	28	conditional	场景事件
+Song Knight	hang_17b	0	44.53	5.92	55	21	fixed
+Song Pilgrim 01	hang_04_boss	0	0	0	0	0
+Song Pilgrim 01	song_01	0	77.77	37.41	162	150	fixed
+Song Pilgrim 01	song_01	2	121.23	81.27	162	150	conditional
+Song Pilgrim 01	song_02	2	45.52	16.46	188	34	conditional	场景事件
+Song Pilgrim 01	song_02	2	113.84	18.44	188	34	conditional	场景事件
+Song Pilgrim 01	song_02	3	160.48	19.38	188	34	conditional	场景事件
+Song Pilgrim 01	song_03	0	63.19	19.45	140	40	fixed
+Song Pilgrim 01	song_05	2	22.53	5.45	50	118	conditional	场景事件
+Song Pilgrim 01	song_05	2	30.98	5.3	50	118	conditional	场景事件
+Song Pilgrim 01	song_07	0	47.81	5.34	80	24	conditional	战斗第 1 波
+Song Pilgrim 01	song_17	0	72.01	56.78	135	115	fixed
+Song Pilgrim 01	song_17	0	94.55	56.78	135	115	fixed
+Song Pilgrim 01	song_20	2	36.37	11.27	50	165	conditional	场景事件
+Song Pilgrim 01	song_27	0	158.31	5.4	215	25	conditional	场景事件
+Song Pilgrim 01	song_27	0	172.97	5.4	215	25	conditional	场景事件
+Song Pilgrim 01	song_27	0	188.29	5.4	215	25	conditional	场景事件
+Song Pilgrim 02	ward_03	0	152.34	32.64	240	52	fixed
+Song Pilgrim 02	ward_06	0	0	0	0	0
+Song Pilgrim 02	ward_09	0	47.87	4.61	150	18	conditional	战斗第 1 波
+Song Pilgrim 02	ward_09	0	48.04	4.68	150	18	conditional	战斗第 3 波
+Song Pilgrim 02	ward_09	0	62.55	4.68	150	18	conditional	战斗第 3 波
+Song Pilgrim 02	ward_09	3	48.04	4.68	150	18	conditional	战斗第 3 波
+Song Pilgrim 02	ward_09	3	62.55	4.68	150	18	conditional	战斗第 3 波
+Song Pilgrim 03	hang_04_boss	0	0	0	0	0
+Song Pilgrim 03	library_02	0	67.16	32.43	120	64	conditional	战斗第 1 波
+Song Pilgrim 03	library_02	0	85.48	32.49	120	64	conditional	战斗第 4 波
+Song Pilgrim 03	library_09	2	73.6	15.99	160	106	conditional	场景事件
+Song Pilgrim 03	library_09	2	126.0	21.08	160	106	conditional	场景事件
+Song Pilgrim 03	library_09	3	127.25	20.9	160	106	conditional	场景事件
+Song Pilgrim 03	slab_01	0	61.04	14.85	200	38	fixed
+Song Pilgrim 03	song_01	3	81.1	81.11	162	150	conditional	场景事件
+Song Pilgrim 03	song_03	0	119.18	4.88	140	40	fixed
+Song Pilgrim 03	song_04	2	48.16	3.72	143	68	conditional	战斗第 1 波
+Song Pilgrim 03	song_04	2	65.91	4.88	143	68	conditional	战斗事件
+Song Pilgrim 03	song_04	2	66.33	3.72	143	68	conditional	战斗第 3 波
+Song Pilgrim 03	song_04	3	55.12	3.93	143	68	conditional	场景事件
+Song Pilgrim 03	song_05	0	25.14	88.89	50	118	fixed
+Song Pilgrim 03	song_05	2	25.77	4.86	50	118	conditional	场景事件
+Song Pilgrim 03	song_07	0	40.59	4.86	80	24	conditional	战斗第 1 波
+Song Pilgrim 03	song_13	0	34.94	6.68	85	21	fixed
+Song Pilgrim 03	song_13	0	43.82	6.71	85	21	fixed
+Song Pilgrim 03	song_17	0	63.53	56.19	135	115	fixed
+Song Pilgrim 03	song_17	0	102.95	56.19	135	115	fixed
+Song Pilgrim 03	song_20	2	26.42	118.75	50	165	conditional	场景事件
+Song Pilgrim 03	song_20	3	31.21	118.75	50	165	conditional	场景事件
+Song Pilgrim 03	song_24	2	37.07	17.6	61	55	conditional	场景事件
+Song Pilgrim Maestro	hang_02	0	67.13	22.97	114	48	conditional	场景事件
+Song Pilgrim Maestro	hang_04_boss	0	0	0	0	0
+Song Pilgrim Maestro	hang_13	0	42.72	19.58	92	60	fixed
+Song Reed	hang_04_boss	0	0	0	0	0
+Song Reed	library_02	0	86.1	33.86	120	64	conditional	战斗第 3 波
+Song Reed	library_09	2	102.8	25.07	160	106	conditional	场景事件
+Song Reed	slab_01	0	80.73	14.47	200	38	fixed
+Song Reed	song_01	3	43.35	84.81	162	150	conditional	场景事件
+Song Reed	song_03	0	58.72	23.3	140	40	fixed
+Song Reed	song_04	2	48.85	8.88	143	68	conditional	战斗第 4 波
+Song Reed	song_04	2	50.82	9.85	143	68	conditional	战斗事件
+Song Reed	song_04	2	65.7	9.1	143	68	conditional	战斗第 1 波
+Song Reed	song_04	2	65.78	9.35	143	68	conditional	战斗第 4 波
+Song Reed	song_05	0	23.04	104.54	50	118	fixed
+Song Reed	song_05	2	8.84	4.4	50	118	conditional	场景事件
+Song Reed	song_05	2	17.19	26.55	50	118	conditional	场景事件
+Song Reed	song_05	3	15.34	30.36	50	118	conditional	场景事件
+Song Reed	song_05	3	20.69	50.74	50	118	conditional	场景事件
+Song Reed	song_08	2	46.91	7.05	76	17	conditional	场景事件
+Song Reed	song_15	0	23.22	10.67	85	41	fixed
+Song Reed	song_15	0	33.17	5.67	85	41	fixed
+Song Reed	song_17	2	13.23	103.13	135	115	conditional	场景事件
+Song Reed	song_17	3	77.76	60.52	135	115	conditional	场景事件
+Song Reed	song_20	2	17.87	10.39	50	165	conditional	场景事件
+Song Reed	song_20	2	29.38	104.52	50	165	conditional	场景事件
+Song Reed	song_20	2	32.37	138.34	50	165	conditional	场景事件
+Song Reed	song_20	2	34.03	43.41	50	165	conditional	场景事件
+Song Reed	song_20	3	39.11	34.33	50	165	conditional	场景事件
+Song Reed	song_20b	2	13.83	221.24	50	243	conditional	场景事件
+Song Reed	song_27	3	25.05	13.2	215	25	conditional	场景事件
+Song Reed Grand	hang_07	0	62.25	8.0	148	28	conditional	场景事件
+Song Reed Grand	hang_07	2	121.06	8.0	148	28	conditional	场景事件
+Song Reed Grand	song_25	0	143.8	7.7	252	28	conditional	场景事件
+Song Reed Grand	song_25	0	197.8	7.7	252	28	conditional	场景事件
+Song Reed Grand	song_25	2	40.1	7.7	252	28	conditional	场景事件
+Song Scholar Acolyte	library_01	0	5.39	65.33	60	112	fixed
+Song Scholar Acolyte	library_01	0	8.18	48.28	60	112	fixed
+Song Scholar Acolyte	library_01	0	15.01	16.76	60	112	fixed
+Song Scholar Acolyte	library_01	0	15.51	16.69	60	112	fixed
+Song Scholar Acolyte	library_01	0	18.14	3.97	60	112	fixed
+Song Scholar Acolyte	library_01	0	19.35	3.93	60	112	fixed
+Song Scholar Acolyte	library_01	0	23.08	67.97	60	112	fixed
+Song Scholar Acolyte	library_01	0	27.3	99.98	60	112	fixed
+Song Scholar Acolyte	library_01	0	29.64	30.19	60	112	fixed
+Song Scholar Acolyte	library_01	0	30.12	102.92	60	112	fixed
+Song Scholar Acolyte	library_01	0	33.98	58.42	60	112	fixed
+Song Scholar Acolyte	library_01	0	56.47	27.16	60	112	fixed
+Song Scholar Acolyte	library_02	0	61.57	37.42	120	64	conditional	场景事件
+Song Scholar Acolyte	library_02	0	66.91	32.72	120	64	conditional	战斗第 1 波
+Song Scholar Acolyte	library_02	0	67.94	32.58	120	64	conditional	战斗第 3 波
+Song Scholar Acolyte	library_02	0	69.79	32.17	120	64	conditional	战斗第 1 波
+Song Scholar Acolyte	library_02	0	70.79	32.83	120	64	conditional	战斗第 5 波
+Song Scholar Acolyte	library_02	0	75.75	32.87	120	64	conditional	场景事件
+Song Scholar Acolyte	library_02	0	78.39	32.87	120	64	conditional	场景事件
+Song Scholar Acolyte	library_02	0	82.05	32.92	120	64	conditional	战斗第 1 波
+Song Scholar Acolyte	library_02	0	84.43	32.52	120	64	conditional	战斗第 4 波
+Song Scholar Acolyte	library_02	0	84.43	32.68	120	64	conditional	战斗第 2 波
+Song Scholar Acolyte	library_02	0	88.32	32.17	120	64	conditional	战斗第 1 波
+Song Scholar Acolyte	library_02	0	92.24	41.92	120	64	conditional	场景事件
+Song Scholar Acolyte	library_04	0	4.72	19.83	67	220	fixed
+Song Scholar Acolyte	library_04	0	10.9	167.89	67	220	fixed
+Song Scholar Acolyte	library_04	0	12.29	54.93	67	220	fixed
+Song Scholar Acolyte	library_04	0	14.1	117.84	67	220	fixed
+Song Scholar Acolyte	library_04	0	16.98	106.84	67	220	fixed
+Song Scholar Acolyte	library_04	0	23.43	42.25	67	220	fixed
+Song Scholar Acolyte	library_04	0	26.62	15.06	67	220	fixed
+Song Scholar Acolyte	library_04	0	27.34	60.63	67	220	fixed
+Song Scholar Acolyte	library_04	0	35.05	97.03	67	220	fixed
+Song Scholar Acolyte	library_04	0	36.78	86.99	67	220	fixed
+Song Scholar Acolyte	library_04	0	38.72	157.4	67	220	fixed
+Song Scholar Acolyte	library_04	0	39.68	174.92	67	220	fixed
+Song Scholar Acolyte	library_04	0	51.82	140.6	67	220	fixed
+Song Scholar Acolyte	library_06	0	23.96	37.77	66	78	fixed
+Song Scholar Acolyte	library_06	0	36.54	20.12	66	78	fixed
+Song Scholar Acolyte	library_06	0	37.14	40.07	66	78	fixed
+Song Scholar Acolyte	library_06	0	51.14	6.79	66	78	fixed
+Song Scholar Acolyte	library_06	0	58.68	37.39	66	78	fixed
+Song Scholar Acolyte	library_15	0	13.97	15.77	90	25	fixed
+Song Scholar Acolyte	library_15	0	17.73	8.94	90	25	fixed
+Song Scholar Acolyte	library_15	0	18.71	8.78	90	25	fixed
+Song Scholar Acolyte	library_15	0	26.02	8.78	90	25	fixed
+Song Scholar Acolyte	library_15	0	38.51	19.0	90	25	fixed
+Song Scholar Acolyte	library_15	0	43.3	19.15	90	25	fixed
+Song Threaded Husk	ward_02b	0	0	0	0	0
+Song Threaded Husk	ward_07	0	18.11	9.6	130	20	fixed
+Spike Lazy Flyer	cradle_destroyed_challenge_01	3	0	0	0	0
+Spine Floater	bone_east_14	0	115.11	42.54	140	80	fixed
+Spine Floater	bone_east_14	2	98.41	13.43	140	80	conditional	场景事件
+Spine Floater	bone_east_14b	0	150.06	65.12	309	75	fixed
+Spine Floater	bone_east_14b	0	181.48	66.31	309	75	fixed
+Spine Floater	bone_east_14b	0	220.23	15.14	309	75	fixed
+Spine Floater	bone_east_14b	0	226.26	51.41	309	75	fixed
+Spinner Boss	belltown_shrine	2	0	0	0	0
+Splinter Queen	shellwood_18	0	45.96	16.88	140	35	conditional	首领战
+Squid	bay_03	0	21.06	63.75	29	96	fixed
+Squid	bay_04	0	193.99	18.77	310	25	fixed
+Squid	bay_fort_02	0	7.56	41.03	55	148	fixed
+Squid	bay_fort_02	0	37.0	84.41	55	148	fixed
+Squid	bay_fort_02	0	42.95	41.23	55	148	fixed
+Squid	bay_fort_07	0	87.54	4.73	600	70	fixed
+Squid	bay_island_twins	0	204.37	27.79	600	140	fixed
+Squid	bay_island_twins	0	206.51	24.84	600	140	fixed
+Squid	bay_island_twins	0	206.64	24.45	600	140	fixed
+Squid	bay_island_twins	0	256.37	91.83	600	140	fixed
+Squid	bay_island_twins	0	261.65	79.91	600	140	fixed
+Squid	bay_mansion	0	444.95	3.94	600	150	fixed
+Squid	bay_mansion	0	470.44	3.94	600	150	fixed
+Squid	bay_raft	0	380.96	6.05	600	140	conditional	战斗第 2 波 · 战斗第 4 波
+Stick Insect	shellwood_01b	0	17.28	4.79	48	109	conditional	战斗第 3 波
+Stick Insect	shellwood_01b	0	28.03	4.79	48	109	conditional	战斗事件
+Stick Insect	shellwood_01b	0	37.85	4.79	48	109	conditional	战斗第 2 波
+Stick Insect	shellwood_02	0	16.5	33.74	80	102	fixed
+Stick Insect	shellwood_15	0	42.7	18.67	135	25	fixed
+Stick Insect	shellwood_15	0	84.1	11.73	135	25	fixed
+Stick Insect Charger	shellwood_01b	0	19.85	4.75	48	109	conditional	战斗第 2 波
+Stick Insect Charger	shellwood_01b	0	39.73	4.75	48	109	conditional	战斗第 3 波
+Stick Insect Charger	shellwood_02	0	24.41	24.82	80	102	fixed
+Stick Insect Charger	shellwood_20	0	70.51	11.8	95	43	fixed
+Stick Insect Flyer	shellwood_18	0	36.7	22.44	140	35	conditional	首领战
+Stick Insect Flyer	shellwood_18	0	54.42	22.44	140	35	conditional	首领战
+Stick Insect Flyer	shellwood_26	2	60.49	98.74	135	130	conditional	场景事件
+Stick Insect Flyer	shellwood_26	2	63.47	72.01	135	130	conditional	场景事件
+Stick Insect Flyer	shellwood_26	3	46.68	105.24	135	130	conditional	场景事件
+Stick Insect Flyer	shellwood_26	3	68.57	87.88	135	130	conditional	场景事件
+Surface Scuttler	abandoned_town	0	166.05	11.65	370	60	fixed
+Surface Scuttler	abandoned_town	0	169.41	11.97	370	60	fixed
+Surface Scuttler	abandoned_town	0	218.28	6.22	370	60	fixed
+Surface Scuttler	abandoned_town	0	230.62	12.0	370	60	fixed
+Surface Scuttler	abandoned_town	0	255.51	16.9	370	60	fixed
+Surface Scuttler	abandoned_town	0	259.62	16.99	370	60	fixed
+Surface Scuttler	abandoned_town	0	315.36	6.81	370	60	fixed
+Surface Scuttler	abandoned_town	0	320.15	6.93	370	60	fixed
+Surface Scuttler	abandoned_town	0	335.38	6.95	370	60	fixed
+Surface Scuttler	abandoned_town	0	336.94	6.93	370	60	fixed
+Swamp Barnacle	aqueduct_01	0	126.77	19.16	265	42	fixed
+Swamp Barnacle	aqueduct_01	0	168.4	37.73	265	42	fixed
+Swamp Barnacle	aqueduct_01	0	206.62	36.39	265	42	fixed
+Swamp Barnacle	aqueduct_01	0	220.06	20.99	265	42	fixed
+Swamp Barnacle	aqueduct_01	0	253.47	24.33	265	42	fixed
+Swamp Barnacle	aqueduct_02	0	6.73	61.88	29	121	fixed
+Swamp Barnacle	aqueduct_02	0	21.49	90.4	29	121	fixed
+Swamp Barnacle	aqueduct_03	0	57.68	21.19	261	44	fixed
+Swamp Barnacle	aqueduct_03	0	114.4	41.9	261	44	fixed
+Swamp Barnacle	aqueduct_03	0	192.04	25.97	261	44	fixed
+Swamp Barnacle	aqueduct_03	0	206.3	41.58	261	44	fixed
+Swamp Barnacle	aqueduct_04	0	64.87	55.98	185	60	fixed
+Swamp Barnacle	aqueduct_04	0	101.28	56.89	185	60	fixed
+Swamp Barnacle	aqueduct_04	0	146.65	45.39	185	60	fixed
+Swamp Barnacle	aqueduct_06	0	6.05	65.44	150	120	fixed
+Swamp Barnacle	aqueduct_06	0	18.08	117.16	150	120	fixed
+Swamp Barnacle	aqueduct_06	0	26.08	100.54	150	120	fixed
+Swamp Barnacle	aqueduct_06	0	34.93	87.41	150	120	fixed
+Swamp Barnacle	aqueduct_06	0	38.85	39.84	150	120	fixed
+Swamp Barnacle	aqueduct_07	0	9.59	35.02	41	40	fixed
+Swamp Barnacle	aqueduct_07	0	25.59	17.28	41	40	fixed
+Swamp Barnacle	aqueduct_08	0	24.48	14.87	60	20	fixed
+Swamp Drifter	shadow_11	0	18.57	53.94	29	112	fixed
+Swamp Drifter	shadow_11	0	21.01	56.54	29	112	fixed
+Swamp Drifter	shadow_14	0	6.89	12.0	29	71	fixed
+Swamp Drifter	shadow_14	0	15.5	44.41	29	71	fixed
+Swamp Drifter	shadow_14	0	17.6	42.41	29	71	fixed
+Swamp Drifter	shadow_15	0	7.19	13.07	55	66	fixed
+Swamp Drifter	shadow_15	0	9.12	15.07	55	66	fixed
+Swamp Drifter	shadow_15	0	16.19	20.07	55	66	fixed
+Swamp Drifter	shadow_22	0	21.56	20.41	70	95	fixed
+Swamp Drifter	shadow_22	0	23.43	17.8	70	95	fixed
+Swamp Drifter	shadow_22	0	39.58	10.8	70	95	fixed
+Swamp Drifter	shadow_25	0	7.21	15.97	29	36	fixed
+Swamp Drifter	shadow_25	0	9.61	20.97	29	36	fixed
+Swamp Drifter	shadow_25	0	17.49	10.54	29	36	fixed
+Swamp Drifter	shadow_26	0	11.59	47.26	29	113	fixed
+Swamp Drifter	shadow_26	0	14.08	45.93	29	113	fixed
+Swamp Drifter	shadow_26	0	14.19	8.07	29	113	fixed
+Swamp Drifter	shadow_26	0	16.23	10.07	29	113	fixed
+Swamp Drifter	shadow_26	0	18.65	87.34	29	113	fixed
+Swamp Drifter	shadow_27	0	42.05	10.36	205	25	fixed
+Swamp Drifter	shadow_27	0	44.31	10.36	205	25	fixed
+Swamp Drifter	shadow_27	0	67.05	10.36	205	25	fixed
+Swamp Drifter	shadow_27	0	77.2	11.28	205	25	fixed
+Swamp Drifter	shadow_27	0	80.2	12.51	205	25	fixed
+Swamp Drifter	shadow_27	0	93.21	13.58	205	25	fixed
+Swamp Drifter	shadow_27	0	95.62	11.79	205	25	fixed
+Swamp Drifter	shadow_27	0	119.05	10.36	205	25	fixed
+Swamp Drifter	shadow_27	0	123.05	10.36	205	25	fixed
+Swamp Drifter	shadow_27	0	133.38	10.36	205	25	fixed
+Swamp Ductsucker	aqueduct_01	0	129.46	25.97	265	42	fixed
+Swamp Ductsucker	aqueduct_01	0	179.52	17.16	265	42	fixed
+Swamp Ductsucker	aqueduct_01	0	217.53	28.29	265	42	fixed
+Swamp Ductsucker	aqueduct_03	0	54.17	28.69	261	44	fixed
+Swamp Ductsucker	aqueduct_03	0	109.58	17.55	261	44	fixed
+Swamp Ductsucker	aqueduct_03	0	168.37	17.33	261	44	fixed
+Swamp Ductsucker	aqueduct_04	0	85.44	38.97	185	60	fixed
+Swamp Goomba	bay_04	0	35.23	15.42	310	25	fixed
+Swamp Goomba	bay_04	0	88.36	8.52	310	25	fixed
+Swamp Goomba	shadow_02	0	22.41	147.34	70	207	fixed
+Swamp Goomba	shadow_02	0	47.43	58.06	70	207	fixed
+Swamp Goomba	shadow_02	2	22.21	52.32	70	207	conditional	场景事件
+Swamp Goomba	shadow_04	0	38.42	34.9	78	89	fixed
+Swamp Goomba	shadow_04	0	56.76	45.8	78	89	fixed
+Swamp Goomba	shadow_05	0	136.74	30.25	212	55	fixed
+Swamp Goomba	shadow_05	2	181.74	35.25	212	55	conditional	场景事件
+Swamp Goomba	shadow_09	0	35.28	97.13	156	136	fixed
+Swamp Goomba	shadow_09	0	46.78	91.02	156	136	fixed
+Swamp Goomba	shadow_11	0	8.36	35.08	29	112	fixed
+Swamp Goomba	shadow_12	0	189.64	37.29	210	48	fixed
+Swamp Goomba	shadow_16	0	40.86	9.34	122	48	fixed
+Swamp Goomba	shadow_16	0	58.34	27.47	122	48	fixed
+Swamp Goomba	shadow_20	0	38.75	35.46	230	65	fixed
+Swamp Goomba	shadow_20	0	89.15	32.46	230	65	fixed
+Swamp Goomba	shadow_20	0	186.66	34.34	230	65	fixed
+Swamp Goomba	shadow_21	0	19.78	9.21	110	24	fixed
+Swamp Goomba	shadow_26	0	20.61	45.74	29	113	fixed
+Swamp Mosquito	shadow_04	0	0	0	0	0
+Swamp Mosquito	shadow_04b	0	0	0	0	0
+Swamp Mosquito	shadow_04b	0	111.96	60.89	185	74	conditional	场景事件
+Swamp Mosquito	shadow_04b	0	164.89	58.33	185	74	conditional	场景事件
+Swamp Mosquito	shadow_05	0	0	0	0	0
+Swamp Mosquito	shadow_09	0	0	0	0	0
+Swamp Mosquito	shadow_11	0	15.19	11.77	29	112	fixed
+Swamp Mosquito	shadow_11	0	17.7	20.88	29	112	fixed
+Swamp Mosquito	shadow_12	0	0	0	0	0
+Swamp Mosquito	shadow_13	0	0	0	0	0
+Swamp Mosquito	shadow_18	0	48.34	19.79	117	45	conditional	战斗第 5 波
+Swamp Mosquito	shadow_18	0	51.83	19.63	117	45	conditional	战斗第 3 波
+Swamp Mosquito	shadow_18	0	61.53	24.16	117	45	conditional	战斗第 3 波
+Swamp Mosquito	shadow_18	0	72.31	20.12	117	45	conditional	战斗第 3 波
+Swamp Mosquito	shadow_18	0	75.22	19.99	117	45	conditional	战斗第 5 波
+Swamp Mosquito	shadow_19	0	0	0	0	0
+Swamp Mosquito	shadow_20	0	144.31	47.82	230	65	fixed
+Swamp Mosquito	shadow_20	0	151.56	36.35	230	65	fixed
+Swamp Mosquito	shadow_20	0	207.56	16.53	230	65	fixed
+Swamp Mosquito	shadow_20	0	214.22	32.45	230	65	fixed
+Swamp Mosquito Skinny	aqueduct_01	0	65.67	14.6	265	42	fixed
+Swamp Mosquito Skinny	aqueduct_01	0	117.18	14.99	265	42	fixed
+Swamp Mosquito Skinny	aqueduct_01	0	140.49	14.99	265	42	fixed
+Swamp Mosquito Skinny	aqueduct_01	0	229.12	12.56	265	42	fixed
+Swamp Mosquito Skinny	aqueduct_02	0	6.21	75.54	29	121	fixed
+Swamp Mosquito Skinny	aqueduct_02	0	21.89	52.15	29	121	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	28.34	14.21	261	44	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	98.94	36.83	261	44	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	120.19	6.4	261	44	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	133.97	22.63	261	44	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	195.88	6.4	261	44	fixed
+Swamp Mosquito Skinny	aqueduct_03	0	223.36	10.89	261	44	fixed
+Swamp Muckman	shadow_03	0	0	0	0	0
+Swamp Muckman	shadow_04b	0	0	0	0	0
+Swamp Muckman	shadow_10	0	0	0	0	0
+Swamp Muckman	shadow_12	0	0	0	0	0
+Swamp Muckman	shadow_18	0	51.57	11.14	117	45	conditional	战斗第 1 波
+Swamp Muckman	shadow_18	0	70.13	11.14	117	45	conditional	战斗第 1 波
+Swamp Muckman	shadow_18	0	70.88	9.44	117	45	conditional	战斗第 4 波
+Swamp Muckman	shadow_21	0	0	0	0	0
+Swamp Muckman Tall	shadow_12	0	0	0	0	0
+Swamp Muckman Tall	shadow_16	0	21.71	8.82	122	48	conditional	场景事件
+Swamp Muckman Tall	shadow_18	0	50.53	8.92	117	45	conditional	战斗第 2 波
+Swamp Muckman Tall	shadow_18	0	51.15	8.92	117	45	conditional	战斗第 4 波
+Swamp Muckman Tall	shadow_18	0	60.87	8.92	117	45	conditional	战斗第 5 波
+Swamp Muckman Tall	shadow_18	0	71.2	8.92	117	45	conditional	战斗第 2 波
+Swamp Muckman Tall	shadow_19	0	0	0	0	0
+Swamp Shaman	shadow_18	0	0	0	0	0
+Tar Slug	dock_02	0	27.92	72.0	125	101	fixed
+Tar Slug	dock_02	0	62.36	52.64	125	101	fixed
+Tar Slug	dock_02	0	69.5	39.19	125	101	fixed
+Tar Slug	dock_02	0	71.1	77.31	125	101	fixed
+Tar Slug	dock_02	0	90.58	85.03	125	101	fixed
+Tar Slug	dock_02b	0	29.29	49.17	94	120	fixed
+Tar Slug	dock_02b	0	34.22	57.92	94	120	fixed
+Tar Slug	dock_02b	0	60.15	97.98	94	120	fixed
+Tar Slug	dock_02b	0	68.76	74.64	94	120	fixed
+Tar Slug	dock_02b	0	68.76	93.45	94	120	fixed
+Tar Slug	dock_03	0	81.17	94.44	168	120	fixed
+Tar Slug	dock_03	0	86.27	89.36	168	120	fixed
+Tar Slug	dock_03c	0	87.98	11.42	163	80	fixed
+Tar Slug	dock_03c	0	92.39	24.22	163	80	fixed
+Tar Slug	dock_04	0	13.63	40.91	30	105	fixed
+Tar Slug	dock_04	0	14.26	69.8	30	105	fixed
+Tar Slug	dock_04	2	14.39	90.82	30	105	conditional	场景事件
+Tar Slug	dock_11	0	24.65	1.94	148	77	fixed
+Tar Slug	dock_11	0	30.66	7.04	148	77	fixed
+Tar Slug Huge	dock_11	0	17.37	26.4	148	77	fixed
+Tar Slug Huge	dock_11	0	25.27	35.46	148	77	fixed
+Tar Slug Huge	dock_11	0	27.36	71.32	148	77	fixed
+Tar Slug Huge	dock_11	0	50.41	23.16	148	77	fixed
+Tar Slug Huge	dock_11	0	85.52	39.8	148	77	fixed
+Tar Slug Huge	dock_11	0	90.51	50.19	148	77	fixed
+Tar Slug Huge	dock_11	0	92.41	29.77	148	77	fixed
+Tar Slug Huge	dock_11	0	93.57	14.38	148	77	fixed
+Trobbio	library_13	0	73.76	16.38	124	56	fixed
+Understore Automaton	under_13	0	17.86	22.85	52	130	fixed
+Understore Automaton	under_13	0	18.65	35.43	52	130	fixed
+Understore Automaton	under_13	0	19.69	98.14	52	130	fixed
+Understore Automaton	under_13	0	19.69	111.02	52	130	fixed
+Understore Automaton	under_13	0	20.58	59.75	52	130	fixed
+Understore Automaton	under_13	0	20.91	48.31	52	130	fixed
+Understore Automaton	under_13	0	25.39	29.37	52	130	fixed
+Understore Automaton	under_13	0	28.22	51.91	52	130	fixed
+Understore Automaton	under_13	0	29.36	96.06	52	130	fixed
+Understore Automaton	under_13	0	30.53	117.63	52	130	fixed
+Understore Automaton	under_18	0	48.07	31.25	160	50	fixed
+Understore Automaton	under_18	0	79.63	26.4	160	50	fixed
+Understore Automaton	under_18	0	83.77	35.16	160	50	fixed
+Understore Automaton	under_19	0	102.83	15.81	170	24	fixed
+Understore Automaton	under_19b	0	58.84	10.85	135	22	fixed
+Understore Automaton	under_19c	0	15.23	22.31	30	64	fixed
+Understore Automaton	under_19c	0	15.29	44.23	30	64	fixed
+Understore Automaton EX	under_13	0	38.14	42.2	52	130	fixed
+Understore Automaton EX	under_13	0	39.43	13.52	52	130	fixed
+Understore Automaton EX	under_18	0	108.83	46.31	160	50	conditional	战斗第 2 波 · 战斗第 6 波
+Understore Automaton EX	under_18	0	117.8	46.31	160	50	conditional	战斗第 4 波
+Understore Automaton EX	under_18	0	125.82	46.31	160	50	conditional	战斗第 2 波 · 战斗第 6 波
+Understore Automaton EX	under_19	0	76.97	16.46	170	24	fixed
+Understore Automaton EX	under_19	0	143.32	11.77	170	24	fixed
+Understore Automaton EX	under_19b	0	50.71	9.06	135	22	fixed
+Understore Automaton EX	under_21	0	30.25	10.94	87	26	fixed
+Understore Automaton EX	under_21	0	41.39	17.45	87	26	fixed
+Understore Automaton EX	under_21	0	43.4	13.63	87	26	fixed
+Understore Automaton EX	under_21	0	44.25	10.56	87	26	fixed
+Understore Automaton EX	under_21	0	48.07	16.06	87	26	fixed
+Understore Automaton EX	under_21	0	54.6	16.37	87	26	fixed
+Understore Automaton EX	under_21	0	61.07	11.9	87	26	fixed
+Understore Automaton EX	under_21	0	63.52	17.78	87	26	fixed
+Understore Automaton EX	under_21	0	67.86	11.38	87	26	fixed
+Understore Automaton EX	under_21	0	68.81	18.85	87	26	fixed
+Understore Automaton EX	under_21	0	72.05	12.19	87	26	fixed
+Understore Heavy	cog_10_destroyed	3	6.99	89.01	29	187	conditional	战斗第 2 波
+Understore Heavy	under_03	0	37.45	5.71	60	25	fixed
+Understore Heavy	under_07	0	39.77	8.67	85	27	conditional	战斗第 1 波
+Understore Heavy	under_07	0	42.13	8.79	85	27	conditional	场景事件
+Understore Heavy	under_07	0	46.71	20.96	85	27	conditional	战斗第 3 波
+Understore Heavy	under_10	0	45.06	15.69	80	20	conditional	战斗第 7 波
+Understore Heavy	under_10	0	51.37	16.69	80	20	conditional	战斗第 6 波
+Understore Heavy	under_18	0	120.83	46.81	160	50	conditional	战斗第 5 波
+Understore Heavy	under_19b	0	21.42	14.37	135	22	fixed
+Understore Mite Giant	hang_06_bank	0	105.76	14.6	129	60	fixed
+Understore Mite Giant	hang_09	0	92.92	17.46	114	48	fixed
+Understore Mite Giant	hang_10	0	48.69	17.51	92	48	fixed
+Understore Mite Giant	library_06	0	30.02	63.13	66	78	fixed
+Understore Mite Giant	ward_06	0	84.64	45.66	120	60	fixed
+Understore Poker	cog_10_destroyed	3	22.38	79.2	29	187	conditional	战斗第 1 波
+Understore Poker	library_11b	0	35.53	106.52	115	158	fixed
+Understore Poker	under_02	0	12.47	176.58	42	230	fixed
+Understore Poker	under_02	0	27.18	133.37	42	230	fixed
+Understore Poker	under_02	0	30.92	57.56	42	230	fixed
+Understore Poker	under_04	0	97.7	17.88	120	32	fixed
+Understore Poker	under_05	0	3.56	76.01	29	141	fixed
+Understore Poker	under_05	0	6.54	111.43	29	141	fixed
+Understore Poker	under_07	0	40.3	14.17	85	27	conditional	战斗第 4 波
+Understore Poker	under_10	0	37.82	11.83	80	20	conditional	战斗第 2 波
+Understore Poker	under_10	0	52.93	11.9	80	20	conditional	战斗第 9 波
+Understore Poker	under_18	0	62.65	28.87	160	50	fixed
+Understore Poker	under_18	0	107.92	43.75	160	50	conditional	战斗第 3 波
+Understore Poker	under_18	3	32.05	27.74	160	50	conditional	场景事件
+Understore Small	cog_10_destroyed	3	6.73	80.12	29	187	conditional	战斗第 1 波
+Understore Small	under_02	0	27.67	90.72	42	230	fixed
+Understore Small	under_02	0	34.06	168.57	42	230	fixed
+Understore Small	under_06	0	25.42	7.06	155	24	fixed
+Understore Small	under_10	0	39.76	5.98	80	20	conditional	战斗第 1 波
+Understore Small	under_11	0	5.6	13.95	80	19	fixed
+Understore Small	under_12	0	30.76	11.94	40	20	fixed
+Understore Thrower	cog_10_destroyed	3	22.66	79.43	29	187	conditional	战斗第 2 波
+Understore Thrower	library_11b	0	58.6	18.69	115	158	fixed
+Understore Thrower	library_11b	0	66.5	116.3	115	158	fixed
+Understore Thrower	under_02	0	18.99	220.06	42	230	fixed
+Understore Thrower	under_02	0	24.28	62.24	42	230	fixed
+Understore Thrower	under_05	0	15.11	62.18	29	141	fixed
+Understore Thrower	under_05	0	17.59	64.96	29	141	fixed
+Understore Thrower	under_05	0	23.72	131.52	29	141	fixed
+Understore Thrower	under_07	0	52.72	14.23	85	27	conditional	战斗第 2 波
+Understore Thrower	under_10	0	37.03	11.65	80	20	conditional	战斗第 9 波
+Understore Thrower	under_10	0	38.11	5.62	80	20	conditional	战斗第 1 波
+Understore Thrower	under_10	0	39.88	10.99	80	20	conditional	战斗第 6 波
+Understore Thrower	under_10	0	52.1	10.99	80	20	conditional	战斗第 5 波
+Understore Thrower	under_12	0	35.4	11.65	40	20	fixed
+Understore Thrower	under_18	0	126.08	43.59	160	50	conditional	战斗第 3 波
+Understore Thrower	under_18	3	14.93	22.15	160	50	conditional	场景事件
+Understore Thrower	under_19b	0	94.52	15.27	135	22	fixed
+Vampire Gnat	greymoor_05_boss	0	0	0	0	0
+Vampire Gnat	greymoor_08_boss	0	0	0	0	0
+Weaver Servitor	bone_east_weavehome	0	40.86	103.96	205	120	fixed
+Weaver Servitor	bone_east_weavehome	0	101.6	97.45	205	120	fixed
+Weaver Servitor	shadow_weavehome	0	28.68	59.19	177	68	fixed
+Weaver Servitor	shadow_weavehome	0	78.19	41.31	177	68	fixed
+Weaver Servitor	weave_02	0	10.44	126.59	45	217	fixed
+Weaver Servitor	weave_02	0	15.66	105.65	45	217	fixed
+Weaver Servitor	weave_02	0	28.71	105.65	45	217	fixed
+Weaver Servitor	weave_03	0	67.81	6.59	284	35	fixed
+Weaver Servitor	weave_03	0	104.95	19.59	284	35	fixed
+Weaver Servitor	weave_04	0	42.15	103.12	90	127	fixed
+Weaver Servitor	weave_08	0	47.62	28.6	77	67	fixed
+Weaver Servitor	weave_08	0	56.13	50.28	77	67	fixed
+Weaver Servitor	weave_13	0	18.05	12.29	60	20	fixed
+Weaver Servitor Large	peak_02	0	56.12	199.3	100	212	fixed
+Weaver Servitor Large	peak_04d	0	63.55	7.44	115	22	fixed
+Wraith	dust_maze_01	0	0	0	0	0
+Zap Core Enemy	coral_29	0	173.18	33.15	302	92	conditional	首领战

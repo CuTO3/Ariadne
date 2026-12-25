@@ -12,10 +12,22 @@ internal sealed class MapLayers:Border {
     public int Mask {get;private set;}
     public Action Changed;
     public bool Includes(int n){return n>0&&(Mask&(1<<(n-1)))!=0;}
+    WrapPanel atlasBar;
+    internal void ShowPins(WorldPins pins,bool live){
+        if(live){
+            atlasBar=(WrapPanel)Child;
+            var terrain=atlasBar.Children[0];atlasBar.Children.RemoveAt(0);
+            pins.Header.Children.Add(terrain);Child=pins.Bar;
+        }else{
+            var terrain=pins.Header.Children[0];pins.Header.Children.RemoveAt(0);
+            atlasBar.Children.Insert(0,terrain);Child=atlasBar;
+        }
+    }
     public void Select(int single,int? mask=null){
         Mask=(mask??(single<=0||single>=buttons.Length?all:1<<(single-1)))&all;
         for(int i=0;i<buttons.Length;i++){
             bool on=i==0?Mask==all:Includes(i);
+            buttons[i].Tag=on?"on":"off";
             MapChrome.Paint(buttons[i],on);
             System.Windows.Automation.AutomationProperties.SetItemStatus(buttons[i],on?"已选中":"未选中");
         }
@@ -42,6 +54,10 @@ internal sealed class MapLayers:Border {
                 swatch.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty,"Theme58677A");
                 line.Children.Add(swatch);
                 line.Children.Add(new TextBlock{Text=title});b.Content=line;
+            }else if(image is System.Windows.Media.Imaging.CroppedBitmap){
+                b.Template=(ControlTemplate)parent.FindResource("MapSymbol");
+                b.Width=31;b.Height=34;
+                b.Content=new Image{Source=image,Width=26,Height=26};
             }else if(image!=null){
                 // Pale game glyphs need a stable backing, even on the daylight theme.
                 var glyph=new Border{Background=AppWindow.Brush("#253346"),
@@ -69,7 +85,7 @@ internal sealed class MapLayers:Border {
                 ToolTip="缺少匹配的 pieces-hd.webp 图集，或系统无法解码。当前仅显示房间示意图。"};
             MapChrome.Paint(unavailable,false);
             ToolTipService.SetShowOnDisabled(unavailable,true);
-            group.Children.Add(unavailable);return ignored=>{};
+            group.Children.Add(unavailable);
         }
         var options=new Button[2];
         bool active=false;
@@ -89,7 +105,7 @@ internal sealed class MapLayers:Border {
             string name=after?"第三幕 · 地图已更新":"第二幕 · 地图更新前";
             var b=options[i]=new Button{Content=after?"Act III":"Act II",Template=buttons[0].Template,
                 Height=30,MinWidth=58,Padding=new Thickness(3,2,3,2),Margin=new Thickness(1),FontSize=15,Cursor=System.Windows.Input.Cursors.Hand,
-                ToolTip=name+"。仅预览地形，点位与笔记共用，不代表当前剧情进度。"};
+                ToolTip=name+"。切换地形和怪物初始位置，个人笔记共用。"};
             System.Windows.Automation.AutomationProperties.SetName(b,name);
             b.Click+=(s,e)=>select(after);
             group.Children.Add(b);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -12,20 +12,39 @@ public static class SilkChecklist {
         public int Journal,Index;
         public bool Unseen;
         internal int CurrentCount,TargetCount;
+        public string UnavailableReason {get;set;}
+        public bool Unavailable {get{return UnavailableReason!=null;}}
+        internal string TrackerState {get{return Journal==4?State:Unavailable?"0/0":TargetCount>0?CurrentCount+"/"+TargetCount:Bait??State;}}
         public string Badge {get{
+            if(Journal==4)return State;
+            if(Unavailable)return "0/0";
             if(TargetCount>0)return CurrentCount+" / "+TargetCount;
             if(Hunter&&!Done&&State.StartsWith("还需 "))return State;
             return Done?"✓":"";
         }}
         public string OverviewTip {get{
-            string place=String.IsNullOrEmpty(Area)?Group:Area;
+            string place=String.IsNullOrEmpty(Area)?Group:AreaLabel;
             return Name+"  ·  "+State+(String.IsNullOrEmpty(place)?"":"\n"+place);
         }}
+        public bool Fishing {get{return Journal==4;}}
         public bool Hunter {get{return Journal==3;}}
         public System.Windows.Media.ImageSource Ring {get{return Hunter?JournalData.Ring:null;}}
         public string NoteEnglish,NoteChinese;
         public string English,Description,Original;
         public string Area {get;set;}
+        public string Bait {get;set;}
+        public string AreaLabel {get{return Bait==null?Area:Area+"  ·  "+Bait;}}
+        public string BaitHint {get{
+            switch(Bait){
+                case "投线器饵":return "投线器饵（普通饵） · 获得投线器时自带";
+                case "熔岩饵":return "熔岩饵 · 交付 22 种后领取，在熔岩中使用";
+                case "蓝血饵":return "蓝血饵 · 交付 36 种后领取钥匙，在庄园卧室取得";
+                case "投线器饵 / 熔岩饵":return "普通水域用投线器饵，熔岩中用熔岩饵";
+                default:return Bait;
+            }
+        }}
+        internal string EnemyId,AllRooms;
+        internal bool ThirdAct;
         public string Rooms {get;set;}
         public int Location=-1;
         public List<Item> Children {get;set;}
@@ -37,10 +56,10 @@ public static class SilkChecklist {
         public string Name {get;set;}
         public string Key {get;set;}
         public bool Done {get;set;}
-        public string Mark {get{return Done?"✓":"○";}}
+        public string Mark {get{return Journal==4?"":Unavailable?"—":Done?"✓":"○";}}
         public System.Windows.Media.Brush StateInk {get{return Appearance.Ink(Tint);}}
         public string Tint {get{return Done?"#13765C":"#65748A";}}
-        public string State {get{return GroupSummary??(Done?"已达成":"未达成");}}
+        public string State {get{return Unavailable?"本档不可收集 · 0/0":GroupSummary??(Done?"已达成":"未达成");}}
     }
     static readonly Dictionary<string,string> labels=new Dictionary<string,string>{
         {"PinCocoon","茧标记"},{"PinSpa","温泉标记"},{"PinFleaPeaklands","山峰地区跳蚤标记"},

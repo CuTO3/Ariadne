@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -35,7 +35,7 @@ internal partial class SilkWindow : Window {
         public int Done,Total;
         public string CountLabel {get{return Done+" / "+Total;}}
         public Category(string name,IEnumerable<SilkChecklist.Item> rows){
-            Name=name;Done=rows.Count(x=>x.Done);Total=rows.Count();
+            Name=name;Done=rows.Count(x=>x.Done);Total=rows.Count(x=>!x.Unavailable);
         }
     }
     readonly bool hk;
@@ -102,7 +102,7 @@ internal partial class SilkWindow : Window {
             }
             e.Handled=true;
             if(row.Journal!=0){ShowJournal(row);return;}
-            if(row.Location>=0)OpenMap(row.Location);
+            if(row.Location>=0)OpenMap(row.Location,null,row.Rooms);
             else Part<TextBlock>("Hint").Text="「"+row.Name+"」暂无已核实的获取坐标。";
         };
         search.TextChanged+=(s,e)=>UpdateResults();
@@ -112,6 +112,8 @@ internal partial class SilkWindow : Window {
             Part<Border>("Inspector").Visibility=item==null||item.Journal!=0||item.Branch||items.ItemTemplate==listItem?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=item==null?"":item.Name+"   ·   "+item.Key;
         };
+        Part<Button>("TrackProgress").Click+=(s,e)=>ToggleTracker();
+        Closed+=(s,e)=>{if(tracker!=null)tracker.Close();};
         profiles.ItemsSource=slots;
         versions=Part<ComboBox>("Versions");
         versions.SelectionChanged+=(s,e)=>LoadSlot();
@@ -127,19 +129,19 @@ internal partial class SilkWindow : Window {
         Loaded+=(s,e)=>{profiles.SelectedItem=selected;search.Focus();};
     }
     SilkMap map;
-    void OpenMap(int location,Viewport resume=null){
+    void OpenMap(int location,Viewport resume=null,string scenes=null,string enemy=null){
         var slot=profiles.SelectedItem as Game;
         var version=versions.SelectedItem as VersionChoice;
         if(slot==null||version==null||records.Count==0)return;
         try{
             if(hk){
                 if(hkMap==null){
-                    hkMap=new HallownestMap(this,world,"槽位 "+slot.ChecklistSlot+" · "+version.Description,location,resume);
+                    hkMap=new HallownestMap(this,world,"槽位 "+slot.ChecklistSlot+" · "+version.Description,location,resume,scenes,enemy);
                     hkMap.Closed+=(s,e)=>hkMap=null;
                     hkMap.Show();
                 }else{
                     if(hkMap.WindowState==WindowState.Minimized)hkMap.WindowState=WindowState.Normal;
-                    hkMap.Navigate(location);hkMap.Activate();
+                    hkMap.Navigate(location,scenes,enemy);hkMap.Activate();
                 }
                 return;
             }
@@ -202,6 +204,7 @@ internal partial class SilkWindow : Window {
         var slot=profiles.SelectedItem as Game;
         var choice=versions.SelectedItem as VersionChoice;
         int version=++request;
+        ResetTracker();
         var old=categories.SelectedItem as Category;
         string previous=old==null?null:old.Name;
         records.Clear();categories.ItemsSource=null;items.ItemsSource=null;
@@ -222,7 +225,7 @@ internal partial class SilkWindow : Window {
             if(!hk)LinkLocations();
             var resume=RestoreView;RestoreView=null;
             if(resume!=null){
-                scope=Math.Min(scopes.Count-1,Math.Max(0,resume.Scope));mode=Math.Min(scope==3?3:2,Math.Max(0,resume.Mode));
+                scope=Math.Min(scopes.Count-1,Math.Max(0,resume.Scope));mode=Math.Min(scope==3?4:scope==4?3:2,Math.Max(0,resume.Mode));
                 search.Text=resume.Query??"";previous=resume.Category;
             }
             ShowScope(previous);
@@ -248,8 +251,8 @@ internal partial class SilkWindow : Window {
             "按存档中的救援标记统计，房间编号可用于地图搜索。救援本身不直接加分。",
             "双击带「定位」的道具查看地图。展开强化查看等级和已知拾取点，拾取点不重复计分。",
             "包含计分项、跳蚤和其他探索记录。标记数量不代表游戏完成度。",
-            "击杀数 / 研究目标。双击查看立绘、双语描述及地图位置，部分敌人需满足剧情条件。",
-            "按钓鱼板交付记录统计。双击查看鱼类详情及相关水域，实际鱼种受鱼饵和剧情影响。"
+            "击杀数 / 研究目标。0/0 表示本档不可收集，不计入进度。双击查看原因及地图位置。",
+            "1/1 表示已取得，左侧按交付数统计。双击查看鱼饵来源和水域。"
         }[scope];
         if(hk)Part<TextBlock>("Hint").Text=new[]{
             "已救援 "+world.Get("grubsCollected")+" / 46 只。按 44 个地点统计，爱之塔有 3 只。双击定位。",
@@ -268,22 +271,25 @@ internal partial class SilkWindow : Window {
         if(category==null)return;
         Part<TextBlock>("Title").Text=category.Name;
         var term=search.Text.Trim();
-        var found=rows.Where(x=>(categories.SelectedIndex==0||x.Group==category.Name)&&
-            (x.Name+" "+x.English+" "+x.Key+" "+x.Group+" "+x.Area+" "+x.Rooms).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
+        var matches=rows.Where(x=>
+            (x.Name+" "+x.English+" "+x.Key+" "+x.Group+" "+x.Area+" "+x.Rooms+" "+x.BaitHint).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0);
+        var found=matches.Where(x=>categories.SelectedIndex==0||x.Group==category.Name).ToList();
+        RenderTracker(category.Name,found,matches);
         int done=found.Count(x=>x.Done);
         int unseen=found.Count(x=>x.Unseen);
-        var counts=new[]{found.Count,found.Count-done-unseen,done,unseen};
-        var names=scope==4?new[]{"全部","未交付","已交付"}:scope==3?new[]{"全部","未完成","已完成","未见过"}:new[]{"全部","未达成","已达成"};
+        int blocked=found.Count(x=>x.Unavailable);
+        var counts=new[]{found.Count,found.Count-done-unseen-blocked,done,unseen,blocked};
+        var names=scope==4?new[]{"全部","已取得","已交付","未取得"}:scope==3?new[]{"全部","未完成","已完成","未见过","本档不可收集"}:new[]{"全部","未达成","已达成"};
         var menu=new ContextMenu{Style=(Style)layout.FindResource("StatusPopup")};
         JournalSkin.Bind(menu);
-        foreach(int index in scope==3?new[]{0,3,1,2}:new[]{0,1,2}){
+        foreach(int index in scope==4?new[]{0,2,1,3}:scope==3?new[]{0,3,1,2,4}:new[]{0,1,2}){
             int selected=index;
             var option=new MenuItem{Header=names[index],Tag=counts[index],IsChecked=index==mode,Style=(Style)layout.FindResource("StatusOption")};
             option.Click+=(s,e)=>{Transitions.Before(this);mode=selected;UpdateResults();};
             menu.Items.Add(option);
         }
         Part<Button>("FilterTitle").ContextMenu=menu;
-        var visible=found.Where(x=>mode==0||(mode==3?x.Unseen:mode==2?x.Done:!x.Done&&!x.Unseen)).ToList();
+        var visible=found.Where(x=>mode==0||(mode==4?x.Unavailable:mode==3?x.Unseen:mode==2?x.Done:!x.Done&&!x.Unseen&&!x.Unavailable)).ToList();
         var view=new ListCollectionView(DisplayRows(visible));
         bool overview=categories.SelectedIndex==0&&mode==0&&term.Length==0;
         if(!overview)view.GroupDescriptions.Add(new PropertyGroupDescription("Group"));

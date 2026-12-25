@@ -13,9 +13,27 @@ using System.Web.Script.Serialization;
 // Coordinates only: mrtinotano/SilksongCompletionMap @ 1bc0157ba007f84daa1178f9ec0a2d8475e57cc1
 // web/data/{rooms,items}.json. See Pharloom.LICENSE. Room bounds are schematic.
 internal class SilkMap : Window {
+    internal static Shape SpawnMarker(EnemyPositions spawn,double size){
+        Shape mark;
+        switch(spawn.Kind){
+            case EnemyPositions.SpawnKind.Random:
+                mark=new Ellipse{Fill=Media.Brushes.Transparent,Stroke=AppWindow.Brush("#FFCE45"),StrokeThickness=2.5};
+                break;
+            case EnemyPositions.SpawnKind.Conditional:
+                mark=new Polygon{Points=new Media.PointCollection{new Point(size/2,0),new Point(size,size/2),
+                    new Point(size/2,size),new Point(0,size/2)},Fill=AppWindow.Brush("#A458E8"),
+                    Stroke=AppWindow.Brush("#F4DBFF"),StrokeThickness=1.5,StrokeLineJoin=Media.PenLineJoin.Round};
+                break;
+            default:
+                mark=new Ellipse{Fill=AppWindow.Brush("#F34137"),Stroke=AppWindow.Brush("#FFF2B3"),StrokeThickness=1.5};
+                break;
+        }
+        mark.Width=size;mark.Height=size;
+        return mark;
+    }
     static double N(object value){return Convert.ToDouble(value);}
-    static readonly string[] types="all flea mask spool tool ability crest bench map bellway memento relic misc rosary mapper locket key craftmetal shards melody silkheart paleoil gate lock".Split();
-    static readonly string[] labels="全部点位 跳蚤 面具碎片 丝轴碎片 工具 能力与丝技 纹章 长椅 区域地图 钟道站 纪念品 遗物 其他 念珠 制图师 记忆吊坠 钥匙 制作金属 碎片 旋律 丝心 苍白矿油 大门 门锁".Split();
+    static readonly string[] types="all flea mask spool tool ability crest bench map bellway memento relic misc rosary mapper locket key craftmetal shards melody silkheart paleoil gate lock string cache".Split();
+    static readonly string[] labels="全部点位 跳蚤 面具碎片 丝轴碎片 工具 能力与丝技 纹章 长椅 区域地图 钟道站 纪念品 遗物 其他 念珠饰品 制图师 记忆吊坠 钥匙 制作金属 碎片包 旋律 丝心 苍白矿油 大门 门锁 念珠串 念珠堆".Split();
     static readonly object[] Atlas=LoadAtlas();
     static object[] LoadAtlas(){
         using(var reader=new StreamReader(typeof(SilkMap).Assembly.GetManifestResourceStream("Points")))
@@ -56,6 +74,8 @@ internal class SilkMap : Window {
         var bar=MapChrome.Sidebar(panel,"纺络地图",version);
         var search=(TextBox)bar.FindName("Search");
         var layers=new MapLayers(panel,labels,n=>{
+            var symbol=WorldPins.Icon(types[n]);
+            if(symbol!=null)return symbol;
             foreach(object[] point in Points)
                 if((string)point[0]==types[n]&&point.Length>7&&point[7]!=null){
                     var image=SilkArt.Load(point[7]+".png");
@@ -81,7 +101,7 @@ internal class SilkMap : Window {
         var terrain=SilkTerrainImages.Load((object[])data[2]);
         bool updated=false;
         var background=terrain==null?null:terrain.Before;
-        Predicate<string> visibleRoom=id=>terrain==null||SilkTerrain.Visible(id,updated);
+        Predicate<string> visibleRoom=id=>SilkTerrain.Visible(id,updated);
         var catalog=baseLabels;
         var regions=(ComboBox)bar.FindName("Region");
         SilkRegions regionData;
@@ -120,7 +140,17 @@ internal class SilkMap : Window {
         var picker=(ComboBox)bar.FindName("RoomPicker");
         var roomTitle=(TextBlock)bar.FindName("RoomTitle");
         var roomPanel=(StackPanel)bar.FindName("RoomPanel");
+        var coordinates=new StackPanel();
+        roomPanel.Children.Add(new ScrollViewer{Content=coordinates,MaxHeight=106,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
         int selectedRoom=-1;bool positioned=false;
+        int[] related=new int[0];
+        SilkChecklist.Item encounter=null;
+        Action reloadEncounter=null;
+        bool overview=false;
+        Func<int,Rect> roomBounds=index=>{
+            var b=(object[])((object[])data[0])[index];
+            return new Rect(N(b[0])+418,88-N(b[1])-N(b[3]),N(b[2]),N(b[3]));
+        };
         Action draw=null;
         Action<string,string,double,double> edit=(id,title,x,y)=>{
             Mark old;
@@ -155,7 +185,56 @@ internal class SilkMap : Window {
             if(!inMap(pt.X/scale,pt.Y/scale))return;
             edit("pin-"+Guid.NewGuid().ToString("N"),"自定义地点",pt.X/scale,pt.Y/scale);
         };
+        WorldViewer world=null;
+        var live=new Button{Content="实景地图",MinHeight=38,ToolTip="北墨舟_mokuto · 内置实景地图，首次使用时解压场景资源"};
+        var options=(Panel)regions.Parent;
+        int rowIndex=options.Children.IndexOf(regions);
+        options.Children.Insert(rowIndex,live);
+        var controls=new StackPanel{Visibility=Visibility.Collapsed,Margin=new Thickness(0,0,0,6)};
+        options.Children.Insert(rowIndex+1,controls);
+        var credit=new TextBlock{FontSize=13,TextWrapping=TextWrapping.Wrap,HorizontalAlignment=HorizontalAlignment.Center};
+        controls.Children.Add(credit);
+        var models=new UniformGrid{Columns=4,Rows=1};
+        controls.Children.Add(models);
+        var modelIds=new[]{"npc","mob","boss","flea"};
+        foreach(string label in new[]{"居民","小怪","首领","跳蚤"})
+            models.Children.Add(new ToggleButton{Content=label,IsChecked=true,Height=28,Margin=new Thickness(1)});
+        WorldPins worldPins=null;
+        Action syncPins=()=>{
+            if(world==null)return;
+            world.Command("layers",worldPins.Selected,modelIds.Where((id,i)=>((ToggleButton)models.Children[i]).IsChecked==true).ToArray(),worldPins.ShowNames);
+        };
+        worldPins=new WorldPins(panel,syncPins);
+        int lastMask=-1;
+        foreach(ToggleButton toggle in models.Children)toggle.Click+=(s,e)=>syncPins();
+        Func<int,string> sceneAt=i=>(string)((object[])data[3])[i];
+        Action syncRooms=()=>{
+            if(world==null)return;
+            var highlights=related.Select(sceneAt).Select(id=>new{
+                id=id.ToLowerInvariant(),
+                spots=encounter==null?new double[0][]:EnemyPositions.In(encounter.EnemyId,id,updated).Select(p=>new[]{p.X,p.Y,(double)p.Kind}).ToArray()
+            }).ToArray();
+            world.Command("mark",(object)highlights);
+        };
+        live.Click+=(s,e)=>{
+            if(world==null){
+                string room=selectedRoom<0?null:sceneAt(selectedRoom);
+                world=new WorldViewer(this,(Grid)view.Parent,credit,updated);
+                if(room!=null)world.Focus(room);
+                else if(region!=null)world.Command("area",region.Title);
+                if(lastMask!=layers.Mask)worldPins.Select(types,layers);
+                lastMask=layers.Mask;syncPins();syncRooms();
+            }else{
+                world.Close(null,EventArgs.Empty);world=null;
+            }
+            layers.ShowPins(worldPins,world!=null);
+            controls.Visibility=world==null?Visibility.Collapsed:Visibility.Visible;
+            live.Content=world==null?"实景地图":"返回清单地图";
+            status.IsEnabled=areasOn.IsEnabled=roomsOn.IsEnabled=world==null;
+            jump.IsEnabled=world==null&&matches.Count>0;
+        };
         draw=()=>{
+            syncRooms();
             matches.Clear();details.BeginDraw();
             canvas.Children.Clear();canvas.Width=80*scale;canvas.Height=53*scale;
             if(background!=null){
@@ -204,13 +283,15 @@ internal class SilkMap : Window {
                 if(!marks.TryGetValue(id,out mark))mark=new Mark();
                 if(mark.Found)state=2;
                 string title=key=="MushroomSeries"?"蘑菇先生":key!=null&&key.StartsWith("QuestCompletionData")?key.Split('·')[1].Trim():tool??(string)p[7];
+                if(type=="string"||type=="cache")title="";
                 string pointTitle=(labels[Array.IndexOf(types,type)]+" "+title).Trim();
                 string label=pointTitle+"\n"+p[2]+" · "+SilkMapLabels.Describe((string)p[1])+"\n"+names[state]+(mark.Found?" · 手动":"")+"\n"+reason+(mark.Note==""?"":"\n"+mark.Note);
                 if((label+" "+key).IndexOf(search.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                 totals[0]++;totals[state]++;
                 if(currentStatus>0&&currentStatus!=state)continue;
                 matches.Add(new Point(N(p[3])+418,88-N(p[4])));
-                var icon=scale>=22&&p.Length>7&&p[7]!=null?SilkArt.Load(p[7]+".png"):null;
+                var icon=scale>=22?WorldPins.Icon(type):null;
+                if(icon==null&&scale>=22&&p.Length>7&&p[7]!=null)icon=SilkArt.Load(p[7]+".png");
                 double size=icon==null?Math.Min(16,scale*.5):Math.Min(34,scale*.8);
                 var dot=new Ellipse{Width=size,Height=size,Cursor=Cursors.Hand,Stroke=canvas.Background,
                     Fill=AppWindow.Brush(colors[state])};
@@ -227,25 +308,48 @@ internal class SilkMap : Window {
                 canvas.Children.Add(dot);
             }
             bool inactive=selectedRoom>=0&&!visibleRoom((string)((object[])data[3])[selectedRoom]);
-            if(selectedRoom>=0&&!inactive){
-                var b=(object[])data[0];
-                var bounds=(object[])b[selectedRoom];
-                var box=new Rectangle{Width=Math.Max(6,N(bounds[2])*scale),Height=Math.Max(6,N(bounds[3])*scale),
-                    Fill=AppWindow.Brush("#33FFD366"),Stroke=AppWindow.Brush("#FFD366"),StrokeThickness=2,IsHitTestVisible=false};
-                Canvas.SetLeft(box,(N(bounds[0])+418)*scale);Canvas.SetTop(box,(88-N(bounds[1])-N(bounds[3]))*scale);
+            foreach(int roomIndex in related){
+                string name=(string)((object[])data[3])[roomIndex];
+                if(!visibleRoom(name))continue;
+                var bounds=roomBounds(roomIndex);
+                bool active=roomIndex==selectedRoom;
+                var box=new Rectangle{Width=Math.Max(6,bounds.Width*scale),Height=Math.Max(6,bounds.Height*scale),
+                    Fill=AppWindow.Brush(active?"#44FFD366":"#18FFD366"),Stroke=AppWindow.Brush(active?"#FFF195":"#FFD34D"),
+                    StrokeThickness=active?3:2,IsHitTestVisible=false};
+                System.Windows.Automation.AutomationProperties.SetName(box,"相关房间 "+name);
+                Canvas.SetLeft(box,bounds.Left*scale);Canvas.SetTop(box,bounds.Top*scale);
                 canvas.Children.Add(box);
             }
             DrawNames(canvas,captions,scale,areasOn.IsChecked==true,roomsOn.IsChecked==true,selectedRoom);
+            if(encounter!=null){
+                foreach(int spawnRoom in related){
+                    string id=(string)((object[])data[3])[spawnRoom];
+                    if(!visibleRoom(id))continue;
+                    var bounds=roomBounds(spawnRoom);
+                    foreach(var spawn in EnemyPositions.In(encounter.EnemyId,id,updated)){
+                        Point pos=spawn.Project(bounds);
+                        double diameter=scale<60?10:16;
+                        var dot=SpawnMarker(spawn,diameter);
+                        dot.ToolTip=encounter.Name+" · "+id+"\n"+spawn.TypeLabel+
+                            (spawn.Condition.Length==0?"":" · "+spawn.Condition)+"\n初始位置 · X "+spawn.X+"  Y "+spawn.Y;
+                        ToolTipService.SetInitialShowDelay(dot,120);
+                        System.Windows.Automation.AutomationProperties.SetName(dot,"初始位置 "+id);
+                        Canvas.SetLeft(dot,pos.X*scale-diameter/2);Canvas.SetTop(dot,pos.Y*scale-diameter/2);
+                        canvas.Children.Add(dot);
+                    }
+                }
+            }
             details.EndDraw();
-            jump.IsEnabled=matches.Count>0;
+            jump.IsEnabled=world==null&&matches.Count>0;
             for(int i=0;i<choices.Length;i++)choices[i].Count=totals[i];
             System.Windows.Automation.AutomationProperties.SetName(status,"显示状态 "+names[currentStatus]+" "+totals[currentStatus]);
             if(inactive)searchError.Text=picker.SelectedItem+" · 当前形态不显示该房间";
         };
         Resources["MapRepaint"]=draw;
         var chooseTerrain=layers.AddTerrain(terrain!=null,after=>{
-            updated=after;refreshTerrain();
+            updated=after;worldPins.SetAct(after);if(world!=null)world.Command("act",updated?3:2);refreshTerrain();
             catalog=after?fallenLabels:baseLabels;
+            if(encounter!=null&&reloadEncounter!=null){reloadEncounter();return;}
             // Both drawings use identical world bounds. Retain scroll, scale, filters and notes.
             draw();
         });
@@ -253,7 +357,8 @@ internal class SilkMap : Window {
         Action fit=()=>{scale=Math.Max(3,Math.Min((view.ActualWidth-4)/80,(view.ActualHeight-4)/53));draw();};
         regions.SelectionChanged+=(s,e)=>{
             region=regions.SelectedIndex<=0?null:regionData.All[regions.SelectedIndex-1];
-            cursor=-1;selectedRoom=-1;picker.ItemsSource=null;roomPanel.Visibility=Visibility.Collapsed;
+            if(world!=null)world.Command("area",region==null?"":region.Title);
+            encounter=null;cursor=-1;selectedRoom=-1;related=new int[0];picker.ItemsSource=null;roomPanel.Visibility=Visibility.Collapsed;
             refreshTerrain();
             if(region==null||extent.IsEmpty){fit();return;}
             scale=Math.Max(3,Math.Min(240,Math.Min((view.ActualWidth-56)/extent.Width,(view.ActualHeight-56)/extent.Height)));
@@ -270,11 +375,27 @@ internal class SilkMap : Window {
             if(SilkMapLabels.Enabled(scale,areasOn.IsChecked==true,roomsOn.IsChecked==true))canvas.Children.Insert(canvas.Children.Count-1,halo);
             else canvas.Children.Add(halo);
         };
-        Action clearRooms=()=>{selectedRoom=-1;roomPanel.Visibility=Visibility.Collapsed;picker.ItemsSource=null;};
+        Action clearRooms=()=>{encounter=null;related=new int[0];selectedRoom=-1;roomPanel.Visibility=Visibility.Collapsed;picker.ItemsSource=null;};
         picker.SelectionChanged+=(s,e)=>{
+            coordinates.Children.Clear();
             var id=picker.SelectedItem as string;
             if(id==null)return;
             Transitions.Before(this);selectedRoom=RoomIndex(id);
+            if(world!=null)world.Focus(selectedRoom<0?id:sceneAt(selectedRoom));
+            if(overview&&related.Length>1){
+                Rect group=Rect.Empty;
+                foreach(int index in related)
+                    if(visibleRoom((string)((object[])data[3])[index]))group.Union(roomBounds(index));
+                if(!group.IsEmpty){
+                    positioned=true;
+                    view.UpdateLayout();
+                    scale=Math.Max(3,Math.Min(120,Math.Min((view.ActualWidth-76)/group.Width,(view.ActualHeight-76)/group.Height)));
+                    draw();view.UpdateLayout();
+                    view.ScrollToHorizontalOffset((group.X+group.Width/2)*scale-view.ViewportWidth/2);
+                    view.ScrollToVerticalOffset((group.Y+group.Height/2)*scale-view.ViewportHeight/2);
+                    return;
+                }
+            }
             if(selectedRoom<0){draw();searchError.Text=id+" · 独立场景，暂无地图边界";return;}
             if(region!=null&&!region.Rooms.Contains((string)((object[])data[3])[selectedRoom])){
                 selectedRoom=-1;draw();searchError.Text=id+" · 不在当前区域，请切换全图。";return;
@@ -283,16 +404,67 @@ internal class SilkMap : Window {
             positioned=true;
             var b=(object[])((object[])data[0])[selectedRoom];
             var actual=(string)((object[])data[3])[selectedRoom];
+            if(encounter!=null){
+                var spawns=EnemyPositions.In(encounter.EnemyId,id,updated).ToList();
+                roomTitle.Text=encounter.Name+" · "+(updated?"第三幕":"第二幕")+(spawns.Count==0?"":" · "+spawns.Count+" 处点位");
+                if(spawns.Count>0){
+                    var bounds=roomBounds(selectedRoom);
+                    Rect group=Rect.Empty;
+                    foreach(var groupOfSpots in spawns.GroupBy(spot=>spot.TypeLabel+
+                        (spot.Condition.Length==0?"":" · "+spot.Condition))){
+                        var heading=new DockPanel{Margin=new Thickness(4,4,0,2)};
+                        var symbol=SpawnMarker(groupOfSpots.First(),13);
+                        symbol.Margin=new Thickness(0,0,7,0);
+                        heading.Children.Add(symbol);
+                        heading.Children.Add(new TextBlock{Text=groupOfSpots.Key,TextWrapping=TextWrapping.Wrap,FontSize=14});
+                        coordinates.Children.Add(heading);
+                        foreach(var spot in groupOfSpots){
+                            Point target=spot.Project(bounds);
+                            group.Union(target);
+                            var button=AppWindow.Button(spot.Label,false,()=>{scale=220;focus(target);});
+                            button.ToolTip="点击放大 · 坐标从房间左下角起算";
+                            coordinates.Children.Add(button);
+                        }
+                    }
+                    view.UpdateLayout();
+                    scale=Math.Max(55,Math.Min(220,Math.Min((view.ActualWidth-100)/Math.Max(.1,group.Width),(view.ActualHeight-100)/Math.Max(.1,group.Height))));
+                    draw();view.UpdateLayout();
+                    view.ScrollToHorizontalOffset((group.X+group.Width/2)*scale-view.ViewportWidth/2);
+                    view.ScrollToVerticalOffset((group.Y+group.Height/2)*scale-view.ViewportHeight/2);
+                    return;
+                }
+            }
             scale=120;
             var anchor=catalog.Room(actual);
             focus(anchor==null?new Point(N(b[0])+418+N(b[2])/2,88-N(b[1])-N(b[3])/2):
                 new Point(anchor.X,anchor.Y));
         };
+        reloadEncounter=()=>{
+            var previous=picker.SelectedItem as string;
+            var ids=EnemyPositions.Rooms(encounter.EnemyId,encounter.Rooms,updated).OrderBy(x=>RoomIndex(x)<0).ToList();
+            related=ids.Select(RoomIndex).Where(i=>i>=0).Distinct().ToArray();
+            selectedRoom=-1;picker.SelectedIndex=-1;
+            roomPanel.Visibility=Visibility.Visible;picker.ItemsSource=ids;
+            roomTitle.Text=encounter.Name+" · "+(updated?"第三幕":"第二幕")+(ids.Count==0?" · 暂无已核实的位置":"");
+            if(ids.Count==0){draw();return;}
+            picker.SelectedIndex=Math.Max(0,ids.IndexOf(previous));
+        };
         ShowRooms=item=>{
             clearRooms();search.Clear();
+            if(item.EnemyId!=null){
+                regions.SelectedIndex=0;
+                chooseTerrain(item.ThirdAct);
+                encounter=item;reloadEncounter();return;
+            }
             var ids=item.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>RoomIndex(x)<0).ToList();
+            var targets=ids.Select(RoomIndex).Where(i=>i>=0).Distinct().ToArray();
+            if(region!=null&&targets.Any(i=>!region.Rooms.Contains((string)((object[])data[3])[i])))
+                regions.SelectedIndex=0;
+            related=targets;
             roomTitle.Text=item.Name+" · "+ids.Count+" 个相关场景";
-            roomPanel.Visibility=Visibility.Visible;picker.ItemsSource=ids;picker.SelectedIndex=0;
+            roomPanel.Visibility=Visibility.Visible;picker.ItemsSource=ids;
+            overview=true;
+            try{picker.SelectedIndex=0;}finally{overview=false;}
         };
         search.KeyDown+=(s,e)=>{
             if(e.Key!=Key.Enter)return;
@@ -306,6 +478,7 @@ internal class SilkMap : Window {
                 e.Handled=true;searchError.Text=area.Alias+" · 不在当前区域，请切换全图。";return;
             }
             e.Handled=true;clearRooms();positioned=true;scale=26;
+            if(world!=null)world.Command("area",area.Text);
             search.Clear();
             view.UpdateLayout();
             view.ScrollToHorizontalOffset(area.X*scale-view.ViewportWidth/2);
@@ -344,13 +517,15 @@ internal class SilkMap : Window {
             search.Clear();status.SelectedIndex=0;
             var point=(object[])Points[index];
             if(region!=null&&!region.Rooms.Contains((string)point[1]))regions.SelectedIndex=0;
+            selectedRoom=RoomIndex((string)point[1]);
+            if(selectedRoom>=0)related=new[]{selectedRoom};
             int category=Array.IndexOf(types,(string)point[0]);layers.Select(category);
             var position=new Point(N(point[3])+418,88-N(point[4]));
             focus(position);
             cursor=matches.IndexOf(position);
         };
         search.TextChanged+=(s,e)=>{cursor=-1;draw();};
-        layers.Changed=()=>{cursor=-1;draw();};
+        layers.Changed=()=>{syncPins();cursor=-1;draw();};
         status.SelectionChanged+=(s,e)=>{
             if(status.SelectedIndex<0||status.SelectedIndex==currentStatus)return;
             currentStatus=status.SelectedIndex;
@@ -408,9 +583,9 @@ internal class SilkMap : Window {
             if(pan.Active&&(!canvas.IsMouseCaptured||e.LeftButton!=MouseButtonState.Pressed))endPan();
             zoom(e.GetPosition(view),e.Delta>0?1.35:1/1.35);e.Handled=true;
         };
-        ((Button)bar.FindName("Fit")).Click+=(s,e)=>{if(region==null)fit();else regions.SelectedIndex=0;};
-        ((Button)bar.FindName("ZoomIn")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1.5);
-        ((Button)bar.FindName("ZoomOut")).Click+=(s,e)=>zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1/1.5);
+        ((Button)bar.FindName("Fit")).Click+=(s,e)=>{if(world!=null)world.Command("area","");if(region==null)fit();else regions.SelectedIndex=0;};
+        ((Button)bar.FindName("ZoomIn")).Click+=(s,e)=>{if(world!=null)world.Command("zoom",1.5);else zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1.5);};
+        ((Button)bar.FindName("ZoomOut")).Click+=(s,e)=>{if(world!=null)world.Command("zoom",1/1.5);else zoom(new Point(view.ViewportWidth/2,view.ViewportHeight/2),1/1.5);};
         canvas.MouseLeftButtonDown+=(s,e)=>{
             if(e.OriginalSource!=canvas||!canvas.CaptureMouse())return;
             view.UpdateLayout();

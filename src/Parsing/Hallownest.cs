@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,6 +42,28 @@ internal sealed class Hallownest {
     internal string Get(string key){
         object value;
         return Player.TryGetValue(key,out value)?Convert.ToString(value,CultureInfo.InvariantCulture):"";
+    }
+    // GlobalEnums.MapZone in playerData. Dream and transition scenes fall back to the bench.
+    internal int SavedArea(){
+        int zone;
+        if(!Int32.TryParse(Get("mapZone"),out zone))return -1;
+        switch(zone){
+            case 5:case 22:case 30:return 0;
+            case 23:case 39:return 1;
+            case 2:case 3:case 46:return 2;
+            case 11:case 18:case 25:return 3;
+            case 6:case 33:return 4;
+            case 8:case 34:case 47:return 5;
+            case 9:case 24:case 35:return 6;
+            case 7:return 7;
+            case 10:case 36:case 37:case 49:return 8;
+            case 4:return 9;
+            case 15:case 43:case 44:return 10;
+            case 14:case 45:case 48:return 11;
+            case 13:case 19:case 21:case 38:return 12;
+            case 16:case 20:case 26:case 27:case 41:case 42:return 13;
+            default:return -1;
+        }
     }
     internal string Respawn {get{return Get("respawnScene");}}
     internal Site Find(string scene){

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO.Compression;
 using System.Linq;
 using System.Windows;
@@ -38,11 +38,11 @@ internal partial class SilkWindow {
         host.Children.Add(section);
         return section;
     }
-    void ShowJournal(SilkChecklist.Item row){
+    void ShowJournal(SilkChecklist.Item row,bool fromTracker=false){
         if(journalDetail!=null)journalDetail.Close();
-        var w=new Window{Owner=this,Title=row.Name+" · "+(row.Journal==3?"猎人日志":"钓鱼日志"),
+        var w=new Window{Owner=fromTracker?tracker:this,Title=row.Name+" · "+(row.Journal==0?"探索详情":row.Journal==3?"猎人日志":"钓鱼日志"),
             Icon=Icon,FontSize=16,
-            WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=550,MinWidth=390,
+            WindowStartupLocation=fromTracker?WindowStartupLocation.CenterScreen:WindowStartupLocation.CenterOwner,Width=550,MinWidth=390,
             Height=Math.Min(760,SystemParameters.WorkArea.Height-24),MinHeight=360};
         JournalSkin.Bind(w);
         w.SetResourceReference(BackgroundProperty,"Page");
@@ -66,11 +66,25 @@ internal partial class SilkWindow {
         crest.SetResourceReference(VisibilityProperty,"NightOnly");
         top.Children.Add(crest);
         var line=new DockPanel();
-        var status=JournalText(hk||row.Journal==4||row.Unseen?row.State:(row.Done?"已完成":"未完成")+"  "+row.State,14,row.Done?"Done":"Quiet",true);
+        string progress=row.State;
+        if(row.Unavailable||(fromTracker&&row.TargetCount>0))progress=row.TrackerState;
+        else if(!hk&&row.Hunter&&!row.Unseen)progress=(row.Done?"已完成":"未完成")+"  "+row.State;
+        var status=JournalText(progress,14,row.Done?"Done":"Quiet",true);
         DockPanel.SetDock(status,Dock.Right);line.Children.Add(status);
         line.Children.Add(JournalText(row.Name,23,"Accent",true));
         top.Children.Add(line);
+        if(row.Journal==0){
+            w.MinHeight=250;w.Height=Math.Min(340,w.Height);
+            top.Children.Add(JournalText(row.Group,16,"Quiet"));
+            if(!String.IsNullOrEmpty(row.Area))top.Children.Add(JournalText(row.Area,15,"Ink"));
+            top.Children.Add(JournalText(row.Key,14,"Quiet"));
+            if(row.Location>=0)top.Children.Add(AppWindow.Button("地图位置  ↗",false,()=>OpenMap(row.Location,null,row.Rooms)));
+            w.Show();
+            return;
+        }
         top.Children.Add(JournalText(row.English,16,"Quiet"));
+        if(row.Unavailable)top.Children.Add(JournalText("本档不可收集 · "+row.UnavailableReason,15,"Accent",true));
+        if(row.Bait!=null)top.Children.Add(JournalText("鱼饵　"+row.BaitHint,15,"Accent",true));
         var image=new Image{Source=hk?(HallownestIcons.Load(row.Key+"-full")??row.Icon):Portrait(row.Index),Height=row.Journal==3?202:130,Margin=new Thickness(0,6,0,4),Stretch=System.Windows.Media.Stretch.Uniform};
         System.Windows.Media.RenderOptions.SetBitmapScalingMode(image,System.Windows.Media.BitmapScalingMode.HighQuality);
         var portrait=new Border{Child=image,Margin=new Thickness(0,6,0,3)};
@@ -93,20 +107,46 @@ internal partial class SilkWindow {
         where.Children.Add(JournalText("地图位置",16,"Ink",true));
         where.Children.Add(JournalText(row.Area,14,"Quiet"));
         var links=new WrapPanel();
-        where.Children.Add(links);
-        foreach(string id in row.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>!hk&&SilkMap.RoomIndex(x)<0)){
-            string room=id;
-            var site=hk?world.Find(room):null;
-            bool known=hk?site!=null:SilkMap.RoomIndex(room)>=0;
-            var link=AppWindow.Button(room+(known?"  ↗":"  · 暂无坐标"),false,()=>{
-                if(hk){OpenMap(Hallownest.Sites.IndexOf(site));return;}
-                OpenMap(-1);
-                if(map!=null)map.ShowRooms(new SilkChecklist.Item{Name=row.Name,Rooms=room+" · "+row.Rooms});
-            });
-            link.IsEnabled=known;link.Margin=new Thickness(0,6,7,0);
-            links.Children.Add(link);
+        Button actTwo=null,actThree=null;
+        bool third=row.ThirdAct;
+        Action populate=()=>{
+            links.Children.Clear();
+            var ids=row.EnemyId==null?row.Rooms.Split(new[]{'·'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase):
+                EnemyPositions.Rooms(row.EnemyId,row.AllRooms,third);
+            if(row.EnemyId!=null){
+                actTwo.SetResourceReference(Control.ForegroundProperty,third?"JournalQuiet":"JournalAccent");
+                actThree.SetResourceReference(Control.ForegroundProperty,third?"JournalAccent":"JournalQuiet");
+                actTwo.FontWeight=third?FontWeights.Normal:FontWeights.Bold;
+                actThree.FontWeight=third?FontWeights.Bold:FontWeights.Normal;
+            }
+            foreach(string id in ids.OrderBy(x=>!hk&&SilkMap.RoomIndex(x)<0)){
+                string room=id;
+                var site=hk?world.Find(room):null;
+                bool known=hk?site!=null:SilkMap.RoomIndex(room)>=0;
+                var spots=hk?EnemyPositions.In(row.Key,room,false).ToArray():row.EnemyId==null?new EnemyPositions[0]:EnemyPositions.In(row.EnemyId,room,third).ToArray();
+                int count=spots.Length;
+                string label=count>0?" · "+count+" 处":"";
+                var link=AppWindow.Button(room+((hk||row.EnemyId!=null)&&count==0?"":known?label+"  ↗":"  · 暂无坐标"),false,()=>{
+                    if(hk){OpenMap(Hallownest.Sites.IndexOf(site),null,row.Rooms,row.Key);return;}
+                    OpenMap(-1);
+                    if(map!=null)map.ShowRooms(new SilkChecklist.Item{Name=row.Name,EnemyId=row.EnemyId,
+                        ThirdAct=third,Rooms=room+" · "+(row.AllRooms??row.Rooms)});
+                });
+                if(count>0)link.ToolTip=String.Join("\n",spots.GroupBy(p=>p.TypeLabel+(p.Condition.Length==0?"":" · "+p.Condition))
+                    .Select(g=>g.Key+" · "+g.Count()+" 处"));
+                link.IsEnabled=known;link.Margin=new Thickness(0,6,7,0);
+                links.Children.Add(link);
+            }
+            if(links.Children.Count==0)links.Children.Add(JournalText(row.EnemyId==null?"暂无已核实的房间编号":"本幕暂无已核实的位置",13,"Quiet"));
+        };
+        if(row.EnemyId!=null){
+            var acts=new WrapPanel();
+            actTwo=AppWindow.Button("第二幕",false,()=>{third=false;populate();});
+            actThree=AppWindow.Button("第三幕",false,()=>{third=true;populate();});
+            acts.Children.Add(actTwo);acts.Children.Add(actThree);
+            where.Children.Add(acts);
         }
-        if(links.Children.Count==0)where.Children.Add(JournalText("暂无已核实的房间编号",13,"Quiet"));
+        where.Children.Add(links);populate();
         var tail=new Image{Height=17,Margin=new Thickness(0,12,0,0)};
         tail.SetResourceReference(Image.SourceProperty,"HollowBottom");
         tail.SetResourceReference(VisibilityProperty,"NightOnly");

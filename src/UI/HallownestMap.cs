@@ -19,8 +19,8 @@ internal sealed class HallownestMap:Window {
     readonly MapStatusChoice[] choices;
     readonly TextBlock status=new TextBlock{Text="正在读取存档…",TextWrapping=TextWrapping.Wrap};
     readonly TextBlock detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(14,8,10,8)};
-    readonly string[] keys={"room","grub","bench","stag","tram","spring","root","cocoon","egg","smith"};
-    readonly string[] labels={"房间","幼虫","长椅","鹿角站","电车","温泉","低语之根","生命茧","黑卵圣殿","钉子匠"};
+    readonly string[] keys={"room","grub","bench","stag","tram","spring","root","cocoon","egg","smith","geo"};
+    readonly string[] labels={"房间","幼虫","长椅","鹿角站","电车","温泉","低语之根","生命茧","黑卵圣殿","钉子匠","吉欧堆"};
     ImageSource terrain;
     readonly Button retry=new Button{Content="重新下载高清地图",Visibility=Visibility.Collapsed};
     readonly TextBlock notice=new TextBlock{Text="正在加载圣巢高清地图…",Foreground=Brushes.White,Margin=new Thickness(20),TextWrapping=TextWrapping.Wrap};
@@ -28,7 +28,9 @@ internal sealed class HallownestMap:Window {
     readonly MapLayers layers;
     readonly SilkPointDetails details;
     Hallownest world;
+    string trackedEnemy;
     Site focus;
+    Site[] relatedRooms=new Site[0];
     List<Site> visible=new List<Site>();
     double scale=1,dx,dy;
     bool autoFit=true;
@@ -52,8 +54,8 @@ internal sealed class HallownestMap:Window {
         "M0,11 L6,8 12,11 M6,12 V0 M1,3 Q1,7 6,7 Q11,7 11,3 M3,1 Q6,7 9,1",
         "M6,0 Q-3,9 6,12 Q15,9 6,0 Z M5,6 L6,9 7,6",
         "M6,0 C0,1 -1,12 6,12 C13,12 12,1 6,0 Z M3,6 H4 M6,3 V4 M8,6 H9",
-        "M1,3 L4,0 11,7 8,10 Z M6,5 L0,11"};
-    static readonly string[] pinIcons={"","grub","hasPinBench","station","hasPinTram","hasPinSpa","root","cocoon","hasPinBlackEgg","smith"};
+        "M1,3 L4,0 11,7 8,10 Z M6,5 L0,11","M0,8 L3,2 8,0 12,6 10,11 3,12 Z M3,2 L6,7 12,6 M6,7 L3,12"};
+    static readonly string[] pinIcons={"","grub","hasPinBench","station","hasPinTram","hasPinSpa","root","cocoon","hasPinBlackEgg","smith","geo"};
     static ImageSource Symbol(int index){
         var image=HallownestIcons.Load(pinIcons[index]);
         if(image!=null)return image;
@@ -62,7 +64,7 @@ internal sealed class HallownestMap:Window {
         icon.Freeze();return icon;
     }
 
-    internal HallownestMap(Window owner,Hallownest save,string version,int location,Viewport resume){
+    internal HallownestMap(Window owner,Hallownest save,string version,int location,Viewport resume,string scenes=null,string enemy=null){
         MapChrome.Install(this);Icon=owner.Icon;
         Width=1100;Height=750;MinWidth=740;MinHeight=460;FontSize=16;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
@@ -158,7 +160,7 @@ internal sealed class HallownestMap:Window {
                     areasOn.IsChecked=!resume.HideAreas;roomsOn.IsChecked=!resume.HideRooms;
                     if(resume.Scale>0&&resume.Scale<=4){scale=resume.Scale;dx=resume.X;dy=resume.Y;autoFit=false;}
                 }
-                Navigate(location);
+                Navigate(location,scenes,enemy);
                 await LoadTerrain();
             }catch(Exception ex){status.Text="地图读取失败 · "+ex.Message;}
         };
@@ -167,13 +169,25 @@ internal sealed class HallownestMap:Window {
         return new Viewport{Scale=scale,X=dx,Y=dy,Search=search.Text,Region=region.SelectedItem as string,
             Status=mode.SelectedIndex,Layers=layers.Mask,HideAreas=areasOn.IsChecked!=true,HideRooms=roomsOn.IsChecked!=true};
     }
-    internal void Navigate(int location){
+    internal void Navigate(int location,string scenes=null,string enemy=null){
         if(location<0||location>=Hallownest.Sites.Count)return;
         var site=Hallownest.Sites[location];
         search.Clear();mode.SelectedIndex=0;
         int index=Array.IndexOf(keys,site.Type);
         if(index>0)layers.Select(index);
+        var targets=(scenes??"").Split('·').Select(id=>world.Find(id.Trim())).Where(r=>r!=null&&r.Type=="room").Distinct().ToArray();
+        if(targets.Any(r=>!InRegion(r)))region.SelectedIndex=0;
         Locate(site);
+        relatedRooms=targets;trackedEnemy=enemy;
+        if(enemy!=null&&EnemyPositions.In(enemy,site.Id,false).Any()){
+            scale=Math.Max(1.4,Math.Min(4,Math.Min(canvas.ActualWidth/(site.W+30),canvas.ActualHeight/(site.H+30))));
+            dx=Center.X-site.X*scale;dy=Center.Y-site.Y*scale;
+            detail.Text+=" · "+EnemyPositions.In(enemy,site.Id,false).Count()+" 处初始位置";Draw();return;
+        }
+        if(targets.Length>1){
+            FitRooms(targets);
+            detail.Text+= " · "+targets.Length+" 个相关房间";
+        }else Draw();
     }
     async Task LoadTerrain(){
         retry.Visibility=Visibility.Collapsed;
@@ -195,16 +209,20 @@ internal sealed class HallownestMap:Window {
     }
     void Fit(){
         if(world==null||canvas.ActualWidth<60||canvas.ActualHeight<60)return;
-        var set=rooms.Where(InRegion).ToList();
+        FitRooms(rooms.Where(InRegion).ToArray());
+    }
+    void FitRooms(Site[] set){
+        if(set.Length==0)return;
         double l=set.Min(r=>r.X-r.W*.5),rgt=set.Max(r=>r.X+r.W*.5);
         double t=set.Min(r=>r.Y-r.H*.5),bot=set.Max(r=>r.Y+r.H*.5);
-        scale=Math.Min((canvas.ActualWidth-56)/(rgt-l),(canvas.ActualHeight-56)/(bot-t));
+        scale=Math.Max(.055,Math.Min(4,Math.Min((canvas.ActualWidth-56)/Math.Max(1,rgt-l),(canvas.ActualHeight-56)/Math.Max(1,bot-t))));
         dx=Center.X-(l+rgt)*scale*.5;dy=Center.Y-(t+bot)*scale*.5;Draw();
     }
     bool InRegion(Site site){return region.SelectedIndex<=0||site.Area==region.SelectedIndex-1;}
     void Locate(Site site){
         if(site==null){detail.Text="此重生场景没有对应的地图位置。";return;}
         if(!InRegion(site))region.SelectedIndex=0;
+        trackedEnemy=null;relatedRooms=new Site[0];
         autoFit=false;focus=site;scale=Math.Max(.7,scale);
         dx=Center.X-site.X*scale;dy=Center.Y-site.Y*scale;
         detail.Text=site==world.Find(world.Respawn)&&site.Id!=world.Respawn?"重生点 · "+world.Location()+"  /  标记为入口所在房间 "+site.Id:Describe(site);Draw();
@@ -233,7 +251,7 @@ internal sealed class HallownestMap:Window {
     }
     void Refresh(){
         if(world==null)return;
-        focus=null;
+        focus=null;relatedRooms=new Site[0];
         bool searching=search.Text.Trim().Length>0;
         visible=Hallownest.Sites.Where(s=>Matches(s)&&(s.Type=="room"||searching||layers.Includes(Array.IndexOf(keys,s.Type))))
             .OrderBy(s=>s.Type=="room").ThenBy(s=>s.Area).ThenBy(s=>s.Id).ToList();
@@ -264,6 +282,13 @@ internal sealed class HallownestMap:Window {
         }
         var home=world.Find(world.Respawn);
         // Convert pixels to percent for the shared typography and zoom thresholds.
+        foreach(var room in relatedRooms){
+            double width=Math.Max(6,room.W*scale),height=Math.Max(6,room.H*scale);
+            var box=new Rectangle{Width=width,Height=height,Stroke=room==focus?Brushes.LightGoldenrodYellow:Brushes.Gold,
+                StrokeThickness=room==focus?3:2,Fill=Ink("#24FFD366"),IsHitTestVisible=false};
+            System.Windows.Automation.AutomationProperties.SetName(box,"相关房间 "+room.Id);
+            Place(box,room.X*scale+dx-width/2,room.Y*scale+dy-height/2);
+        }
         double zoom=scale<1?scale*60:scale*100;
         if(SilkMapLabels.Enabled(zoom,areasOn.IsChecked==true,roomsOn.IsChecked==true)){
             var names=new Canvas{Width=canvas.ActualWidth,Height=canvas.ActualHeight,IsHitTestVisible=false};
@@ -298,6 +323,15 @@ internal sealed class HallownestMap:Window {
                 world.Mapped.Contains(s.Id)?"房间已绘制":"房间未绘制",null);
         }
         if(home!=null&&InRegion(home))Place(new TextBlock{Text="◆",Foreground=Brushes.Gold,FontSize=22,ToolTip="重生点 · "+world.Location(),Tag=home},home.X*scale+dx-11,home.Y*scale+dy-14);
+        if(trackedEnemy!=null)foreach(var room in relatedRooms.Where(InRegion)){
+            var bounds=new Rect(dx+(room.X-room.W*.5)*scale,dy+(room.Y-room.H*.5)*scale,room.W*scale,room.H*scale);
+            foreach(var spot in EnemyPositions.In(trackedEnemy,room.Id,false)){
+                var pos=spot.Project(bounds);
+                var marker=SilkMap.SpawnMarker(spot,14);
+                marker.ToolTip=room.Id+" · "+spot.TypeLabel+" "+spot.Condition+"\n"+spot.Label;
+                Place(marker,pos.X-7,pos.Y-7);
+            }
+        }
         details.EndDraw();
         if(focus!=null)Place(new Ellipse{Width=32,Height=32,Stroke=Brushes.White,StrokeThickness=2,IsHitTestVisible=false},focus.X*scale+dx-16,focus.Y*scale+dy-16);
     }

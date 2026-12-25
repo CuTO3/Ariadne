@@ -176,6 +176,14 @@ internal sealed class HallownestChecklist {
             if(key.StartsWith("VoidIdol_"))row.Name+=" · "+key.Substring(key.Length-1);
             row.Journal=3;row.Unseen=!seen;row.English=f[3];row.Area=areas.Length==0?row.English:string.Join("、",areas);
             row.GroupSummary=!seen?"未见过":done?"已完成":counted?"还需 "+remaining:"已发现";
+            if(counted&&f.Length>7){
+                row.TargetCount=Math.Max(int.Parse(f[7]),remaining);
+                row.CurrentCount=done?row.TargetCount:Math.Max(0,row.TargetCount-remaining);
+                row.GroupSummary=row.CurrentCount+"/"+row.TargetCount;
+            }
+            if(!done&&Flag("zoteDead")&&(key=="Zote"||key=="GreyPrince"||key.StartsWith("Zoteling"))){
+                row.UnavailableReason="左特已死亡，本档无法再触发相应战斗。";row.Unseen=false;
+            }
             string[] text;
             if(notes.TryGetValue(key,out text)){
                 row.Description=text[1];row.Original=text[2];row.NoteChinese=text[3];row.NoteEnglish=text[4];
