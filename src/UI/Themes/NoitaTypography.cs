@@ -10,7 +10,8 @@ internal static class NoitaTypography {
         "fusion-pixel-12px-monospaced-zh_hans.otf","fusion-pixel-12px-zh-hans-2026.11.10",
         "1B71A1E61F71DA89455790FC585F88B2AEDBAE608F1785C8EB6EC104C43EBD7E").Load());
     static readonly Lazy<FontFamily> Custom=new Lazy<FontFamily>(()=>new Pack("EmberFont","Ariadne Ember",
-        "AriadneEmber.otf","ariadne-ember-v1","7111D85C76731CA646A605DDFC85442E22CD5C7E400B17C793C073B03FD4E597").Load());
+        "AriadneEmber.otf","ariadne-ember-08558f0f",
+        "08558F0F817C4BFDB8ACBA193F31631C996F4E92C9B96C275CB41ACE2D75EE73").Load());
     internal static FontFamily Family {get{return Cached.Value;}}
     internal static FontFamily Ember {get{return Custom.Value;}}
 

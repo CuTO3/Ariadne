@@ -11,7 +11,7 @@ internal sealed class ExploreRow {
     public string Group {get;private set;}
     internal WandConfig Wand;
     internal string EnemyId;
-    public string Extra,Zone,Progress;
+    public string Extra,Zone,Progress,SearchAlias;
     public double X=-1,Y=-1;
     public string Glyph {get;set;}
     public string ShortName {get{
@@ -232,7 +232,7 @@ internal sealed class Explorer:Window {
     void Filter(){
         var shelf=categories.SelectedItem as Shelf;
         var term=search.Text.Trim();
-        var found=rows.Where(x=>shelf!=null&&(categories.SelectedIndex==0||x.Group==shelf.Name)&&(x.Name+" "+x.Area+" "+x.Zone+" "+x.Extra).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
+        var found=rows.Where(x=>shelf!=null&&(categories.SelectedIndex==0||x.Group==shelf.Name)&&(x.Name+" "+x.Area+" "+x.Zone+" "+x.Extra+" "+x.SearchAlias).IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0).ToList();
         var menu=new ContextMenu{Style=(Style)view.FindResource("StatusPopup")};
         JournalSkin.Bind(menu);
         for(int i=0;i<filters.Length;i++){

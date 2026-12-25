@@ -111,7 +111,7 @@ internal static class OtherChecklists {
                     while(!csv.EndOfData){
                         try{
                             var fields=csv.ReadFields();
-                            if(fields!=null&&fields.Length>index)result[fields[0]]=fields[index];
+                            if(fields!=null&&fields.Length>index)result[fields[0]]=String.IsNullOrWhiteSpace(fields[index])?fields[1]:fields[index];
                         }catch(Microsoft.VisualBasic.FileIO.MalformedLineException){}
                     }
                 }
@@ -211,7 +211,12 @@ internal static class OtherChecklists {
                 foreach(var row in Table(d,next))yield return row;
         }
     }
-    internal static readonly Lazy<NoitaIcons> noitaArt=new Lazy<NoitaIcons>(()=>new NoitaIcons(Install("Noita")));
+    internal static readonly Lazy<string> NoitaFolder=new Lazy<string>(()=>Install("Noita"));
+    internal static readonly Lazy<NoitaIcons> noitaArt=new Lazy<NoitaIcons>(()=>new NoitaIcons(NoitaFolder.Value));
+    internal static string SpellDescription(string key){
+        string text;
+        return noitaLabels.Value.TryGetValue(key,out text)?text:null;
+    }
     static readonly Lazy<Dictionary<string,string[]>> enemyNames=new Lazy<Dictionary<string,string[]>>(()=>{
         var entries=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
         using(var stream=typeof(OtherChecklists).Assembly.GetManifestResourceStream("NoitaEnemies")){
@@ -226,6 +231,35 @@ internal static class OtherChecklists {
         }
         return entries;
     });
+    static readonly Lazy<Dictionary<string,string[]>> spellNames=new Lazy<Dictionary<string,string[]>>(()=>{
+        var names=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+        using(var reader=new StreamReader(typeof(OtherChecklists).Assembly.GetManifestResourceStream("NoitaSpells"))){
+            string line;
+            while((line=reader.ReadLine())!=null){
+                if(line.Length==0||line[0]=='#')continue;
+                var fields=line.Split('\t');
+                names.Add(fields[0],fields);
+            }
+        }
+        return names;
+    });
+    static string SpellKey(string id){
+        var info=WandAnalysis.Info(id);
+        return info!=null&&info[8].StartsWith("action_",StringComparison.Ordinal)?info[8].Substring(7):id;
+    }
+    internal static string SpellName(string id,string savedName=null){
+        string original=id;
+        id=SpellKey(id);
+        if(id=="FUNKY_SPELL")return "???";
+        string[] fields;
+        if(!String.IsNullOrEmpty(id)&&spellNames.Value.TryGetValue(id,out fields))return fields[1];
+        return savedName!=null&&!String.Equals(savedName,original,StringComparison.OrdinalIgnoreCase)?savedName:Local(noitaLabels,"action_",id);
+    }
+    internal static string SpellAlias(string id){
+        id=SpellKey(id);
+        string[] fields;
+        return !String.IsNullOrEmpty(id)&&spellNames.Value.TryGetValue(id,out fields)?fields[2]+" "+fields[3]:null;
+    }
     static IEnumerable<ExploreRow> Noita(string path){
         var art=noitaArt.Value;
         var spells=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -234,12 +268,11 @@ internal static class OtherChecklists {
         string player=Path.Combine(path,"player.xml");
         if(File.Exists(player)){
             var doc=Xml(player);
-            int i=0;
             foreach(XmlElement wand in doc.SelectNodes("//AbilityComponent[@use_gun_script='1']")){
                 var gun=wand.SelectSingleNode("gun_config") as XmlElement;
                 if(gun==null)continue;
-                string name="法杖 "+(++i);
-                var config=WandConfig.Read(wand,gun,name,id=>Local(noitaLabels,"action_",id));
+                string name=WandAnalysis.Name(wand.GetAttribute("sprite_file"));
+                var config=WandConfig.Read(wand,gun,name,id=>SpellName(id));
                 yield return new ExploreRow("法杖",name,"容量 "+gun.GetAttribute("deck_capacity")+" · 法力上限 "+wand.GetAttribute("mana_max"),null,
                     (gun.GetAttribute("shuffle_deck_when_empty")=="1"?"乱序":"顺序")+" · 每次施放 "+gun.GetAttribute("actions_per_round")){
                     Wand=config,Icon=art.Get(config.Sprite)};
@@ -264,8 +297,9 @@ internal static class OtherChecklists {
             var id=pair.Key;
             string detail=String.Join("、",pair.Value.GroupBy(x=>x).Select(g=>g.Key+" × "+g.Count()));
             if(flags.Contains("action_"+id))detail+=(detail==""?"":" · ")+"永久记录";
-            yield return new ExploreRow("法术",Local(noitaLabels,"action_",id),detail,true,id){
-                Progress=pair.Value.Count==0?null:pair.Value.Count.ToString(),Icon=art.Get("data/ui_gfx/gun_actions/"+id+".png")};
+            yield return new ExploreRow("法术",SpellName(id),detail,true,id){
+                SearchAlias=SpellAlias(id),
+                Progress=pair.Value.Count==0?null:pair.Value.Count.ToString(),Icon=art.Get(WandAnalysis.Sprite(id))};
         }
         foreach(var pair in perks){
             var id=pair.Key;

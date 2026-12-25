@@ -1,0 +1,129 @@
+# id	display	previous	English
+spread_reduce	收束散射	降低散射	Reduce spread
+recharge	缩短充能时间	缩减充能时间	Reduce recharge time
+sinewave	蛇形轨迹	蛇行	Slithering path
+recoil	后坐力	后座力	Recoil
+recoil_damper	后坐力抑制器	后座阻尼器	Recoil Damper
+speed	提高投射速度	加速	Speed Up
+blood_to_acid	鲜血化酸	溶血为酸	Blood to acid
+electric_charge	附加电击	电荷放射	Electric charge
+freeze	附加冰冻	冰冻放射	Freeze charge
+hitfx_burning_critical_hit	对燃烧目标必暴击	燃烧时暴击	Critical on burning
+hitfx_critical_water	对浸水目标必暴击	潮湿（浸水）敌人暴击	Critical on wet (water) enemies
+hitfx_critical_oil	对沾油目标必暴击	油污敌人暴击	Critical on oiled enemies
+hitfx_critical_blood	对染血目标必暴击	染血敌人暴击	Critical on bloody enemies
+polymorph	附加变形	变形放射	Polymorph charge
+torch_electric	电光火把	电子火把	Electric Torch
+energy_shield_sector	扇形能量盾	能量盾部分	Energy shield sector
+light_bullet_trigger	火花弹 · 触发	带有触发的火花弹	Spark bolt with trigger
+light_bullet_trigger_2	火花弹 · 双重触发	带有双重触发的火花弹	Spark bolt with double trigger
+light_bullet_timer	火花弹 · 定时	带有定时的火花弹	Spark bolt with timer
+bullet_trigger	魔法箭 · 触发	带有触发的魔法箭	Magic arrow with trigger
+bullet_timer	魔法箭 · 定时	带有定时的魔法箭	Magic arrow with timer
+heavy_bullet_trigger	魔法弹 · 触发	带有触发的魔法弹	Magic bolt with trigger
+heavy_bullet_timer	魔法弹 · 定时	带有定时的魔法弹	Magic bolt with timer
+slow_bullet_trigger	能量球 · 触发	带有触发的能量球	Energy orb with a trigger
+slow_bullet_timer	能量球 · 定时	带有定时的能量球	Energy orb with a timer
+decoy_trigger	诱饵 · 触发	带有触发的诱饵	Decoy with trigger
+spitter_timer	分裂弹 · 定时	带有定时的分裂弹	Spitter bolt with timer
+bubbleshot_trigger	泡泡火花 · 触发	带有触发的泡泡火花	Bubble spark with trigger
+disc_bullet	锯刃	碟状投射物	Disc projectile
+bouncy_orb_timer	能量球体 · 定时	带有定时的能量球体	Energy sphere with timer
+rubber_ball	弹跳弹	弹跳爆发	Bouncing burst
+grenade_trigger	火焰弹 · 触发	带有触发的火焰弹	Firebolt with trigger
+mine_death_trigger	不稳晶体 · 触发	带有触发的不稳晶体	Unstable crystal with trigger
+pipe_bomb_death_trigger	休眠晶体 · 触发	带有触发的休眠晶体	Dormant crystal with trigger
+tentacle_timer	触手 · 定时	带有定时的触手	Summon Tentacle with timer
+spiral_shot	螺旋火花	螺旋魔弹	Spiral shot
+circleshot_b	螺旋齐射	螺旋魔弹	Spiral shot
+teleport_home	地表传送门	回家术	Teleport home
+explosive_projectile	爆炸投射物	易爆的投射物	Explosive projectile
+spitter_tier_2_timer	大型分裂弹 · 定时	带有定时的大型分裂弹	Large spitter bolt with timer
+spitter_tier_3_timer	巨型分裂弹 · 定时	带有定时的巨型分裂弹	Giant spitter bolt with timer
+toxic_to_acid	毒泥化酸	毒性淤泥酸液化	Toxic sludge to acid
+summon_wandghost	召唤幽灵法杖	召唤魔法棒	Summon Taikasauva
+horizontal_arc	水平轨迹	水平路径	Horizontal path
+luminous_drill	光明钻头	光明穿凿	Luminous drill
+luminous_drill_timer	光明钻头 · 定时	带有定时的光明穿凿	Luminous drill with timer
+hitfx_toxic_charm	魅惑沾毒泥的目标	迷惑性毒性淤泥	Charm on toxic sludge
+summon_hollow_egg	召唤空心蛋	召唤空的蛋	Summon hollow egg
+lifetime	延长寿命	延长存在时间	Increase lifetime
+mana_reduce	增加法力	额外法力	Add mana
+shortlived_shot	短命增伤	短暂法术	Shortlived spell
+light_shot	轻量射击	轻巧魔弹	Light shot
+disc_bullet_big	巨型锯刃	巨型碟状投射物	Giga disc projectile
+bounce_explosion	弹跳爆炸	易爆的弹跳	Explosive bounce
+rocket_downwards	向下集束弹	下方向集束魔弹	Downwards bolt bundle
+piercing_shot	穿透敌人	穿刺魔弹	Piercing shot
+clipping_shot	钻地穿透	穿凿魔弹	Drilling shot
+accelerating_shot	持续加速	加速魔弹	Accelerating shot
+lifetime_down	缩短寿命	缩减存在时间	Reduce lifetime
+long_distance_cast	远距施法	远距离施放	Long-distance cast
+teleport_cast	在最近敌人处施法	传送施放	Teleporting cast
+heavy_spread	快速散射	沉重散射	Heavy spread
+floating_arc	悬浮轨迹	悬浮弧度	Floating arc
+glowing_bolt	爆裂光点	汇聚之光	Pinpoint of light
+decelerating_shot	持续减速	减速魔弹	Decelerating shot
+rocket_octagon	八向集束弹	八角形集束魔弹	Octagonal bolt bundle
+super_teleport_cast	跃迁施法	传送施放	Warp cast
+alpha	α	初始	Alpha
+omega	Ω	终结	Omega
+gamma	Γ	伽马校正	Gamma
+all_nukes	法术转核弹	核弹置换术	Spells to nukes
+all_discs	法术转巨型锯刃	巨型锯刃置换术	Spells to giga sawblades
+all_blackholes	法术转黑洞	黑洞置换术	Spells to black holes
+all_rockets	法术转魔法飞弹	魔法飞弹置换术	Spells to magic missiles
+all_deathcrosses	法术转死亡十字	死亡十字置换术	Spells to death crosses
+all_acid	法术转酸液	酸液置换术	Spells to acid
+add_timer	追加定时触发	追加计时	Add timer
+add_death_trigger	追加消亡触发	追加失效触发	Add expiration trigger
+larpa_downwards	向下拉帕	下方向拉帕	Downwards larpa
+larpa_upwards	向上拉帕	上方向拉帕	Upwards larpa
+delta	Δ	德尔塔	Delta
+burst_8	八重法术	八倍法术	Octuple spell
+lifetime_infinite	无限寿命	无限存在时间	Infinite lifetime
+meteor_rain	陨石雨		Meteorisade
+worm_rain	蠕虫雨		Matosade
+mu	μ	谬	Mu
+reset	法杖刷新	魔杖刷新	Wand Refresh
+zeta	ζ	泽塔	Zeta
+teleport_closer	拉回魔弹	“归家”传送魔弹	Homebringer Teleport Bolt
+projectile_fan	推开投射物	法术风扇	Spell Fan
+spells_to_power	法术转伤害	法术变力量	Spells to Power
+enemies_to_power	生灵增伤	精华变力量	Essence to Power
+phi	Φ	斐	Phi
+spiraling_shot	螺旋轨迹	螺旋魔弹	Spiral Arc
+orbit_shot	环绕轨迹	盘旋魔弹	Orbiting Arc
+omega_disc_bullet	召唤 Ω 锯刃	召唤终结锯刃	Summon Omega Sawblade
+laser_emitter_thrower	电浆束乱射	电浆束表演	Plasma show
+if_enemy	条件 · 附近敌人数	要求 - 敌人数量	Requirement - Enemies
+if_projectile	条件 · 附近投射物数	要求 - 投射物法术数量	Requirement - Projectile Spells
+if_hp	条件 · 低生命值	要求 - 生命值低下	Requirement - Low Health
+if_end	条件 · 结束	要求 - 终点	Requirement - Endpoint
+if_half	条件 · 每隔一次	要求 - 每次	Requirement - Every Other
+if_else	条件 · 否则	要求 - 否则	Requirement - Otherwise
+phasing_arc	相位轨迹	相位弧度	Phasing Arc
+laser_emitter_four	十字电浆束	电浆束十字	Plasma Beam Cross
+homing_cursor	转向准星	瞄准弧度	Aiming Arc
+sigma	Σ	西格玛	Sigma
+tau	τ	陶	Tau
+homing_area	近敌瞬移	投射物区域传送	Projectile Area Teleport
+money_magic	黄金转伤害	黄金变力量	Gold to Power
+black_hole_death_trigger	黑洞 · 消亡触发	带有死亡触发的黑洞	Black Hole with Death Trigger
+fan	扇形偏转	投射物风扇	Projectile Fan
+sun	召唤太阳	召唤一个太阳	Summon A Sun
+darksun	召唤暗日	召唤一个黑暗太阳	Summon A Dark Sun
+black_hole_giga	Ω 黑洞	终结黑洞	Omega Black Hole
+blood_to_power	献血增伤	血液变力量	Blood to Power
+meat_to_power	吞噬血肉增伤	肉变力量	Meat to Power
+toxic_to_power	吸收毒液增伤	毒液之力	Toxic Power
+homing_wand	法杖追踪	魔杖追踪	Wand Homing
+quad_shot	四向复制	四重法术	Quplicate Spell
+i_shot	向后复制	复制法术	Iplicate Spell
+t_shot	上下复制	上下法术	Tiplicate Spell
+w_shot	三岔复制	三岔法术	Wuplicate Spell
+y_shot	分叉复制	分叉法术	Yplicate Spell
+penta_shot	五向复制	五角法术	Peplicate Spell
+hexa_shot	六向复制	六角法术	Heplicate Spell
+mass_polymorph	群体变形	墨东姆托	Muodonmuutos
+white_hole_giga	Ω 白洞	终结白洞	Omega white hole

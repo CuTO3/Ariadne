@@ -1,0 +1,422 @@
+ACCELERATING_SHOT	MODIFIER	20	draw	1	actiondesc_accelerating_shot	data/ui_gfx/gun_actions/accelerating_shot.png	fire_rate_wait=+0.13 秒	action_accelerating_shot
+ACIDSHOT	PROJECTILE	20	stop	0	actiondesc_acidshot	data/ui_gfx/gun_actions/acidshot.png	damage_projectile=6;speed_multiplier=99;fire_rate_wait=+0.17 秒	action_acidshot
+ACID_TRAIL	MODIFIER	15	draw	1	actiondesc_acid_trail	data/ui_gfx/gun_actions/acid_trail.png	-	action_acid_trail
+ADD_DEATH_TRIGGER	OTHER	20	dynamic	0	actiondesc_add_death_trigger	data/ui_gfx/gun_actions/death_trigger.png	-	action_add_death_trigger
+ADD_TIMER	OTHER	20	dynamic	0	actiondesc_add_timer	data/ui_gfx/gun_actions/timer.png	-	action_add_timer
+ADD_TRIGGER	OTHER	10	dynamic	0	actiondesc_add_trigger	data/ui_gfx/gun_actions/trigger.png	-	action_add_trigger
+AIR_BULLET	PROJECTILE	5	stop	0	actiondesc_air_bullet	data/ui_gfx/gun_actions/air_bullet.png	damage_projectile=5.75;speed_multiplier=400;spread_degrees=-2°;fire_rate_wait=+0.05 秒	action_air_bullet
+ALCOHOL_BLAST	STATIC_PROJECTILE	30	stop	0	actiondesc_alcohol_blast	data/ui_gfx/gun_actions/alcohol_blast.png	damage_explosion=8;explosion_radius=12;fire_rate_wait=+0.05 秒	action_alcohol_blast
+ALL_ACID	UTILITY	200	dynamic	0	actiondesc_all_acid	data/ui_gfx/gun_actions/all_acid.png	fire_rate_wait=+1.67 秒;reload_time=+1.67 秒	action_all_acid
+ALL_BLACKHOLES	UTILITY	200	dynamic	0	actiondesc_all_blackholes	data/ui_gfx/gun_actions/all_blackholes.png	fire_rate_wait=+1.67 秒;reload_time=+1.67 秒	action_all_blackholes
+ALL_DEATHCROSSES	UTILITY	80	dynamic	0	actiondesc_all_deathcrosses	data/ui_gfx/gun_actions/all_deathcrosses.png	fire_rate_wait=+0.67 秒;reload_time=+0.67 秒	action_all_deathcrosses
+ALL_DISCS	UTILITY	100	dynamic	0	actiondesc_all_discs	data/ui_gfx/gun_actions/all_discs.png	fire_rate_wait=+0.83 秒;reload_time=+0.83 秒	action_all_discs
+ALL_NUKES	UTILITY	600	dynamic	0	actiondesc_all_nukes	data/ui_gfx/gun_actions/all_nukes.png	fire_rate_wait=+1.67 秒;reload_time=+1.67 秒	action_all_nukes
+ALL_ROCKETS	UTILITY	100	dynamic	0	actiondesc_all_rockets	data/ui_gfx/gun_actions/all_rockets.png	fire_rate_wait=+0.83 秒;reload_time=+0.83 秒	action_all_rockets
+ALL_SPELLS	OTHER	600	dynamic	0	actiondesc_all_spells	data/ui_gfx/gun_actions/all_spells.png	fire_rate_wait=+1.67 秒;reload_time=+1.67 秒	action_all_spells
+ALPHA	OTHER	40	dynamic	0	actiondesc_alpha	data/ui_gfx/gun_actions/alpha.png	fire_rate_wait=+0.25 秒	action_alpha
+ANTIHEAL	PROJECTILE	20	stop	0	actiondesc_antiheal	data/ui_gfx/gun_actions/antiheal.png	damage_projectile=30;spread_degrees=+3°;speed_multiplier=625;fire_rate_wait=+0.13 秒	action_antiheal
+ANTI_HOMING	MODIFIER	1	draw	1	actiondesc_anti_homing	data/ui_gfx/gun_actions/anti_homing.png	fire_rate_wait=-0.33 秒	action_anti_homing
+ARC_ELECTRIC	MODIFIER	15	draw	1	actiondesc_arc_electric	data/ui_gfx/gun_actions/arc_electric.png	-	action_arc_electric
+ARC_FIRE	MODIFIER	15	draw	1	actiondesc_arc_fire	data/ui_gfx/gun_actions/arc_fire.png	-	action_arc_fire
+ARC_GUNPOWDER	MODIFIER	15	draw	1	actiondesc_arc_gunpowder	data/ui_gfx/gun_actions/arc_gunpowder.png	-	action_arc_gunpowder
+ARC_POISON	MODIFIER	15	draw	1	actiondesc_arc_poison	data/ui_gfx/gun_actions/arc_poison.png	-	action_arc_poison
+AREA_DAMAGE	MODIFIER	30	draw	1	actiondesc_area_damage	data/ui_gfx/gun_actions/area_damage.png	-	action_area_damage
+ARROW	PROJECTILE	15	stop	0	actiondesc_arrow	data/ui_gfx/gun_actions/arrow.png	spread_degrees=-20°;speed_multiplier=600;bounces=1;fire_rate_wait=+0.17 秒	action_arrow
+AUTOAIM	MODIFIER	25	draw	1	actiondesc_autoaim	data/ui_gfx/gun_actions/autoaim.png	-	action_autoaim
+AVOIDING_ARC	MODIFIER	0	draw	1	actiondesc_avoiding_arc	data/ui_gfx/gun_actions/avoiding_arc.png	fire_rate_wait=+0.17 秒	action_avoiding_arc
+BALL_LIGHTNING	PROJECTILE	70	stop	0	actiondesc_ball_lightning	data/ui_gfx/gun_actions/ball_lightning.png	damage_explosion=6;explosion_radius=15;spread_degrees=45.8°;speed_multiplier=800;fire_rate_wait=+0.83 秒	action_ball_lightning
+BERSERK_FIELD	STATIC_PROJECTILE	30	stop	0	actiondesc_berserk_field	data/ui_gfx/gun_actions/berserk_field.png	fire_rate_wait=+0.25 秒	action_berserk_field
+BIG_MAGIC_SHIELD	PROJECTILE	60	stop	0	actiondesc_big_magic_shield	data/ui_gfx/gun_actions/big_magic_shield.png	fire_rate_wait=+0.5 秒	action_big_magic_shield
+BLACK_HOLE	PROJECTILE	180	stop	0	actiondesc_black_hole	data/ui_gfx/gun_actions/black_hole.png	speed_multiplier=40;fire_rate_wait=+1.33 秒	action_black_hole
+BLACK_HOLE_BIG	STATIC_PROJECTILE	240	stop	0	actiondesc_black_hole_big	data/ui_gfx/gun_actions/black_hole_big.png	fire_rate_wait=+1.33 秒	action_black_hole_big
+BLACK_HOLE_DEATH_TRIGGER	PROJECTILE	200	death	1	actiondesc_black_hole_death_trigger	data/ui_gfx/gun_actions/black_hole_timer.png	speed_multiplier=40;fire_rate_wait=+1.5 秒	action_black_hole_death_trigger
+BLACK_HOLE_GIGA	STATIC_PROJECTILE	500	stop	0	actiondesc_black_hole_giga	data/ui_gfx/gun_actions/black_hole_giga.png	speed_multiplier=120;fire_rate_wait=+2 秒;reload_time=+1.67 秒	action_black_hole_giga
+BLOODLUST	MODIFIER	2	draw	1	actiondesc_bloodlust	data/ui_gfx/gun_actions/bloodlust.png	damage_projectile=+32.5;spread_degrees=+6°;fire_rate_wait=+0.13 秒	action_bloodlust
+BLOOD_MAGIC	UTILITY	-100	draw	1	actiondesc_blood_magic	data/ui_gfx/gun_actions/blood_magic.png	fire_rate_wait=-0.33 秒;reload_time=-0.33 秒	action_blood_magic
+BLOOD_TO_ACID	MODIFIER	30	draw	1	actiondesc_blood_to_acid	data/ui_gfx/gun_actions/blood_to_acid.png	fire_rate_wait=+0.17 秒	action_blood_to_acid
+BLOOD_TO_POWER	UTILITY	20	draw	1	actiondesc_blood_to_power	data/ui_gfx/gun_actions/blood_punch.png	-	action_blood_to_power
+BOMB	PROJECTILE	25	stop	0	actiondesc_bomb	data/ui_gfx/gun_actions/bomb.png	fire_rate_wait=+1.67 秒	action_bomb
+BOMB_CART	PROJECTILE	75	stop	0	actiondesc_bomb_cart	data/ui_gfx/gun_actions/bomb_cart.png	damage_explosion=100;explosion_radius=40;fire_rate_wait=+1 秒	action_bomb_cart
+BOMB_DETONATOR	STATIC_PROJECTILE	50	stop	0	actiondesc_bomb_detonator	data/ui_gfx/gun_actions/pipe_bomb_detonator.png	speed_multiplier=26	action_bomb_detonator
+BOMB_HOLY	PROJECTILE	300	stop	0	actiondesc_bomb_holy	data/ui_gfx/gun_actions/bomb_holy.png	fire_rate_wait=+0.67 秒;reload_time=+1.33 秒	action_bomb_holy
+BOMB_HOLY_GIGA	PROJECTILE	600	stop	0	actiondesc_bomb_holy_giga	data/ui_gfx/gun_actions/bomb_holy_giga.png	fire_rate_wait=+2 秒;reload_time=+2.67 秒	action_bomb_holy_giga
+BOUNCE	MODIFIER	0	draw	1	actiondesc_bounce	data/ui_gfx/gun_actions/bounce.png	-	action_bounce
+BOUNCE_EXPLOSION	MODIFIER	20	draw	1	actiondesc_bounce_explosion	data/ui_gfx/gun_actions/bounce_explosion.png	fire_rate_wait=+0.42 秒	action_bounce_explosion
+BOUNCE_HOLE	MODIFIER	60	draw	1	actiondesc_bounce_hole	data/ui_gfx/gun_actions/bounce_hole.png	fire_rate_wait=+0.67 秒	action_bounce_hole
+BOUNCE_LARPA	MODIFIER	80	draw	1	actiondesc_bounce_larpa	data/ui_gfx/gun_actions/bounce_larpa.png	fire_rate_wait=+0.53 秒	action_bounce_larpa
+BOUNCE_LASER	MODIFIER	30	draw	1	actiondesc_bounce_laser	data/ui_gfx/gun_actions/bounce_laser.png	fire_rate_wait=+0.2 秒	action_bounce_laser
+BOUNCE_LASER_EMITTER	MODIFIER	40	draw	1	actiondesc_bounce_laser_emitter	data/ui_gfx/gun_actions/bounce_laser_emitter.png	fire_rate_wait=+0.2 秒	action_bounce_laser_emitter
+BOUNCE_LIGHTNING	MODIFIER	40	draw	1	actiondesc_bounce_lightning	data/ui_gfx/gun_actions/bounce_lightning.png	fire_rate_wait=+0.42 秒	action_bounce_lightning
+BOUNCE_SMALL_EXPLOSION	MODIFIER	10	draw	1	actiondesc_bounce_small_explosion	data/ui_gfx/gun_actions/bounce_small_explosion.png	fire_rate_wait=+0.15 秒	action_bounce_small_explosion
+BOUNCE_SPARK	MODIFIER	20	draw	1	actiondesc_bounce_spark	data/ui_gfx/gun_actions/bounce_spark.png	fire_rate_wait=+0.13 秒	action_bounce_spark
+BOUNCY_ORB	PROJECTILE	20	stop	0	actiondesc_bouncy_orb	data/ui_gfx/gun_actions/bouncy_orb.png	damage_projectile=5;spread_degrees=0.6°;speed_multiplier=450;bounces=5;fire_rate_wait=+0.17 秒	action_bouncy_orb
+BOUNCY_ORB_TIMER	PROJECTILE	50	timer	1	actiondesc_bouncy_orb_timer	data/ui_gfx/gun_actions/bouncy_orb_timer.png	damage_projectile=5;spread_degrees=0.6°;speed_multiplier=450;bounces=5;fire_rate_wait=+0.17 秒	action_bouncy_orb_timer
+BUBBLESHOT	PROJECTILE	5	stop	0	actiondesc_bubbleshot	data/ui_gfx/gun_actions/bubbleshot.png	damage_projectile=5;spread_degrees=22.9°;speed_multiplier=250;bounces=20;fire_rate_wait=-0.08 秒	action_bubbleshot
+BUBBLESHOT_TRIGGER	PROJECTILE	16	hit_world	1	actiondesc_bubbleshot_trigger	data/ui_gfx/gun_actions/bubbleshot_trigger.png	damage_projectile=5;spread_degrees=22.9°;speed_multiplier=250;bounces=20;fire_rate_wait=-0.08 秒	action_bubbleshot_trigger
+BUCKSHOT	PROJECTILE	25	stop	0	actiondesc_buckshot	data/ui_gfx/gun_actions/buckshot.png	damage_projectile=4.62;spread_degrees=+14°;speed_multiplier=550;bounces=1;fire_rate_wait=+0.13 秒	action_buckshot
+BULLET	PROJECTILE	20	stop	0	actiondesc_bullet	data/ui_gfx/gun_actions/bullet.png	damage_projectile=10;spread_degrees=+2°;speed_multiplier=625;damage_critical_chance=+5%;fire_rate_wait=+0.07 秒	action_bullet
+BULLET_TIMER	PROJECTILE	35	timer	1	actiondesc_bullet_timer	data/ui_gfx/gun_actions/bullet_timer.png	damage_projectile=10;spread_degrees=+2°;speed_multiplier=625;damage_critical_chance=+5%;fire_rate_wait=+0.07 秒	action_bullet_timer
+BULLET_TRIGGER	PROJECTILE	35	hit_world	1	actiondesc_bullet_trigger	data/ui_gfx/gun_actions/bullet_trigger.png	damage_projectile=10;spread_degrees=+2°;speed_multiplier=625;damage_critical_chance=+5%;fire_rate_wait=+0.07 秒	action_bullet_trigger
+BURN_TRAIL	MODIFIER	5	draw	1	actiondesc_burn_trail	data/ui_gfx/gun_actions/burn_trail.png	-	action_burn_trail
+BURST_2	DRAW_MANY	0	draw	2	actiondesc_burst_2	data/ui_gfx/gun_actions/burst_2.png	-	action_burst_2
+BURST_3	DRAW_MANY	2	draw	3	actiondesc_burst_3	data/ui_gfx/gun_actions/burst_3.png	-	action_burst_3
+BURST_4	DRAW_MANY	5	draw	4	actiondesc_burst_4	data/ui_gfx/gun_actions/burst_4.png	-	action_burst_4
+BURST_8	DRAW_MANY	30	draw	8	actiondesc_burst_8	data/ui_gfx/gun_actions/burst_8.png	-	action_burst_8
+BURST_X	DRAW_MANY	50	dynamic	0	actiondesc_burst_x	data/ui_gfx/gun_actions/burst_x.png	-	action_burst_x
+CASTER_CAST	UTILITY	10	draw	1	actiondesc_caster_cast	data/ui_gfx/gun_actions/caster_cast.png	spread_degrees=-24°	action_caster_cast
+CESSATION	OTHER	0	dynamic	0	actiondesc_cessation	data/ui_gfx/gun_actions/cessation.png	fire_rate_wait=+10 秒;reload_time=+10 秒	action_cessation
+CHAINSAW	PROJECTILE	1	stop	0	actiondesc_chainsaw	data/ui_gfx/gun_actions/chainsaw.png	speed_multiplier=200;spread_degrees=+6°	action_chainsaw
+CHAIN_BOLT	PROJECTILE	80	stop	0	actiondesc_chain_bolt	data/ui_gfx/gun_actions/chain_bolt.png	damage_projectile=25;speed_multiplier=40;spread_degrees=+14°;fire_rate_wait=+0.75 秒	action_chain_bolt
+CHAIN_SHOT	MODIFIER	70	draw	1	actiondesc_chain_shot	data/ui_gfx/gun_actions/chain_shot.png	damage_projectile=-5;spread_degrees=+10°	action_chain_shot
+CHAOS_POLYMORPH_FIELD	STATIC_PROJECTILE	20	stop	0	actiondesc_chaos_polymorph_field	data/ui_gfx/gun_actions/chaos_polymorph_field.png	fire_rate_wait=+0.25 秒	action_chaos_polymorph_field
+CHAOTIC_ARC	MODIFIER	0	draw	1	actiondesc_chaotic_arc	data/ui_gfx/gun_actions/chaotic_arc.png	-	action_chaotic_arc
+CIRCLE_ACID	MATERIAL	40	stop	0	actiondesc_circle_acid	data/ui_gfx/gun_actions/circle_acid.png	fire_rate_wait=+0.33 秒	action_circle_acid
+CIRCLE_FIRE	MATERIAL	20	stop	0	actiondesc_circle_fire	data/ui_gfx/gun_actions/circle_fire.png	fire_rate_wait=+0.33 秒	action_circle_fire
+CIRCLE_OIL	MATERIAL	20	stop	0	actiondesc_circle_oil	data/ui_gfx/gun_actions/circle_oil.png	fire_rate_wait=+0.33 秒	action_circle_oil
+CIRCLE_SHAPE	DRAW_MANY	6	draw	6	actiondesc_circle_shape	data/ui_gfx/gun_actions/circle_shape.png	spread_degrees=-15°	action_circle_shape
+CIRCLE_WATER	MATERIAL	20	stop	0	actiondesc_circle_water	data/ui_gfx/gun_actions/circle_water.png	fire_rate_wait=+0.33 秒	action_circle_water
+CLIPPING_SHOT	MODIFIER	160	draw	1	actiondesc_clipping_shot	data/ui_gfx/gun_actions/clipping_shot.png	fire_rate_wait=+0.83 秒;reload_time=+0.67 秒	action_clipping_shot
+CLOUD_ACID	STATIC_PROJECTILE	90	stop	0	actiondesc_cloud_acid	data/ui_gfx/gun_actions/cloud_acid.png	fire_rate_wait=+0.25 秒	action_cloud_acid
+CLOUD_BLOOD	STATIC_PROJECTILE	60	stop	0	actiondesc_cloud_blood	data/ui_gfx/gun_actions/cloud_blood.png	fire_rate_wait=+0.5 秒	action_cloud_blood
+CLOUD_OIL	STATIC_PROJECTILE	20	stop	0	actiondesc_cloud_oil	data/ui_gfx/gun_actions/cloud_oil.png	fire_rate_wait=+0.25 秒	action_cloud_oil
+CLOUD_THUNDER	STATIC_PROJECTILE	90	stop	0	actiondesc_cloud_thunder	data/ui_gfx/gun_actions/cloud_thunder.png	fire_rate_wait=+0.5 秒	action_cloud_thunder
+CLOUD_WATER	STATIC_PROJECTILE	30	stop	0	actiondesc_cloud_water	data/ui_gfx/gun_actions/cloud_water.png	fire_rate_wait=+0.25 秒	action_cloud_water
+CLUSTERMOD	MODIFIER	30	draw	1	actiondesc_clustermod	data/ui_gfx/gun_actions/clusterbomb.png	fire_rate_wait=+0.33 秒	action_clustermod
+COLOUR_BLUE	MODIFIER	0	draw	1	actiondesc_colour_blue	data/ui_gfx/gun_actions/colour_blue.png	fire_rate_wait=-0.13 秒	action_colour_blue
+COLOUR_GREEN	MODIFIER	0	draw	1	actiondesc_colour_green	data/ui_gfx/gun_actions/colour_green.png	fire_rate_wait=-0.13 秒	action_colour_green
+COLOUR_INVIS	MODIFIER	0	draw	1	actiondesc_colour_invis	data/ui_gfx/gun_actions/colour_invis.png	fire_rate_wait=-0.13 秒	action_colour_invis
+COLOUR_ORANGE	MODIFIER	0	draw	1	actiondesc_colour_orange	data/ui_gfx/gun_actions/colour_orange.png	fire_rate_wait=-0.13 秒	action_colour_orange
+COLOUR_PURPLE	MODIFIER	0	draw	1	actiondesc_colour_purple	data/ui_gfx/gun_actions/colour_purple.png	fire_rate_wait=-0.13 秒	action_colour_purple
+COLOUR_RAINBOW	MODIFIER	0	draw	1	actiondesc_colour_rainbow	data/ui_gfx/gun_actions/colour_rainbow.png	fire_rate_wait=-0.13 秒	action_colour_rainbow
+COLOUR_RED	MODIFIER	0	draw	1	actiondesc_colour_red	data/ui_gfx/gun_actions/colour_red.png	fire_rate_wait=-0.13 秒	action_colour_red
+COLOUR_YELLOW	MODIFIER	0	draw	1	actiondesc_colour_yellow	data/ui_gfx/gun_actions/colour_yellow.png	fire_rate_wait=-0.13 秒	action_colour_yellow
+CRITICAL_HIT	MODIFIER	5	draw	1	actiondesc_critical_hit	data/ui_gfx/gun_actions/critical_hit.png	damage_critical_chance=+15%	action_critical_hit
+CRUMBLING_EARTH	PROJECTILE	240	stop	0	actiondesc_crumbling_earth	data/ui_gfx/gun_actions/crumbling_earth.png	speed_multiplier=110	action_crumbling_earth
+CRUMBLING_EARTH_PROJECTILE	MODIFIER	45	draw	1	actiondesc_crumbling_earth_projectile	data/ui_gfx/gun_actions/crumbling_earth_projectile.png	-	action_crumbling_earth_projectile
+CURSE	MODIFIER	30	draw	1	actiondesc_curse	data/ui_gfx/gun_actions/curse.png	-	action_curse
+CURSED_ORB	PROJECTILE	40	stop	0	actiondesc_cursed_orb	data/ui_gfx/gun_actions/cursed_orb.png	damage_projectile=15;spread_degrees=8.6°;speed_multiplier=2;bounces=2;fire_rate_wait=+0.33 秒	action_cursed_orb
+CURSE_WITHER_ELECTRICITY	MODIFIER	50	draw	1	actiondesc_curse_wither_electricity	data/ui_gfx/gun_actions/curse_wither_electricity.png	-	action_curse_wither_electricity
+CURSE_WITHER_EXPLOSION	MODIFIER	50	draw	1	actiondesc_curse_wither_explosion	data/ui_gfx/gun_actions/curse_wither_explosion.png	-	action_curse_wither_explosion
+CURSE_WITHER_MELEE	MODIFIER	50	draw	1	actiondesc_curse_wither_melee	data/ui_gfx/gun_actions/curse_wither_melee.png	-	action_curse_wither_melee
+CURSE_WITHER_PROJECTILE	MODIFIER	50	draw	1	actiondesc_curse_wither_projectile	data/ui_gfx/gun_actions/curse_wither_projectile.png	-	action_curse_wither_projectile
+DAMAGE	MODIFIER	5	draw	1	actiondesc_damage	data/ui_gfx/gun_actions/damage.png	damage_projectile=+10;fire_rate_wait=+0.08 秒	action_damage
+DAMAGE_FOREVER	MODIFIER	0	draw	1	actiondesc_damage_forever	data/ui_gfx/gun_actions/damage_forever.png	fire_rate_wait=+0.25 秒;reload_time=+0.17 秒	action_damage_forever
+DAMAGE_RANDOM	MODIFIER	15	draw	1	actiondesc_damage_random	data/ui_gfx/gun_actions/damage_random.png	fire_rate_wait=+0.08 秒	action_damage_random
+DARKFLAME	PROJECTILE	90	stop	0	actiondesc_darkflame	data/ui_gfx/gun_actions/darkflame.png	damage_projectile=20;speed_multiplier=250;fire_rate_wait=+0.33 秒	action_darkflame
+DEATH_CROSS	PROJECTILE	80	stop	0	actiondesc_death_cross	data/ui_gfx/gun_actions/death_cross.png	damage_explosion=75;explosion_radius=25;bounces=20;fire_rate_wait=+0.67 秒	action_death_cross
+DEATH_CROSS_BIG	PROJECTILE	150	stop	0	actiondesc_death_cross_big	data/ui_gfx/gun_actions/death_cross_big.png	damage_explosion=100;explosion_radius=35;bounces=20;fire_rate_wait=+1.17 秒	action_death_cross_big
+DECELERATING_SHOT	MODIFIER	10	draw	1	actiondesc_decelerating_shot	data/ui_gfx/gun_actions/decelerating_shot.png	fire_rate_wait=-0.13 秒	action_decelerating_shot
+DELAYED_SPELL	STATIC_PROJECTILE	20	death	3	actiondesc_delayed_spell	data/ui_gfx/gun_actions/delayed_spell.png	speed_multiplier=26;fire_rate_wait=+0.17 秒	action_delayed_spell
+DESTRUCTION	STATIC_PROJECTILE	240	stop	0	actiondesc_destruction	data/ui_gfx/gun_actions/destruction.png	fire_rate_wait=+2.5 秒;reload_time=+4 秒	action_destruction
+DIGGER	PROJECTILE	0	stop	0	actiondesc_digger	data/ui_gfx/gun_actions/digger.png	fire_rate_wait=+0.02 秒	action_digger
+DISC_BULLET	PROJECTILE	20	stop	0	actiondesc_disc_bullet	data/ui_gfx/gun_actions/disc_bullet.png	spread_degrees=+2°;speed_multiplier=400;bounces=2;fire_rate_wait=+0.17 秒	action_disc_bullet
+DISC_BULLET_BIG	PROJECTILE	38	stop	0	actiondesc_disc_bullet_big	data/ui_gfx/gun_actions/disc_bullet_big.png	spread_degrees=+3.4°;speed_multiplier=250;bounces=2;fire_rate_wait=+0.33 秒	action_disc_bullet_big
+DISC_BULLET_BIGGER	PROJECTILE	70	stop	0	actiondesc_omega_disc_bullet	data/ui_gfx/gun_actions/omega_disc_bullet.png	spread_degrees=+6.4°;speed_multiplier=150;bounces=10;damage_projectile=+5;fire_rate_wait=+0.67 秒	action_omega_disc_bullet
+DIVIDE_10	OTHER	200	dynamic	0	actiondesc_divide_10	data/ui_gfx/gun_actions/divide_10.png	damage_projectile=-37.5;fire_rate_wait=+1.33 秒;reload_time=+0.33 秒	action_divide_10
+DIVIDE_2	OTHER	35	dynamic	0	actiondesc_divide_2	data/ui_gfx/gun_actions/divide_2.png	damage_projectile=-5;fire_rate_wait=+0.33 秒	action_divide_2
+DIVIDE_3	OTHER	50	dynamic	0	actiondesc_divide_3	data/ui_gfx/gun_actions/divide_3.png	damage_projectile=-10;fire_rate_wait=+0.58 秒	action_divide_3
+DIVIDE_4	OTHER	70	dynamic	0	actiondesc_divide_4	data/ui_gfx/gun_actions/divide_4.png	damage_projectile=-15;fire_rate_wait=+0.83 秒	action_divide_4
+DRAW_3_RANDOM	OTHER	40	dynamic	0	actiondesc_draw_3_random	data/ui_gfx/gun_actions/draw_3_random.png	-	action_draw_3_random
+DRAW_RANDOM	OTHER	20	dynamic	0	actiondesc_draw_random	data/ui_gfx/gun_actions/draw_random.png	-	action_draw_random
+DRAW_RANDOM_X3	OTHER	50	dynamic	0	actiondesc_draw_random_x3	data/ui_gfx/gun_actions/draw_random_x3.png	-	action_draw_random_x3
+DUPLICATE	OTHER	250	dynamic	0	actiondesc_duplicate	data/ui_gfx/gun_actions/duplicate.png	fire_rate_wait=+0.33 秒;reload_time=+0.33 秒	action_duplicate
+DYNAMITE	PROJECTILE	50	stop	0	actiondesc_dynamite	data/ui_gfx/gun_actions/dynamite.png	spread_degrees=+6°;fire_rate_wait=+0.83 秒	action_dynamite
+ELECTRIC_CHARGE	MODIFIER	8	draw	1	actiondesc_electric_charge	data/ui_gfx/gun_actions/electric_charge.png	-	action_electric_charge
+ELECTROCUTION_FIELD	STATIC_PROJECTILE	60	stop	0	actiondesc_electrocution_field	data/ui_gfx/gun_actions/electrocution_field.png	fire_rate_wait=+0.25 秒	action_electrocution_field
+ENERGY_SHIELD	PASSIVE	10	draw	1	actiondesc_energy_shield	data/ui_gfx/gun_actions/energy_shield.png	-	action_energy_shield
+ENERGY_SHIELD_SECTOR	PASSIVE	10	draw	1	actiondesc_energy_shield_sector	data/ui_gfx/gun_actions/energy_shield_sector.png	-	action_energy_shield_sector
+ENERGY_SHIELD_SHOT	MODIFIER	5	draw	1	actiondesc_energy_shield_shot	data/ui_gfx/gun_actions/energy_shield_shot.png	-	action_energy_shield_shot
+ESSENCE_TO_POWER	MODIFIER	110	draw	1	actiondesc_enemies_to_power	data/ui_gfx/gun_actions/essence_to_power.png	fire_rate_wait=+0.33 秒	action_enemies_to_power
+EXPANDING_ORB	PROJECTILE	70	stop	0	actiondesc_expanding_orb	data/ui_gfx/gun_actions/expanding_orb.png	damage_projectile=75;spread_degrees=8.6°;speed_multiplier=50;fire_rate_wait=+0.5 秒	action_expanding_orb
+EXPLODING_DEER	PROJECTILE	120	stop	0	actiondesc_exploding_deer	data/ui_gfx/gun_actions/exploding_deer.png	spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+1.33 秒	action_exploding_deer
+EXPLODING_DUCKS	PROJECTILE	100	stop	0	actiondesc_exploding_ducks	data/ui_gfx/gun_actions/duck_2.png	damage_projectile=40;damage_explosion=60;explosion_radius=25;spread_degrees=2.9°;speed_multiplier=265;bounces=5;fire_rate_wait=+1 秒;reload_time=+0.33 秒	action_exploding_ducks
+EXPLOSION	STATIC_PROJECTILE	80	stop	0	actiondesc_explosion	data/ui_gfx/gun_actions/explosion.png	damage_explosion=69;explosion_radius=15;fire_rate_wait=+0.05 秒	action_explosion
+EXPLOSION_LIGHT	STATIC_PROJECTILE	80	stop	0	actiondesc_explosion_light	data/ui_gfx/gun_actions/explosion_light.png	damage_explosion=94;explosion_radius=35;fire_rate_wait=+0.05 秒	action_explosion_light
+EXPLOSION_REMOVE	MODIFIER	0	draw	1	actiondesc_explosion_remove	data/ui_gfx/gun_actions/explosion_remove.png	fire_rate_wait=-0.25 秒	action_explosion_remove
+EXPLOSION_TINY	MODIFIER	40	draw	1	actiondesc_explosion_tiny	data/ui_gfx/gun_actions/explosion_tiny.png	fire_rate_wait=+0.25 秒	action_explosion_tiny
+EXPLOSIVE_PROJECTILE	MODIFIER	30	draw	1	actiondesc_explosive_projectile	data/ui_gfx/gun_actions/explosive_projectile.png	fire_rate_wait=+0.67 秒	action_explosive_projectile
+FIREBALL	PROJECTILE	70	stop	0	actiondesc_fireball	data/ui_gfx/gun_actions/fireball.png	damage_explosion=50;explosion_radius=15;speed_multiplier=165;spread_degrees=+4°;fire_rate_wait=+0.83 秒	action_fireball
+FIREBALL_RAY	MODIFIER	110	draw	1	actiondesc_fireball_ray	data/ui_gfx/gun_actions/fireball_ray.png	-	action_fireball_ray
+FIREBALL_RAY_ENEMY	MODIFIER	90	draw	1	actiondesc_fireball_ray_enemy	data/ui_gfx/gun_actions/fireball_ray_enemy.png	-	action_fireball_ray_enemy
+FIREBALL_RAY_LINE	MODIFIER	130	draw	1	actiondesc_fireball_ray_line	data/ui_gfx/gun_actions/fireball_ray_line.png	-	action_fireball_ray_line
+FIREBOMB	PROJECTILE	10	stop	0	actiondesc_firebomb	data/ui_gfx/gun_actions/firebomb.png	spread_degrees=2.9°;speed_multiplier=130	action_firebomb
+FIREWORK	PROJECTILE	70	stop	0	actiondesc_firework	data/ui_gfx/gun_actions/fireworks.png	fire_rate_wait=+1 秒	action_firework
+FIRE_BLAST	STATIC_PROJECTILE	10	stop	0	actiondesc_fire_blast	data/ui_gfx/gun_actions/fire_blast.png	damage_explosion=8;explosion_radius=30;fire_rate_wait=+0.05 秒	action_fire_blast
+FIRE_TRAIL	MODIFIER	10	draw	1	actiondesc_fire_trail	data/ui_gfx/gun_actions/fire_trail.png	-	action_fire_trail
+FISH	PROJECTILE	90	stop	0	actiondesc_fish	data/ui_gfx/gun_actions/fish.png	spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+1.33 秒	action_fish
+FIZZLE	MODIFIER	0	draw	1	actiondesc_fizzle	data/ui_gfx/gun_actions/fizzle.png	fire_rate_wait=-0.17 秒	action_fizzle
+FLAMETHROWER	PROJECTILE	20	stop	0	actiondesc_flamethrower	data/ui_gfx/gun_actions/flamethrower.png	damage_explosion=12;explosion_radius=8;speed_multiplier=165;spread_degrees=+4°	action_flamethrower
+FLOATING_ARC	MODIFIER	0	draw	1	actiondesc_floating_arc	data/ui_gfx/gun_actions/floating_arc.png	fire_rate_wait=+0.17 秒	action_floating_arc
+FLY_DOWNWARDS	MODIFIER	0	draw	1	actiondesc_fly_downwards	data/ui_gfx/gun_actions/fly_downwards.png	fire_rate_wait=-0.13 秒	action_fly_downwards
+FLY_UPWARDS	MODIFIER	0	draw	1	actiondesc_fly_upwards	data/ui_gfx/gun_actions/fly_upwards.png	fire_rate_wait=-0.13 秒	action_fly_upwards
+FREEZE	MODIFIER	10	draw	1	actiondesc_freeze	data/ui_gfx/gun_actions/freeze.png	-	action_freeze
+FREEZE_FIELD	STATIC_PROJECTILE	50	stop	0	actiondesc_freeze_field	data/ui_gfx/gun_actions/freeze_field.png	fire_rate_wait=+0.25 秒	action_freeze_field
+FREEZING_GAZE	PROJECTILE	45	stop	0	actiondesc_freezing_gaze	data/ui_gfx/gun_actions/freezing_gaze.png	speed_multiplier=220;bounces=10;fire_rate_wait=+0.33 秒	action_freezing_gaze
+FRIEND_FLY	STATIC_PROJECTILE	120	stop	0	actiondesc_friend_fly	data/ui_gfx/gun_actions/friend_fly.png	spread_degrees=+24°;speed_multiplier=100;bounces=10;fire_rate_wait=+1.33 秒;reload_time=+0.67 秒	action_friend_fly
+FUNKY_SPELL	PROJECTILE	5	stop	0	???	data/ui_gfx/gun_actions/machinegun_bullet.png	damage_projectile=3.75;damage_explosion=10;explosion_radius=2;spread_degrees=+2°;speed_multiplier=450;damage_critical_chance=+1%;fire_rate_wait=-0.05 秒	???
+GAMMA	OTHER	40	dynamic	0	actiondesc_gamma	data/ui_gfx/gun_actions/gamma.png	fire_rate_wait=+0.25 秒	action_gamma
+GLITTER_BOMB	PROJECTILE	70	stop	0	actiondesc_glitter_bomb	data/ui_gfx/gun_actions/glitter_bomb.png	spread_degrees=+12°;fire_rate_wait=+0.83 秒	action_glitter_bomb
+GLOWING_BOLT	PROJECTILE	65	stop	0	actiondesc_glowing_bolt	data/ui_gfx/gun_actions/glowing_bolt.png	damage_projectile=5;damage_explosion=10;explosion_radius=20;spread_degrees=+6°;speed_multiplier=850;fire_rate_wait=+0.67 秒	action_glowing_bolt
+GLUE_SHOT	PROJECTILE	25	stop	0	actiondesc_glue_shot	data/ui_gfx/gun_actions/glue_shot.png	damage_projectile=2.5;spread_degrees=+5°;speed_multiplier=325;bounces=2;fire_rate_wait=+0.5 秒	action_glue_shot
+GRAVITY	MODIFIER	1	draw	1	actiondesc_gravity	data/ui_gfx/gun_actions/gravity.png	-	action_gravity
+GRAVITY_ANTI	MODIFIER	1	draw	1	actiondesc_gravity_anti	data/ui_gfx/gun_actions/gravity_anti.png	-	action_gravity_anti
+GRAVITY_FIELD_ENEMY	MODIFIER	110	draw	1	actiondesc_gravity_field_enemy	data/ui_gfx/gun_actions/gravity_field_enemy.png	-	action_gravity_field_enemy
+GRENADE	PROJECTILE	50	stop	0	actiondesc_grenade	data/ui_gfx/gun_actions/grenade.png	damage_projectile=32.5;damage_explosion=48;explosion_radius=7;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_grenade
+GRENADE_ANTI	PROJECTILE	50	stop	0	actiondesc_grenade_anti	data/ui_gfx/gun_actions/grenade_anti.png	damage_projectile=25;damage_explosion=48;explosion_radius=7;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_grenade_anti
+GRENADE_LARGE	PROJECTILE	80	stop	0	actiondesc_grenade_large	data/ui_gfx/gun_actions/grenade_large.png	damage_projectile=50;damage_explosion=98;explosion_radius=16;spread_degrees=2.9°;speed_multiplier=65;bounces=1;fire_rate_wait=+0.67 秒	action_grenade_large
+GRENADE_TIER_2	PROJECTILE	90	stop	0	actiondesc_grenade_tier_2	data/ui_gfx/gun_actions/grenade_tier_2.png	damage_projectile=40;damage_explosion=60;explosion_radius=25;spread_degrees=2.9°;speed_multiplier=265;bounces=5;fire_rate_wait=+0.83 秒	action_grenade_tier_2
+GRENADE_TIER_3	PROJECTILE	90	stop	0	actiondesc_grenade_tier_3	data/ui_gfx/gun_actions/grenade_tier_3.png	damage_projectile=50;damage_explosion=72;explosion_radius=40;spread_degrees=2.9°;speed_multiplier=265;bounces=7;fire_rate_wait=+1.33 秒	action_grenade_tier_3
+GRENADE_TRIGGER	PROJECTILE	50	hit_world	1	actiondesc_grenade_trigger	data/ui_gfx/gun_actions/grenade_trigger.png	damage_projectile=32.5;damage_explosion=48;explosion_radius=7;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_grenade_trigger
+GUNPOWDER_TRAIL	MODIFIER	10	draw	1	actiondesc_gunpowder_trail	data/ui_gfx/gun_actions/gunpowder_trail.png	-	action_gunpowder_trail
+HEAL_BULLET	PROJECTILE	15	stop	0	actiondesc_heal_bullet	data/ui_gfx/gun_actions/heal_bullet.png	spread_degrees=+2°;speed_multiplier=625;fire_rate_wait=+0.07 秒	action_heal_bullet
+HEAVY_BULLET	PROJECTILE	30	stop	0	actiondesc_heavy_bullet	data/ui_gfx/gun_actions/heavy_bullet.png	damage_projectile=12.75;spread_degrees=+5°;speed_multiplier=675;damage_critical_chance=+5%;fire_rate_wait=+0.12 秒	action_heavy_bullet
+HEAVY_BULLET_TIMER	PROJECTILE	40	timer	1	actiondesc_heavy_bullet_timer	data/ui_gfx/gun_actions/heavy_bullet_timer.png	damage_projectile=12.75;spread_degrees=+5°;speed_multiplier=675;damage_critical_chance=+5%;fire_rate_wait=+0.12 秒	action_heavy_bullet_timer
+HEAVY_BULLET_TRIGGER	PROJECTILE	40	hit_world	1	actiondesc_heavy_bullet_trigger	data/ui_gfx/gun_actions/heavy_bullet_trigger.png	damage_projectile=12.75;spread_degrees=+5°;speed_multiplier=675;damage_critical_chance=+5%;fire_rate_wait=+0.12 秒	action_heavy_bullet_trigger
+HEAVY_SHOT	MODIFIER	7	draw	1	actiondesc_heavy_shot	data/ui_gfx/gun_actions/heavy_shot.png	damage_projectile=+43.75;fire_rate_wait=+0.17 秒	action_heavy_shot
+HEAVY_SPREAD	MODIFIER	2	draw	1	actiondesc_heavy_spread	data/ui_gfx/gun_actions/heavy_spread.png	spread_degrees=+720°;fire_rate_wait=-0.12 秒;reload_time=-0.25 秒	action_heavy_spread
+HEXA_SHOT	UTILITY	130	draw	1	actiondesc_hexa_shot	data/ui_gfx/gun_actions/hexa_shot.png	-	action_hexa_shot
+HITFX_BURNING_CRITICAL_HIT	MODIFIER	10	draw	1	actiondesc_hitfx_burning_critical_hit	data/ui_gfx/gun_actions/burning_critical.png	-	action_hitfx_burning_critical_hit
+HITFX_CRITICAL_BLOOD	MODIFIER	10	draw	1	actiondesc_hitfx_critical_blood	data/ui_gfx/gun_actions/critical_blood.png	-	action_hitfx_critical_blood
+HITFX_CRITICAL_OIL	MODIFIER	10	draw	1	actiondesc_hitfx_critical_oil	data/ui_gfx/gun_actions/critical_oil.png	-	action_hitfx_critical_oil
+HITFX_CRITICAL_WATER	MODIFIER	10	draw	1	actiondesc_hitfx_critical_water	data/ui_gfx/gun_actions/critical_water.png	-	action_hitfx_critical_water
+HITFX_EXPLOSION_ALCOHOL	MODIFIER	20	draw	1	actiondesc_hitfx_explosion_alcohol	data/ui_gfx/gun_actions/explode_on_alcohol.png	-	action_hitfx_explosion_alcohol
+HITFX_EXPLOSION_ALCOHOL_GIGA	MODIFIER	200	draw	1	actiondesc_hitfx_explosion_alcohol_giga	data/ui_gfx/gun_actions/explode_on_alcohol_giga.png	-	action_hitfx_explosion_alcohol_giga
+HITFX_EXPLOSION_SLIME	MODIFIER	20	draw	1	actiondesc_hitfx_explosion_slime	data/ui_gfx/gun_actions/explode_on_slime.png	-	action_hitfx_explosion_slime
+HITFX_EXPLOSION_SLIME_GIGA	MODIFIER	200	draw	1	actiondesc_hitfx_explosion_slime_giga	data/ui_gfx/gun_actions/explode_on_slime_giga.png	-	action_hitfx_explosion_slime_giga
+HITFX_PETRIFY	MODIFIER	10	draw	1	actiondesc_petrify_a	data/ui_gfx/gun_actions/petrify.png	-	action_petrify
+HITFX_TOXIC_CHARM	MODIFIER	70	draw	1	actiondesc_hitfx_toxic_charm	data/ui_gfx/gun_actions/charm_on_toxic.png	-	action_hitfx_toxic_charm
+HOMING	MODIFIER	70	draw	1	actiondesc_homing	data/ui_gfx/gun_actions/homing.png	-	action_homing
+HOMING_ACCELERATING	MODIFIER	60	draw	1	actiondesc_homing_accelerating	data/ui_gfx/gun_actions/homing_accelerating.png	-	action_homing_accelerating
+HOMING_AREA	MODIFIER	60	draw	1	actiondesc_homing_area	data/ui_gfx/gun_actions/homing_area.png	spread_degrees=+6°;fire_rate_wait=+0.13 秒	action_homing_area
+HOMING_CURSOR	MODIFIER	30	draw	1	actiondesc_homing_cursor	data/ui_gfx/gun_actions/homing_cursor.png	-	action_homing_cursor
+HOMING_ROTATE	MODIFIER	40	draw	1	actiondesc_homing_rotate	data/ui_gfx/gun_actions/homing_rotate.png	-	action_homing_rotate
+HOMING_SHOOTER	MODIFIER	10	draw	1	actiondesc_homing_shooter	data/ui_gfx/gun_actions/homing_shooter.png	-	action_homing_shooter
+HOMING_SHORT	MODIFIER	40	draw	1	actiondesc_homing_short	data/ui_gfx/gun_actions/homing_short.png	-	action_homing_short
+HOMING_WAND	MODIFIER	200	draw	1	actiondesc_homing_wand	data/ui_gfx/gun_actions/homing_wand.png	-	action_homing_wand
+HOOK	PROJECTILE	30	stop	0	actiondesc_hook	data/ui_gfx/gun_actions/hook.png	damage_projectile=7.5;speed_multiplier=700;fire_rate_wait=+0.2 秒	action_hook
+HORIZONTAL_ARC	MODIFIER	0	draw	1	actiondesc_horizontal_arc	data/ui_gfx/gun_actions/horizontal_arc.png	damage_projectile=+7.5;fire_rate_wait=-0.1 秒	action_horizontal_arc
+ICEBALL	PROJECTILE	90	stop	0	actiondesc_iceball	data/ui_gfx/gun_actions/iceball.png	damage_explosion=50;explosion_radius=15;speed_multiplier=165;spread_degrees=+8°;fire_rate_wait=+1.33 秒	action_iceball
+IF_ELSE	OTHER	0	dynamic	0	actiondesc_if_else	data/ui_gfx/gun_actions/if_else.png	-	action_if_else
+IF_END	OTHER	0	dynamic	0	actiondesc_if_end	data/ui_gfx/gun_actions/if_end.png	-	action_if_end
+IF_ENEMY	OTHER	0	dynamic	0	actiondesc_if_enemy	data/ui_gfx/gun_actions/if_enemy.png	-	action_if_enemy
+IF_HALF	OTHER	0	dynamic	0	actiondesc_if_half	data/ui_gfx/gun_actions/if_half.png	-	action_if_half
+IF_HP	OTHER	0	dynamic	0	actiondesc_if_hp	data/ui_gfx/gun_actions/if_hp.png	-	action_if_hp
+IF_PROJECTILE	OTHER	0	dynamic	0	actiondesc_if_projectile	data/ui_gfx/gun_actions/if_projectile.png	-	action_if_projectile
+INFESTATION	PROJECTILE	40	stop	0	actiondesc_infestation	data/ui_gfx/gun_actions/infestation.png	damage_projectile=1.25;spread_degrees=+25°;speed_multiplier=550;bounces=20;fire_rate_wait=-0.03 秒	action_infestation
+I_SHAPE	DRAW_MANY	0	draw	2	actiondesc_i_shape	data/ui_gfx/gun_actions/i_shape.png	spread_degrees=-5°	action_i_shape
+I_SHOT	UTILITY	40	draw	1	actiondesc_i_shot	data/ui_gfx/gun_actions/i_shot.png	-	action_i_shot
+KANTELE_A	OTHER	1	dynamic	0	actiondesc_kantele_a	data/ui_gfx/gun_actions/kantele_a.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_kantele_a
+KANTELE_D	OTHER	1	dynamic	0	actiondesc_kantele_d	data/ui_gfx/gun_actions/kantele_d.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_kantele_d
+KANTELE_DIS	OTHER	1	dynamic	0	actiondesc_kantele_dis	data/ui_gfx/gun_actions/kantele_dis.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_kantele_dis
+KANTELE_E	OTHER	1	dynamic	0	actiondesc_kantele_e	data/ui_gfx/gun_actions/kantele_e.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_kantele_e
+KANTELE_G	OTHER	1	dynamic	0	actiondesc_kantele_g	data/ui_gfx/gun_actions/kantele_g.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_kantele_g
+KNOCKBACK	MODIFIER	5	draw	1	actiondesc_knockback	data/ui_gfx/gun_actions/knockback.png	-	action_knockback
+LANCE	PROJECTILE	30	stop	0	actiondesc_lance	data/ui_gfx/gun_actions/lance.png	damage_projectile=35;spread_degrees=-20°;speed_multiplier=350;fire_rate_wait=+0.33 秒	action_lance
+LANCE_HOLY	PROJECTILE	120	stop	0	actiondesc_holy	data/ui_gfx/gun_actions/lance_holy.png	damage_explosion=30;explosion_radius=30;spread_degrees=-10°;speed_multiplier=150;bounces=3;fire_rate_wait=+0.5 秒	action_holy
+LARPA_CHAOS	MODIFIER	100	draw	1	actiondesc_larpa_chaos	data/ui_gfx/gun_actions/larpa_chaos.png	fire_rate_wait=+0.25 秒	action_larpa_chaos
+LARPA_CHAOS_2	MODIFIER	150	draw	1	actiondesc_larpa_chaos_2	data/ui_gfx/gun_actions/larpa_chaos_2.png	fire_rate_wait=+0.33 秒	action_larpa_chaos_2
+LARPA_DEATH	MODIFIER	90	draw	1	actiondesc_larpa_death	data/ui_gfx/gun_actions/larpa_death.png	fire_rate_wait=+0.25 秒	action_larpa_death
+LARPA_DOWNWARDS	MODIFIER	120	draw	1	actiondesc_larpa_downwards	data/ui_gfx/gun_actions/larpa_downwards.png	fire_rate_wait=+0.25 秒	action_larpa_downwards
+LARPA_UPWARDS	MODIFIER	120	draw	1	actiondesc_larpa_upwards	data/ui_gfx/gun_actions/larpa_upwards.png	fire_rate_wait=+0.25 秒	action_larpa_upwards
+LASER	PROJECTILE	30	stop	0	actiondesc_laser	data/ui_gfx/gun_actions/laser.png	damage_projectile=9.75;damage_explosion=6;explosion_radius=3;speed_multiplier=140;bounces=10;fire_rate_wait=-0.37 秒	action_laser
+LASER_EMITTER	PROJECTILE	60	stop	0	actiondesc_laser_emitter	data/ui_gfx/gun_actions/laser_emitter.png	damage_projectile=20;speed_multiplier=40;fire_rate_wait=+0.1 秒	action_laser_emitter
+LASER_EMITTER_CUTTER	PROJECTILE	40	stop	0	actiondesc_laser_emitter_cutter	data/ui_gfx/gun_actions/laser_emitter_cutter.png	damage_projectile=20;speed_multiplier=40;reload_time=+0.17 秒	action_laser_emitter_cutter
+LASER_EMITTER_FOUR	PROJECTILE	80	stop	0	actiondesc_laser_emitter_four	data/ui_gfx/gun_actions/laser_emitter_four.png	damage_projectile=20;speed_multiplier=40;fire_rate_wait=+0.25 秒	action_laser_emitter_four
+LASER_EMITTER_RAY	MODIFIER	110	draw	1	actiondesc_laser_emitter_ray	data/ui_gfx/gun_actions/laser_emitter_ray.png	-	action_laser_emitter_ray
+LASER_EMITTER_WIDER	MODIFIER	10	draw	1	actiondesc_laser_emitter_wider	data/ui_gfx/gun_actions/laser_emitter_wider.png	-	action_laser_emitter_wider
+LASER_LUMINOUS_DRILL	PROJECTILE	30	timer	1	actiondesc_luminous_drill_timer	data/ui_gfx/gun_actions/luminous_drill_timer.png	damage_projectile=10;speed_multiplier=1400;fire_rate_wait=-0.58 秒	action_luminous_drill_timer
+LAVA_TO_BLOOD	MODIFIER	30	draw	1	actiondesc_lava_to_blood	data/ui_gfx/gun_actions/lava_to_blood.png	fire_rate_wait=+0.17 秒	action_lava_to_blood
+LEVITATION_FIELD	STATIC_PROJECTILE	10	stop	0	actiondesc_levitation_field	data/ui_gfx/gun_actions/levitation_field.png	fire_rate_wait=+0.25 秒	action_levitation_field
+LIFETIME	MODIFIER	40	draw	1	actiondesc_lifetime	data/ui_gfx/gun_actions/lifetime.png	fire_rate_wait=+0.22 秒	action_lifetime
+LIFETIME_DOWN	MODIFIER	10	draw	1	actiondesc_lifetime_down	data/ui_gfx/gun_actions/lifetime_down.png	fire_rate_wait=-0.25 秒	action_lifetime_down
+LIGHT	MODIFIER	1	draw	1	actiondesc_light	data/ui_gfx/gun_actions/light.png	-	action_light
+LIGHTNING	PROJECTILE	70	stop	0	actiondesc_lightning	data/ui_gfx/gun_actions/lightning.png	fire_rate_wait=+0.83 秒	action_lightning
+LIGHTNING_RAY	MODIFIER	110	draw	1	actiondesc_lightning_ray	data/ui_gfx/gun_actions/lightning_ray.png	-	action_lightning_ray
+LIGHTNING_RAY_ENEMY	MODIFIER	90	draw	1	actiondesc_lightning_ray_enemy	data/ui_gfx/gun_actions/lightning_ray_enemy.png	-	action_lightning_ray_enemy
+LIGHT_BULLET	PROJECTILE	5	stop	0	actiondesc_light_bullet	data/ui_gfx/gun_actions/light_bullet.png	damage_projectile=3;speed_multiplier=800;damage_critical_chance=+5%;spread_degrees=-1°;fire_rate_wait=+0.05 秒	action_light_bullet
+LIGHT_BULLET_TIMER	PROJECTILE	10	timer	1	actiondesc_light_bullet_timer	data/ui_gfx/gun_actions/light_bullet_timer.png	damage_projectile=3;speed_multiplier=800;damage_critical_chance=+5%;fire_rate_wait=+0.05 秒	action_light_bullet_timer
+LIGHT_BULLET_TRIGGER	PROJECTILE	10	hit_world	1	actiondesc_light_bullet_trigger	data/ui_gfx/gun_actions/light_bullet_trigger.png	damage_projectile=3;speed_multiplier=800;damage_critical_chance=+5%;fire_rate_wait=+0.05 秒	action_light_bullet_trigger
+LIGHT_BULLET_TRIGGER_2	PROJECTILE	15	hit_world	2	actiondesc_light_bullet_trigger_2	data/ui_gfx/gun_actions/light_bullet_trigger_2.png	damage_projectile=3.75;damage_explosion=2;explosion_radius=12;speed_multiplier=700;damage_critical_chance=+5%;fire_rate_wait=+0.07 秒	action_light_bullet_trigger_2
+LIGHT_SHOT	MODIFIER	5	draw	1	actiondesc_light_shot	data/ui_gfx/gun_actions/light_shot.png	damage_projectile=-25;spread_degrees=-6°;fire_rate_wait=-0.05 秒	action_light_shot
+LINE_ARC	MODIFIER	0	draw	1	actiondesc_line_arc	data/ui_gfx/gun_actions/line_arc.png	damage_projectile=+5;fire_rate_wait=-0.07 秒	action_line_arc
+LIQUID_TO_EXPLOSION	MODIFIER	40	draw	1	actiondesc_liquid_to_explosion	data/ui_gfx/gun_actions/liquid_to_explosion.png	fire_rate_wait=+0.33 秒	action_liquid_to_explosion
+LONG_DISTANCE_CAST	UTILITY	0	death	1	actiondesc_long_distance_cast	data/ui_gfx/gun_actions/long_distance_cast.png	speed_multiplier=1800;fire_rate_wait=-0.08 秒	action_long_distance_cast
+LUMINOUS_DRILL	PROJECTILE	10	stop	0	actiondesc_luminous_drill	data/ui_gfx/gun_actions/luminous_drill.png	damage_projectile=10;speed_multiplier=1400;fire_rate_wait=-0.58 秒	action_luminous_drill
+MAGIC_SHIELD	PROJECTILE	40	stop	0	actiondesc_magic_shield	data/ui_gfx/gun_actions/magic_shield.png	fire_rate_wait=+0.33 秒	action_magic_shield
+MANA_REDUCE	MODIFIER	-30	draw	1	actiondesc_mana_reduce	data/ui_gfx/gun_actions/mana.png	fire_rate_wait=+0.17 秒	action_mana_reduce
+MASS_POLYMORPH	STATIC_PROJECTILE	220	stop	0	actiondesc_mass_polymorph	data/ui_gfx/gun_actions/polymorph.png	fire_rate_wait=+2.33 秒;reload_time=+4 秒	action_mass_polymorph
+MATERIAL_ACID	MATERIAL	0	stop	0	actiondesc_material_acid	data/ui_gfx/gun_actions/material_acid.png	speed_multiplier=129;fire_rate_wait=-0.25 秒	action_material_acid
+MATERIAL_BLOOD	MATERIAL	0	stop	0	actiondesc_material_blood	data/ui_gfx/gun_actions/material_blood.png	speed_multiplier=129;fire_rate_wait=-0.25 秒	action_material_blood
+MATERIAL_CEMENT	MATERIAL	0	stop	0	actiondesc_material_cement	data/ui_gfx/gun_actions/material_cement.png	speed_multiplier=129;fire_rate_wait=-0.25 秒	action_material_cement
+MATERIAL_OIL	MATERIAL	0	stop	0	actiondesc_material_oil	data/ui_gfx/gun_actions/material_oil.png	speed_multiplier=129;fire_rate_wait=-0.25 秒	action_material_oil
+MATERIAL_WATER	MATERIAL	0	stop	0	actiondesc_material_water	data/ui_gfx/gun_actions/material_water.png	speed_multiplier=129;fire_rate_wait=-0.25 秒	action_material_water
+MATTER_EATER	MODIFIER	120	draw	1	actiondesc_matter_eater	data/ui_gfx/gun_actions/matter_eater.png	-	action_matter_eater
+MEGALASER	PROJECTILE	110	stop	0	actiondesc_megalaser	data/ui_gfx/gun_actions/megalaser.png	fire_rate_wait=+1.5 秒	action_megalaser
+METEOR	PROJECTILE	150	stop	0	actiondesc_meteor	data/ui_gfx/gun_actions/meteor.png	speed_multiplier=350	action_meteor
+METEOR_RAIN	STATIC_PROJECTILE	225	stop	0	actiondesc_meteor_rain	data/ui_gfx/gun_actions/meteor_rain.png	fire_rate_wait=+1.67 秒;reload_time=+1 秒	action_meteor_rain
+MINE	PROJECTILE	20	stop	0	actiondesc_mine	data/ui_gfx/gun_actions/mine.png	damage_explosion=100;explosion_radius=30;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_mine
+MINE_DEATH_TRIGGER	PROJECTILE	20	death	1	actiondesc_mine_death_trigger	data/ui_gfx/gun_actions/mine_death_trigger.png	damage_explosion=100;explosion_radius=30;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_mine_death_trigger
+MISSILE	PROJECTILE	60	stop	0	actiondesc_missile	data/ui_gfx/gun_actions/missile.png	spread_degrees=+3°;reload_time=+0.5 秒	action_missile
+MIST_ALCOHOL	PROJECTILE	40	stop	0	actiondesc_mist_alcohol	data/ui_gfx/gun_actions/mist_alcohol.png	fire_rate_wait=+0.17 秒	action_mist_alcohol
+MIST_BLOOD	PROJECTILE	40	stop	0	actiondesc_mist_blood	data/ui_gfx/gun_actions/mist_blood.png	fire_rate_wait=+0.17 秒	action_mist_blood
+MIST_RADIOACTIVE	PROJECTILE	40	stop	0	actiondesc_mist_radioactive	data/ui_gfx/gun_actions/mist_radioactive.png	fire_rate_wait=+0.17 秒	action_mist_radioactive
+MIST_SLIME	PROJECTILE	40	stop	0	actiondesc_mist_slime	data/ui_gfx/gun_actions/mist_slime.png	fire_rate_wait=+0.17 秒	action_mist_slime
+MONEY_MAGIC	UTILITY	30	draw	1	actiondesc_money_magic	data/ui_gfx/gun_actions/golden_punch.png	-	action_money_magic
+MU	OTHER	120	dynamic	0	actiondesc_mu	data/ui_gfx/gun_actions/mu.png	fire_rate_wait=+0.83 秒	action_mu
+NECROMANCY	MODIFIER	20	draw	1	actiondesc_necromancy	data/ui_gfx/gun_actions/necromancy.png	fire_rate_wait=+0.17 秒	action_necromancy
+NOLLA	MODIFIER	1	draw	1	actiondesc_nolla	data/ui_gfx/gun_actions/nolla.png	fire_rate_wait=-0.25 秒	action_nolla
+NUKE	PROJECTILE	200	stop	0	actiondesc_nuke	data/ui_gfx/gun_actions/nuke.png	damage_projectile=75;damage_explosion=250;explosion_radius=250;spread_degrees=0.6°;speed_multiplier=300;reload_time=+10 秒	action_nuke
+NUKE_GIGA	PROJECTILE	500	stop	0	actiondesc_nuke_giga	data/ui_gfx/gun_actions/nuke_giga.png	damage_projectile=250;damage_explosion=500;explosion_radius=400;spread_degrees=0.6°;speed_multiplier=900;reload_time=+13.33 秒	action_nuke_giga
+OCARINA_A	OTHER	1	dynamic	0	actiondesc_ocarina_a	data/ui_gfx/gun_actions/ocarina_a.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_a
+OCARINA_A2	OTHER	1	dynamic	0	actiondesc_ocarina_a2	data/ui_gfx/gun_actions/ocarina_a2.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_a2
+OCARINA_B	OTHER	1	dynamic	0	actiondesc_ocarina_b	data/ui_gfx/gun_actions/ocarina_b.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_b
+OCARINA_C	OTHER	1	dynamic	0	actiondesc_ocarina_c	data/ui_gfx/gun_actions/ocarina_c.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_c
+OCARINA_D	OTHER	1	dynamic	0	actiondesc_ocarina_d	data/ui_gfx/gun_actions/ocarina_d.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_d
+OCARINA_E	OTHER	1	dynamic	0	actiondesc_ocarina_e	data/ui_gfx/gun_actions/ocarina_e.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_e
+OCARINA_F	OTHER	1	dynamic	0	actiondesc_ocarina_f	data/ui_gfx/gun_actions/ocarina_f.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_f
+OCARINA_GSHARP	OTHER	1	dynamic	0	actiondesc_ocarina_gsharp	data/ui_gfx/gun_actions/ocarina_gsharp.png	speed_multiplier=350;fire_rate_wait=+0.25 秒	action_ocarina_gsharp
+OIL_TRAIL	MODIFIER	10	draw	1	actiondesc_oil_trail	data/ui_gfx/gun_actions/oil_trail.png	-	action_oil_trail
+OMEGA	OTHER	320	dynamic	0	actiondesc_omega	data/ui_gfx/gun_actions/omega.png	fire_rate_wait=+0.83 秒	action_omega
+ORBIT_DISCS	MODIFIER	70	draw	1	actiondesc_orbit_discs	data/ui_gfx/gun_actions/orbit_discs.png	-	action_orbit_discs
+ORBIT_FIREBALLS	MODIFIER	40	draw	1	actiondesc_orbit_fireballs	data/ui_gfx/gun_actions/orbit_fireballs.png	-	action_orbit_fireballs
+ORBIT_LARPA	MODIFIER	90	draw	1	actiondesc_orbit_larpa	data/ui_gfx/gun_actions/orbit_larpa.png	-	action_orbit_larpa
+ORBIT_LASERS	MODIFIER	100	draw	1	actiondesc_orbit_lasers	data/ui_gfx/gun_actions/orbit_lasers.png	-	action_orbit_lasers
+ORBIT_NUKES	MODIFIER	250	draw	1	actiondesc_orbit_nukes	data/ui_gfx/gun_actions/orbit_nukes.png	-	action_orbit_nukes
+ORBIT_SHOT	MODIFIER	0	draw	1	actiondesc_orbit_shot	data/ui_gfx/gun_actions/orbit_shot.png	damage_projectile=+2.5;fire_rate_wait=-0.1 秒	action_orbit_shot
+PEBBLE	PROJECTILE	120	stop	0	actiondesc_pebble	data/ui_gfx/gun_actions/pebble.png	spread_degrees=1.1°;speed_multiplier=230;fire_rate_wait=+1.33 秒	action_pebble
+PENTAGRAM_SHAPE	DRAW_MANY	5	draw	5	actiondesc_pentagram_shape	data/ui_gfx/gun_actions/pentagram_shape.png	spread_degrees=-12°	action_pentagram_shape
+PENTA_SHOT	UTILITY	110	draw	1	actiondesc_penta_shot	data/ui_gfx/gun_actions/penta_shot.png	-	action_penta_shot
+PHASING_ARC	MODIFIER	2	draw	1	actiondesc_phasing_arc	data/ui_gfx/gun_actions/phasing_arc.png	fire_rate_wait=-0.2 秒	action_phasing_arc
+PHI	OTHER	120	dynamic	0	actiondesc_phi	data/ui_gfx/gun_actions/phi.png	fire_rate_wait=+0.83 秒	action_phi
+PIERCING_SHOT	MODIFIER	140	draw	1	actiondesc_piercing_shot	data/ui_gfx/gun_actions/piercing_shot.png	damage_projectile=-15	action_piercing_shot
+PINGPONG_PATH	MODIFIER	0	draw	1	actiondesc_pingpong_path	data/ui_gfx/gun_actions/pingpong_path.png	-	action_pingpong_path
+PIPE_BOMB	PROJECTILE	20	stop	0	actiondesc_pipe_bomb	data/ui_gfx/gun_actions/pipe_bomb.png	damage_explosion=138;explosion_radius=30;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_pipe_bomb
+PIPE_BOMB_DEATH_TRIGGER	PROJECTILE	20	death	1	actiondesc_pipe_bomb_death_trigger	data/ui_gfx/gun_actions/pipe_bomb_death_trigger.png	damage_explosion=138;explosion_radius=30;spread_degrees=2.9°;speed_multiplier=265;bounces=4;fire_rate_wait=+0.5 秒	action_pipe_bomb_death_trigger
+POISON_BLAST	STATIC_PROJECTILE	30	stop	0	actiondesc_poison_blast	data/ui_gfx/gun_actions/poison_blast.png	damage_explosion=8;explosion_radius=9;fire_rate_wait=+0.05 秒	action_poison_blast
+POISON_TRAIL	MODIFIER	10	draw	1	actiondesc_poison_trail	data/ui_gfx/gun_actions/poison_trail.png	-	action_poison_trail
+POLLEN	PROJECTILE	10	stop	0	actiondesc_pollen	data/ui_gfx/gun_actions/pollen.png	damage_projectile=5;damage_explosion=5;explosion_radius=7;spread_degrees=+20°;speed_multiplier=200;bounces=1;fire_rate_wait=+0.03 秒	action_pollen
+POLYMORPH_FIELD	STATIC_PROJECTILE	50	stop	0	actiondesc_polymorph_field	data/ui_gfx/gun_actions/polymorph_field.png	fire_rate_wait=+0.25 秒	action_polymorph_field
+POWERDIGGER	PROJECTILE	0	stop	0	actiondesc_powerdigger	data/ui_gfx/gun_actions/powerdigger.png	fire_rate_wait=+0.02 秒	action_powerdigger
+PROJECTILE_GRAVITY_FIELD	STATIC_PROJECTILE	120	stop	0	actiondesc_projectile_gravity_field	data/ui_gfx/gun_actions/projectile_gravity_field.png	fire_rate_wait=+0.25 秒	action_projectile_gravity_field
+PROJECTILE_THUNDER_FIELD	STATIC_PROJECTILE	140	stop	0	actiondesc_projectile_thunder_field	data/ui_gfx/gun_actions/projectile_thunder_field.png	fire_rate_wait=+0.25 秒	action_projectile_thunder_field
+PROJECTILE_TRANSMUTATION_FIELD	STATIC_PROJECTILE	120	stop	0	actiondesc_projectile_transmutation_field	data/ui_gfx/gun_actions/projectile_transmutation_field.png	fire_rate_wait=+0.25 秒	action_projectile_transmutation_field
+PROPANE_TANK	PROJECTILE	75	stop	0	actiondesc_propane_tank	data/ui_gfx/gun_actions/propane_tank.png	fire_rate_wait=+1.67 秒	action_propane_tank
+PURPLE_EXPLOSION_FIELD	STATIC_PROJECTILE	90	stop	0	actiondesc_purple_explosion_field	data/ui_gfx/gun_actions/purple_explosion_field.png	fire_rate_wait=+0.17 秒	action_purple_explosion_field
+QUAD_SHOT	UTILITY	90	draw	1	actiondesc_quad_shot	data/ui_gfx/gun_actions/quad_shot.png	-	action_quad_shot
+QUANTUM_SPLIT	MODIFIER	10	draw	1	actiondesc_quantum_split	data/ui_gfx/gun_actions/quantum_split.png	fire_rate_wait=+0.08 秒	action_quantum_split
+RAINBOW_TRAIL	MODIFIER	0	draw	1	actiondesc_rainbow_trail	data/ui_gfx/gun_actions/rainbow_trail.png	-	action_rainbow_trail
+RANDOM_EXPLOSION	MODIFIER	120	dynamic	0	actiondesc_random_explosion	data/ui_gfx/gun_actions/random_explosion.png	fire_rate_wait=+0.67 秒	action_random_explosion
+RANDOM_MODIFIER	MODIFIER	20	dynamic	0	actiondesc_random_modifier	data/ui_gfx/gun_actions/random_modifier.png	-	action_random_modifier
+RANDOM_PROJECTILE	PROJECTILE	20	dynamic	0	actiondesc_random_projectile	data/ui_gfx/gun_actions/random_projectile.png	-	action_random_projectile
+RANDOM_SPELL	OTHER	5	dynamic	0	actiondesc_random_spell	data/ui_gfx/gun_actions/random_spell.png	-	action_random_spell
+RANDOM_STATIC_PROJECTILE	STATIC_PROJECTILE	20	dynamic	0	actiondesc_random_static_projectile	data/ui_gfx/gun_actions/random_static_projectile.png	-	action_random_static_projectile
+RECHARGE	MODIFIER	12	draw	1	actiondesc_recharge	data/ui_gfx/gun_actions/recharge.png	fire_rate_wait=-0.17 秒;reload_time=-0.33 秒	action_recharge
+RECOIL	MODIFIER	5	draw	1	actiondesc_recoil	data/ui_gfx/gun_actions/recoil.png	-	action_recoil
+RECOIL_DAMPER	MODIFIER	5	draw	1	actiondesc_recoil_damper	data/ui_gfx/gun_actions/recoil_damper.png	-	action_recoil_damper
+REGENERATION_FIELD	STATIC_PROJECTILE	80	stop	0	actiondesc_regeneration_field	data/ui_gfx/gun_actions/regeneration_field.png	fire_rate_wait=+0.25 秒	action_regeneration_field
+REMOVE_BOUNCE	MODIFIER	0	draw	1	actiondesc_remove_bounce	data/ui_gfx/gun_actions/remove_bounce.png	-	action_remove_bounce
+RESET	UTILITY	20	dynamic	0	actiondesc_reset	data/ui_gfx/gun_actions/reset.png	reload_time=-0.42 秒	action_reset
+ROCKET	PROJECTILE	70	stop	0	actiondesc_rocket	data/ui_gfx/gun_actions/rocket.png	damage_projectile=75;damage_explosion=105;explosion_radius=15;speed_multiplier=85;fire_rate_wait=+1 秒	action_rocket
+ROCKET_DOWNWARDS	MODIFIER	90	draw	1	actiondesc_rocket_downwards	data/ui_gfx/gun_actions/rocket_downwards.png	fire_rate_wait=+0.42 秒	action_rocket_downwards
+ROCKET_OCTAGON	MODIFIER	100	draw	1	actiondesc_rocket_octagon	data/ui_gfx/gun_actions/rocket_octagon.png	fire_rate_wait=+0.33 秒	action_rocket_octagon
+ROCKET_TIER_2	PROJECTILE	90	stop	0	actiondesc_rocket_tier_2	data/ui_gfx/gun_actions/rocket_tier_2.png	damage_projectile=100;damage_explosion=118;explosion_radius=32;speed_multiplier=85;fire_rate_wait=+1.5 秒	action_rocket_tier_2
+ROCKET_TIER_3	PROJECTILE	120	stop	0	actiondesc_rocket_tier_3	data/ui_gfx/gun_actions/rocket_tier_3.png	damage_projectile=125;damage_explosion=130;explosion_radius=42;speed_multiplier=85;fire_rate_wait=+2 秒	action_rocket_tier_3
+RUBBER_BALL	PROJECTILE	5	stop	0	actiondesc_rubber_ball	data/ui_gfx/gun_actions/rubber_ball.png	damage_projectile=3;spread_degrees=-1°;speed_multiplier=700;bounces=10;fire_rate_wait=-0.03 秒	action_rubber_ball
+SCATTER_2	DRAW_MANY	0	draw	2	actiondesc_scatter_2	data/ui_gfx/gun_actions/scatter_2.png	spread_degrees=+10°	action_scatter_2
+SCATTER_3	DRAW_MANY	1	draw	3	actiondesc_scatter_3	data/ui_gfx/gun_actions/scatter_3.png	spread_degrees=+20°	action_scatter_3
+SCATTER_4	DRAW_MANY	2	draw	4	actiondesc_scatter_4	data/ui_gfx/gun_actions/scatter_4.png	spread_degrees=+40°	action_scatter_4
+SEA_ACID	MATERIAL	140	stop	0	actiondesc_sea_acid	data/ui_gfx/gun_actions/sea_acid.png	fire_rate_wait=+0.25 秒	action_sea_acid
+SEA_ACID_GAS	MATERIAL	140	stop	0	actiondesc_sea_acid_gas	data/ui_gfx/gun_actions/sea_acid_gas.png	fire_rate_wait=+0.25 秒	action_sea_acid_gas
+SEA_ALCOHOL	MATERIAL	140	stop	0	actiondesc_sea_alcohol	data/ui_gfx/gun_actions/sea_alcohol.png	fire_rate_wait=+0.25 秒	action_sea_alcohol
+SEA_LAVA	MATERIAL	140	stop	0	actiondesc_sea_lava	data/ui_gfx/gun_actions/sea_lava.png	fire_rate_wait=+0.25 秒	action_sea_lava
+SEA_MIMIC	MATERIAL	140	stop	0	actiondesc_sea_mimic	data/ui_gfx/gun_actions/sea_mimic.png	fire_rate_wait=+0.25 秒	action_sea_mimic
+SEA_OIL	MATERIAL	140	stop	0	actiondesc_sea_oil	data/ui_gfx/gun_actions/sea_oil.png	fire_rate_wait=+0.25 秒	action_sea_oil
+SEA_SWAMP	MATERIAL	140	stop	0	actiondesc_sea_swamp	data/ui_gfx/gun_actions/sea_swamp.png	fire_rate_wait=+0.25 秒	action_sea_swamp
+SEA_WATER	MATERIAL	140	stop	0	actiondesc_sea_water	data/ui_gfx/gun_actions/sea_water.png	fire_rate_wait=+0.25 秒	action_sea_water
+SHIELD_FIELD	STATIC_PROJECTILE	20	stop	0	actiondesc_shield_field	data/ui_gfx/gun_actions/shield_field.png	fire_rate_wait=+0.25 秒	action_shield_field
+SIGMA	OTHER	120	dynamic	0	actiondesc_sigma	data/ui_gfx/gun_actions/sigma.png	fire_rate_wait=+0.5 秒	action_sigma
+SINEWAVE	MODIFIER	0	draw	1	actiondesc_sinewave	data/ui_gfx/gun_actions/sinewave.png	-	action_sinewave
+SLIMEBALL	PROJECTILE	20	stop	0	actiondesc_slimeball	data/ui_gfx/gun_actions/slimeball.png	damage_projectile=6.25;damage_explosion=8;explosion_radius=9;speed_multiplier=102;spread_degrees=+4°;fire_rate_wait=+0.17 秒	action_slimeball
+SLOW_BULLET	PROJECTILE	30	stop	0	actiondesc_slow_bullet	data/ui_gfx/gun_actions/slow_bullet.png	damage_projectile=11.25;damage_explosion=4;explosion_radius=15;spread_degrees=+3.6°;speed_multiplier=210;fire_rate_wait=+0.1 秒	action_slow_bullet
+SLOW_BULLET_TIMER	PROJECTILE	50	timer	1	actiondesc_slow_bullet_timer	data/ui_gfx/gun_actions/slow_bullet_timer.png	damage_projectile=11.25;damage_explosion=4;explosion_radius=15;spread_degrees=+3.6°;speed_multiplier=210;fire_rate_wait=+0.1 秒	action_slow_bullet_timer
+SLOW_BULLET_TRIGGER	PROJECTILE	50	hit_world	1	actiondesc_slow_bullet_trigger	data/ui_gfx/gun_actions/slow_bullet_trigger.png	damage_projectile=11.25;damage_explosion=4;explosion_radius=15;spread_degrees=+10°;speed_multiplier=210;fire_rate_wait=+0.42 秒	action_slow_bullet_trigger
+SLOW_BUT_STEADY	MODIFIER	0	draw	1	actiondesc_slow_but_steady	data/ui_gfx/gun_actions/slow_but_steady.png	-	action_slow_but_steady
+SOILBALL	MATERIAL	5	stop	0	actiondesc_soilball	data/ui_gfx/gun_actions/soil.png	speed_multiplier=5	action_soilball
+SPEED	MODIFIER	3	draw	1	actiondesc_speed	data/ui_gfx/gun_actions/speed.png	-	action_speed
+SPELLS_TO_POWER	MODIFIER	110	draw	1	actiondesc_spells_to_power	data/ui_gfx/gun_actions/spells_to_power.png	fire_rate_wait=+0.67 秒	action_spells_to_power
+SPIRALING_SHOT	MODIFIER	0	draw	1	actiondesc_spiraling_shot	data/ui_gfx/gun_actions/spiraling_shot.png	damage_projectile=+2.5;fire_rate_wait=-0.1 秒	action_spiraling_shot
+SPIRAL_SHOT	PROJECTILE	50	stop	0	actiondesc_spiral_shot	data/ui_gfx/gun_actions/spiral_shot.png	damage_projectile=5;speed_multiplier=110;fire_rate_wait=+0.33 秒	action_spiral_shot
+SPITTER	PROJECTILE	5	stop	0	actiondesc_spitter	data/ui_gfx/gun_actions/spitter.png	damage_projectile=7.5;speed_multiplier=500;bounces=10;spread_degrees=+6°;fire_rate_wait=-0.02 秒	action_spitter
+SPITTER_TIER_2	PROJECTILE	25	stop	0	actiondesc_spitter_tier_2	data/ui_gfx/gun_actions/spitter_green.png	damage_projectile=12.5;speed_multiplier=700;bounces=10;spread_degrees=+7.5°;fire_rate_wait=-0.03 秒	action_spitter_tier_2
+SPITTER_TIER_2_TIMER	PROJECTILE	30	timer	1	actiondesc_spitter_tier_2_timer	data/ui_gfx/gun_actions/spitter_green_timer.png	damage_projectile=12.5;speed_multiplier=700;bounces=10;spread_degrees=+7.5°;fire_rate_wait=-0.03 秒	action_spitter_tier_2_timer
+SPITTER_TIER_3	PROJECTILE	40	stop	0	actiondesc_spitter_tier_3	data/ui_gfx/gun_actions/spitter_purple.png	damage_projectile=15;speed_multiplier=900;bounces=10;spread_degrees=+9°;fire_rate_wait=-0.07 秒	action_spitter_tier_3
+SPITTER_TIER_3_TIMER	PROJECTILE	45	timer	1	actiondesc_spitter_tier_3_timer	data/ui_gfx/gun_actions/spitter_purple_timer.png	damage_projectile=15;speed_multiplier=900;bounces=10;spread_degrees=+9°;fire_rate_wait=-0.07 秒	action_spitter_tier_3_timer
+SPITTER_TIMER	PROJECTILE	10	timer	1	actiondesc_spitter_timer	data/ui_gfx/gun_actions/spitter_timer.png	damage_projectile=7.5;speed_multiplier=500;bounces=10;spread_degrees=+6°;fire_rate_wait=-0.02 秒	action_spitter_timer
+SPORE_POD	PROJECTILE	20	stop	0	actiondesc_spore_pod	data/ui_gfx/gun_actions/spore_pod.png	damage_projectile=2.5;spread_degrees=2.9°;speed_multiplier=225;fire_rate_wait=+0.67 秒	action_spore_pod
+SPREAD_REDUCE	MODIFIER	1	draw	1	actiondesc_spread_reduce	data/ui_gfx/gun_actions/spread_reduce.png	spread_degrees=-60°	action_spread_reduce
+STATIC_TO_SAND	MODIFIER	70	draw	1	actiondesc_static_to_sand	data/ui_gfx/gun_actions/static_to_sand.png	fire_rate_wait=+1 秒	action_static_to_sand
+SUMMON_EGG	PROJECTILE	100	stop	0	actiondesc_summon_egg	data/ui_gfx/gun_actions/summon_egg.png	-	action_summon_egg
+SUMMON_HOLLOW_EGG	PROJECTILE	30	death	1	actiondesc_summon_hollow_egg	data/ui_gfx/gun_actions/summon_hollow_egg.png	fire_rate_wait=-0.2 秒	action_summon_hollow_egg
+SUMMON_PORTAL	OTHER	50	dynamic	0	actiondesc_summon_portal	data/ui_gfx/gun_actions/summon_portal.png	fire_rate_wait=+1.33 秒	action_summon_portal
+SUMMON_ROCK	PROJECTILE	100	stop	0	actiondesc_summon_rock	data/ui_gfx/gun_actions/summon_rock.png	-	action_summon_rock
+SUMMON_WANDGHOST	UTILITY	300	stop	0	actiondesc_summon_wandghost	data/ui_gfx/gun_actions/summon_wandghost.png	-	action_summon_wandghost
+SUPER_TELEPORT_CAST	UTILITY	20	death	1	actiondesc_super_teleport_cast	data/ui_gfx/gun_actions/super_teleport_cast.png	speed_multiplier=100;spread_degrees=-6°;fire_rate_wait=+0.17 秒	action_super_teleport_cast
+SWAPPER_PROJECTILE	PROJECTILE	5	stop	0	actiondesc_swapper_projectile	data/ui_gfx/gun_actions/swapper_projectile.png	speed_multiplier=800;damage_critical_chance=+5%;spread_degrees=-2°;fire_rate_wait=+0.05 秒	action_swapper_projectile
+SWARM_FIREBUG	STATIC_PROJECTILE	70	stop	0	actiondesc_swarm_firebug	data/ui_gfx/gun_actions/swarm_firebug.png	spread_degrees=+12°;speed_multiplier=100;bounces=10;fire_rate_wait=+1 秒;reload_time=+0.33 秒	action_swarm_firebug
+SWARM_FLY	STATIC_PROJECTILE	60	stop	0	actiondesc_swarm_fly	data/ui_gfx/gun_actions/swarm_fly.png	spread_degrees=+6°;speed_multiplier=100;bounces=10;fire_rate_wait=+1 秒;reload_time=+0.33 秒	action_swarm_fly
+SWARM_WASP	STATIC_PROJECTILE	80	stop	0	actiondesc_swarm_wasp	data/ui_gfx/gun_actions/swarm_wasp.png	spread_degrees=+24°;speed_multiplier=100;bounces=10;fire_rate_wait=+1 秒;reload_time=+0.33 秒	action_swarm_wasp
+TAU	OTHER	90	dynamic	0	actiondesc_tau	data/ui_gfx/gun_actions/tau.png	fire_rate_wait=+0.58 秒	action_tau
+TELEPORTATION_FIELD	STATIC_PROJECTILE	30	stop	0	actiondesc_teleportation_field	data/ui_gfx/gun_actions/teleportation_field.png	fire_rate_wait=+0.25 秒	action_teleportation_field
+TELEPORT_CAST	UTILITY	100	death	1	actiondesc_teleport_cast	data/ui_gfx/gun_actions/teleport_cast.png	speed_multiplier=26;spread_degrees=+24°;fire_rate_wait=+0.33 秒	action_teleport_cast
+TELEPORT_PROJECTILE	PROJECTILE	40	stop	0	actiondesc_teleport_projectile	data/ui_gfx/gun_actions/teleport_projectile.png	speed_multiplier=800;spread_degrees=-2°;fire_rate_wait=+0.05 秒	action_teleport_projectile
+TELEPORT_PROJECTILE_CLOSER	PROJECTILE	20	stop	0	actiondesc_teleport_closer	data/ui_gfx/gun_actions/teleport_projectile_closer.png	speed_multiplier=800;spread_degrees=-2°	action_teleport_closer
+TELEPORT_PROJECTILE_SHORT	PROJECTILE	20	stop	0	actiondesc_teleport_projectile_short	data/ui_gfx/gun_actions/teleport_projectile_short.png	speed_multiplier=1350;spread_degrees=-2°	action_teleport_projectile_short
+TELEPORT_PROJECTILE_STATIC	PROJECTILE	40	stop	0	actiondesc_teleport_projectile_static	data/ui_gfx/gun_actions/teleport_projectile_static.png	spread_degrees=-2°;fire_rate_wait=+0.05 秒	action_teleport_projectile_static
+TEMPORARY_PLATFORM	UTILITY	30	stop	0	actiondesc_temporary_platform	data/ui_gfx/gun_actions/temporary_platform.png	fire_rate_wait=+0.67 秒	action_temporary_platform
+TEMPORARY_WALL	UTILITY	40	stop	0	actiondesc_temporary_wall	data/ui_gfx/gun_actions/temporary_wall.png	fire_rate_wait=+0.67 秒	action_temporary_wall
+TENTACLE	PROJECTILE	20	stop	0	actiondesc_tentacle	data/ui_gfx/gun_actions/tentacle.png	speed_multiplier=8;fire_rate_wait=+0.67 秒	action_tentacle
+TENTACLE_PORTAL	PROJECTILE	140	stop	0	actiondesc_tentacle_portal	data/ui_gfx/gun_actions/tentacle_portal.png	fire_rate_wait=+0.5 秒	action_tentacle_portal
+TENTACLE_RAY	MODIFIER	110	draw	1	actiondesc_tentacle_ray	data/ui_gfx/gun_actions/tentacle_ray.png	-	action_tentacle_ray
+TENTACLE_RAY_ENEMY	MODIFIER	90	draw	1	actiondesc_tentacle_ray_enemy	data/ui_gfx/gun_actions/tentacle_ray_enemy.png	-	action_tentacle_ray_enemy
+TENTACLE_TIMER	PROJECTILE	20	timer	1	actiondesc_tentacle_timer	data/ui_gfx/gun_actions/tentacle_timer.png	speed_multiplier=8;fire_rate_wait=+0.67 秒	action_tentacle_timer
+THUNDERBALL	PROJECTILE	120	stop	0	actiondesc_thunderball	data/ui_gfx/gun_actions/thunderball.png	damage_explosion=45;explosion_radius=50;speed_multiplier=110;fire_rate_wait=+2 秒	action_thunderball
+THUNDER_BLAST	STATIC_PROJECTILE	110	stop	0	actiondesc_thunder_blast	data/ui_gfx/gun_actions/thunder_blast.png	damage_explosion=45;explosion_radius=28;fire_rate_wait=+0.25 秒	action_thunder_blast
+TINY_GHOST	PASSIVE	0	draw	1	actiondesc_tiny_ghost	data/ui_gfx/gun_actions/tiny_ghost.png	-	action_tiny_ghost
+TNTBOX	PROJECTILE	40	stop	0	actiondesc_tntbox	data/ui_gfx/gun_actions/tntbox.png	fire_rate_wait=+0.5 秒	action_tntbox
+TNTBOX_BIG	PROJECTILE	40	stop	0	actiondesc_tntbox_big	data/ui_gfx/gun_actions/tntbox_big.png	fire_rate_wait=+0.5 秒	action_tntbox_big
+TORCH	PASSIVE	0	draw	1	actiondesc_torch	data/ui_gfx/gun_actions/torch.png	-	action_torch
+TORCH_ELECTRIC	PASSIVE	0	draw	1	actiondesc_torch_electric	data/ui_gfx/gun_actions/torch_electric.png	-	action_torch_electric
+TOUCH_ALCOHOL	MATERIAL	240	stop	0	actiondesc_touch_alcohol	data/ui_gfx/gun_actions/touch_alcohol.png	-	action_touch_alcohol
+TOUCH_BLOOD	MATERIAL	270	stop	0	actiondesc_touch_blood	data/ui_gfx/gun_actions/touch_blood.png	-	action_touch_blood
+TOUCH_GOLD	MATERIAL	300	stop	0	actiondesc_touch_gold	data/ui_gfx/gun_actions/touch_gold.png	-	action_touch_gold
+TOUCH_GRASS	MATERIAL	190	stop	0	actiondesc_touch_grass	data/ui_gfx/gun_actions/touch_grass.png	-	action_touch_grass
+TOUCH_OIL	MATERIAL	260	stop	0	actiondesc_touch_oil	data/ui_gfx/gun_actions/touch_oil.png	-	action_touch_oil
+TOUCH_PISS	MATERIAL	190	stop	0	actiondesc_touch_piss	data/ui_gfx/gun_actions/touch_piss.png	-	action_touch_piss
+TOUCH_SMOKE	MATERIAL	230	stop	0	actiondesc_touch_smoke	data/ui_gfx/gun_actions/touch_smoke.png	-	action_touch_smoke
+TOUCH_WATER	MATERIAL	280	stop	0	actiondesc_touch_water	data/ui_gfx/gun_actions/touch_water.png	-	action_touch_water
+TOXIC_TO_ACID	MODIFIER	50	draw	1	actiondesc_toxic_to_acid	data/ui_gfx/gun_actions/toxic_to_acid.png	fire_rate_wait=+0.17 秒	action_toxic_to_acid
+TRANSMUTATION	MODIFIER	80	draw	1	actiondesc_transmutation	data/ui_gfx/gun_actions/transmutation.png	fire_rate_wait=+0.33 秒	action_transmutation
+TRUE_ORBIT	MODIFIER	2	draw	1	actiondesc_true_orbit	data/ui_gfx/gun_actions/true_orbit.png	damage_projectile=+2.5;fire_rate_wait=-0.33 秒	action_true_orbit
+T_SHAPE	DRAW_MANY	3	draw	3	actiondesc_t_shape	data/ui_gfx/gun_actions/t_shape.png	spread_degrees=-8°	action_t_shape
+T_SHOT	UTILITY	60	draw	1	actiondesc_t_shot	data/ui_gfx/gun_actions/t_shot.png	-	action_t_shot
+UNSTABLE_GUNPOWDER	MODIFIER	15	draw	1	actiondesc_unstable_gunpowder	data/ui_gfx/gun_actions/unstable_gunpowder.png	-	action_unstable_gunpowder
+VACUUM_ENTITIES	STATIC_PROJECTILE	50	stop	0	actiondesc_vacuum_entities	data/ui_gfx/gun_actions/vacuum_entities.png	fire_rate_wait=+0.17 秒	action_vacuum_entities
+VACUUM_LIQUID	STATIC_PROJECTILE	40	stop	0	actiondesc_vacuum_liquid	data/ui_gfx/gun_actions/vacuum_liquid.png	fire_rate_wait=+0.17 秒	action_vacuum_liquid
+VACUUM_POWDER	STATIC_PROJECTILE	40	stop	0	actiondesc_vacuum_powder	data/ui_gfx/gun_actions/vacuum_powder.png	fire_rate_wait=+0.17 秒	action_vacuum_powder
+WALL_HORIZONTAL	STATIC_PROJECTILE	70	stop	0	actiondesc_wall_horizontal	data/ui_gfx/gun_actions/wall_horizontal.png	fire_rate_wait=+0.08 秒	action_wall_horizontal
+WALL_SQUARE	STATIC_PROJECTILE	70	stop	0	actiondesc_wall_square	data/ui_gfx/gun_actions/wall_square.png	fire_rate_wait=+0.33 秒	action_wall_square
+WALL_VERTICAL	STATIC_PROJECTILE	70	stop	0	actiondesc_wall_vertical	data/ui_gfx/gun_actions/wall_vertical.png	fire_rate_wait=+0.08 秒	action_wall_vertical
+WATER_TO_POISON	MODIFIER	30	draw	1	actiondesc_water_to_poison	data/ui_gfx/gun_actions/water_to_poison.png	fire_rate_wait=+0.17 秒	action_water_to_poison
+WATER_TRAIL	MODIFIER	10	draw	1	actiondesc_water_trail	data/ui_gfx/gun_actions/water_trail.png	-	action_water_trail
+WHITE_HOLE	PROJECTILE	180	stop	0	actiondesc_white_hole	data/ui_gfx/gun_actions/white_hole.png	speed_multiplier=40;fire_rate_wait=+1.33 秒	action_white_hole
+WHITE_HOLE_BIG	STATIC_PROJECTILE	240	stop	0	actiondesc_white_hole_big	data/ui_gfx/gun_actions/white_hole_big.png	fire_rate_wait=+1.33 秒	action_white_hole_big
+WHITE_HOLE_GIGA	STATIC_PROJECTILE	500	stop	0	actiondesc_white_hole_giga	data/ui_gfx/gun_actions/white_hole_giga.png	speed_multiplier=120;fire_rate_wait=+2 秒;reload_time=+1.67 秒	action_white_hole_giga
+WORM_RAIN	STATIC_PROJECTILE	225	stop	0	actiondesc_worm_rain	data/ui_gfx/gun_actions/worm_rain.png	fire_rate_wait=+1.67 秒;reload_time=+1 秒	action_worm_rain
+WORM_SHOT	PROJECTILE	150	stop	0	actiondesc_worm_shot	data/ui_gfx/gun_actions/worm.png	damage_projectile=2.5;speed_multiplier=250;bounces=10;spread_degrees=+20°;fire_rate_wait=+1.33 秒;reload_time=+0.67 秒	action_worm_shot
+W_SHAPE	DRAW_MANY	3	draw	3	actiondesc_w_shape	data/ui_gfx/gun_actions/w_shape.png	spread_degrees=-5°	action_w_shape
+W_SHOT	UTILITY	70	draw	1	actiondesc_w_shot	data/ui_gfx/gun_actions/w_shot.png	-	action_w_shot
+X_RAY	UTILITY	100	stop	0	actiondesc_x_ray	data/ui_gfx/gun_actions/x_ray.png	-	action_x_ray
+Y_SHAPE	DRAW_MANY	2	draw	2	actiondesc_y_shape	data/ui_gfx/gun_actions/y_shape.png	spread_degrees=-8°	action_y_shape
+Y_SHOT	UTILITY	40	draw	1	actiondesc_y_shot	data/ui_gfx/gun_actions/y_shot.png	-	action_y_shot
+ZERO_DAMAGE	MODIFIER	5	draw	1	actiondesc_zero_damage	data/ui_gfx/gun_actions/zero_damage.png	fire_rate_wait=-0.08 秒	action_zero_damage
+ZETA	OTHER	10	dynamic	0	actiondesc_zeta	data/ui_gfx/gun_actions/zeta.png	-	action_zeta

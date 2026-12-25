@@ -67,6 +67,9 @@
   "WorldShell": "assets/webview/map.html",
   "WorldRenderer": "assets/webview/renderer.js",
   "WorldInput": "assets/webview/input.js",
+  "NoitaActions": "assets/journal/NoitaActions.tsv",
+  "NoitaWands": "assets/journal/NoitaWands.tsv",
+  "NoitaSpells": "assets/journal/NoitaSpells.tsv",
   "NoitaEnemies": "assets/journal/NoitaEnemies.tsv",
   "NoitaDefense": "assets/journal/NoitaDefense.json"
 }

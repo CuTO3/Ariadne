@@ -26,11 +26,67 @@ def inset(a,b):
     # Keep the 100-unit pixel grid. Bevel only the ends of each segment.
     length=max(abs(b[0]-a[0]),abs(b[1]-a[1]))
     return tuple(round(x+(y-x)*min(.48,bevel/max(1,length))) for x,y in zip(a,b))
+# Spell symbols in Ember share a full Chinese cell. Each row starts at y=900.
+greek={
+    'α':['.........','.........','..####..#','.##..####','##....##.','##....##.',
+         '##....##.','.##..####','..####..#'],
+    'Ω':['..#####..','.##...##.','##.....##','##.....##','##.....##','.##...##.',
+         '..##.##..','#.##.##.#','####.####'],
+    'Γ':['########','########','.##....#','.##.....','.##.....','.##.....',
+         '.##.....','.##.....','####....'],
+    'Δ':['....#....','...###...','...#.#...','..##.##..','..#...#..','.##...##.',
+         '.#.....#.','##.....##','#########'],
+    'μ':['.........','.........','##....##.','##....##.','##....##.','##....##.',
+         '##....##.','###..####','##.###..#','##.......','#........'],
+    'ζ':['#######','.....##','....##.','..###..','.##....','##.....','##.....',
+         '.##....','..#####','......#','....###'],
+    'Φ':['...###...','....#....','..#####..','.##.#.##.','##..#..##','##..#..##',
+         '.##.#.##.','..#####..','....#....','...###...'],
+    'Σ':['########','##.....#','.##.....','..##....','...##...','..##....',
+         '.##.....','##.....#','########'],
+    'τ':['........','........','.#######','##.##...','...##...','...##...',
+         '...##...','...##..#','....###.']
+}
+def spell_outline(rows):
+    # Cancel shared edges so grayscale rendering cannot leave seams between pixels.
+    edges={}
+    for y,row in enumerate(rows):
+        for x,pixel in enumerate(row):
+            if pixel!='#':continue
+            corners=[(x,y),(x+1,y),(x+1,y+1),(x,y+1),(x,y)]
+            for a,b in zip(corners,corners[1:]):
+                if (b,a) in edges:del edges[b,a]
+                else:edges[a,b]=True
+    left=(1200-len(rows[0])*100)//2
+    def point(p):return (left+100*p[0],900-100*p[1])
+    record=RecordingPen()
+    while edges:
+        start,current=next(iter(edges))
+        del edges[start,current]
+        path=[start]
+        while current!=start:
+            path.append(current)
+            edge=next(e for e in edges if e[0]==current)
+            del edges[edge]
+            current=edge[1]
+        corners=[]
+        for i,b in enumerate(path):
+            a,c=path[i-1],path[(i+1)%len(path)]
+            if a[0]!=c[0] and a[1]!=c[1]:corners.append(b)
+        record.moveTo(point(corners[0]))
+        for corner in corners[1:]:record.lineTo(point(corner))
+        record.closePath()
+    return record,left
+
+symbols={font.getBestCmap()[ord(c)]:rows for c,rows in greek.items()} if family=='Ember' else {}
 for key in font.getGlyphOrder():
     record=RecordingPen()
     glyphs[key].draw(record)
     if any(op not in ('moveTo','lineTo','closePath') for op,_ in record.value):continue
     width,left=font['hmtx'][key]
+    if key in symbols:
+        record,left=spell_outline(symbols[key])
+        width=1200
     if width:width=round(width*scale)+spacing
     font['hmtx'][key]=(width,left)
     pen=T2CharStringPen(width-top.Private.nominalWidthX,None)
