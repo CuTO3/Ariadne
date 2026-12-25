@@ -249,7 +249,14 @@
             </Grid>
             <Border Width="38" Height="38" Margin="0,2,12,2" Padding="1">
               <Border.Style><Style TargetType="Border"><Style.Triggers><DataTrigger Binding="{Binding Hunter}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
-              <Image Source="{Binding Icon}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <Image Source="{Binding Icon}" Stretch="Uniform">
+                <Image.Style><Style TargetType="Image">
+                  <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+                  <Style.Triggers><DataTrigger Binding="{Binding Icon.PixelWidth}" Value="12">
+                    <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
+                  </DataTrigger></Style.Triggers>
+                </Style></Image.Style>
+              </Image>
             </Border>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="{Binding Name}" FontWeight="{DynamicResource SettingsWeight}" TextWrapping="Wrap"/>

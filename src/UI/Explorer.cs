@@ -201,7 +201,7 @@ internal sealed class Explorer:Window {
             Func<string,AdventureBook> parse=path=>AdventureBook.Read(game,path,key);
             var data=await Task.Run(()=>choice.Path==null?parse(choice.Root):SnapshotData.Read(choice.Path,root=>parse(System.IO.Path.Combine(root,"data"))));
             if(id!=request)return;
-            if(game.Preset=="deltarune")DeltaIcons.Bind(data);
+            if(game.Preset=="deltarune"||game.Preset=="undertale")DeltaIcons.Bind(data,game.Preset=="deltarune");
             if(game.Preset=="deltarune"){
                 var order=new[]{"怪物","物品","关键物品","武器","防具","宝箱与奖励","照片","线索","隐藏收集","暗影水晶","队伍"}.ToList();
                 rows.AddRange(data.Rows.OrderBy(r=>order.IndexOf(r.Group)));
