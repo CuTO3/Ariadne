@@ -11,16 +11,22 @@
       </DataTrigger></Style.Triggers>
     </Style>
     <ItemsPanelTemplate x:Key="OverviewPanel"><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+    <DataTemplate x:Key="WandRow"><ContentControl Content="{Binding WandPreview}" HorizontalContentAlignment="Stretch"/></DataTemplate>
     <Style x:Key="OverviewCell" TargetType="ListBoxItem">
-      <Setter Property="ToolTip" Value="{Binding OverviewTip}"/>
+      <Setter Property="ToolTip" Value="{Binding OverviewToolTip}"/>
       <Setter Property="ToolTipService.InitialShowDelay" Value="140"/>
       <Setter Property="AutomationProperties.Name" Value="{Binding OverviewTip}"/>
       <Setter Property="Template"><Setter.Value>
         <ControlTemplate TargetType="ListBoxItem">
           <Border x:Name="frame" CornerRadius="{DynamicResource JournalRadius}" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1,2" Width="{DynamicResource GalleryWidth}" Height="{DynamicResource GalleryHeight}">
-            <ContentPresenter/>
+            <ContentPresenter x:Name="overviewContent"/>
           </Border>
           <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsWand}" Value="True">
+              <Setter TargetName="frame" Property="Width" Value="Auto"/>
+              <Setter TargetName="frame" Property="Height" Value="Auto"/>
+              <Setter TargetName="overviewContent" Property="ContentTemplate" Value="{StaticResource WandRow}"/>
+            </DataTrigger>
             <DataTrigger Binding="{Binding Fishing}" Value="True"><Setter TargetName="frame" Property="MinWidth" Value="92"/></DataTrigger>
             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalHover}"/></Trigger>
             <Trigger Property="IsSelected" Value="True"><Setter TargetName="frame" Property="Background" Value="{DynamicResource JournalSelected}"/><Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource JournalAccent}"/></Trigger>
@@ -240,8 +246,9 @@
               </DataTemplate></ItemsControl.ItemTemplate>
             </ItemsControl>
           </Expander>
-          <DockPanel>
-            <DockPanel.Style><Style TargetType="DockPanel"><Style.Triggers><DataTrigger Binding="{Binding Branch}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></DockPanel.Style>
+          <ContentControl Content="{Binding WandPreview}" HorizontalContentAlignment="Stretch"/>
+          <DockPanel ToolTip="{Binding SpellToolTip}" ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="30000">
+            <DockPanel.Style><Style TargetType="DockPanel"><Style.Triggers><DataTrigger Binding="{Binding IsWand}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding Branch}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></DockPanel.Style>
             <TextBlock Text="{Binding LocationHint}" DockPanel.Dock="Right" Foreground="{DynamicResource JournalAccent}" VerticalAlignment="Center" Margin="12,0,0,0"/>
             <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Style="{StaticResource ProgressInk}" FontSize="{DynamicResource JournalStatus}" VerticalAlignment="Center"/>
             <TextBlock Text="{Binding Mark}" FontSize="19" Width="28" Style="{StaticResource ProgressInk}" VerticalAlignment="Center"/>

@@ -10,6 +10,8 @@ using System.Collections.Generic;
 internal sealed class ExploreRow {
     public string Group {get;private set;}
     internal WandConfig Wand;
+    public bool IsWand {get{return Wand!=null;}}
+    public FrameworkElement WandPreview {get{return IsWand?WandCard.Summary(Wand):null;}}
     internal string EnemyId;
     public string Extra,Zone,Progress,SearchAlias;
     public double X=-1,Y=-1;
@@ -23,6 +25,8 @@ internal sealed class ExploreRow {
         return split<0?ShortName:ShortName.Substring(split+3);
     }}
     public string Badge {get{return !String.IsNullOrEmpty(Progress)?Progress:Done==true?"✓":"";}}
+    public ToolTip SpellToolTip {get{return Group=="法术"?new NoitaSpellTip(new WandConfig.Card{Id=Extra,Name=Name,Uses=-1},Area):null;}}
+    public object OverviewToolTip {get{return SpellToolTip??(object)OverviewTip;}}
     public string OverviewTip {get{return Group+" · "+Name+"  "+Badge+"\n"+Area+(Zone==null?"":"\n"+Zone+" · 双击定位");}}
     public string Name {get;set;}
     public string Area {get;set;}
@@ -170,7 +174,7 @@ internal sealed class Explorer:Window {
         };
         items.SelectionChanged+=(s,e)=>{
             var row=items.SelectedItem as ExploreRow;
-            Part<Border>("Inspector").Visibility=row==null||(slot!=null&&slot.Preset=="noita"&&categories.SelectedIndex==0)||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
+            Part<Border>("Inspector").Visibility=row==null||row.IsWand||(slot!=null&&slot.Preset=="noita"&&categories.SelectedIndex==0)||String.IsNullOrEmpty(row.Extra)?Visibility.Collapsed:Visibility.Visible;
             Part<TextBox>("Raw").Text=row==null?"":row.Extra;
         };
         Loaded+=(s,e)=>{profiles.SelectedIndex=slots.IndexOf(selected);search.Focus();};

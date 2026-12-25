@@ -5,7 +5,7 @@ using System.Linq;
 using System.Xml;
 
 internal sealed class WandConfig {
-    public string Name,Sprite,Shuffle,Draw,Delay,Reload,Mana,MaxMana,Charge,Spread,Speed,Capacity;
+    public string Name,Note,Sprite,Shuffle,Draw,Delay,Reload,Mana,MaxMana,Charge,Spread,Speed,Capacity;
     public List<Card> Cards=new List<Card>();
     public sealed class Card {
         public string Id,Name,Sprite;
