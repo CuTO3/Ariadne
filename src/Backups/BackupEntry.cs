@@ -35,6 +35,31 @@ public class BackupEntry : System.ComponentModel.INotifyPropertyChanged {
     public string Note {get;set;}
     public string Caption {get{return String.IsNullOrWhiteSpace(Note)?Kind:Note;}}
 
+    static bool LoadCounts(){
+        try{return !File.Exists(AppPaths.RestoreCounts)||File.ReadAllText(AppPaths.RestoreCounts).Trim()!="0";}
+        catch(IOException){return true;}catch(UnauthorizedAccessException){return true;}
+    }
+    internal static bool ShowCounts=LoadCounts();
+    internal static void ToggleCounts(){
+        File.WriteAllText(AppPaths.RestoreCounts,ShowCounts?"0":"1");
+        ShowCounts=!ShowCounts;
+    }
+    public string CountLabel {
+        get{
+            if(!ShowCounts)return "";
+            try{
+                long recorded=Saves.RestoreCount(Path);
+                string legacy=System.IO.Path.Combine(Path,"restore-history.txt");
+                if(!File.Exists(legacy))return "回档 "+recorded+" 次";
+                SavePaths.Guard(legacy);
+                int inferred;
+                if(int.TryParse(File.ReadAllText(legacy),out inferred)&&inferred>0)
+                    return "回档 "+checked(recorded+inferred)+" 次";
+                return "回档 "+recorded+" 次";
+            }
+            catch(Exception){return "";}
+        }
+    }
     public string Details {get{return Date+"   "+Time;}}
     public static BackupEntry Read(string path){
         string stamp=System.IO.Path.GetFileName(path).Substring(7);

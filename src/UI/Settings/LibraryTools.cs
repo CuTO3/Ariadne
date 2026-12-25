@@ -55,15 +55,8 @@ public partial class AppWindow {
             try{System.Diagnostics.Process.Start("https://github.com/CuTO3/Ariadne");}
             catch(Exception ex){MessageBox.Show(w,ex.Message);}
         }));
-        Section(panel,"特别鸣谢");
-        line("SilksongCompletionMap · Pharloom Calculator · Fusion Pixel",16);
-        Section(panel,"地图资源许可");
-        foreach(string key in new[]{"MapLicense","NoitaLicense"}){
-            using(var stream=typeof(AppWindow).Assembly.GetManifestResourceStream(key)){
-                if(stream==null)continue;
-                using(var reader=new StreamReader(stream))line(reader.ReadToEnd().Trim(),14);
-            }
-        }
+        panel.Children.Add(Choice("引用与鸣谢",()=>ShowHelpPage(1,w)));
+        panel.Children.Add(Choice("资源许可",()=>ShowHelpPage(2,w)));
         panel.Children.Add(Choice("返回",()=>w.Close()));
         w.ShowDialog();
     }

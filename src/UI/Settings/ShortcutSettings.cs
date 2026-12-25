@@ -55,6 +55,11 @@ public partial class AppWindow {
             Refresh();
             if(selected!=null)history.SelectedValue=selected;
         }));
+        rows.Children.Add(SettingRow("显示回档次数","每份备份单独计数，关闭显示后仍会记录。",()=>BackupEntry.ShowCounts?"开启":"关闭",d=>{
+            BackupEntry.ToggleCounts();
+            history.Items.Refresh();
+        }));
+        rows.Children.Add(Choice("查看回档日志",ShowRestoreJournal));
         Section(rows,"快捷键");
         var titles=new[]{"新建备份","刷新存档列表","打开设置"};
         var labels=new TextBlock[titles.Length];
@@ -111,7 +116,9 @@ public partial class AppWindow {
         Section(rows,"帮助");
         var help=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center};
         help.Children.Add(Choice("使用教程",ShowGuide));
+        help.Children.Add(Choice("引用",()=>ShowHelpPage(1)));
         help.Children.Add(Choice("关于归线",ShowAbout));
+        foreach(Button button in help.Children)button.Width=164;
         rows.Children.Add(help);
     }
 }

@@ -1,17 +1,17 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 
 public static class Saves {
-    public static void Run(Game game,string snapshot,bool automatic,string note){
+    public static void Run(Game game,string snapshot,bool automatic,string note,Action<string> warn=null){
         if(automatic){
             foreach(var slot in Slots.Read(game).Where(x=>x.Live)){
                 Backup(slot,"自动备份");
             }
         }else if(snapshot==null){
             Backup(game,"手动备份",note);
-        }else Restore(game,snapshot);
+        }else Restore(game,snapshot,warn);
     }
     public static string Full(string p){return Path.GetFullPath(p).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;}
     public static void Copy(string src,string dst){
@@ -111,8 +111,11 @@ public static class Saves {
             Microsoft.VisualBasic.FileIO.UICancelOption.ThrowException);
     }
     public static void SetNote(string snapshot,string note){
+        WriteMetadata(snapshot,"note.txt",note);
+    }
+    static void WriteMetadata(string snapshot,string name,string note){
         SavePaths.Guard(snapshot);
-        string file=Path.Combine(snapshot,"note.txt");
+        string file=Path.Combine(snapshot,name);
         SavePaths.Guard(file);
         string temp=Path.Combine(snapshot,Guid.NewGuid().ToString("N")+".tmp");
         try{
@@ -156,7 +159,31 @@ public static class Saves {
         Directory.Delete(stage,true);TrimRecovery(g);
     }
     static void Move(string a,string b,bool folder){if(folder)Directory.Move(a,b);else File.Move(a,b);}
+    const string CountFile="restore-count.txt";
+    internal static long RestoreCount(string snapshot){
+        string file=Path.Combine(snapshot,CountFile);
+        if(!File.Exists(file))return 0;
+        SavePaths.Guard(file);
+        long count;
+        return long.TryParse(File.ReadAllText(file),out count)&&count>=0?count:0;
+    }
     public static void Restore(Game g,string snapshot){
+        Restore(g,snapshot,null);
+    }
+    static void Restore(Game g,string snapshot,Action<string> warn){
+        string description=RestoreJournal.Describe(g,snapshot);
+        Exception failure=null;
+        try{RestoreSnapshot(g,snapshot);}
+        catch(Exception ex){failure=ex;throw;}
+        finally{
+            try{RestoreJournal.Append(description,failure);}
+            catch(Exception ex){
+                string message="回档日志写入失败 · "+ex.Message;
+                if(warn!=null)warn(message);else System.Diagnostics.Trace.WriteLine(message);
+            }
+        }
+    }
+    static void RestoreSnapshot(Game g,string snapshot){
         if(g.Preset==StardewFarms.Preset&&!History(g).Contains(snapshot,StringComparer.Ordinal))
             throw new IOException("所选备份不属于此农场或不完整。");
         if(VanillaSlots.Supports(g)){
@@ -165,6 +192,10 @@ public static class Saves {
         }else if(VanillaSlots.HasReceipt(snapshot))
             throw new IOException("原版主档备份不能用于其他游戏。");
         SnapshotData.Read(snapshot,path=>{RestoreData(g,path,snapshot);return true;});
+        // Retention may have removed the selected recovery copy. Never recreate it.
+        try{
+            if(Directory.Exists(snapshot))WriteMetadata(snapshot,CountFile,(RestoreCount(snapshot)+1).ToString());
+        }catch(Exception ex){System.Diagnostics.Trace.WriteLine("回档次数未写入 "+ex.Message);}
     }
     static void RestoreData(Game g,string snapshot,string original){
         SavePaths.Guard(g.Source);SavePaths.Guard(g.Vault);

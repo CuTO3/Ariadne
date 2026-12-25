@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 
 internal static class AppPaths {
@@ -7,11 +7,13 @@ internal static class AppPaths {
     static readonly string runtime=Path.Combine(Root,"var");
     internal static readonly string Games=Config("Discovery/Game","games.xml");
     internal static readonly string Shortcuts=Config("Core/ShortcutBindings","shortcuts.txt");
+    internal static readonly string RestoreLog=Path.Combine(runtime,"data","restore.log");
     internal static readonly string Session=Resolve("data","last-view.json");
     internal static readonly string Startup=Config("UI/Landing","startup.txt");
     internal static readonly string Appearance=Config("UI/Themes/Appearance","appearance.txt");
     internal static readonly string Background=Config("UI/Themes/ThemeScenes","background.txt");
     internal static readonly string Effects=Config("UI/Settings/BackgroundOptions","effects.txt");
+    internal static readonly string RestoreCounts=Config("Backups/BackupEntry","restore-counts.txt");
     internal static readonly string Clock=Config("Core/PlayClock","play-clock.txt");
     internal static readonly string Motion=Config("UI/Themes/Transitions","motion.txt");
     // Keep using an installed map pack in place, including its download markers.

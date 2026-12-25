@@ -182,9 +182,14 @@
             <TextBlock Text="{Binding Caption}" ToolTip="{Binding Caption}" TextTrimming="CharacterEllipsis" FontSize="17" FontWeight="SemiBold"/>
             <TextBlock Text="{Binding Details}" Margin="0,4,0,0" Foreground="{DynamicResource Theme59697D}" FontSize="14"/>
           </StackPanel>
-          <TextBlock Grid.Column="1" Text="{Binding Kind}" VerticalAlignment="Center" Foreground="{DynamicResource Theme506078}">
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <TextBlock HorizontalAlignment="Right" Text="{Binding Kind}" VerticalAlignment="Center" Foreground="{DynamicResource Theme506078}">
             <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Note}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
           </TextBlock>
+          <TextBlock Text="{Binding CountLabel}" FontSize="13" Margin="0,3,0,0" HorizontalAlignment="Right" Foreground="{DynamicResource Theme59697D}">
+            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding CountLabel}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+          </TextBlock>
+          </StackPanel>
         </Grid></DataTemplate></ListBox.ItemTemplate>
       </ListBox><TextBlock x:Name="Empty" Text="暂无备份，点击「新建备份」保存当前进度。" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource Theme657185}" IsHitTestVisible="False"/></Grid>
     </DockPanel>

@@ -553,14 +553,18 @@ public partial class AppWindow : Window {
         }
         if(snapshot==null&&!automatic)recoveryMode=false;
         busy=true;body.IsEnabled=false;Log(g.Name+(snapshot==null?" · 正在备份…":" · 正在恢复备份…"));
-        try{await Task.Run(()=>Saves.Run(g,snapshot,automatic,note));Log(g.Name+(snapshot==null?" · 备份完成":" · 已恢复"));}
-        catch(Exception ex){Log("操作失败 · "+ex.Message);}finally{if(automatic)Schedule(g);busy=false;body.IsEnabled=true;Scan(true);}
+        string warning=null;
+        try{
+            await Task.Run(()=>Saves.Run(g,snapshot,automatic,note,message=>warning=message));
+            Log(g.Name+(snapshot==null?" · 备份完成":" · 已恢复"));
+        }
+        catch(Exception ex){Log("操作失败 · "+ex.Message);}finally{
+            if(warning!=null)Log(warning);
+            if(automatic)Schedule(g);busy=false;body.IsEnabled=true;Scan(true);
+        }
     }
-    void ShowGuide(){
-        var window=new Window{Title="使用教程",Owner=this,Icon=Icon,Width=540,Height=530,MinWidth=380,MinHeight=320,
-            WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Background,FontFamily=FontFamily,FontSize=16};
-        var panel=new StackPanel{Margin=new Thickness(24,10,24,20)};
-        window.Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+    void ShowGuide(){ShowHelpPage(0);}
+    static void GuideContent(StackPanel panel){
         Action<string,string> section=(title,text)=>{
             panel.Children.Add(Heading(title,17));
             panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,LineHeight=23});
@@ -572,7 +576,7 @@ public partial class AppWindow : Window {
         section("自定义信息","点击「存档信息」右侧的字段图标，勾选要看的字段，可修改显示名称，再点「应用到此游戏」。");
         section("添加其他游戏","单个文件或整个文件夹可设为一个槽位。多个独立存档可选多槽位模式，输入 *.sav 或 slot*，预览并勾选要管理的项目。");
         section("找不到存档时","先在游戏中保存一次。在「设置 → 储存」更改存档位置，再点击问号右侧的刷新图标。杀戮尖塔 2 请选包含账号目录的 steam 文件夹，密教模拟器请选择 save.json。");
-        window.ShowDialog();
+        section("回档日志","在「设置 → 通用」查看回档日志，可按游戏、槽位、日期或备注搜索。关闭次数显示后仍会记录回档。");
     }
     void ChooseLocation(Game g){
         if(g.Folder){
