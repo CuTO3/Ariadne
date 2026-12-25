@@ -212,6 +212,20 @@ internal static class OtherChecklists {
         }
     }
     internal static readonly Lazy<NoitaIcons> noitaArt=new Lazy<NoitaIcons>(()=>new NoitaIcons(Install("Noita")));
+    static readonly Lazy<Dictionary<string,string[]>> enemyNames=new Lazy<Dictionary<string,string[]>>(()=>{
+        var entries=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+        using(var stream=typeof(OtherChecklists).Assembly.GetManifestResourceStream("NoitaEnemies")){
+            if(stream==null)return entries;
+            using(var reader=new StreamReader(stream)){
+                string line;
+                while((line=reader.ReadLine())!=null){
+                    var fields=line.Split('\t');
+                    if(fields.Length>=2)entries[fields[0]]=fields;
+                }
+            }
+        }
+        return entries;
+    });
     static IEnumerable<ExploreRow> Noita(string path){
         var art=noitaArt.Value;
         var spells=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -266,11 +280,15 @@ internal static class OtherChecklists {
         foreach(XmlElement kill in Xml(latest).SelectNodes("/Stats/kill_map/E").Cast<XmlElement>()
             .OrderBy(k=>k.GetAttribute("key")=="mine"||k.GetAttribute("key")=="potion_aggressive")){
             string id=kill.GetAttribute("key");
-            bool trap=id=="mine"||id=="potion_aggressive";
+            string[] entry;
+            enemyNames.Value.TryGetValue(id,out entry);
+            bool trap=entry!=null&&entry.Length>2&&entry[2]=="prop";
             string icon=id=="mine"?"data/enemies_gfx/mine.png":id=="potion_aggressive"?"data/ui_gfx/items/potion_alchemist.png":"data/ui_gfx/animal_icons/"+id+".png";
-            string label=id=="mine"?"地雷":id=="potion_aggressive"?"炼金药瓶":Local(noitaLabels,"animal_",id);
-            yield return new ExploreRow(trap?"机关与道具":"怪物",label,trap?"最近一局摧毁":"最近一局击杀",true,id){
-                Progress=kill.GetAttribute("value"),Icon=art.Get(icon)};
+            string original=Local(noitaLabels,"animal_",id);
+            string label=entry==null?original:entry[1];
+            string detail=original==label||original==id?id:original+" · "+id;
+            yield return new ExploreRow(trap?"机关与道具":"怪物",label,trap?"最近一局摧毁":"最近一局击杀",true,detail){
+                EnemyId=trap?null:id,Progress=kill.GetAttribute("value"),Icon=art.Get(icon)};
         }
     }
 }

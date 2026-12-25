@@ -66,5 +66,7 @@
   "WorldPart06": "assets/webview/world/world06.zip",
   "WorldShell": "assets/webview/map.html",
   "WorldRenderer": "assets/webview/renderer.js",
-  "WorldInput": "assets/webview/input.js"
+  "WorldInput": "assets/webview/input.js",
+  "NoitaEnemies": "assets/journal/NoitaEnemies.tsv",
+  "NoitaDefense": "assets/journal/NoitaDefense.json"
 }

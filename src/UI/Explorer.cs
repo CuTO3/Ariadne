@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,6 +10,7 @@ using System.Collections.Generic;
 internal sealed class ExploreRow {
     public string Group {get;private set;}
     internal WandConfig Wand;
+    internal string EnemyId;
     public string Extra,Zone,Progress;
     public double X=-1,Y=-1;
     public string Glyph {get;set;}
@@ -119,6 +120,9 @@ internal sealed class Explorer:Window {
             };
             items.PreviewKeyDown+=(s,e)=>{
                 var row=items.SelectedItem as ExploreRow;
+                if(e.Key==System.Windows.Input.Key.Enter&&row!=null&&row.EnemyId!=null){
+                    e.Handled=true;new NoitaEnemyWindow(this,row).ShowDialog();return;
+                }
                 if(e.Key==System.Windows.Input.Key.Enter&&row!=null&&row.Wand!=null){
                     e.Handled=true;
                     new WandWindow(this,row.Wand).ShowDialog();
@@ -150,6 +154,7 @@ internal sealed class Explorer:Window {
         items.MouseDoubleClick+=(s,e)=>{
             var row=items.SelectedItem as ExploreRow;
             if(row==null||ItemsControl.ContainerFromElement(items,e.OriginalSource as DependencyObject)==null)return;
+            if(row.EnemyId!=null){e.Handled=true;new NoitaEnemyWindow(this,row).ShowDialog();return;}
             if(row.Wand!=null)return;
             if(row.Zone!=null)OpenMap(row);
             else if(categories.SelectedIndex==0){
@@ -217,7 +222,7 @@ internal sealed class Explorer:Window {
             }
             Part<TextBlock>("Total").Text=rows.Count+" 项";
             Part<TextBlock>("Hint").Text=map.IsEnabled&&AdventureBook.Supports(game)?"双击带位置的条目查看地图。"+(game.Preset=="celeste"?"":game.Preset=="deltarune"&&game.Number>0?"仅备份本槽位的玩家档与通关档。":"备份与恢复覆盖整个存档目录。"):"双击图标进入分类，选择条目查看补充信息。";
-            if(game.Preset=="noita")Part<TextBlock>("Hint").Text="单击法杖查看配置并保存。法术显示装配数量，怪物显示最近一局击杀数。";
+            if(game.Preset=="noita")Part<TextBlock>("Hint").Text="单击法杖查看配置并保存。双击怪物查看生命、伤害耐性与弱点。";
             var groups=rows.GroupBy(r=>r.Group).Select(g=>new Shelf{Name=g.Key,CountLabel=game.Preset!="noita"&&g.All(x=>x.Done.HasValue)?g.Count(x=>x.Done==true)+" / "+g.Count():g.Count().ToString()}).ToList();
             if(groups.Count>0)groups.Insert(0,new Shelf{Name=game.Preset=="noita"?"图鉴总览":"全部项目",CountLabel=rows.Count.ToString()});
             categories.ItemsSource=groups;
@@ -249,7 +254,7 @@ internal sealed class Explorer:Window {
             items.ItemTemplate=grid?(DataTemplate)view.FindResource("AdventureItem"):listItem;
             items.ItemContainerStyle=grid?(Style)view.FindResource("OverviewCell"):null;
         }
-        if(grid&&slot!=null&&(slot.Preset=="deltarune"||slot.Preset=="noita")){
+        if(grid&&slot!=null&&(slot.Preset=="deltarune"||slot.Preset=="undertale"||slot.Preset=="noita")){
             var grouped=new System.Windows.Data.ListCollectionView(visible);
             grouped.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("Group"));
             items.GroupStyle[0].Panel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(StackPanel)));

@@ -1,0 +1,1362 @@
+{
+  "acidshooter": {
+    "drill": 0.5,
+    "hp": 1.0,
+    "radioactive": 0.0
+  },
+  "acidshooter_weak": {
+    "drill": 0.5,
+    "hp": 0.4,
+    "radioactive": 0.0
+  },
+  "alchemist": {
+    "drill": 0.7,
+    "explosion": 0.2,
+    "fire": 0.1,
+    "hp": 3.0
+  },
+  "ant": {
+    "drill": 0.7,
+    "hp": 5.0
+  },
+  "assassin": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 8.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "barfer": {
+    "drill": 0.7,
+    "hp": 4.0,
+    "radioactive": 0.0
+  },
+  "bat": {
+    "drill": 0.5,
+    "hp": 0.5
+  },
+  "berserkspirit": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.8,
+    "slice": 0.4
+  },
+  "bigbat": {
+    "drill": 0.5,
+    "hp": 3.5
+  },
+  "bigfirebug": {
+    "drill": 0.5,
+    "hp": 1.0
+  },
+  "bigzombie": {
+    "drill": 0.7,
+    "holy": 1.2,
+    "hp": 4.0
+  },
+  "bigzombiehead": {
+    "drill": 0.5,
+    "holy": 1.2,
+    "hp": 4.0
+  },
+  "bigzombietorso": {
+    "drill": 0.7,
+    "holy": 1.2,
+    "hp": 6.0
+  },
+  "blob": {
+    "drill": 0.7,
+    "hp": 1.5
+  },
+  "bloodcrystal_physics": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 4.0,
+    "ice": 2.0,
+    "melee": 0.5,
+    "projectile": 0.5
+  },
+  "bloom": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "boss_alchemist": {
+    "drill": 0.7,
+    "electricity": 0.6,
+    "fire": 0.4,
+    "holy": 0.5,
+    "hp": 40.0,
+    "projectile": 0.3,
+    "slice": 0.0
+  },
+  "boss_centipede": {
+    "electricity": 0.1,
+    "explosion": 0.2,
+    "fire": 0.1,
+    "holy": 0.2,
+    "hp": 56.5,
+    "ice": 0.1,
+    "melee": 2.0,
+    "projectile": 0.3,
+    "slice": 1.0
+  },
+  "boss_centipede_minion": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "hp": 8.0,
+    "melee": 0.3,
+    "projectile": 0.3
+  },
+  "boss_dragon": {
+    "electricity": 0.3,
+    "explosion": 0.5,
+    "fire": 0.5,
+    "hp": 120.0,
+    "ice": 0.5
+  },
+  "boss_dragon_endcrystal": {
+    "hp": 70.0
+  },
+  "boss_ghost": {
+    "explosion": 0.5,
+    "fire": 0.5,
+    "holy": 0.5,
+    "hp": 40.5,
+    "ice": 0.0,
+    "projectile": 0.0,
+    "slice": 0.1
+  },
+  "boss_ghost_polyp": {
+    "hp": 1.5
+  },
+  "boss_limbs": {
+    "drill": 0.0,
+    "electricity": 0.9,
+    "explosion": 0.3,
+    "fire": 1.2,
+    "hp": 30.0,
+    "melee": 0.8,
+    "projectile": 0.8
+  },
+  "boss_meat": {
+    "drill": 0.9,
+    "electricity": 0.0,
+    "explosion": 0.5,
+    "fire": 1.2,
+    "hp": 40.0,
+    "melee": 0.6,
+    "projectile": 0.4,
+    "slice": 1.1
+  },
+  "boss_pit": {
+    "drill": 0.0,
+    "electricity": 0.3,
+    "explosion": 0.3,
+    "fire": 0.3,
+    "holy": 0.4,
+    "hp": 32.0,
+    "ice": 0.3,
+    "melee": 1.0,
+    "projectile": 0.3
+  },
+  "boss_robot": {
+    "electricity": 0.8,
+    "explosion": 0.0,
+    "fire": 0.0,
+    "hp": 50.0,
+    "melee": 0.0,
+    "projectile": 0.0,
+    "slice": 0.6
+  },
+  "boss_wizard": {
+    "drill": 0.7,
+    "electricity": 0.2,
+    "explosion": 0.1,
+    "fire": 0.4,
+    "holy": 1.2,
+    "hp": 60.0,
+    "ice": 0.1,
+    "projectile": 0.4
+  },
+  "chest_leggy": {
+    "electricity": 1.2,
+    "explosion": 0.5,
+    "fire": 1.2,
+    "holy": 2.0,
+    "hp": 6.0,
+    "melee": 2.0,
+    "projectile": 1.0
+  },
+  "chest_mimic": {
+    "drill": 0.7,
+    "hp": 3.0
+  },
+  "confusespirit": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.8,
+    "slice": 0.4
+  },
+  "coward": {
+    "drill": 0.5,
+    "explosion": 0.8,
+    "hp": 3.0,
+    "projectile": 0.5,
+    "slice": 0.5
+  },
+  "crystal_physics": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "hp": 8.0,
+    "melee": 0.3,
+    "projectile": 0.3
+  },
+  "dark_alchemist": {
+    "drill": 0.7,
+    "hp": 3.0
+  },
+  "darkghost": {
+    "drill": 0.0,
+    "electricity": 0.0,
+    "explosion": 0.0,
+    "fire": 0.0,
+    "holy": 0.0,
+    "hp": 20.0,
+    "ice": 0.0,
+    "melee": 0.0,
+    "projectile": 0.0,
+    "slice": 0.0
+  },
+  "deer": {
+    "hp": 0.8
+  },
+  "drone": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 0.4,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "drone_lasership": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 5.5,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "drone_physics": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 0.4,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "drone_shield": {
+    "drill": 0.1,
+    "electricity": 1.0,
+    "explosion": 0.3,
+    "fire": 0.0,
+    "hp": 8.4,
+    "melee": 0.3,
+    "projectile": 0.3,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "duck": {
+    "hp": 0.1
+  },
+  "eel": {
+    "hp": 20.0
+  },
+  "elk": {
+    "hp": 1.0
+  },
+  "enlightened_alchemist": {
+    "drill": 0.7,
+    "electricity": 0.6,
+    "fire": 0.4,
+    "holy": 0.2,
+    "hp": 8.0,
+    "projectile": 0.6
+  },
+  "ethereal_being": {
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 15.5,
+    "ice": 0.0,
+    "projectile": 0.0
+  },
+  "failed_alchemist": {
+    "drill": 0.7,
+    "electricity": 0.6,
+    "fire": 0.2,
+    "holy": 1.2,
+    "hp": 8.0,
+    "projectile": 0.6,
+    "slice": 1.2
+  },
+  "failed_alchemist_b": {
+    "drill": 0.7,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.6
+  },
+  "firebug": {
+    "drill": 0.5,
+    "hp": 0.2
+  },
+  "firemage": {
+    "drill": 0.7,
+    "explosion": 0.4,
+    "fire": 0.0,
+    "hp": 5.0
+  },
+  "firemage_weak": {
+    "drill": 0.7,
+    "explosion": 0.4,
+    "fire": 0.0,
+    "hp": 3.2
+  },
+  "fireskull": {
+    "drill": 0.5,
+    "hp": 1.4
+  },
+  "fish": {
+    "hp": 0.1
+  },
+  "fish_giga": {
+    "drill": 0.0,
+    "electricity": 0.0,
+    "explosion": 0.01,
+    "fire": 0.0,
+    "hp": 300.0,
+    "ice": 0.0,
+    "melee": 0.01,
+    "projectile": 0.0,
+    "radioactive": 0.0,
+    "slice": 0.01
+  },
+  "fish_large": {
+    "hp": 0.1
+  },
+  "flamer": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 2.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "fly": {
+    "drill": 0.5,
+    "hp": 1.5
+  },
+  "friend": {
+    "drill": 0.5,
+    "explosion": 0.2,
+    "hp": 30.5
+  },
+  "frog": {
+    "drill": 0.7,
+    "hp": 0.3
+  },
+  "frog_big": {
+    "drill": 0.7,
+    "fire": 0.5,
+    "hp": 2.2,
+    "projectile": 0.8,
+    "slice": 0.2
+  },
+  "fungus": {
+    "drill": 0.7,
+    "fire": 40.0,
+    "hp": 2.6
+  },
+  "fungus_big": {
+    "drill": 0.7,
+    "fire": 2.0,
+    "hp": 7.6
+  },
+  "fungus_giga": {
+    "drill": 0.7,
+    "explosion": 0.0,
+    "fire": 1.4,
+    "hp": 16.6
+  },
+  "fungus_tiny": {
+    "drill": 0.7,
+    "fire": 40.0,
+    "hp": 1.6
+  },
+  "gate_monster_a": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 1.2,
+    "fire": 0.0,
+    "hp": 80.0,
+    "ice": 0.0,
+    "melee": 0.1,
+    "projectile": 0.1,
+    "radioactive": 0.0
+  },
+  "gate_monster_b": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 1.2,
+    "fire": 0.0,
+    "hp": 80.0,
+    "ice": 0.0,
+    "melee": 0.1,
+    "projectile": 0.1,
+    "radioactive": 0.0
+  },
+  "gate_monster_c": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 1.2,
+    "fire": 0.0,
+    "hp": 80.0,
+    "ice": 0.0,
+    "melee": 0.1,
+    "projectile": 0.1,
+    "radioactive": 0.0
+  },
+  "gate_monster_d": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 1.2,
+    "fire": 0.0,
+    "hp": 80.0,
+    "ice": 0.0,
+    "melee": 0.1,
+    "projectile": 0.1,
+    "radioactive": 0.0
+  },
+  "gazer": {
+    "drill": 0.5,
+    "electricity": 0.8,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.5,
+    "hp": 9.0,
+    "ice": 1.2,
+    "melee": 1.0,
+    "projectile": 1.0
+  },
+  "ghost": {
+    "drill": 0.0,
+    "electricity": 0.0,
+    "explosion": 0.0,
+    "fire": 0.0,
+    "holy": 0.0,
+    "hp": 20.0,
+    "ice": 0.0,
+    "melee": 0.0,
+    "projectile": 0.0,
+    "slice": 0.0
+  },
+  "ghoul": {
+    "drill": 0.7,
+    "hp": 3.0
+  },
+  "giant": {
+    "drill": 0.7,
+    "explosion": 0.2,
+    "fire": 0.0,
+    "hp": 6.0,
+    "ice": -1.0
+  },
+  "giantshooter": {
+    "drill": 0.5,
+    "hp": 5.0
+  },
+  "giantshooter_weak": {
+    "drill": 0.5,
+    "hp": 2.0
+  },
+  "goblin_bomb": {
+    "drill": 0.7,
+    "hp": 1.0
+  },
+  "healerdrone_physics": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 0.55,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "homunculus": {
+    "drill": 0.7,
+    "explosion": 0.5,
+    "fire": 0.5,
+    "hp": 2.0,
+    "melee": 0.5,
+    "projectile": 0.5,
+    "slice": 0.5
+  },
+  "hpcrystal": {
+    "drill": 1.2,
+    "electricity": 0.0,
+    "explosion": 0.5,
+    "fire": 0.2,
+    "hp": 20.0,
+    "ice": 1.0,
+    "melee": 0.8,
+    "projectile": 0.3,
+    "slice": 0.0
+  },
+  "icemage": {
+    "drill": 0.7,
+    "explosion": 0.3,
+    "fire": 1.5,
+    "hp": 5.0,
+    "ice": -1.0,
+    "projectile": 0.9,
+    "slice": 0.2
+  },
+  "icer": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 2.0,
+    "ice": 0.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "iceskull": {
+    "drill": 0.5,
+    "hp": 1.5,
+    "ice": 0.0
+  },
+  "islandspirit": {
+    "drill": 0.7,
+    "electricity": 0.6,
+    "fire": 0.4,
+    "holy": 0.0,
+    "hp": 40.0,
+    "projectile": 0.3,
+    "slice": 0.0
+  },
+  "lasergun": {
+    "drill": 0.1,
+    "fire": 0.0,
+    "hp": 6.5,
+    "ice": 0.2,
+    "projectile": 0.1,
+    "slice": 0.0
+  },
+  "lasershooter": {
+    "drill": 0.5,
+    "hp": 6.0
+  },
+  "longleg": {
+    "drill": 0.7,
+    "hp": 0.11
+  },
+  "lukki": {
+    "electricity": 0.6,
+    "explosion": 0.8,
+    "fire": 1.2,
+    "hp": 6.5,
+    "ice": 1.2,
+    "melee": 2.0,
+    "projectile": 0.2,
+    "slice": 2.0
+  },
+  "lukki_creepy": {
+    "electricity": 1.2,
+    "explosion": 0.5,
+    "fire": 1.2,
+    "hp": 6.0,
+    "melee": 2.0,
+    "projectile": 1.0
+  },
+  "lukki_creepy_long": {
+    "electricity": 0.6,
+    "explosion": 0.0,
+    "fire": 0.6,
+    "hp": 6.0,
+    "ice": 0.0,
+    "melee": 2.0,
+    "projectile": 0.5,
+    "slice": 0.0
+  },
+  "lukki_dark": {
+    "electricity": 0.0,
+    "explosion": -0.2,
+    "fire": 0.4,
+    "hp": 24.0,
+    "ice": 1.2,
+    "melee": 0.2,
+    "projectile": -0.2,
+    "slice": 1.0
+  },
+  "lukki_longleg": {
+    "electricity": 0.6,
+    "explosion": 0.8,
+    "fire": 1.2,
+    "hp": 8.0,
+    "ice": 1.2,
+    "melee": 2.0,
+    "projectile": 0.2,
+    "slice": 2.0
+  },
+  "lukki_tiny": {
+    "electricity": 0.6,
+    "explosion": 0.8,
+    "fire": 1.2,
+    "hp": 3.5,
+    "ice": 1.2,
+    "melee": 2.0,
+    "projectile": 0.2,
+    "slice": 2.0
+  },
+  "lurker": {
+    "drill": 0.5,
+    "hp": 6.75,
+    "melee": 0.0,
+    "radioactive": 0.0,
+    "slice": 0.0
+  },
+  "maggot": {
+    "drill": 0.7,
+    "electricity": 2.0,
+    "explosion": 0.3,
+    "fire": 0.1,
+    "hp": 3.5,
+    "projectile": 0.9
+  },
+  "maggot_tiny": {
+    "electricity": 0.3,
+    "explosion": 0.5,
+    "fire": 0.5,
+    "hp": 240.0,
+    "ice": 0.5,
+    "projectile": 0.0
+  },
+  "meatmaggot": {
+    "drill": 0.4,
+    "hp": 3.5,
+    "projectile": 0.5,
+    "slice": 1.2
+  },
+  "mimic_physics": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 6.0,
+    "melee": 0.3,
+    "projectile": 0.3
+  },
+  "miner": {
+    "drill": 0.7,
+    "explosion": 0.2,
+    "hp": 1.0
+  },
+  "miner_chef": {
+    "drill": 0.7,
+    "explosion": 0.2,
+    "hp": 1.0
+  },
+  "miner_fire": {
+    "drill": 0.7,
+    "explosion": 0.4,
+    "fire": 0.2,
+    "hp": 2.0
+  },
+  "miner_hell": {
+    "drill": 0.7,
+    "explosion": 0.6,
+    "fire": 0.0,
+    "holy": 2.0,
+    "hp": 3.0,
+    "ice": 0.0,
+    "projectile": 0.6,
+    "slice": 1.0
+  },
+  "miner_santa": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "miner_weak": {
+    "drill": 0.7,
+    "explosion": 0.2,
+    "hp": 0.44
+  },
+  "miniblob": {
+    "drill": 0.7,
+    "hp": 0.35
+  },
+  "minipit": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 0.4,
+    "fire": 0.0,
+    "hp": 16.0,
+    "melee": 0.3,
+    "projectile": 0.3
+  },
+  "missilecrab": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 0.6,
+    "fire": 0.0,
+    "hp": 12.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "monk": {
+    "drill": 0.7,
+    "hp": 7.0
+  },
+  "necrobot": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 16.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "necrobot_super": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 28.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "necromancer": {
+    "drill": 0.5,
+    "holy": 1.2,
+    "hp": 5.0
+  },
+  "necromancer_shop": {
+    "drill": 0.5,
+    "electricity": 0.5,
+    "explosion": 0.2,
+    "fire": 0.1,
+    "holy": 0.3,
+    "hp": 24.0
+  },
+  "necromancer_super": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 0.2,
+    "fire": 0.1,
+    "holy": 0.0,
+    "hp": 36.0,
+    "ice": 0.0,
+    "projectile": 0.4
+  },
+  "parallel_alchemist": {
+    "drill": 0.7,
+    "electricity": 0.6,
+    "fire": 0.4,
+    "hp": 40.0,
+    "projectile": 0.3
+  },
+  "parallel_tentacles": {
+    "drill": 0.0,
+    "electricity": 0.3,
+    "explosion": 0.3,
+    "fire": 0.3,
+    "hp": 32.0,
+    "ice": 0.3,
+    "melee": 1.0,
+    "projectile": 0.3
+  },
+  "pebble_physics": {
+    "drill": 0.7,
+    "fire": 0.0,
+    "hp": 0.1,
+    "ice": -1.0,
+    "melee": 0.0
+  },
+  "pebble_player_physics": {
+    "drill": 0.7,
+    "fire": 0.0,
+    "hp": 0.1,
+    "ice": -1.0,
+    "melee": 0.0
+  },
+  "phantom_a": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.4,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.5,
+    "slice": 1.0
+  },
+  "phantom_b": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.4,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.5,
+    "slice": 1.0
+  },
+  "plague_rats_rat": {
+    "drill": 0.7,
+    "hp": 0.7
+  },
+  "playerghost": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 1.0,
+    "fire": 0.1,
+    "hp": 10.0,
+    "ice": 1.0,
+    "melee": 0.3,
+    "projectile": 0.5
+  },
+  "rat": {
+    "drill": 0.7,
+    "hp": 0.2
+  },
+  "roboguard": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 5.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "scavenger_clusterbomb": {
+    "drill": 0.5,
+    "electricity": 0.4,
+    "explosion": 0.8,
+    "fire": 0.1,
+    "hp": 6.0,
+    "melee": 0.3,
+    "projectile": 1.0
+  },
+  "scavenger_glue": {
+    "drill": 0.5,
+    "hp": 2.2
+  },
+  "scavenger_grenade": {
+    "drill": 0.5,
+    "hp": 1.0
+  },
+  "scavenger_heal": {
+    "drill": 0.5,
+    "hp": 0.7
+  },
+  "scavenger_invis": {
+    "drill": 0.5,
+    "hp": 1.5
+  },
+  "scavenger_leader": {
+    "drill": 0.5,
+    "electricity": 0.4,
+    "explosion": 0.8,
+    "fire": 0.1,
+    "hp": 4.0,
+    "melee": 0.3,
+    "projectile": 1.0
+  },
+  "scavenger_mine": {
+    "drill": 0.5,
+    "electricity": 1.5,
+    "explosion": 0.6,
+    "fire": 1.5,
+    "hp": 3.0,
+    "melee": 0.3,
+    "projectile": 0.6
+  },
+  "scavenger_poison": {
+    "drill": 0.5,
+    "electricity": 0.4,
+    "explosion": 0.8,
+    "fire": 0.1,
+    "hp": 6.0,
+    "melee": 0.3,
+    "poison": 0.0,
+    "projectile": 1.0
+  },
+  "scavenger_shield": {
+    "drill": 0.5,
+    "hp": 1.8
+  },
+  "scavenger_smg": {
+    "drill": 0.5,
+    "hp": 1.0
+  },
+  "scorpion": {
+    "hp": 0.1
+  },
+  "shaman": {
+    "drill": 0.7,
+    "hp": 5.0
+  },
+  "shaman_wind": {
+    "drill": 0.7,
+    "hp": 3.0
+  },
+  "sheep": {
+    "hp": 0.1
+  },
+  "sheep_bat": {
+    "hp": 0.3
+  },
+  "sheep_fly": {
+    "hp": 0.2
+  },
+  "shooterflower": {
+    "hp": 5.0
+  },
+  "shotgunner": {
+    "drill": 0.7,
+    "hp": 0.9
+  },
+  "shotgunner_hell": {
+    "drill": 0.7,
+    "explosion": 0.6,
+    "fire": 0.0,
+    "holy": 2.0,
+    "hp": 2.9,
+    "ice": 0.0,
+    "projectile": 0.6,
+    "slice": 1.0
+  },
+  "shotgunner_weak": {
+    "drill": 0.7,
+    "hp": 0.36
+  },
+  "skullfly": {
+    "drill": 0.5,
+    "holy": 1.2,
+    "hp": 4.2
+  },
+  "skullrat": {
+    "drill": 0.5,
+    "holy": 1.2,
+    "hp": 3.7
+  },
+  "skycrystal_physics": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 0.5,
+    "hp": 16.0,
+    "melee": 0.3,
+    "projectile": 0.3
+  },
+  "skygazer": {
+    "drill": 0.5,
+    "electricity": 0.8,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 0.5,
+    "hp": 10.0,
+    "ice": 1.2,
+    "melee": 1.2,
+    "projectile": 0.4
+  },
+  "slime": {
+    "hp": 0.2
+  },
+  "slimeshooter": {
+    "drill": 0.5,
+    "hp": 0.75,
+    "radioactive": 0.0
+  },
+  "slimeshooter_boss_limbs": {
+    "drill": 0.5,
+    "hp": 5.7
+  },
+  "slimeshooter_nontoxic": {
+    "drill": 0.5,
+    "hp": 0.75,
+    "radioactive": 0.0
+  },
+  "slimeshooter_weak": {
+    "drill": 0.5,
+    "hp": 0.3,
+    "radioactive": 0.0
+  },
+  "slimespirit": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.8,
+    "slice": 0.4
+  },
+  "sniper": {
+    "drill": 0.7,
+    "hp": 1.8
+  },
+  "sniper_hell": {
+    "drill": 0.7,
+    "explosion": 0.6,
+    "fire": 0.0,
+    "holy": 2.0,
+    "hp": 4.8,
+    "ice": 0.0,
+    "projectile": 0.6,
+    "slice": 1.0
+  },
+  "snowcrystal": {
+    "drill": 1.2,
+    "electricity": 1.0,
+    "explosion": 0.5,
+    "fire": 1.2,
+    "hp": 20.0,
+    "ice": 0.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "slice": 0.4
+  },
+  "spearbot": {
+    "drill": 0.1,
+    "electricity": 0.5,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "holy": 0.5,
+    "hp": 9.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "spitmonster": {
+    "drill": 0.7,
+    "electricity": 0.8,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 6.0,
+    "ice": 1.2,
+    "melee": 1.0,
+    "projectile": 1.0
+  },
+  "statue": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 0.0,
+    "fire": 0.0,
+    "hp": 7.0,
+    "ice": 0.0,
+    "melee": 1.0,
+    "projectile": 0.0,
+    "slice": 0.0
+  },
+  "statue_physics": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 1.2,
+    "fire": 0.0,
+    "hp": 6.0,
+    "melee": 0.5,
+    "projectile": 0.5
+  },
+  "tank": {
+    "drill": 0.1,
+    "electricity": 2.0,
+    "explosion": 1.1,
+    "fire": 0.1,
+    "hp": 4.5,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "tank_rocket": {
+    "drill": 0.1,
+    "electricity": 1.4,
+    "explosion": 1.1,
+    "fire": 0.1,
+    "hp": 5.0,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "tank_super": {
+    "drill": 0.1,
+    "electricity": 1.6,
+    "explosion": 0.6,
+    "fire": 0.1,
+    "hp": 9.5,
+    "melee": 0.3,
+    "projectile": 0.5,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "tentacler": {
+    "drill": 0.5,
+    "freeze": 0.4,
+    "hp": 5.0,
+    "projectile": 0.7
+  },
+  "tentacler_small": {
+    "drill": 0.5,
+    "freeze": 0.4,
+    "hp": 0.75
+  },
+  "thundermage": {
+    "drill": 0.7,
+    "electricity": -1.0,
+    "explosion": 0.5,
+    "holy": 0.5,
+    "hp": 5.0
+  },
+  "thundermage_big": {
+    "drill": 0.7,
+    "electricity": -1.0,
+    "explosion": 0.0,
+    "holy": 0.5,
+    "hp": 20.0
+  },
+  "thunderskull": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "fire": 0.0,
+    "holy": 0.7,
+    "hp": 4.5,
+    "ice": 0.5
+  },
+  "turret_left": {
+    "drill": 0.1,
+    "electricity": 1.2,
+    "explosion": 0.6,
+    "fire": 0.1,
+    "hp": 3.0,
+    "melee": 0.3,
+    "projectile": 0.3,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "turret_right": {
+    "drill": 0.1,
+    "electricity": 1.2,
+    "explosion": 0.6,
+    "fire": 0.1,
+    "hp": 3.0,
+    "melee": 0.3,
+    "projectile": 0.3,
+    "radioactive": 0.0,
+    "slice": 0.1
+  },
+  "ultimate_killer": {
+    "drill": 0.5,
+    "holy": 0.0,
+    "hp": 5.5
+  },
+  "walleye": {
+    "drill": 0.7,
+    "hp": 0.5
+  },
+  "wand_ghost": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 1.5,
+    "melee": 1.0,
+    "projectile": 1.0
+  },
+  "wand_ghost_charmed": {
+    "drill": 0.5,
+    "electricity": 0.1,
+    "explosion": 1.0,
+    "fire": 0.0,
+    "hp": 1.5,
+    "melee": 1.0,
+    "projectile": 1.0
+  },
+  "weakspirit": {
+    "drill": 0.5,
+    "electricity": 1.0,
+    "explosion": 0.8,
+    "fire": 0.0,
+    "holy": 1.2,
+    "hp": 3.0,
+    "projectile": 0.8,
+    "slice": 0.4
+  },
+  "wizard_dark": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "wizard_hearty": {
+    "drill": 0.7,
+    "electricity": -0.5,
+    "explosion": -0.5,
+    "hp": 12.0,
+    "ice": -0.5
+  },
+  "wizard_homing": {
+    "drill": 0.7,
+    "hp": 12.0
+  },
+  "wizard_neutral": {
+    "drill": 0.7,
+    "hp": 5.0
+  },
+  "wizard_poly": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "wizard_returner": {
+    "drill": 0.7,
+    "explosion": 0.5,
+    "fire": 0.5,
+    "hp": 7.0,
+    "melee": 0.5,
+    "projectile": 0.3,
+    "slice": 0.5
+  },
+  "wizard_swapper": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "wizard_tele": {
+    "drill": 0.7,
+    "hp": 4.0
+  },
+  "wizard_twitchy": {
+    "drill": 0.7,
+    "hp": 5.0
+  },
+  "wizard_weaken": {
+    "drill": 0.7,
+    "hp": 12.0
+  },
+  "wolf": {
+    "drill": 0.7,
+    "hp": 0.6
+  },
+  "worm": {
+    "drill": 0.4,
+    "hp": 20.0
+  },
+  "worm_big": {
+    "drill": 0.4,
+    "hp": 140.0
+  },
+  "worm_big_worm_rain": {
+    "drill": 0.4,
+    "hp": 140.0
+  },
+  "worm_end": {
+    "drill": 0.4,
+    "holy": 1.2,
+    "hp": 25.0,
+    "projectile": 0.4
+  },
+  "worm_skull": {
+    "drill": 0.1,
+    "hp": 25.0
+  },
+  "worm_tiny": {
+    "drill": 0.4,
+    "hp": 3.0
+  },
+  "wraith": {
+    "drill": 0.5,
+    "electricity": 0.5,
+    "explosion": 0.1,
+    "fire": 0.5,
+    "holy": 1.2,
+    "hp": 14.75,
+    "ice": 0.1,
+    "projectile": 0.1,
+    "slice": 0.1
+  },
+  "wraith_glowing": {
+    "drill": 0.5,
+    "electricity": 0.5,
+    "explosion": 0.1,
+    "fire": 0.5,
+    "holy": 0.1,
+    "hp": 14.75,
+    "ice": 0.1,
+    "projectile": 0.1,
+    "slice": 0.1
+  },
+  "wraith_storm": {
+    "drill": 0.5,
+    "electricity": 0.0,
+    "explosion": 0.3,
+    "fire": 0.7,
+    "holy": 0.3,
+    "hp": 18.75,
+    "ice": 0.4,
+    "projectile": 0.3,
+    "slice": 0.3
+  },
+  "zombie": {
+    "drill": 0.7,
+    "holy": 1.2,
+    "hp": 0.5
+  },
+  "zombie_weak": {
+    "drill": 0.7,
+    "holy": 1.2,
+    "hp": 0.2
+  }
+}

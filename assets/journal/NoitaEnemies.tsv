@@ -1,0 +1,264 @@
+acidshooter	喷酸怪
+acidshooter_weak	小喷酸怪
+acidshot	酸液弹	prop
+alchemist	炼金术士
+ant	蚂蚁
+arrowtrap_left	左向箭弩	prop
+arrowtrap_right	右向箭弩	prop
+assassin	刺客机器人
+barfer	浮肿法师
+bat	蝙蝠
+berserkspirit	狂暴幽灵
+bigbat	巨型蝙蝠
+bigfirebug	大火虫
+bigzombie	腐尸巨人
+bigzombiehead	腐尸头颅
+bigzombietorso	腐尸躯干
+blob	愤怒肉团
+bloodcrystal_physics	鲜血水晶
+bloom	灌木怪
+bomb	炸弹	prop
+bomb_small	小炸弹	prop
+boss_alchemist	高阶炼金术士
+boss_centipede	三眼
+boss_centipede_minion	三眼仆从
+boss_dragon	巨龙
+boss_dragon_endcrystal	龙蛋守卫
+boss_ghost	幽灵首领
+boss_ghost_polyp	幽灵息肉
+boss_limbs	三眼之腿
+boss_meat	三眼之心
+boss_pit	魔杖鉴赏家
+boss_robot	三眼之眼
+boss_sky	天空之石
+boss_sky2	天空巨石
+boss_wizard	法师之王
+chest_leggy	长腿宝箱
+chest_mimic	宝箱怪
+confusespirit	混乱幽灵
+cook	希西厨师
+coward	胆小鬼
+crystal_physics	诅咒水晶
+dark_alchemist	邪恶之忆
+darkghost	暗影幽灵
+deer	鹿
+dripping_radioactive	滴落的剧毒淤泥	prop
+dripping_water	滴水	prop
+drone	无人机
+drone_lasership	巨型激光无人机
+drone_physics	飞行无人机
+drone_shield	护盾无人机
+duck	鸭子
+eel	鳗鱼
+egg_hollow	空蛋	prop
+egg_slime	黏液蛋	prop
+elk	驯鹿
+enlightened_alchemist	觉醒的炼金术士
+enlightened_laser_dark_wand	黑暗法杖
+enlightened_laser_elec_wand	雷电法杖
+enlightened_laser_fire_wand	火焰法杖
+enlightened_laser_light_wand	发光法杖
+essence_eater	精华吞噬者	prop
+ethereal_being	虚无之物
+failed_alchemist	迷失的炼金术士
+failed_alchemist_b	失败的炼金术士
+failed_alchemist_orb	失败炼金术士的法球	prop
+firebug	小火虫
+firebugnest	火虫巢	prop
+firemage	火焰法师
+firemage_big	大火焰法师
+firemage_weak	初级火焰法师
+fireskull	火焰骷髅
+firetrap_left	左向火焰陷阱	prop
+firetrap_right	右向火焰陷阱	prop
+fish	鱼
+fish_giga	巨鱼
+fish_large	大鱼
+flamer	喷火兵
+fly	苍蝇
+flynest	苍蝇巢	prop
+friend	朋友
+frog	青蛙
+frog_big	巨蛙
+fungus	行走蘑菇
+fungus_big	大蘑菇
+fungus_giga	巨型蘑菇
+fungus_nest	蘑菇巢
+fungus_tiny	小蘑菇
+fungus_tiny_perk	友方小蘑菇
+gate_monster_a	守门者·维斯卡
+gate_monster_b	守门者·莫拉里
+gate_monster_c	守门者·莫基
+gate_monster_d	守门者·塞乌拉
+gazer	凝视者
+gazer_big	三眼爪牙
+ghost	幽灵
+ghost_crystal	幽灵水晶	prop
+ghoul	食尸鬼
+giant	希西巨石
+giantshooter	巨型射手
+giantshooter_weak	小型巨石射手
+glitter_bomb	闪光炸弹	prop
+glue	黏胶	prop
+goblin_bomb	炸弹地精
+greed_ghost	贪婪幽灵
+healerdrone_physics	治疗无人机
+hidden	隐匿者
+homunculus	人造人
+hpcrystal	生命水晶
+icemage	冰霜法师
+icer	冰冻射手
+iceskull	冰霜骷髅
+islandspirit	岛屿之灵
+lasergun	激光炮
+lasershooter	激光射手
+longleg	小蜘蛛
+longleg_huge	巨型长脚蛛
+lukki	大蜘蛛
+lukki_creepy	无面巨蛛
+lukki_creepy_long	无面长腿蛛
+lukki_dark	恐惧巨蛛
+lukki_eggs	蜘蛛卵	prop
+lukki_longleg	长腿巨蛛
+lukki_tiny	幼蛛
+lurker	潜伏者
+maggot	蛆虫
+maggot_tiny	黏液幼虫
+meatmaggot	腐肉蠕虫
+mimic_physics	拟态怪
+mimic_potion	药瓶怪
+mine	地雷	prop
+mine_scavenger	希西地雷	prop
+miner	炸药矿工
+miner_chef	矿工厨师
+miner_fire	火焰矿工
+miner_hell	地狱矿工
+miner_santa	圣诞矿工
+miner_weak	新手矿工
+miniblob	小肉团
+minipit	小型魔杖鉴赏家
+missilecrab	导弹蟹
+monk	僧侣
+necrobot	死灵机器人
+necrobot_super	强化死灵机器人
+necromancer	死灵法师
+necromancer_shop	圣山守卫（史蒂夫）
+necromancer_super	圣山执法者（斯科德）
+neutralizer	中和者
+orb_laseremitter_four	四向激光球	prop
+parallel_alchemist	平行世界炼金术士
+parallel_tentacles	平行世界触手怪
+pebble	岩石怪
+pebble_physics	岩石怪
+pebble_player	友方岩石怪
+pebble_player_physics	友方岩石怪
+phantom_a	幻影甲
+phantom_b	幻影乙
+physics_pata	坩埚
+physics_torch_stand	火把架	prop
+pipe_bomb	管状炸弹	prop
+piranha	食人鱼
+plague_rats_rat	瘟疫鼠
+player	米纳
+playerghost	玩家亡魂
+polyorb	变形法球	prop
+potion	药瓶	prop
+potion_aggressive	炼金药瓶	prop
+powder_stash	火药堆	prop
+rat	老鼠
+roboguard	机械守卫
+root_grower	生长根须
+root_grower_branch	根须分枝
+scavenger_clusterbomb	集束炸弹希西
+scavenger_glue	黏胶希西
+scavenger_grenade	榴弹希西
+scavenger_heal	治疗希西
+scavenger_invis	隐形希西
+scavenger_leader	希西队长
+scavenger_mine	布雷希西
+scavenger_poison	毒气希西
+scavenger_shield	护盾希西
+scavenger_smg	冲锋枪希西
+scorpion	蝎子
+sentry	哨兵
+shaman	潮湿萨满
+shaman_wind	风之巫师
+sheep	绵羊
+sheep_bat	蝙蝠羊
+sheep_fly	飞羊
+shooterflower	喷射花
+shotgunner	霰弹枪希西
+shotgunner_hell	地狱霰弹枪希西
+shotgunner_weak	新手霰弹枪希西
+skullfly	飞行骷髅
+skullrat	骷髅鼠
+skycrystal_physics	天空水晶
+skygazer	天空凝视者
+slime	黏液怪
+slimeshooter	黏液射手
+slimeshooter_boss_limbs	三眼黏液射手
+slimeshooter_nontoxic	无毒黏液射手
+slimeshooter_weak	小黏液射手
+slimespirit	黏液幽灵
+sniper	狙击希西
+sniper_hell	地狱狙击希西
+snowcrystal	幽灵石
+soldier	士兵
+spearbot	长矛机器人
+spiderbot	机械蜘蛛
+spidernest	蜘蛛巢	prop
+spitmonster	喷吐怪
+spittrap_left	左向喷射陷阱	prop
+spittrap_right	右向喷射陷阱	prop
+statue	石像
+statue_physics	发光面具
+surge	电涌
+tank	坦克
+tank_rocket	火箭坦克
+tank_super	重型坦克
+tentaclemass	触手团
+tentacler	触手怪
+tentacler_small	小触手怪
+thunderburst	雷暴
+thunderburst_thundermage	雷暴法师
+thunderhound	雷犬
+thundermage	雷电法师
+thundermage_big	大雷电法师
+thunderskull	雷电骷髅
+thundertrap_left	左向雷电陷阱	prop
+thundertrap_right	右向雷电陷阱	prop
+tnt	炸药	prop
+tnt_hell	地狱炸药	prop
+turret	炮塔
+turret_left	左向炮塔
+turret_right	右向炮塔
+ultimate_killer	恐怖巨兽
+walleye	墙眼
+wand	法杖
+wand_ghost	法杖幽灵
+wand_ghost_charmed	友方法杖
+weakspirit	虚弱幽灵
+windshaman	风之萨满
+wizard_dark	黑暗法师
+wizard_hearty	伤害法师
+wizard_homing	追踪法师
+wizard_neutral	消魔法师
+wizard_poly	变形法师
+wizard_returner	回返法师
+wizard_swapper	换位法师
+wizard_tele	传送法师
+wizard_twitchy	抽搐法师
+wizard_weaken	削弱法师
+wizard_wither	凋零法师
+wolf	狼
+worm	蠕虫
+worm_big	巨型蠕虫
+worm_big_worm_rain	虫雨巨蠕虫
+worm_end	末日蠕虫
+worm_skull	骷髅蠕虫
+worm_tiny	小蠕虫
+wraith	怨灵
+wraith_glowing	发光怨灵
+wraith_storm	风暴怨灵
+zombie	僵尸
+zombie_weak	弱小僵尸
